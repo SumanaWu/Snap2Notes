@@ -90,7 +90,8 @@ def ordered_quad(points):
 def prepare(rgb, surface, corners=None):
     # 保留校正矩阵，识别区域最终映射回照片像素。
     height, width = rgb.shape[:2]
-    scale = min(1, 2048 / max(height, width))
+    max_image_size = int(os.getenv("SNAP_MAX_IMAGE_SIZE", "2048"))
+    scale = min(1, max_image_size / max(height, width))
     preview = cv2.resize(rgb, (max(1, round(width * scale)), max(1, round(height * scale))))
     transform = np.diag([preview.shape[1] / width, preview.shape[0] / height, 1.0])
     quad = ordered_quad(np.asarray(corners) * [transform[0, 0], transform[1, 1]]) if corners else None
