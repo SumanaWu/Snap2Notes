@@ -98,6 +98,11 @@ def prepare(rgb, surface, corners=None):
     if quad is None:
         gray = cv2.cvtColor(preview, cv2.COLOR_RGB2GRAY)
         edges = cv2.Canny(cv2.GaussianBlur(gray, (5, 5), 0), 55, 160)
+
+        # Connect small gaps in board boundaries before contour detection.
+        kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (7, 7))
+        edges = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, kernel)
+
         contours, _ = cv2.findContours(edges, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
         area = preview.shape[0] * preview.shape[1]
         for contour in sorted(contours, key=cv2.contourArea, reverse=True)[:8]:
