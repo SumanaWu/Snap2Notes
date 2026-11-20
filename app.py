@@ -327,7 +327,7 @@ def formula_candidates(note_id: str, page_number: int):
     page = note["pages"][page_number]
     with tempfile.TemporaryDirectory(dir=path) as temporary:
         output = Path(temporary) / "candidates.json"
-        args = [str(python), str(ROOT / "evaluate_formula_detector.py"), str(weights),
+        args = [str(python), str(ROOT / "formula_candidates.py"), str(weights),
                 str(path / page["file"]), "--surface", page.get("surface", "paper"),
                 "--tiles", "--output", str(output)]
         environment = os.environ.copy()

@@ -1,5 +1,7 @@
 # Snap2Notes
 
+**中文** | [English](README.en.md)
+
 上传黑板、白板或纸质手写笔记照片，在本机识别英文、数学公式和图形。对照原图修改 Markdown 后，可以下载 Markdown、LaTeX、Word 或 PDF。
 
 ## Windows 启动
@@ -48,7 +50,7 @@ winget install --id Git.Git -e --source winget
 
 ```powershell
 git init -b main
-git add .gitignore app.py recognition.py verify_samples.py benchmark.py evaluate_formula_detector.py requirements.txt README.md docs static
+git add .gitignore app.py recognition.py formula_candidates.py requirements.txt README.md README.en.md docs static test
 git status --short
 git commit -m "Implement Snap2Notes local workflow"
 git remote add origin https://github.com/SumanaWu/Snap2Notes.git
@@ -61,7 +63,10 @@ git push -u origin main
 
 ## 复现公开样本验证
 
-在 `data/samples/` 放入以下样本，然后执行 `.\.venv\Scripts\python.exe -X utf8 verify_samples.py data/samples`。脚本调用真实模型，输出各页耗时与块数量，并检查带裁剪图的四种导出和 Word 的 OMML 公式。
+`test/` 收集了离线基准、样本验证和图像处理实验。实验脚本需在项目根目录运行，例如 `python -m test.experiment_preprocessing`，并需要预先准备脚本中指定的 `data/my_eval/` 图片。
+
+
+在 `data/samples/` 放入以下样本，然后执行 `.\.venv\Scripts\python.exe -X utf8 -m test.verify_samples data/samples`。脚本调用真实模型，输出各页耗时与块数量，并检查带裁剪图的四种导出和 Word 的 OMML 公式。
 
 | 保存为 | 来源 |
 | --- | --- |
@@ -74,9 +79,9 @@ git push -u origin main
 
 
 
-标注后可用 `benchmark.py` 比较原图 OCR 和完整流程。清单为 JSON 数组，每项填写相对于清单的 `image`、`surface` 和人工转录的 `text`，例如 `{"image":"blackboard.jpg","surface":"blackboard","text":"人工转录"}`。固定同一清单和图片顺序，分别在独立进程运行 `python benchmark.py manifest.json --pipeline raw` 与 `python benchmark.py manifest.json --pipeline full`。两次运行均使用同一个虚拟环境和设备配置。
+标注后可用 `test/benchmark.py` 比较原图 OCR 和完整流程。清单为 JSON 数组，每项填写相对于清单的 `image`、`surface` 和人工转录的 `text`，例如 `{"image":"blackboard.jpg","surface":"blackboard","text":"人工转录"}`。固定同一清单和图片顺序，分别在独立进程运行 `python -X utf8 -m test.benchmark manifest.json --pipeline raw` 与 `python -X utf8 -m test.benchmark manifest.json --pipeline full`。两次运行均使用同一个虚拟环境和设备配置。
 
-下载上表四张照片后，可用 `python benchmark.py docs/sample-benchmark.json --pipeline full --repeats 3` 复现小样本基准。脚本先加载首张图并记录耗时，再把其余图片跑一遍，最后重复计时。清单包含黑板、白板和独立公式图的 10 个公式标注。定位按原图矩形 IoU ≥ 0.5 一对一匹配，整式转录按去空白后的 LaTeX 字符串比较。这个指标会把一些等价写法计为不同。纸质照片参与计时，尚未标注公式。CER 和 WER 需要补充人工转录后才能计算。
+下载上表四张照片后，可用 `python -X utf8 -m test.benchmark test/sample-benchmark.json --pipeline full --repeats 3` 复现小样本基准。脚本先加载首张图并记录耗时，再把其余图片跑一遍，最后重复计时。清单包含黑板、白板和独立公式图的 10 个公式标注。定位按原图矩形 IoU ≥ 0.5 一对一匹配，整式转录按去空白后的 LaTeX 字符串比较。这个指标会把一些等价写法计为不同。纸质照片参与计时，尚未标注公式。CER 和 WER 需要补充人工转录后才能计算。
 
 图形标注使用 `"figures": [{"box": [左, 上, 右, 下]}]`，坐标对应 EXIF 方向校正后的原图。黑板上的消息箭头作为一个流程图标注，白板和独立公式图是已核对的无图样例。空数组表示已核对且无图，省略字段表示该页暂不参加图形评分。图形与公式定位使用同一 IoU 阈值。RTX 4090 上用 small 跑完整流程，三个已标注页面没有自动输出图形框，图形召回为 0/1。
 
@@ -100,9 +105,9 @@ Pix2Text 在同样三张有公式标注的图上共返回 7 个候选，其中 3
 
 ```powershell
 $env:SNAP_FORMULA_MODEL = 'PP-FormulaNet_plus-S'
-python benchmark.py docs/sample-benchmark.json --pipeline formula-crops
+python -X utf8 -m test.benchmark test/sample-benchmark.json --pipeline formula-crops
 $env:SNAP_FORMULA_MODEL = 'UniMERNet'
-python benchmark.py docs/sample-benchmark.json --pipeline formula-crops
+python -X utf8 -m test.benchmark test/sample-benchmark.json --pipeline formula-crops
 ```
 
 这个模式按人工标注框从方向校正后的原图裁剪，黑板裁剪反色。输出逐框参考、预测和整式匹配结果，耗时包含模型加载。RTX 4090 上 PP-FormulaNet_plus-S 在 8.165 秒内得到 0/10 整式字符串匹配，UniMERNet 在 11.918 秒内得到 1/10。UniMERNet 读对了白板等式，两种模型的八处黑板转录都与参考不一致。官方印刷样例的输出与参考有 LaTeX 分组和间距差异。UniMERNet 测试权重来自 PaddlePaddle 发布的 `795faf5` 版本。 [PaddleOCR 公式模块](https://www.paddleocr.ai/latest/en/version3.x/module_usage/formula_recognition.html) · [UniMERNet 官方权重](https://huggingface.co/PaddlePaddle/UniMERNet/tree/795faf56325b38c845bbc31535d661e4c72e5fe0) · [CDM 公式评测论文](https://openaccess.thecvf.com/content/CVPR2025/papers/Wang_Image_Over_Text_Transforming_Formula_Recognition_Evaluation_with_Character_Detection_CVPR_2025_paper.pdf)
@@ -114,7 +119,7 @@ python benchmark.py docs/sample-benchmark.json --pipeline formula-crops
 使用独立环境安装上述版本并下载模型卡中的 `pix2text-mfd-1.5.onnx` 后，可以运行以下命令。输出坐标对应经 EXIF 方向校正后的原图。重叠分块可能产生重复候选，输出保留每个分块的检测结果，便于人工复核。
 
 ```powershell
-python evaluate_formula_detector.py 模型路径 照片路径 --surface blackboard --tiles --output 候选.json
+python -X utf8 formula_candidates.py 模型路径 照片路径 --surface blackboard --tiles --output 候选.json
 ```
 
 大幅板书可以通过设置 `$env:SNAP_LAYOUT_TILES='1'` 试用重叠分块版面检测。在现有黑板和白板样例上，CPU 测试分别耗时约 26.6 秒和 14.7 秒，未检出额外公式或图形。该选项默认关闭，效果仍需在更多标注照片上验证。

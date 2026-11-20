@@ -14,7 +14,6 @@ from PIL import Image, ImageOps
 
 os.environ.setdefault("PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK", "True")
 
-import app
 from recognition import bounds, formula_model_name, model, payload, plain_ocr, recognize_page
 
 

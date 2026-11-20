@@ -1,4 +1,4 @@
-"""在独立环境比较 Pix2Text 公式检测，输出可核对的区域。"""
+"""在独立环境中检测公式候选区域，供网页和命令行使用。"""
 import argparse
 import json
 import time
