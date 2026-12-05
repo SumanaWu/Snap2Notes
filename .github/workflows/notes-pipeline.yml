@@ -1,0 +1,59 @@
+name: Notes pipeline cross-platform checks
+on:
+  push:
+    paths:
+      - 'notes_pipeline/**'
+      - '.github/workflows/notes-pipeline.yml'
+  pull_request:
+    paths:
+      - 'notes_pipeline/**'
+      - '.github/workflows/notes-pipeline.yml'
+  workflow_dispatch:
+defaults:
+  run:
+    working-directory: notes_pipeline
+permissions:
+  contents: read
+jobs:
+  unit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy Pillow opencv-python reportlab pypdf
+      - run: python -m unittest discover -s tests -v
+  pytorch-cpu:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install "torch>=2.6,<3" --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements-vlm-transformers.txt
+      - run: python tests/smoke_torch.py
+  paddle-cpu:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python download_model.py --model detector
+      - run: python download_model.py --model recognizer
+      - run: python tests/smoke_ocr.py

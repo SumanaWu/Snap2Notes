@@ -134,3 +134,7 @@ Invoke-WebRequest 'https://huggingface.co/breezedeus/pix2text-mfd-1.5/resolve/ma
 ```
 
 Restart the web server, open a photo, and select “Find formula candidates.” Orange boxes mark regions to review. Select one and then “Recognize selected candidate” to insert the result at the editor cursor. Detection can select text or figures, so check against the original. Set `SNAP_MFD_PYTHON` and `SNAP_MFD_MODEL` to use other environment and model paths.
+
+## Automatic recognition and LaTeX export pipeline
+
+[notes_pipeline](notes_pipeline/README.md) provides a standalone command-line workflow with Paddle OCR, MLX / PyTorch document recognition, automatic verification, and native LaTeX / PDF export. Enter `notes_pipeline` and follow its setup instructions; it uses separate dependencies and model caches.

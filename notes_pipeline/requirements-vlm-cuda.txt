@@ -1,0 +1,2 @@
+-r requirements-vlm-transformers.txt
+bitsandbytes>=0.45.5,<1

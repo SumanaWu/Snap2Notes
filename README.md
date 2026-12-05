@@ -4,6 +4,10 @@
 
 上传黑板、白板或纸质手写笔记照片，在本机识别英文、数学公式和图形。对照原图修改 Markdown 后，可以下载 Markdown、LaTeX、Word 或 PDF。
 
+## 自动识别与 LaTeX 导出流水线
+
+[notes_pipeline](notes_pipeline/README.md) 提供独立的命令行流程，支持 Paddle OCR、MLX / PyTorch 文档识别、自动复读及原生 LaTeX / PDF 导出。先进入 `notes_pipeline` 目录，再按其文档安装和运行；该目录使用独立的依赖和模型缓存。
+
 ## Windows 启动
 
 需要 64 位 Python 3.12。在项目目录运行 PowerShell：

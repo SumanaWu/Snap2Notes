@@ -1,0 +1,5 @@
+# Cross-platform VLM environment; MLX is optional on Apple Silicon only.
+-r requirements-vlm-transformers.txt
+mlx-vlm==0.8.0; sys_platform == 'darwin' and platform_machine == 'arm64'
+mlx==0.32.4; sys_platform == 'darwin' and platform_machine == 'arm64'
+mlx-metal==0.32.4; sys_platform == 'darwin' and platform_machine == 'arm64'

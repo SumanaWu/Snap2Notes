@@ -1,0 +1,724 @@
+{
+  "annotation_version": "1",
+  "purpose": "Manually inspected development/regression regions; not an independent held-out test set. No labels are loaded by inference.",
+  "coordinate_system": "Frozen baseline rectified frames; conversion to original uses original_to_frame.",
+  "pages": [
+    {
+      "id": "p001",
+      "source_name": "1.jpg",
+      "source_sha256": "d4fb101c6a4d25be29ee5e08e68fddbfdf02e9f58ed434420fdbeb728c41dde3",
+      "frame_size": [
+        1335,
+        814
+      ],
+      "original_to_frame": [
+        [
+          0.925438717371896,
+          0.03658711854365071,
+          -269.1461875626482
+        ],
+        [
+          -0.07400607694396627,
+          1.016843383038463,
+          -358.3906296354131
+        ],
+        [
+          -7.030192601883606e-05,
+          3.132476335529665e-05,
+          1.0
+        ]
+      ],
+      "regions": [
+        {
+          "id": "pumping_top",
+          "type": "formula",
+          "bbox": [
+            75,
+            210,
+            1205,
+            510
+          ]
+        },
+        {
+          "id": "pumping_bottom",
+          "type": "formula",
+          "bbox": [
+            75,
+            518,
+            1205,
+            813
+          ]
+        }
+      ],
+      "negative_regions": [],
+      "text_strips": []
+    },
+    {
+      "id": "p002",
+      "source_name": "2.jpg",
+      "source_sha256": "194b2eaf2143fcb49c4046d78fb1164a942b667dd609db723ae67d2063f760ea",
+      "frame_size": [
+        1477,
+        878
+      ],
+      "original_to_frame": [
+        [
+          0.9528025958319026,
+          0.008213807911135988,
+          -221.690372153791
+        ],
+        [
+          -0.04882109718980737,
+          0.9982629530488272,
+          -215.27535367149403
+        ],
+        [
+          -3.101271416666256e-05,
+          5.56491063360543e-06,
+          1.0
+        ]
+      ],
+      "regions": [],
+      "negative_regions": [
+        {
+          "id": "foreground_head",
+          "bbox": [
+            145,
+            802,
+            418,
+            878
+          ]
+        }
+      ],
+      "text_strips": []
+    },
+    {
+      "id": "p003",
+      "source_name": "3.jpg",
+      "source_sha256": "3479409f2b6af2ee0e4bed5eb83ba2cbe882f6d50517aac075156a897dd4a643",
+      "frame_size": [
+        1260,
+        785
+      ],
+      "original_to_frame": [
+        [
+          0.8854806270918224,
+          5.362973230810375e-17,
+          -266.2522264451186
+        ],
+        [
+          -0.04471146520712517,
+          0.9851425942828557,
+          -157.95315717511684
+        ],
+        [
+          -7.948159520082605e-05,
+          1.0493332842272974e-05,
+          1.0
+        ]
+      ],
+      "regions": [],
+      "negative_regions": [
+        {
+          "id": "foreground_head",
+          "bbox": [
+            92,
+            755,
+            246,
+            785
+          ]
+        }
+      ],
+      "text_strips": []
+    },
+    {
+      "id": "p004",
+      "source_name": "4.jpg",
+      "source_sha256": "2753000520c1cfa727ec4dfd7b56051e81d11c1fa8684730adcc485690583a54",
+      "frame_size": [
+        1273,
+        779
+      ],
+      "original_to_frame": [
+        [
+          0.9156093012397999,
+          0.017778839488861282,
+          -340.62173979563335
+        ],
+        [
+          -0.05131447622278567,
+          0.9976135900350556,
+          -245.29771068829166
+        ],
+        [
+          -6.59569091614885e-05,
+          2.2292168245472183e-05,
+          1.0
+        ]
+      ],
+      "regions": [
+        {
+          "id": "turing_diagram",
+          "type": "figure",
+          "bbox": [
+            247,
+            223,
+            923,
+            444
+          ]
+        }
+      ],
+      "negative_regions": [
+        {
+          "id": "foreground_head",
+          "bbox": [
+            86,
+            727,
+            296,
+            779
+          ]
+        }
+      ],
+      "text_strips": [
+        {
+          "id": "title",
+          "bbox": [
+            80,
+            70,
+            550,
+            156
+          ],
+          "text": "Turing Machine"
+        },
+        {
+          "id": "bullet_1",
+          "bbox": [
+            79,
+            461,
+            800,
+            520
+          ],
+          "text": "Input is written on an infinitely long tape"
+        },
+        {
+          "id": "bullet_2",
+          "bbox": [
+            78,
+            532,
+            1120,
+            591
+          ],
+          "text": "Head can both read and write, and move in both directions"
+        }
+      ]
+    },
+    {
+      "id": "p005",
+      "source_name": "5.jpg",
+      "source_sha256": "40f1db433bf8fa4b2528023ffc895a2135378517c5203c9d402afc552282425c",
+      "frame_size": [
+        746,
+        961
+      ],
+      "original_to_frame": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "regions": [
+        {
+          "id": "fraction_table",
+          "type": "table",
+          "bbox": [
+            70,
+            45,
+            714,
+            386
+          ]
+        },
+        {
+          "id": "handwritten_derivation",
+          "type": "formula",
+          "bbox": [
+            35,
+            450,
+            712,
+            938
+          ]
+        }
+      ],
+      "negative_regions": [],
+      "text_strips": [
+        {
+          "id": "fraction_heading",
+          "bbox": [
+            75,
+            56,
+            205,
+            94
+          ],
+          "text": "Fraction"
+        },
+        {
+          "id": "derivation_heading",
+          "bbox": [
+            47,
+            391,
+            680,
+            448
+          ],
+          "text": "Derived Fractions from Base Fractions"
+        }
+      ]
+    },
+    {
+      "id": "p006",
+      "source_name": "6.jpg",
+      "source_sha256": "c4ced3253f6aeecd17cf363effbb1be676e298f6b4dc8e9b72cabfbd558f1531",
+      "frame_size": [
+        1212,
+        1540
+      ],
+      "original_to_frame": [
+        [
+          1.0921700552834153,
+          0.037422071288855815,
+          -88.84767775705296
+        ],
+        [
+          0.02708832407661787,
+          1.0925624661695816,
+          -56.035755355247694
+        ],
+        [
+          2.7058666945475515e-05,
+          3.8443279387836926e-05,
+          1.0
+        ]
+      ],
+      "regions": [
+        {
+          "id": "logic_1",
+          "type": "formula",
+          "bbox": [
+            170,
+            710,
+            786,
+            777
+          ]
+        },
+        {
+          "id": "logic_2",
+          "type": "formula",
+          "bbox": [
+            207,
+            868,
+            744,
+            934
+          ]
+        },
+        {
+          "id": "logic_3",
+          "type": "formula",
+          "bbox": [
+            267,
+            1043,
+            453,
+            1105
+          ]
+        },
+        {
+          "id": "logic_4",
+          "type": "formula",
+          "bbox": [
+            265,
+            1259,
+            975,
+            1330
+          ]
+        }
+      ],
+      "negative_regions": [],
+      "text_strips": [
+        {
+          "id": "exam_title",
+          "bbox": [
+            141,
+            165,
+            744,
+            216
+          ],
+          "text": "Exam 1 - CS29a Fall23 9/13/2023"
+        },
+        {
+          "id": "section_title",
+          "bbox": [
+            143,
+            231,
+            366,
+            278
+          ],
+          "text": "PropTrans#1"
+        },
+        {
+          "id": "printed_S",
+          "bbox": [
+            145,
+            380,
+            445,
+            412
+          ],
+          "text": "S the room is smoky"
+        },
+        {
+          "id": "printed_H",
+          "bbox": [
+            144,
+            434,
+            650,
+            467
+          ],
+          "text": "H the hush button has been pressed"
+        },
+        {
+          "id": "handwritten_logic_1",
+          "bbox": [
+            169,
+            709,
+            790,
+            779
+          ],
+          "text": "(S and not H and not D) implies A"
+        },
+        {
+          "id": "handwritten_logic_2",
+          "bbox": [
+            202,
+            868,
+            747,
+            937
+          ],
+          "text": "(S and not A) implies (H or D)"
+        },
+        {
+          "id": "handwritten_logic_3",
+          "bbox": [
+            264,
+            1041,
+            458,
+            1108
+          ],
+          "text": "A implies S"
+        },
+        {
+          "id": "handwritten_logic_4",
+          "bbox": [
+            261,
+            1256,
+            982,
+            1336
+          ],
+          "text": "(not H and not D) implies (not S xor A)"
+        }
+      ]
+    },
+    {
+      "id": "p007",
+      "source_name": "7.jpg",
+      "source_sha256": "f094f76ebf2f081a1947c97151d7fa829184bccd18642df274c464841b037cf7",
+      "frame_size": [
+        1080,
+        1920
+      ],
+      "original_to_frame": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "regions": [
+        {
+          "id": "payment_table",
+          "type": "table",
+          "bbox": [
+            150,
+            500,
+            540,
+            625
+          ]
+        },
+        {
+          "id": "handwritten_calculations",
+          "type": "formula",
+          "bbox": [
+            140,
+            778,
+            926,
+            1057
+          ]
+        },
+        {
+          "id": "handwritten_explanation",
+          "type": "formula",
+          "bbox": [
+            85,
+            1116,
+            1080,
+            1502
+          ]
+        }
+      ],
+      "negative_regions": [
+        {
+          "id": "fabric_background",
+          "bbox": [
+            0,
+            0,
+            1080,
+            399
+          ]
+        }
+      ],
+      "text_strips": [
+        {
+          "id": "handwritten_chart",
+          "bbox": [
+            97,
+            1058,
+            358,
+            1121
+          ],
+          "text": "c. Bar chart."
+        }
+      ]
+    },
+    {
+      "id": "p008",
+      "source_name": "8.jpg",
+      "source_sha256": "9781089648e392e762e3afc447e0a72d5f975ef80302fe9f465a94edf2ab3f79",
+      "frame_size": [
+        1283,
+        1220
+      ],
+      "original_to_frame": [
+        [
+          0.9045949222939565,
+          0.0,
+          0.0
+        ],
+        [
+          -0.08304811247461513,
+          0.9995435463101057,
+          -263.5163502932866
+        ],
+        [
+          -7.66440418203153e-05,
+          -1.4857175317416698e-19,
+          1.0
+        ]
+      ],
+      "regions": [],
+      "negative_regions": [
+        {
+          "id": "browser_toolbar",
+          "bbox": [
+            0,
+            0,
+            1283,
+            144
+          ]
+        },
+        {
+          "id": "foreground_person",
+          "bbox": [
+            1017,
+            1071,
+            1243,
+            1219
+          ]
+        }
+      ],
+      "text_strips": []
+    },
+    {
+      "id": "p009",
+      "source_name": "9.jpg",
+      "source_sha256": "7f1eee9eb67e1cfc6397fda2b95a35628c5f60e0a7dee55ba7179c4b96a7d2d8",
+      "frame_size": [
+        1275,
+        1237
+      ],
+      "original_to_frame": [
+        [
+          0.9161740824410629,
+          -0.0056207009065795165,
+          -8.485833121997562
+        ],
+        [
+          -0.09948105319744559,
+          0.9933257186966704,
+          -34.852736005069865
+        ],
+        [
+          -6.833480617339874e-05,
+          -4.411853125778048e-06,
+          1.0
+        ]
+      ],
+      "regions": [],
+      "negative_regions": [
+        {
+          "id": "browser_toolbar",
+          "bbox": [
+            27,
+            0,
+            1275,
+            145
+          ]
+        },
+        {
+          "id": "foreground_person",
+          "bbox": [
+            1030,
+            1065,
+            1274,
+            1237
+          ]
+        }
+      ],
+      "text_strips": []
+    },
+    {
+      "id": "p010",
+      "source_name": "10.jpg",
+      "source_sha256": "628462a82d802aab87475fc42dda4ff103830c26a4646d90cbd21ff87af66d0a",
+      "frame_size": [
+        1286,
+        1244
+      ],
+      "original_to_frame": [
+        [
+          0.9071310745163729,
+          0.0,
+          0.0
+        ],
+        [
+          -0.10820297980214018,
+          0.9990247761768395,
+          -18.94817042961767
+        ],
+        [
+          -7.631772328297425e-05,
+          -1.4527299936577425e-19,
+          1.0
+        ]
+      ],
+      "regions": [],
+      "negative_regions": [
+        {
+          "id": "browser_toolbar",
+          "bbox": [
+            35,
+            0,
+            1286,
+            147
+          ]
+        },
+        {
+          "id": "foreground_person",
+          "bbox": [
+            1024,
+            1079,
+            1231,
+            1244
+          ]
+        }
+      ],
+      "text_strips": []
+    },
+    {
+      "id": "p011",
+      "source_name": "11.jpg",
+      "source_sha256": "6975325e368c67a111028fa8713bc23e9612ece6176d784d25ed1e3528e8581f",
+      "frame_size": [
+        1417,
+        1099
+      ],
+      "original_to_frame": [
+        [
+          1.0134126351506312,
+          0.02829773557951244,
+          -36.06854524366391
+        ],
+        [
+          0.010766473324750822,
+          1.008010976801109,
+          -192.85811176044353
+        ],
+        [
+          9.80553099343689e-06,
+          -4.314594048248967e-06,
+          1.0
+        ]
+      ],
+      "regions": [
+        {
+          "id": "statistical_charts",
+          "type": "figure",
+          "bbox": [
+            10,
+            100,
+            891,
+            1095
+          ]
+        },
+        {
+          "id": "statistics_table",
+          "type": "table",
+          "bbox": [
+            945,
+            96,
+            1397,
+            872
+          ]
+        }
+      ],
+      "negative_regions": [],
+      "text_strips": [
+        {
+          "id": "summary_title",
+          "bbox": [
+            398,
+            23,
+            980,
+            89
+          ],
+          "text": "Summary Report for E02S"
+        }
+      ]
+    }
+  ]
+}

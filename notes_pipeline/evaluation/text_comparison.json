@@ -1,0 +1,293 @@
+{
+  "scope": "15 manually transcribed development strips, not held-out OCR accuracy.",
+  "baseline": {
+    "strips": 15,
+    "normalization": "NFKC, casefold, remove whitespace and selected punctuation; retain mathematical operators/parentheses.",
+    "edit_errors": 5,
+    "reference_characters": 331,
+    "normalized_character_error_rate": 0.0151,
+    "exact_normalized_matches": 12,
+    "rows": [
+      {
+        "page": "p004",
+        "id": "title",
+        "reference": "Turing Machine",
+        "recognized": "Turing Machine",
+        "edit_errors": 0,
+        "reference_characters": 13,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p004",
+        "id": "bullet_1",
+        "reference": "Input is written on an infinitely long tape",
+        "recognized": "• Input is written on an infinitely long tape",
+        "edit_errors": 0,
+        "reference_characters": 36,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p004",
+        "id": "bullet_2",
+        "reference": "Head can both read and write, and move in both directions",
+        "recognized": "• Head can both read and write, and move in both directions",
+        "edit_errors": 0,
+        "reference_characters": 46,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p005",
+        "id": "fraction_heading",
+        "reference": "Fraction",
+        "recognized": "Fraction",
+        "edit_errors": 0,
+        "reference_characters": 8,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p005",
+        "id": "derivation_heading",
+        "reference": "Derived Fractions from Base Fractions",
+        "recognized": "Derived Fractions from Base Fractions",
+        "edit_errors": 0,
+        "reference_characters": 33,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p006",
+        "id": "exam_title",
+        "reference": "Exam 1 - CS29a Fall23 9/13/2023",
+        "recognized": "Exam 1 - CS29a Fall23 9/13/2023",
+        "edit_errors": 0,
+        "reference_characters": 25,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p006",
+        "id": "section_title",
+        "reference": "PropTrans#1",
+        "recognized": "PropTrans#1",
+        "edit_errors": 0,
+        "reference_characters": 11,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p006",
+        "id": "printed_S",
+        "reference": "S the room is smoky",
+        "recognized": "S the room is smoky",
+        "edit_errors": 0,
+        "reference_characters": 15,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p006",
+        "id": "printed_H",
+        "reference": "H the hush button has been pressed",
+        "recognized": "H the hush button has been pressed",
+        "edit_errors": 0,
+        "reference_characters": 28,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p006",
+        "id": "handwritten_logic_1",
+        "reference": "(S and not H and not D) implies A",
+        "recognized": "(S and not A and not D) Imples A",
+        "edit_errors": 2,
+        "reference_characters": 25,
+        "exact_normalized_match": false
+      },
+      {
+        "page": "p006",
+        "id": "handwritten_logic_2",
+        "reference": "(S and not A) implies (H or D)",
+        "recognized": "(S and not A) Implies (H or D)",
+        "edit_errors": 0,
+        "reference_characters": 23,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p006",
+        "id": "handwritten_logic_3",
+        "reference": "A implies S",
+        "recognized": "A imples S",
+        "edit_errors": 1,
+        "reference_characters": 9,
+        "exact_normalized_match": false
+      },
+      {
+        "page": "p006",
+        "id": "handwritten_logic_4",
+        "reference": "(not H and not D) implies (not S xor A)",
+        "recognized": "(not I and not D) imples (not S Xor A)",
+        "edit_errors": 2,
+        "reference_characters": 30,
+        "exact_normalized_match": false
+      },
+      {
+        "page": "p007",
+        "id": "handwritten_chart",
+        "reference": "c. Bar chart.",
+        "recognized": "C. Bar chart.",
+        "edit_errors": 0,
+        "reference_characters": 9,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p011",
+        "id": "summary_title",
+        "reference": "Summary Report for E02S",
+        "recognized": "Summary Report for E02S",
+        "edit_errors": 0,
+        "reference_characters": 20,
+        "exact_normalized_match": true
+      }
+    ]
+  },
+  "candidate": {
+    "strips": 15,
+    "normalization": "NFKC, casefold, remove whitespace and selected punctuation; retain mathematical operators/parentheses.",
+    "edit_errors": 0,
+    "reference_characters": 331,
+    "normalized_character_error_rate": 0.0,
+    "exact_normalized_matches": 15,
+    "rows": [
+      {
+        "page": "p004",
+        "id": "title",
+        "reference": "Turing Machine",
+        "recognized": "Turing Machine",
+        "edit_errors": 0,
+        "reference_characters": 13,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p004",
+        "id": "bullet_1",
+        "reference": "Input is written on an infinitely long tape",
+        "recognized": "• Input is written on an infinitely long tape",
+        "edit_errors": 0,
+        "reference_characters": 36,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p004",
+        "id": "bullet_2",
+        "reference": "Head can both read and write, and move in both directions",
+        "recognized": "• Head can both read and write, and move in both directions",
+        "edit_errors": 0,
+        "reference_characters": 46,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p005",
+        "id": "fraction_heading",
+        "reference": "Fraction",
+        "recognized": "Fraction",
+        "edit_errors": 0,
+        "reference_characters": 8,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p005",
+        "id": "derivation_heading",
+        "reference": "Derived Fractions from Base Fractions",
+        "recognized": "Derived Fractions from Base Fractions",
+        "edit_errors": 0,
+        "reference_characters": 33,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p006",
+        "id": "exam_title",
+        "reference": "Exam 1 - CS29a Fall23 9/13/2023",
+        "recognized": "Exam 1 - CS29a Fall23 9/13/2023",
+        "edit_errors": 0,
+        "reference_characters": 25,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p006",
+        "id": "section_title",
+        "reference": "PropTrans#1",
+        "recognized": "PropTrans#1",
+        "edit_errors": 0,
+        "reference_characters": 11,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p006",
+        "id": "printed_S",
+        "reference": "S the room is smoky",
+        "recognized": "S the room is smoky",
+        "edit_errors": 0,
+        "reference_characters": 15,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p006",
+        "id": "printed_H",
+        "reference": "H the hush button has been pressed",
+        "recognized": "H the hush button has been pressed",
+        "edit_errors": 0,
+        "reference_characters": 28,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p006",
+        "id": "handwritten_logic_1",
+        "reference": "(S and not H and not D) implies A",
+        "recognized": "(S and not H and not D) implies A",
+        "edit_errors": 0,
+        "reference_characters": 25,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p006",
+        "id": "handwritten_logic_2",
+        "reference": "(S and not A) implies (H or D)",
+        "recognized": "(S and not A) implies (H or D)",
+        "edit_errors": 0,
+        "reference_characters": 23,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p006",
+        "id": "handwritten_logic_3",
+        "reference": "A implies S",
+        "recognized": "A implies S",
+        "edit_errors": 0,
+        "reference_characters": 9,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p006",
+        "id": "handwritten_logic_4",
+        "reference": "(not H and not D) implies (not S xor A)",
+        "recognized": "(not H and not D) implies (not S xor A)",
+        "edit_errors": 0,
+        "reference_characters": 30,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p007",
+        "id": "handwritten_chart",
+        "reference": "c. Bar chart.",
+        "recognized": "C. Bar chart.",
+        "edit_errors": 0,
+        "reference_characters": 9,
+        "exact_normalized_match": true
+      },
+      {
+        "page": "p011",
+        "id": "summary_title",
+        "reference": "Summary Report for E02S",
+        "recognized": "Summary Report for E02S",
+        "edit_errors": 0,
+        "reference_characters": 20,
+        "exact_normalized_match": true
+      }
+    ]
+  }
+}

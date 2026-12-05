@@ -1,0 +1,14 @@
+{
+  "version": "0.2.1",
+  "baseline": "0.1.2",
+  "weight_finetuning": false,
+  "layout_model": "PP-DocLayoutV3",
+  "ocr_verifier": "PP-OCRv5_server_rec",
+  "inference_images_uploaded": false,
+  "raw_layout_threshold": 0.3,
+  "visual_threshold": 0.35,
+  "chart_threshold": 0.25,
+  "ocr_replacement_policy": "Cross-family agreement, or page-declared logical operator/symbol constraints; raw variants retained and contextual edits flagged.",
+  "evaluation_labels_used_at_inference": false,
+  "baseline_outputs_preserved": true
+}

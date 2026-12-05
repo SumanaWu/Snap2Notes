@@ -1,0 +1,15 @@
+.venv/
+.venv-vlm/
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
+bin/vision_ocr
+models/*/
+models/*.part
+runs/
+sample_run*/
+handwritten_*/
+
+.tools/
+new_handwritten_run/

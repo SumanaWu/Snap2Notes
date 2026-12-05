@@ -1,0 +1,7 @@
+numpy>=1.24,<3
+Pillow>=10,<13
+opencv-python>=4.8,<5
+paddlepaddle==3.3.0
+paddleocr==3.7.0
+reportlab>=4.2,<5
+pypdf>=5,<7
