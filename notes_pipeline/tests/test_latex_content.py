@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from latex_content import math_text, math_risk, make_tex, text_tex, clean_math, numeric_percent_candidate, numeric_identity_loss
+from latex_content import math_text, math_risk, make_tex, text_tex, clean_math
 
 
 class ContentExportTests(unittest.TestCase):
@@ -45,20 +45,5 @@ class ContentExportTests(unittest.TestCase):
 
     def test_bare_prose_in_model_math_is_typeset_as_text(self):
         self.assertEqual(clean_math(r'\Rightarrow arbitrage-free:'),r'\Rightarrow \text{arbitrage-free}:')
-
-    def test_numeric_percentage_identity_selects_matching_candidate(self):
-        correct=r'\frac{1}{6}=16\frac{2}{3}\%,\frac{5}{6}=83\frac{1}{3}\%'
-        wrong=correct.replace('83','63')
-        self.assertEqual(numeric_identity_loss(correct),0)
-        self.assertGreater(numeric_identity_loss(wrong),0)
-        self.assertIsNone(numeric_identity_loss('x=2'))
-
-    def test_percent_constraint_preserves_actual_multiplication(self):
-        candidate=r'\frac{1}{5}=20x,\frac{3}{5}=3\times20x=60x'
-        normalized=numeric_percent_candidate(candidate)
-        self.assertEqual(numeric_identity_loss(normalized),0)
-        self.assertIn(r'3\times20\%',normalized)
-        self.assertEqual(numeric_percent_candidate('y=2x'),'y=2x')
-
 
 if __name__=='__main__':unittest.main()

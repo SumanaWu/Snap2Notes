@@ -7,15 +7,15 @@ import urllib.request
 from runtime_support import MODEL_REPOS,apple_silicon,configure_environment
 
 MODELS = {"layout": "PP-DocLayoutV3", "recognizer": "PP-OCRv5_server_rec", "baseline": "PP-DocLayout_plus-L",
-          "detector":"PP-OCRv5_server_det",
-          "formula": "PP-FormulaNet_plus-M", "formula-fallback": "PP-FormulaNet-S"}
+          "detector": "PP-OCRv5_server_det"}
 VLM_MODELS={"document-vlm":"primary","vlm-verifier":"verifier"}
 
 def main():
     configure_environment()
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model",choices=["default",*MODELS,*VLM_MODELS],default="default")
-    parser.add_argument('--profile',choices=['ocr','classic','vlm'],default='classic')
+    parser.add_argument('--profile',choices=['ocr','vlm'],default='ocr',
+                        help='Download the OCR and layout weights, with VLM weights for the vlm profile')
     parser.add_argument('--backend',choices=['auto','mlx','transformers'],default='auto')
     args=parser.parse_args()
     root=Path(__file__).resolve().parent/"models"
@@ -29,7 +29,7 @@ def main():
     if args.model in VLM_MODELS:
         download_vlm(args.model)
         return
-    keys=(list(MODELS) if args.profile=='classic' else ['layout','recognizer','baseline','detector']) if args.model=='default' else [args.model]
+    keys = list(MODELS) if args.model == 'default' else [args.model]
     for key in keys:
         name=MODELS[key]
         target=root/(name+"_infer")
@@ -48,8 +48,9 @@ def main():
             tar.extractall(root,members=members)
         archive.unlink()
         print("Saved:",target)
-    if args.model=='default' and args.profile=='vlm':
-        download_vlm('document-vlm');download_vlm('vlm-verifier')
+    if args.model == "default" and args.profile == "vlm":
+        download_vlm("document-vlm")
+        download_vlm("vlm-verifier")
 
 if __name__=="__main__":
     main()

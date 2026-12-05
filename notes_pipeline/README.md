@@ -9,7 +9,7 @@
 | Windows x64 / Linux x64 | PaddleOCR / Paddle | PyTorch CPU 或 NVIDIA CUDA | XeLaTeX |
 | macOS Apple Silicon | PaddleOCR / Paddle；可选 Apple Vision | MLX / Metal；可选 PyTorch CPU | XeLaTeX |
 
-`--content-engine vlm` 使用 GLM-OCR 初读、Qwen3-VL 自动复读、局部数学读图与字形几何。`classic` 使用 OCR / FormulaNet 组合，资源需求较低。默认 `auto` 在 VLM 就绪时使用它，否则打印原因并使用 classic。两条路径均在本机处理图片，没有 API key 要求，没有训练或微调模型。
+正文识别使用 GLM-OCR 初读、Qwen3-VL 自动复读，以及局部数学读图和字形几何。推理在本机运行，无需 API key。
 
 ## 安装
 
@@ -18,28 +18,28 @@
 Windows PowerShell：
 
 ```powershell
-py -3.11 bootstrap.py --profile vlm --backend transformers
-.\.venv\Scripts\python.exe doctor.py --require-vlm
-.\.venv\Scripts\python.exe pipeline.py --input "D:/Notes/照片" --output runs/my_notes --content-engine vlm --ocr paddle --vlm-backend transformers --vlm-device cpu
+py -3.11 bootstrap.py --backend transformers
+.\.venv\Scripts\python.exe doctor.py
+.\.venv\Scripts\python.exe pipeline.py --input "D:/Notes/照片" --output runs/my_notes --ocr paddle --vlm-backend transformers --vlm-device cpu
 ```
 
 Linux：
 
 ```sh
-python3 bootstrap.py --profile vlm --backend transformers
-.venv/bin/python doctor.py --require-vlm
-.venv/bin/python pipeline.py --input '/path/to/照片' --output runs/my_notes --content-engine vlm --ocr paddle --vlm-backend transformers --vlm-device cpu
+python3 bootstrap.py --backend transformers
+.venv/bin/python doctor.py
+.venv/bin/python pipeline.py --input '/path/to/照片' --output runs/my_notes --ocr paddle --vlm-backend transformers --vlm-device cpu
 ```
 
 macOS Apple Silicon：
 
 ```sh
-python3 bootstrap.py --profile vlm --backend mlx
-.venv/bin/python doctor.py --require-vlm
-.venv/bin/python pipeline.py --input '/path/to/照片' --output runs/my_notes --content-engine vlm --ocr paddle
+python3 bootstrap.py --backend mlx
+.venv/bin/python doctor.py
+.venv/bin/python pipeline.py --input '/path/to/照片' --output runs/my_notes --ocr paddle
 ```
 
-如只运行 classic，安装用 `--profile classic`、处理用 `--content-engine classic`，诊断去掉 `--require-vlm`。`--skip-download` 只安装环境。主环境在 `.venv`，VLM 环境在 `.venv-vlm`；自动兼容 Windows Scripts/python.exe 和 Unix bin/python。
+`--skip-download` 只安装环境。主环境在 `.venv`，VLM 环境在 `.venv-vlm`；自动兼容 Windows Scripts/python.exe 和 Unix bin/python。
 
 NVIDIA CUDA：按 [PyTorch 官方选择器](https://pytorch.org/get-started/locally/) 的指引，在 `.venv-vlm` 中安装相应 PyTorch，或给 bootstrap 传 `--torch-index-url <官方wheel-index>`。处理时加 `--vlm-device cuda`。可选安装 `requirements-vlm-cuda.txt` 并加 `--vlm-quantization 4bit`，仅 CUDA 路径支持此 NF4 选项。Paddle 默认仍用 CPU，两个框架的设备配置独立。
 
@@ -72,12 +72,12 @@ MLX 两模型约 4.3 GB；原生 PyTorch 权重约 10 GB 量级，另需环境�
 
 输入为单图或递归目录，支持 JPG/PNG/WebP/TIFF；中文和空格路径加引号。`--limit N` 自然排序取前 N 张，`--resume` 复用匹配的页面推理缓存。
 
-输出：`notes.pdf`、`content.tex`、结构化正文 `content.json` 与引用的图示。候选、坐标、自动校正与诊断保存在独立 JSON，不排进正文。
+输出：`notes.pdf`、`content.tex`、结构化正文 `content.json` 与引用的图示。排版会利用原图的区域和文字行坐标，尽量保留分栏、标题、缩进、公式对齐和图文关系，字号、间距和分页可调整。旧版没有版面信息的 `content.json` 仍可重编译为流式文档。候选、坐标、自动校正与诊断保存在独立 JSON，不排进正文。
 
 失败后复用已有版面和 VLM 缓存：
 
 ```sh
-python3 pipeline.py --output new_handwritten_run --render-only --content-engine vlm --ocr ensemble
+python3 pipeline.py --output new_handwritten_run --render-only --ocr ensemble
 ```
 
 日志中的 `cached` 表示没有重新运行该模型区域；缺失缓存仍会自动识别。`--ocr ensemble` 是上述 Mac 示例，其他平台用 paddle。只重编已保存的结构化正文：
@@ -96,9 +96,9 @@ python3 latex_content.py --output new_handwritten_run --compile-only
 python3 -m unittest discover -s tests -v
 ```
 
-73 项单元测试通过。VLM 环境可运行 `python tests/smoke_torch.py`，离线创建微型随机 GLM/Qwen，真实测试图像预处理、模型加载及 CPU 生成；不代表识别准确率。主环境 `python tests/smoke_ocr.py` 测试实际 Paddle 检测和词框，需检测/识别权重。
+VLM 环境可运行 `python tests/smoke_torch.py`，离线创建微型随机 GLM/Qwen，真实测试图像预处理、模型加载及 CPU 生成；不代表识别准确率。主环境 `python tests/smoke_ocr.py` 测试实际 Paddle 检测和词框，需检测/识别权重。
 
-已在 Apple M1 / macOS 验证 Paddle、classic 全流程、MLX 双模型及 PyTorch CPU 微型模型。Windows/Linux/CUDA 尚未实机验证。仓库根目录的 `.github/workflows/notes-pipeline.yml` 提供三系统单元测试及 Windows/Linux 的 PyTorch/Paddle CPU 集成测试，工作目录为 `notes_pipeline`。本机通过不代表远程 CI 已通过。
+已在 Apple M1 / macOS 验证 Paddle、MLX 双模型及 PyTorch CPU 微型模型。Windows/Linux/CUDA 尚未实机验证。仓库根目录的 `.github/workflows/notes-pipeline.yml` 提供三系统单元测试及 Windows/Linux 的 PyTorch/Paddle CPU 集成测试。
 
 细节见 `TEST_REPORT.md`，历史在 TEST_REPORT_V1/V2/V3/V4.md。`evaluation/` 为独立开发评估，推理不读取参考答案。此前所有 sample_run 与 handwritten 输出保留，没有删除或覆盖。
 

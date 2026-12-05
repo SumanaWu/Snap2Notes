@@ -444,8 +444,6 @@ def main():
     parser.add_argument("--pdf-mode", choices=["content", "diagnostic"], default="content",
                         help="Content-only native LaTeX output (default), or legacy diagnostic export")
     parser.add_argument("--formula-work", type=Path, default=ROOT / ".cache/formulas")
-    parser.add_argument("--content-engine", choices=["auto", "classic", "vlm"], default="auto",
-                        help="Use installed local document VLM for content transcription; classic is the legacy ensemble")
     parser.add_argument("--vlm-python", help="Isolated Python interpreter with the selected VLM backend")
     parser.add_argument("--vlm-backend", choices=["auto","mlx","transformers"],default="auto")
     parser.add_argument("--vlm-device",choices=["auto","cpu","cuda","mps"],default="auto")
@@ -479,13 +477,17 @@ def main():
         from tex_support import check_tex_environment
         try:os.environ['NOTES_TEX_ENGINE']=check_tex_environment(args.tex_engine)
         except RuntimeError as error:parser.error(str(error))
-    vlm_options=None
-    if args.pdf_mode=="content" and args.content_engine!="classic":
-        try:vlm_options=resolve_vlm(ROOT,args.vlm_backend,args.vlm_python,args.vlm_model,args.vlm_verifier,args.vlm_device,args.vlm_quantization)
+    if args.pdf_mode == "content":
+        try:
+            vlm_options = resolve_vlm(ROOT, args.vlm_backend, args.vlm_python, args.vlm_model,
+                                      args.vlm_verifier, args.vlm_device, args.vlm_quantization)
         except RuntimeError as error:
-            if args.content_engine=="vlm":raise
-            print("Using classic content engine:",str(error),file=sys.stderr)
-        if vlm_options and args.no_vlm_verifier:vlm_options['verifier']=None
+            parser.error(str(error))
+        if args.no_vlm_verifier:
+            vlm_options['verifier'] = None
+        fine_model = ROOT / "models/PP-DocLayout_plus-L_infer/inference.pdiparams"
+        if not fine_model.is_file() and not args.render_only:
+            parser.error("Fine layout model missing. Run python download_model.py --model baseline")
     pdf_python = find_pdf_python(args.pdf_python) if args.pdf_mode == "diagnostic" else None
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -625,22 +627,16 @@ def main():
         subprocess.run([pdf_python, str(ROOT / "pdf_export.py"), str(out)], check=True)
     else:
         from vlm_content import build as build_vlm
-        if vlm_options:
-            # Release large Paddle inference objects before the isolated Metal worker.
-            if not args.render_only:
-                del model, verifier,ocr_backend
-                import gc
-                gc.collect()
-            content = build_vlm(out,out,args.formula_work/'vlm',vlm_options['model'],vlm_options['python'],vlm_options['verifier'],
-                backend=vlm_options['backend'],device=vlm_options['device'],quantization=vlm_options['quantization'],paddle_device=args.paddle_device,
-                use_verifier=not args.no_vlm_verifier)
-            document["content_engine"] = "local_document_vlm"
-            document['vlm_runtime']={k:str(v) if isinstance(v,Path) else v for k,v in vlm_options.items()}
-        else:
-            from latex_content import ContentBuilder, compile_content
-            content = ContentBuilder(out, out, args.formula_work).build()
-            compile_content(content, out)
-            document["content_engine"] = "classic_ensemble"
+        # Release large Paddle inference objects before the isolated Metal worker.
+        if not args.render_only:
+            del model, verifier,ocr_backend
+            import gc
+            gc.collect()
+        build_vlm(out,out,args.formula_work/'vlm',vlm_options['model'],vlm_options['python'],vlm_options['verifier'],
+            backend=vlm_options['backend'],device=vlm_options['device'],quantization=vlm_options['quantization'],paddle_device=args.paddle_device,
+            use_verifier=not args.no_vlm_verifier)
+        document["content_engine"] = "local_document_vlm"
+        document['vlm_runtime']={k:str(v) if isinstance(v,Path) else v for k,v in vlm_options.items()}
         document["summary"]["human_action_required"] = False
         write_json(out / "document.json", document)
     summary = {k:v for k,v in document["summary"].items() if args.pdf_mode == "diagnostic" or k != "blocks_flagged_for_review"}

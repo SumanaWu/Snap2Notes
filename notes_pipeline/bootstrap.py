@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create isolated environments and download the selected local model profile."""
+"""Create isolated environments and download the local OCR and VLM models."""
 from __future__ import annotations
 import argparse
 from pathlib import Path
@@ -17,7 +17,7 @@ def env_python(directory):
 
 def main():
     configure_environment();p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--profile',choices=['classic','vlm'],default='classic')
+    p.add_argument('--profile',choices=['vlm'],help=argparse.SUPPRESS)
     p.add_argument('--backend',choices=['auto','mlx','transformers'],default='auto')
     p.add_argument('--skip-download',action='store_true')
     p.add_argument('--torch-index-url',help='Optional official PyTorch wheel index for your CUDA version')
@@ -31,16 +31,15 @@ def main():
         if not env_python(target).exists():venv.EnvBuilder(with_pip=True).create(target)
         return env_python(target)
     python=environment('.venv');run([python,'-m','pip','install','-r',ROOT/'requirements.txt'])
-    if not args.skip_download:run([python,ROOT/'download_model.py','--profile','classic' if args.profile=='classic' else 'ocr'])
-    if args.profile=='vlm':
-        worker=environment('.venv-vlm')
-        if args.torch_index_url:run([worker,'-m','pip','install','torch','--index-url',args.torch_index_url])
-        requirements='requirements-vlm.txt' if backend=='mlx' else 'requirements-vlm-transformers.txt'
-        run([worker,'-m','pip','install','-r',ROOT/requirements])
-        if not args.skip_download:
-            for model in ['document-vlm','vlm-verifier']:run([worker,ROOT/'download_model.py','--model',model,'--backend',backend])
+    if not args.skip_download:run([python,ROOT/'download_model.py'])
+    worker=environment('.venv-vlm')
+    if args.torch_index_url:run([worker,'-m','pip','install','torch','--index-url',args.torch_index_url])
+    requirements='requirements-vlm.txt' if backend=='mlx' else 'requirements-vlm-transformers.txt'
+    run([worker,'-m','pip','install','-r',ROOT/requirements])
+    if not args.skip_download:
+        for model in ['document-vlm','vlm-verifier']:run([worker,ROOT/'download_model.py','--model',model,'--backend',backend])
     print('Ready. Run:',python,'pipeline.py --input <image-or-directory> --output <run-directory>')
-    print('Check dependencies:',python,'doctor.py'+(' --require-vlm' if args.profile=='vlm' else ''))
+    print('Check dependencies:',python,'doctor.py')
 
 
 if __name__=='__main__':main()

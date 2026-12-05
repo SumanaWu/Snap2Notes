@@ -17,6 +17,7 @@ import numpy as np
 from PIL import Image, ImageOps
 from pipeline import area, intersection, clip_box
 from latex_content import clean_math, math_risk, compile_content
+from document_layout import describe_items
 from math_geometry import isolated_superscripts,superscript_loop_count
 from runtime_support import resolve_vlm,find_runtime,configure_environment,model_ready,model_fingerprint
 
@@ -173,7 +174,11 @@ def recognition_regions(page,raw,fine=None,rgb=None):
         for box in columns:
             box=list(box);box[1]=max(box[1],top)
             result.append({'bbox':box,'task':'text','role':'column'})
-        return result
+        column_regions = result
+        text = [v for v in text if not any(intersection(v['coordinate'], r['bbox']) /
+                max(1, area(v['coordinate'])) > .8 for r in column_regions)]
+    else:
+        column_regions = []
     figures=[]
     for block in page['blocks']:
         if block['type']!='figure':continue
@@ -209,7 +214,7 @@ def recognition_regions(page,raw,fine=None,rgb=None):
     for figure in sorted(figures,key=lambda v:area(v['bbox']),reverse=True):
         if not any(intersection(figure['bbox'],f['bbox'])/max(1,area(figure['bbox']))>.8 for f in unique):unique.append(figure)
     figures=unique
-    result=[]
+    result=list(column_regions)
     for region in sorted(text,key=lambda v:(v['coordinate'][1],v['coordinate'][0])):
         box=region['coordinate']
         if any(intersection(box,f['bbox'])/max(1,area(box))>.65 for f in figures):continue
@@ -218,7 +223,7 @@ def recognition_regions(page,raw,fine=None,rgb=None):
             continue
         prose=[word for line in page['ocr_lines'] if intersection(box,line['bbox'])/max(1,area(line['bbox']))>.5 for word in re.findall(r'\b[A-Za-z]{4,}\b',line['text'])]
         result.append({'bbox':box,'task':'formula' if region['label'] in {'display_formula','inline_formula'} and len(prose)<2 else 'text',
-                       'role':'heading' if box[1]<height*.06 and box[2]-box[0]<width*.6 else 'body'})
+                       'role':'heading' if region['label'] in {'doc_title','paragraph_title'} or (box[1]<height*.06 and box[2]-box[0]<width*.6) else 'body'})
     result+=figures
     for line in page['ocr_lines']:
         box=line['bbox'];coverage=sum(intersection(box,r['bbox']) for r in result)/max(1,area(box))
@@ -226,6 +231,8 @@ def recognition_regions(page,raw,fine=None,rgb=None):
         if coverage<.5 and not ignored and len(line['text'].strip())>=3:
             result.append({'bbox':box,'task':'text','role':'recovered_text'})
     if not result:return [{'bbox':bounds,'task':'text','role':'body'}]
+    if column_regions:
+        return column_regions + sorted(result[len(column_regions):], key=lambda v: (v['bbox'][1], v['bbox'][0]))
     return sorted(result,key=lambda v:(v['bbox'][1],v['bbox'][0]))
 
 
@@ -271,20 +278,23 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
         digest=hashlib.sha256((source/page['rectified_path']).read_bytes()).hexdigest();fine_path=work/('fine_'+digest+'.json')
         if fine_path.exists():fine=json.loads(fine_path.read_text(encoding='utf-8'))
         else:
+            model_dir = ROOT/'models/PP-DocLayout_plus-L_infer'
+            if not (model_dir/'inference.pdiparams').is_file():
+                raise RuntimeError('Fine layout model missing. Run python download_model.py --model baseline')
             os.environ.setdefault('PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK','True');os.environ.setdefault('MPLCONFIGDIR',str(work/'mpl'))
             if detector is None:
                 from paddleocr import LayoutDetection
-                detector=LayoutDetection(model_name='PP-DocLayout_plus-L',model_dir=str(ROOT/'models/PP-DocLayout_plus-L_infer'),device=paddle_device,enable_mkldnn=False,cpu_threads=4)
+                detector=LayoutDetection(model_name='PP-DocLayout_plus-L',model_dir=str(model_dir),device=paddle_device,enable_mkldnn=False,cpu_threads=4)
             fine=list(detector.predict(str(source/page['rectified_path']),threshold=.25,layout_nms=True))[0].json['res']['boxes']
             fine_path.write_text(json.dumps(fine), encoding='utf-8')
         regions=recognition_regions(page,raw,fine,np.array(image));plan=[]
         for index,region in enumerate(regions):
-            box=clip_box(region['bbox'],*image.size);pad=5
+            source_box=clip_box(region['bbox'],*image.size);box=source_box;pad=5
             box=clip_box([box[0]-pad,box[1]-pad,box[2]+pad,box[3]+pad],*image.size)
             crop=image.crop(box);identifier=page['id']+f'_{index:03d}'
             if region['task']=='figure':
                 path='figures/'+identifier+'.png';crop.save(out/path)
-                plan.append({'figure':path,'width_fraction':min(.85,max(.25,crop.width/image.width*1.3))});continue
+                plan.append({'id':identifier,'source_bbox':source_box,'figure':path,'width_fraction':min(.85,max(.25,crop.width/image.width*1.3))});continue
             # A figure alongside prose is removed from OCR input, then placed separately.
             from PIL import ImageDraw
             draw=ImageDraw.Draw(crop)
@@ -299,7 +309,7 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
             if scale>1:crop=crop.resize((round(crop.width*scale),round(crop.height*scale)),Image.Resampling.LANCZOS)
             crop=ImageOps.expand(crop,border=12,fill='white');path=work/(identifier+'.png');crop.save(path)
             key=hashlib.sha256(crop.tobytes()+str(crop.size).encode()+region['task'].encode()+model_digest.encode()+SCHEMA_VERSION.encode()).hexdigest()
-            request={'id':identifier,'bbox':box,'task':region['task'],'role':region['role'],'image':str(path),'cache_key':key}
+            request={'id':identifier,'bbox':box,'source_bbox':source_box,'task':region['task'],'role':region['role'],'image':str(path),'cache_key':key}
             requests.append(request);plan.append(request)
         power_boxes=isolated_superscripts(np.array(image),page['ocr_lines']) if image.height>image.width*1.1 else []
         power_boxes=[b for b in power_boxes if not any(r['task']=='figure' and intersection(b,r['bbox'])/max(1,area(b))>.2 for r in regions)]
@@ -358,11 +368,14 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
         subprocess.run([runtime,str(Path(__file__).resolve()),'--worker',str(verify_path),'--model',str(verify_model),'--cache',str(verify_cache),'--verify',*flags],check=True)
         answers=json.loads(verify_cache.read_text(encoding='utf-8'));verified={r['original_key']:answers[r['cache_key']] for r in verify_requests}
     pages=[];records=[];focus_changes=[]
-    for plan in plans:
+    for page, plan in zip(document['pages'], plans):
         items=[]
         for region in plan:
             if 'figure' in region:
-                items.append({'kind':'figure','path':region['figure'],'width_fraction':region['width_fraction']});continue
+                figure={'kind':'figure','path':region['figure'],'width_fraction':region['width_fraction']}
+                describe_items([figure],region,[])
+                items.append(figure)
+                continue
             text=verified.get(region['cache_key'],cache[region['cache_key']])['text']
             if region['task']=='formula' and region['cache_key'] not in verified:
                 latex=clean_math(text)
@@ -398,6 +411,7 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
                     if segment.get('latex','').lstrip().startswith('=') and segments[index-1].get('text','').rstrip().endswith('='):
                         segments[index-1]['text']=segments[index-1]['text'].rstrip().rstrip('=').rstrip()
             if region['role']=='heading' and len(parsed)==1 and parsed[0]['kind']=='paragraph':parsed[0]['kind']='heading'
+            describe_items(parsed,region,page['ocr_lines'])
             items.extend(parsed)
             def record(value):
                 if isinstance(value,dict):
@@ -406,7 +420,7 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
                 elif isinstance(value,list):
                     for child in value:record(child)
             record(parsed)
-        pages.append({'items':items})
+        pages.append({'items':items,'source_size':page['rectified_size']})
     (out/'formulas.json').write_text(json.dumps(records,ensure_ascii=False,indent=2), encoding='utf-8')
     (out/'recognition_regions.json').write_text(json.dumps(plans,ensure_ascii=False,indent=2), encoding='utf-8')
     (out/'focus_changes.json').write_text(json.dumps(focus_changes,ensure_ascii=False,indent=2), encoding='utf-8')

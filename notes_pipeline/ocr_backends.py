@@ -70,7 +70,7 @@ class PaddleOCRBackend:
     def __init__(self,det_dir=None,rec_dir=None,device='cpu'):
         det=Path(det_dir or ROOT/'models/PP-OCRv5_server_det_infer')
         rec=Path(rec_dir or ROOT/'models/PP-OCRv5_server_rec_infer')
-        if not det.is_dir() or not rec.is_dir():raise RuntimeError('OCR model missing. Run python download_model.py --profile ocr')
+        if not det.is_dir() or not rec.is_dir():raise RuntimeError('OCR model missing. Run python download_model.py')
         from paddleocr import PaddleOCR
         self.model=PaddleOCR(text_detection_model_name='PP-OCRv5_server_det',text_detection_model_dir=str(det),
             text_recognition_model_name='PP-OCRv5_server_rec',text_recognition_model_dir=str(rec),
