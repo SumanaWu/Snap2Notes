@@ -1,0 +1,137 @@
+[
+  [
+    {
+      "id": "p001_000",
+      "bbox": [
+        152,
+        91,
+        330,
+        132
+      ],
+      "source_bbox": [
+        157,
+        96,
+        325,
+        127
+      ],
+      "task": "text",
+      "role": "recovered_text",
+      "image": "/Users/dongyingxuan/Documents/Codex/2026-11-21/new-chat/outputs/notes_pipeline/.cache/formulas/vlm/p001_000.png",
+      "cache_key": "7296330d12d84a411e7398ac02be725472fdf5de921da53d7f6b0626d51b1496"
+    },
+    {
+      "id": "p001_001",
+      "bbox": [
+        119,
+        135,
+        928,
+        608
+      ],
+      "source_bbox": [
+        124,
+        140,
+        928,
+        603
+      ],
+      "task": "text",
+      "role": "body",
+      "image": "/Users/dongyingxuan/Documents/Codex/2026-11-21/new-chat/outputs/notes_pipeline/.cache/formulas/vlm/p001_001.png",
+      "cache_key": "e0beb59a34de85e781cfe4d7afb066e6c067635ed3eea8fdeb63a6ea62629a02"
+    },
+    {
+      "id": "p001_002",
+      "bbox": [
+        117,
+        557,
+        928,
+        634
+      ],
+      "source_bbox": [
+        122,
+        562,
+        928,
+        629
+      ],
+      "task": "text",
+      "role": "body",
+      "image": "/Users/dongyingxuan/Documents/Codex/2026-11-21/new-chat/outputs/notes_pipeline/.cache/formulas/vlm/p001_002.png",
+      "cache_key": "d3319639ebdad76ba19c7b84adc03e7f5306f21930bbed35ddc1c863e544853e"
+    },
+    {
+      "id": "p001_003",
+      "bbox": [
+        43,
+        619,
+        110,
+        680
+      ],
+      "source_bbox": [
+        48,
+        624,
+        105,
+        675
+      ],
+      "task": "text",
+      "role": "heading",
+      "image": "/Users/dongyingxuan/Documents/Codex/2026-11-21/new-chat/outputs/notes_pipeline/.cache/formulas/vlm/p001_003.png",
+      "cache_key": "fb68ea4e406e780fef9eea526a3e5c9ed15e6f2b7aabc7e2417e39563a74ffd2"
+    },
+    {
+      "id": "p001_004",
+      "bbox": [
+        115,
+        652,
+        928,
+        907
+      ],
+      "source_bbox": [
+        120,
+        657,
+        928,
+        902
+      ],
+      "task": "text",
+      "role": "body",
+      "image": "/Users/dongyingxuan/Documents/Codex/2026-11-21/new-chat/outputs/notes_pipeline/.cache/formulas/vlm/p001_004.png",
+      "cache_key": "c42ac94909e2c6ad43fcfb03f1822b7aa8448f7fd8bfbe8dfc9a9a8d0def63aa"
+    },
+    {
+      "id": "p001_005",
+      "bbox": [
+        106,
+        929,
+        928,
+        1163
+      ],
+      "source_bbox": [
+        111,
+        934,
+        928,
+        1158
+      ],
+      "task": "text",
+      "role": "body",
+      "image": "/Users/dongyingxuan/Documents/Codex/2026-11-21/new-chat/outputs/notes_pipeline/.cache/formulas/vlm/p001_005.png",
+      "cache_key": "7638ebd17922db7da147d0d08319d33f854a7a58955bbb8f8b32e403046ccf95"
+    },
+    {
+      "id": "p001_006",
+      "bbox": [
+        136,
+        1164,
+        928,
+        1352
+      ],
+      "source_bbox": [
+        141,
+        1169,
+        928,
+        1347
+      ],
+      "task": "text",
+      "role": "body",
+      "image": "/Users/dongyingxuan/Documents/Codex/2026-11-21/new-chat/outputs/notes_pipeline/.cache/formulas/vlm/p001_006.png",
+      "cache_key": "4714e6f2ffc1def52f30ed5ec180843f2e8997ce0d08579804020b3ab7d83f9d"
+    }
+  ]
+]

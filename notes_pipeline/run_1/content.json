@@ -1,0 +1,413 @@
+{
+  "pages": [
+    {
+      "items": [
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "CSS520 HW3"
+            }
+          ],
+          "layout": {
+            "region": "p001_000",
+            "bbox": [
+              157,
+              96,
+              325,
+              127
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "1.1. a. "
+            },
+            {
+              "latex": "\\phi (x) = \\sqrt{c} \\phi_1(x)"
+            },
+            {
+              "text": ". "
+            },
+            {
+              "latex": "\\phi (x) ^ {T} \\phi(x') = \\phi_1(x)^T \\phi_2(x') = k_1(x, x')"
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              124,
+              140,
+              928,
+              603
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "b. concatenate the 2 feature vectors:"
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              124,
+              140,
+              928,
+              603
+            ]
+          }
+        },
+        {
+          "kind": "math",
+          "latex": "\\phi (x) = \\begin{bmatrix} \\phi_1(x) \\\\ \\phi_2(x) \\end{bmatrix} \\in Rd_1 + d_2",
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              124,
+              140,
+              928,
+              603
+            ]
+          }
+        },
+        {
+          "kind": "math",
+          "latex": "\\phi^T(x) \\phi(x') = \\phi_1(x) ^ {T} \\phi_1(x') + \\phi_2(x)^T \\phi_2(x')",
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              124,
+              140,
+              928,
+              603
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "c. Not always a valid kernel. e.g. "
+            },
+            {
+              "latex": "k_1(x, x') = 1 = k_1(x, x') + k_2(x, x')"
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              124,
+              140,
+              928,
+              603
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "gives "
+            },
+            {
+              "latex": "k(x, x') = -1"
+            },
+            {
+              "text": ", which is not valid."
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              124,
+              140,
+              928,
+              603
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "d. form a feature-vector with one coordinate for each pair "
+            },
+            {
+              "latex": "(i, j)"
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              124,
+              140,
+              928,
+              603
+            ]
+          }
+        },
+        {
+          "kind": "math",
+          "latex": "\\phi (x)_{i,j} = \\phi_1(x) \\phi_2(j(x)) \\quad 1 \\leq i \\leq d_1, \\quad 1 \\leq j \\leq d_2",
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              124,
+              140,
+              928,
+              603
+            ]
+          }
+        },
+        {
+          "kind": "math",
+          "latex": "\\phi (x) ^ {T} \\phi(x') = \\left( \\frac{d_2}{2} \\phi_1(x) \\phi_2(j(x)) \\right) \\left( \\frac{d_2}{2} \\phi_2(j(x)) \\right)",
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              124,
+              140,
+              928,
+              603
+            ]
+          }
+        },
+        {
+          "kind": "math",
+          "latex": "= k_1(x, x') k_2(x, x')",
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              124,
+              140,
+              928,
+              603
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "e. "
+            },
+            {
+              "latex": "\\phi (x) = \\phi_1(f(x))"
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              124,
+              140,
+              928,
+              603
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "e. "
+            },
+            {
+              "latex": "\\phi (x)=\\phi_{1} (f (x))"
+            },
+            {
+              "text": " , so "
+            },
+            {
+              "latex": "\\phi (x)^{T} \\phi (x^{\\prime})=\\phi_{1} (f (x))^{T} \\phi_{1} (f (x^{\\prime}))=k_{1} (f (x), f (x^{\\prime})"
+            }
+          ],
+          "layout": {
+            "region": "p001_002",
+            "bbox": [
+              122,
+              562,
+              928,
+              629
+            ]
+          }
+        },
+        {
+          "kind": "heading",
+          "segments": [
+            {
+              "text": "```"
+            }
+          ],
+          "layout": {
+            "region": "p001_003",
+            "bbox": [
+              48,
+              624,
+              105,
+              675
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "1.2. For each integer "
+            },
+            {
+              "latex": "i \\geq 1"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "latex": "k(x,x')^i"
+            },
+            {
+              "text": " is a valid kernel by repeated application of the product rule in Part d. Since "
+            },
+            {
+              "latex": "x_i \\geq 1"
+            },
+            {
+              "text": " the rule in part a implies that "
+            },
+            {
+              "latex": "x_i; k(x,x')^i"
+            },
+            {
+              "text": " is also valid. Adding the kernels using the rule in Part b proves that "
+            },
+            {
+              "latex": "k'(x,x') = \\sum_{i=1}^{d} x_i; k(x_i)"
+            },
+            {
+              "text": " is valid."
+            }
+          ],
+          "layout": {
+            "region": "p001_004",
+            "bbox": [
+              120,
+              657,
+              928,
+              902
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "2.1. Let "
+            },
+            {
+              "latex": "\\phi"
+            },
+            {
+              "text": " be a feature map for the given kernel. Write "
+            },
+            {
+              "latex": "u"
+            },
+            {
+              "text": " where "
+            },
+            {
+              "latex": "\\alpha_j"
+            },
+            {
+              "text": " is the coefficient of "
+            },
+            {
+              "latex": "\\phi(x_j)"
+            },
+            {
+              "text": ", substituting into the objective and constraints gives "
+            },
+            {
+              "latex": "\\min_{\\alpha \\in \\mathbb{R}^m} \\sum_{i=1}^{m} \\sum_{j=1}^{m} \\alpha_i \\alpha_j k(x_i, x_j)"
+            },
+            {
+              "text": " subject to "
+            },
+            {
+              "latex": "\\sum_{j=1}^{m} \\alpha_j k(x_j, x_i) \\geq 1"
+            },
+            {
+              "text": " for every "
+            },
+            {
+              "latex": "i"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "layout": {
+            "region": "p001_005",
+            "bbox": [
+              111,
+              934,
+              928,
+              1158
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "Since all training inputs are distinct, "
+            },
+            {
+              "latex": "k(x_{j}, x_{i})="
+            },
+            {
+              "text": " exactly when "
+            },
+            {
+              "latex": "j=i."
+            },
+            {
+              "text": " Only the diagonal terms remain, so "
+            },
+            {
+              "latex": "\\min_{a \\in R^{m}} \\sum_{i=1}^{m} \\alpha_{i}^{2}"
+            },
+            {
+              "text": " subject to "
+            },
+            {
+              "latex": "Y_{i} \\alpha_{i} \\geq 1"
+            },
+            {
+              "text": " for every "
+            },
+            {
+              "latex": "i."
+            }
+          ],
+          "layout": {
+            "region": "p001_006",
+            "bbox": [
+              141,
+              1169,
+              928,
+              1347
+            ]
+          }
+        }
+      ],
+      "source_size": [
+        928,
+        1358
+      ]
+    }
+  ]
+}

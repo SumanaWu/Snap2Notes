@@ -1,0 +1,72 @@
+[
+  {
+    "before": "T(n) = \\log(3) + \\log(2^n) = \\log(3) + \\log(2) \\cdot n",
+    "after": "T(n) = \\log(3) + \\log(2^n) = \\log(3) + \\log ( 2 ) \\cdot n",
+    "bbox": [
+      292,
+      906,
+      406,
+      995
+    ]
+  },
+  {
+    "before": "\\Rightarrow \\log(3) + \\log(2) n \\leq c \\cdot f(n)",
+    "after": "\\Rightarrow \\log(3) + \\log ( 2 ) n \\leq c \\cdot f(n)",
+    "bbox": [
+      292,
+      906,
+      406,
+      995
+    ]
+  },
+  {
+    "before": "\\log(2) n \\leq c \\cdot n",
+    "after": "\\log ( 2 ) n \\leq c \\cdot n",
+    "bbox": [
+      292,
+      906,
+      406,
+      995
+    ]
+  },
+  {
+    "before": "C_1 = \\log(2)",
+    "after": "C_1 = \\log ( 2 )",
+    "bbox": [
+      292,
+      906,
+      406,
+      995
+    ]
+  },
+  {
+    "before": "\\Rightarrow \\log(3) + \\log(2) n \\geq c \\cdot n",
+    "after": "\\Rightarrow \\log(3) + \\log ( 2 ) n \\geq c \\cdot n",
+    "bbox": [
+      292,
+      906,
+      406,
+      995
+    ]
+  },
+  {
+    "before": "\\log(3) + \\log(2) n \\geq 1 \\cdot n",
+    "after": "\\log(3) + \\log ( 2 ) n \\geq 1 \\cdot n",
+    "bbox": [
+      292,
+      906,
+      406,
+      995
+    ]
+  },
+  {
+    "before": "\\Rightarrow \\log(3) + \\log ( 2 ) n \\leq c \\cdot f(n)",
+    "after": "\\Rightarrow \\log ( 3 ) + \\log ( 2 ) n \\leq c \\cdot f ( n )",
+    "bbox": [
+      58,
+      470,
+      645,
+      545
+    ]
+  }
+]

@@ -7,10 +7,5 @@ __pycache__/
 bin/vision_ocr
 models/*/
 models/*.part
-runs/
-sample_run*/
-handwritten_*/
 
 .tools/
-new_handwritten_run/
-/run_1/

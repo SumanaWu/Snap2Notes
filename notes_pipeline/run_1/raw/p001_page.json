@@ -1,0 +1,6873 @@
+{
+  "id": "p001",
+  "source_name": "1.png",
+  "source_sha256": "af734b34a6ce9b779f98ea80bced703b1e1c43ba51ddca26f749f1d992c04d3e",
+  "cache_signature": "0.5.0|af734b34a6ce9b779f98ea80bced703b1e1c43ba51ddca26f749f1d992c04d3e|ensemble|0.35|70bd316b0582769ec968829fd1feb1a6a58b7c941b938327e551b6b12b45c137|63853f062a5f4089befc16f565a68277618e0da5cb45468b49d11079de0ada77|",
+  "original_path": "originals/p001.jpg",
+  "original_file_path": "originals/p001_source.png",
+  "original_size": [
+    930,
+    1358
+  ],
+  "rectified_path": "pages/p001.png",
+  "rectified_size": [
+    928,
+    1358
+  ],
+  "original_to_rectified": [
+    [
+      0.9989582871552032,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.9434431995074152,
+      0.0
+    ],
+    [
+      1.832334092541915e-19,
+      -4.195428800688918e-05,
+      1.0
+    ]
+  ],
+  "boundary": {
+    "method": "perspective",
+    "quad_original": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        927.9666748046875,
+        0.0
+      ],
+      [
+        875.155517578125,
+        1356.4910888671875
+      ],
+      [
+        0.0,
+        1356.4910888671875
+      ]
+    ],
+    "edge_score": 8.245850777641083,
+    "needs_review": true,
+    "reason": "Document touches photo boundary."
+  },
+  "ocr_lines": [
+    {
+      "words": [
+        {
+          "bbox": [
+            157.38301862005727,
+            97.82076301727372,
+            199.5764142346813,
+            126.80169239196857
+          ],
+          "text": "CIS"
+        },
+        {
+          "bbox": [
+            202.881967136152,
+            97.44147473945748,
+            255.57040555167939,
+            125.79641706123469
+          ],
+          "text": "520"
+        },
+        {
+          "bbox": [
+            258.88067915650845,
+            96.97178289023441,
+            324.92085554811,
+            126.11423036185299
+          ],
+          "text": "HW3"
+        }
+      ],
+      "bbox": [
+        157.38302313631004,
+        96.97178363163067,
+        324.920849674396,
+        126.80169200260238
+      ],
+      "confidence": 0.30000001192092896,
+      "text": "CIS 520 HW3",
+      "alternatives": {
+        "vision_enhanced": "CIS 520 HW3",
+        "paddle_rec": "CSS520HW3",
+        "vision_color": "(IS 520 HW3"
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "CIS 520 HW3",
+        "paddle_rec": "CSS520HW3",
+        "vision_color": "(IS 520 HW3"
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.9308258891105652,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.1111,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            140.0000077146972,
+            135.99999999999997,
+            182.00000008530267,
+            177.99999999999997
+          ],
+          "text": "1.1."
+        },
+        {
+          "bbox": [
+            187.25,
+            135.99999999999997,
+            213.5,
+            177.99999999999997
+          ],
+          "text": "a."
+        },
+        {
+          "bbox": [
+            218.75,
+            135.99999999999997,
+            276.5,
+            177.99999999999997
+          ],
+          "text": "0(x)"
+        },
+        {
+          "bbox": [
+            281.75,
+            135.99999999999997,
+            292.25,
+            177.99999999999997
+          ],
+          "text": ":"
+        },
+        {
+          "bbox": [
+            297.5,
+            135.99999999999997,
+            323.75,
+            177.99999999999997
+          ],
+          "text": "Sc"
+        },
+        {
+          "bbox": [
+            329,
+            135.99999999999997,
+            418.25,
+            177.99999999999997
+          ],
+          "text": "P,(x)."
+        },
+        {
+          "bbox": [
+            423.5,
+            135.99999999999997,
+            539,
+            177.99999999999997
+          ],
+          "text": "ф(хр(х')"
+        },
+        {
+          "bbox": [
+            544.25,
+            135.99999999999997,
+            554.75,
+            177.99999999999997
+          ],
+          "text": "="
+        },
+        {
+          "bbox": [
+            560,
+            135.99999999999997,
+            628.25,
+            177.99999999999997
+          ],
+          "text": "(Ф(х)"
+        },
+        {
+          "bbox": [
+            633.5,
+            135.99999999999997,
+            701.75,
+            177.99999999999997
+          ],
+          "text": "ф,(x)"
+        },
+        {
+          "bbox": [
+            707,
+            135.99999999999997,
+            717.5,
+            177.99999999999997
+          ],
+          "text": "="
+        },
+        {
+          "bbox": [
+            722.7500008746973,
+            135.99999999999997,
+            823.9999932453028,
+            177.99999999999997
+          ],
+          "text": "(k,(x,x)"
+        }
+      ],
+      "bbox": [
+        140.00000096000002,
+        135.99999958000006,
+        824.0000009600002,
+        177.99999957999992
+      ],
+      "confidence": 0.30000001192092896,
+      "text": "1.1. a. 0(x) : Sc P,(x). ф(хр(х') = (Ф(х) ф,(x) = (k,(x,x)",
+      "alternatives": {
+        "vision_enhanced": "1.1. a. 0(x) : Sc P,(x). ф(хр(х') = (Ф(х) ф,(x) = (k,(x,x)",
+        "paddle_rec": "1.1、a.(（x）φ，x）(）（）=（，（(x）φ，）=（k，（x，x）",
+        "vision_color": "1.1. a. d(x) : [cP, Lx). Ф(хф(х'\") = (Ф(x)T, Ux) = (k,x,x)"
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "1.1. a. 0(x) : Sc P,(x). ф(хр(х') = (Ф(х) ф,(x) = (k,(x,x)",
+        "paddle_rec": "1.1、a.(（x）φ，x）(）（）=（，（(x）φ，）=（k，（x，x）",
+        "vision_color": "1.1. a. d(x) : [cP, Lx). Ф(хф(х'\") = (Ф(x)T, Ux) = (k,x,x)"
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.5752943158149719,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.4054,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            152.0000058324515,
+            179.99999999999997,
+            179.0000001104056,
+            216
+          ],
+          "text": "b."
+        },
+        {
+          "bbox": [
+            183.5,
+            179.99999999999997,
+            318.5,
+            216
+          ],
+          "text": "Concatenate"
+        },
+        {
+          "bbox": [
+            323,
+            179.99999999999997,
+            372.5,
+            216
+          ],
+          "text": "the"
+        },
+        {
+          "bbox": [
+            377,
+            179.99999999999997,
+            395,
+            216
+          ],
+          "text": "2"
+        },
+        {
+          "bbox": [
+            399.5,
+            179.99999999999997,
+            485.00000000000006,
+            216
+          ],
+          "text": "feature"
+        },
+        {
+          "bbox": [
+            489.5,
+            179.99999999999997,
+            568,
+            216
+          ],
+          "text": "vectvs:"
+        }
+      ],
+      "bbox": [
+        152.00000297142856,
+        179.99999994285713,
+        568.0000029714286,
+        215.99999994285716
+      ],
+      "confidence": 0.5,
+      "text": "b. Concatenate the 2 feature vectvs:",
+      "alternatives": {
+        "vision_enhanced": "b. Concatenate the 2 feature vectvs:",
+        "paddle_rec": "b.concatenate the,2feature vectors!:",
+        "vision_color": "b. Concatenate the 2 teature vectvs:"
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "b. Concatenate the 2 feature vectvs:",
+        "paddle_rec": "b.concatenate the,2feature vectors!:",
+        "vision_color": "b. Concatenate the 2 teature vectvs:"
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.8829057216644287,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.0667,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            162.00000053333332,
+            216,
+            212.75000053333332,
+            273.99999999999994
+          ],
+          "text": "Фа)"
+        },
+        {
+          "bbox": [
+            219.99999975555556,
+            216,
+            301.99999975555556,
+            273.99999999999994
+          ],
+          "text": "(41%)"
+        }
+      ],
+      "bbox": [
+        162.00000028888888,
+        215.99999967777785,
+        302.0000002888889,
+        273.9999996777778
+      ],
+      "confidence": 0.30000001192092896,
+      "text": "Фа) (41%)",
+      "alternatives": {
+        "vision_enhanced": "Фа) (41%)",
+        "paddle_rec": "φ(x)[($",
+        "vision_color": ""
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "Фа) (41%)",
+        "paddle_rec": "φ(x)[($",
+        "vision_color": ""
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.5640969276428223,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 1.0,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            137.40094340107632,
+            266.3934256364162,
+            163.8338333394308,
+            318.70473545086935
+          ],
+          "text": "c."
+        },
+        {
+          "bbox": [
+            169.2707356002091,
+            265.47188926583203,
+            214.8099850203751,
+            317.2699086750117
+          ],
+          "text": "Not"
+        },
+        {
+          "bbox": [
+            220.26241017243848,
+            263.62881715877023,
+            316.79333210847363,
+            316.3483720598933
+          ],
+          "text": "always"
+        },
+        {
+          "bbox": [
+            322.24575652479217,
+            263.0528572898083,
+            348.66312970890687,
+            314.50529929694767
+          ],
+          "text": "a"
+        },
+        {
+          "bbox": [
+            354.1155528288244,
+            261.6705534137045,
+            425.1506404142736,
+            313.9293386615072
+          ],
+          "text": "valid"
+        },
+        {
+          "bbox": [
+            430.6030643071888,
+            260.0578646091935,
+            514.386069067931,
+            312.54703468365636
+          ],
+          "text": "kemel."
+        },
+        {
+          "bbox": [
+            519.8384935717938,
+            259.13632761083596,
+            565.3777429919598,
+            310.9343470200156
+          ],
+          "text": "e.g."
+        },
+        {
+          "bbox": [
+            570.8301674585698,
+            258.2147913701091,
+            616.3694168787358,
+            310.01281077928894
+          ],
+          "text": "k(x,"
+        },
+        {
+          "bbox": [
+            621.8218397635823,
+            257.12925191119905,
+            676.4514479178791,
+            309.9501404304861
+          ],
+          "text": "x'1"
+        }
+      ],
+      "bbox": [
+        137.40095693281552,
+        257.129253163497,
+        676.4514330070342,
+        318.704734578292
+      ],
+      "confidence": 0.5,
+      "text": "c. Not always a valid kemel. e.g. k(x, x'1",
+      "alternatives": {
+        "vision_enhanced": "c. Not always a valid kemel. e.g. k(x, x'1",
+        "paddle_rec": "C. Not always a valid kernel e.g.kx,x'",
+        "vision_color": "c. Not always a valid kemel. e.g. k/x, x\"I"
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "c. Not always a valid kemel. e.g. k(x, x'1",
+        "paddle_rec": "C. Not always a valid kernel e.g.kx,x'",
+        "vision_color": "c. Not always a valid kemel. e.g. k/x, x\"I"
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.7387949228286743,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.1429,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            152.00000821469717,
+            309.99999999999994,
+            214.50000058530264,
+            359.99999999999994
+          ],
+          "text": "gives"
+        },
+        {
+          "bbox": [
+            220.75,
+            309.99999999999994,
+            277,
+            359.99999999999994
+          ],
+          "text": "k(x,"
+        },
+        {
+          "bbox": [
+            283.25,
+            309.99999999999994,
+            320.75,
+            359.99999999999994
+          ],
+          "text": "x)s"
+        },
+        {
+          "bbox": [
+            327,
+            309.99999999999994,
+            358.25,
+            359.99999999999994
+          ],
+          "text": "-1,"
+        },
+        {
+          "bbox": [
+            364.5,
+            309.99999999999994,
+            427,
+            359.99999999999994
+          ],
+          "text": "whích"
+        },
+        {
+          "bbox": [
+            433.25,
+            309.99999999999994,
+            458.25,
+            359.99999999999994
+          ],
+          "text": "is"
+        },
+        {
+          "bbox": [
+            464.5,
+            309.99999999999994,
+            508.24999999999994,
+            359.99999999999994
+          ],
+          "text": "not"
+        },
+        {
+          "bbox": [
+            514.5,
+            309.99999999999994,
+            592,
+            359.99999999999994
+          ],
+          "text": "valid."
+        }
+      ],
+      "bbox": [
+        152.00000439999997,
+        310.00000013999994,
+        592.0000044,
+        360.00000014000005
+      ],
+      "confidence": 0.5,
+      "text": "gives k(x, x)s -1, whích is not valid.",
+      "alternatives": {
+        "vision_enhanced": "gives k(x, x)s -1, whích is not valid.",
+        "paddle_rec": "gives k(x,x)s-1, which is not vadldl.",
+        "vision_color": "gives k(x, x)s - 1, whích is not valid."
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "gives k(x, x)s -1, whích is not valid.",
+        "paddle_rec": "gives k(x,x)s-1, which is not vadldl.",
+        "vision_color": "gives k(x, x)s - 1, whích is not valid."
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.7591995596885681,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.1429,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            663.0657238308765,
+            283.64467059139236,
+            682.4857524264842,
+            335.8720447385964
+          ],
+          "text": "•"
+        },
+        {
+          "bbox": [
+            682.1533325355738,
+            286.13946331406964,
+            720.4089019935816,
+            340.861753353132
+          ],
+          "text": "K2"
+        },
+        {
+          "bbox": [
+            720.0764820505171,
+            291.1291727742461,
+            752.0115272928267,
+            345.0198435506132
+          ],
+          "text": "x,"
+        },
+        {
+          "bbox": [
+            751.6791069660574,
+            295.28726352772685,
+            783.6141522083669,
+            349.1779343040941
+          ],
+          "text": "N)"
+        },
+        {
+          "bbox": [
+            783.2817322653025,
+            299.4453537252081,
+            821.5373017233103,
+            354.16764376427045
+          ],
+          "text": "=2."
+        },
+        {
+          "bbox": [
+            821.2048823613911,
+            304.43506286873486,
+            878.4220263738423,
+            361.652206881186
+          ],
+          "text": "Their"
+        },
+        {
+          "bbox": [
+            877.9635733194092,
+            311.9196245551428,
+            928.9283217019776,
+            369.25542472604116
+          ],
+          "text": "diffe"
+        }
+      ],
+      "bbox": [
+        663.065733107642,
+        283.64460713924797,
+        928.9283124533451,
+        369.25542409481443
+      ],
+      "confidence": 0.5,
+      "text": "• K2 x, N) =2. Their diffe",
+      "alternatives": {
+        "vision_enhanced": "• K2 x, N) =2. Their diffe",
+        "paddle_rec": "K2(:x2hefn",
+        "vision_color": ""
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "• K2 x, N) =2. Their diffe",
+        "paddle_rec": "K2(:x2hefn",
+        "vision_color": ""
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.3629039525985718,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.6471,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            131.65899643048698,
+            349.5302060281449,
+            156.29358885316498,
+            397.91656574250646
+          ],
+          "text": "1"
+        },
+        {
+          "bbox": [
+            161.6615453946436,
+            349.92490765575394,
+            222.2878767239893,
+            398.7101592731856
+          ],
+          "text": "For"
+        },
+        {
+          "bbox": [
+            227.65583326546795,
+            350.79325377691623,
+            252.28528044252042,
+            399.10486171145067
+          ],
+          "text": "a"
+        },
+        {
+          "bbox": [
+            257.65323412297613,
+            351.1879557420694,
+            438.26918566106207,
+            401.55201900500896
+          ],
+          "text": "feature-vector"
+        },
+        {
+          "bbox": [
+            443.6371394383753,
+            353.6351127990715,
+            504.26347076772095,
+            402.4203644165033
+          ],
+          "text": "with"
+        },
+        {
+          "bbox": [
+            509.6314278828943,
+            354.5034594939285,
+            558.2587968098962,
+            403.13082842093036
+          ],
+          "text": "one"
+        },
+        {
+          "bbox": [
+            563.626753686651,
+            355.2139236669249,
+            678.2484120118463,
+            404.70963976189574
+          ],
+          "text": "coordinate"
+        },
+        {
+          "bbox": [
+            683.6163686501825,
+            356.79273460276505,
+            738.2432187783563,
+            405.49904487498185
+          ],
+          "text": "for"
+        },
+        {
+          "bbox": [
+            743.6111770856226,
+            357.5821406443797,
+            816.2364670026147,
+            406.5252711375438
+          ],
+          "text": "each"
+        },
+        {
+          "bbox": [
+            821.604425309881,
+            358.60836690694185,
+            876.2312754380548,
+            407.31467717915865
+          ],
+          "text": "pair"
+        },
+        {
+          "bbox": [
+            881.594093463724,
+            359.39777224163583,
+            926.6318170049838,
+            408.36835711102066
+          ],
+          "text": "(i,s)"
+        }
+      ],
+      "bbox": [
+        131.65898590782103,
+        349.53020472683784,
+        926.6318252632898,
+        408.3683585659493
+      ],
+      "confidence": 0.5,
+      "text": "1 For a feature-vector with one coordinate for each pair (i,s)",
+      "alternatives": {
+        "vision_enhanced": "1 For a feature-vector with one coordinate for each pair (i,s)",
+        "paddle_rec": "om eature-veco with on codhatfor each pr(",
+        "vision_color": "1. form a: feature vector with one coordinate for each pair (i, 5)"
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "1 For a feature-vector with one coordinate for each pair (i,s)",
+        "paddle_rec": "om eature-veco with on codhatfor each pr(",
+        "vision_color": "1. form a: feature vector with one coordinate for each pair (i, 5)"
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.538119912147522,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.36,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            295.88832059017284,
+            516.5507243820465,
+            311.11504610069096,
+            556.6351939964442
+          ],
+          "text": "="
+        },
+        {
+          "bbox": [
+            315.88799500465393,
+            516.1818989617751,
+            376.11400055885315,
+            556.5217083794996
+          ],
+          "text": "K(x,"
+        },
+        {
+          "bbox": [
+            380.8869503128291,
+            515.3648051754055,
+            520.1116817581416,
+            556.152883483511
+          ],
+          "text": "x)k<(x,x)"
+        }
+      ],
+      "bbox": [
+        295.88832252201524,
+        515.3648050696239,
+        520.1116806763121,
+        556.6351946265087
+      ],
+      "confidence": 0.30000001192092896,
+      "text": "= K(x, x)k<(x,x)",
+      "alternatives": {
+        "vision_enhanced": "= K(x, x)k<(x,x)",
+        "paddle_rec": "=k(x,×^2)k2}(×(x{)",
+        "vision_color": "= 14(x, x)kz(x, x')"
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "= K(x, x)k<(x,x)",
+        "paddle_rec": "=k(x,×^2)k2}(×(x{)",
+        "vision_color": "= 14(x, x)kz(x, x')"
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.5622245073318481,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.4706,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            124.48781128941079,
+            662.0000000000001,
+            159.62499924717446,
+            719
+          ],
+          "text": "2."
+        },
+        {
+          "bbox": [
+            166.75,
+            662.0000000000001,
+            209.5,
+            719
+          ],
+          "text": "For"
+        },
+        {
+          "bbox": [
+            216.625,
+            662.0000000000001,
+            273.625,
+            719
+          ],
+          "text": "ead"
+        },
+        {
+          "bbox": [
+            280.75,
+            662.0000000000001,
+            366.25,
+            719
+          ],
+          "text": "integer"
+        },
+        {
+          "bbox": [
+            373.375,
+            662.0000000000001,
+            409,
+            719
+          ],
+          "text": "i»"
+        },
+        {
+          "bbox": [
+            416.125,
+            662.0000000000001,
+            437.5,
+            719
+          ],
+          "text": "1,"
+        },
+        {
+          "bbox": [
+            444.625,
+            662.0000000000001,
+            530.125,
+            719
+          ],
+          "text": "KCx,x)"
+        },
+        {
+          "bbox": [
+            537.25,
+            662.0000000000001,
+            572.875,
+            719
+          ],
+          "text": "is"
+        },
+        {
+          "bbox": [
+            580,
+            662.0000000000001,
+            601.375,
+            719
+          ],
+          "text": "a"
+        },
+        {
+          "bbox": [
+            608.5,
+            662.0000000000001,
+            679.75,
+            719
+          ],
+          "text": "valid"
+        },
+        {
+          "bbox": [
+            686.875,
+            662.0000000000001,
+            772.375,
+            719
+          ],
+          "text": "keel"
+        },
+        {
+          "bbox": [
+            779.5,
+            662.0000000000001,
+            822.25,
+            719
+          ],
+          "text": "by"
+        },
+        {
+          "bbox": [
+            829.3750016019891,
+            662.0000000000001,
+            922.3414475248406,
+            719
+          ],
+          "text": "negat"
+        }
+      ],
+      "bbox": [
+        124.48781098405117,
+        661.9999998171957,
+        922.3414486793637,
+        718.9999998171958
+      ],
+      "confidence": 0.5,
+      "text": "2. For ead integer i» 1, KCx,x) is a valid keel by negat",
+      "alternatives": {
+        "vision_enhanced": "2. For ead integer i» 1, KCx,x) is a valid keel by negat",
+        "paddle_rec": "2.Fr each integeri1K(xxs vald keeby",
+        "vision_color": "1,2. For each integer is 1, Kx,\" ' is a valid kennel by negat"
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "2. For ead integer i» 1, KCx,x) is a valid keel by negat",
+        "paddle_rec": "2.Fr each integeri1K(xxs vald keeby",
+        "vision_color": "1,2. For each integer is 1, Kx,\" ' is a valid kennel by negat"
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.6853691339492798,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.3659,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            136.000000575,
+            716,
+            250.00000057499997,
+            764
+          ],
+          "text": "repeater"
+        },
+        {
+          "bbox": [
+            256,
+            716,
+            388,
+            764
+          ],
+          "text": "application"
+        },
+        {
+          "bbox": [
+            394,
+            716,
+            430,
+            764
+          ],
+          "text": "of"
+        },
+        {
+          "bbox": [
+            436,
+            716,
+            484,
+            764
+          ],
+          "text": "the"
+        },
+        {
+          "bbox": [
+            490.00000000000006,
+            716,
+            580,
+            764
+          ],
+          "text": "product"
+        },
+        {
+          "bbox": [
+            586,
+            716,
+            640,
+            764
+          ],
+          "text": "rule"
+        },
+        {
+          "bbox": [
+            646,
+            716,
+            682,
+            764
+          ],
+          "text": "in"
+        },
+        {
+          "bbox": [
+            688,
+            716,
+            748,
+            764
+          ],
+          "text": "Part"
+        },
+        {
+          "bbox": [
+            754,
+            716,
+            790,
+            764
+          ],
+          "text": "d."
+        },
+        {
+          "bbox": [
+            796,
+            716,
+            862,
+            764
+          ],
+          "text": "Since"
+        },
+        {
+          "bbox": [
+            867.9999994521974,
+            716,
+            925.9999918228028,
+            764
+          ],
+          "text": "a,?"
+        }
+      ],
+      "bbox": [
+        135.99999621250004,
+        715.9999996999999,
+        925.9999962125,
+        763.9999997000001
+      ],
+      "confidence": 1,
+      "text": "repeater application of the product rule in Part d. Since a,?",
+      "alternatives": {
+        "vision_enhanced": "repeater application of the product rule in Part d. Since a,?",
+        "paddle_rec": "repeatet applico of the Pot ae Part dine ",
+        "vision_color": "repeater appiration of the Product vale in Part d. Since a,?"
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "repeater application of the product rule in Part d. Since a,?",
+        "paddle_rec": "repeatet applico of the Pot ae Part dine ",
+        "vision_color": "repeater appiration of the Product vale in Part d. Since a,?"
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.6979290246963501,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.3542,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            136,
+            758,
+            176.25,
+            804
+          ],
+          "text": "the"
+        },
+        {
+          "bbox": [
+            182,
+            758,
+            239.5,
+            804
+          ],
+          "text": "rule"
+        },
+        {
+          "bbox": [
+            245.25000000000003,
+            758,
+            274,
+            804
+          ],
+          "text": "in"
+        },
+        {
+          "bbox": [
+            279.75,
+            758,
+            337.25,
+            804
+          ],
+          "text": "part"
+        },
+        {
+          "bbox": [
+            343,
+            758,
+            360.25,
+            804
+          ],
+          "text": "a"
+        },
+        {
+          "bbox": [
+            366,
+            758,
+            446.5,
+            804
+          ],
+          "text": "imples"
+        },
+        {
+          "bbox": [
+            452.25,
+            758,
+            504,
+            804
+          ],
+          "text": "that"
+        },
+        {
+          "bbox": [
+            509.75,
+            758,
+            538.5,
+            804
+          ],
+          "text": "ox,"
+        },
+        {
+          "bbox": [
+            544.25,
+            758,
+            584.5,
+            804
+          ],
+          "text": "kx,"
+        },
+        {
+          "bbox": [
+            590.25,
+            758,
+            630.5,
+            804
+          ],
+          "text": "X'i"
+        },
+        {
+          "bbox": [
+            636.25,
+            758,
+            659.25,
+            804
+          ],
+          "text": "is"
+        },
+        {
+          "bbox": [
+            665,
+            758,
+            716.75,
+            804
+          ],
+          "text": "also"
+        },
+        {
+          "bbox": [
+            722.5,
+            758,
+            803,
+            804
+          ],
+          "text": "valid."
+        },
+        {
+          "bbox": [
+            808.75,
+            758,
+            895,
+            804
+          ],
+          "text": "Adding"
+        },
+        {
+          "bbox": [
+            900.7500003794828,
+            758,
+            925.9999908427396,
+            804
+          ],
+          "text": "th"
+        }
+      ],
+      "bbox": [
+        135.99999561111122,
+        758.0000000777777,
+        925.9999956111112,
+        804.0000000777777
+      ],
+      "confidence": 0.5,
+      "text": "the rule in part a implies that ox, kx, X'i is also valid. Adding th",
+      "alternatives": {
+        "vision_enhanced": "the rule in part a imples that ox, kx, X'i is also valid. Adding th",
+        "paddle_rec": "the ru nPartme thxxis ao va",
+        "vision_color": "the rule in part a implies that a k, x')i is ako valid. Adding th"
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "the rule in part a implies that ox, kx, X'i is also valid. Adding th",
+        "paddle_rec": "the ru nPartme thxxis ao va",
+        "vision_color": "the rule in part a implies that a k, x')i is ako valid. Adding th"
+      },
+      "text_postprocess": [
+        "page_connective_lexicon"
+      ],
+      "verifier_confidence": 0.6176526546478271,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.56,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            135.80487909549618,
+            797.8250010601579,
+            219.99999323123836,
+            854.4083331219255
+          ],
+          "text": "Keels"
+        },
+        {
+          "bbox": [
+            226.99999499320984,
+            798,
+            303.9999873638153,
+            854
+          ],
+          "text": "ust"
+        },
+        {
+          "bbox": [
+            310.9999883174896,
+            798,
+            359.99998450279236,
+            854
+          ],
+          "text": "the"
+        },
+        {
+          "bbox": [
+            366.99998450279236,
+            798,
+            415.9999806880951,
+            854
+          ],
+          "text": "rike"
+        },
+        {
+          "bbox": [
+            422.9999804496765,
+            798,
+            450.9999785423279,
+            854
+          ],
+          "text": "in"
+        },
+        {
+          "bbox": [
+            457.99997782707214,
+            798,
+            520.9999740123749,
+            854
+          ],
+          "text": "part"
+        },
+        {
+          "bbox": [
+            527.9999732971191,
+            798,
+            541.9999723434448,
+            854
+          ],
+          "text": "b"
+        },
+        {
+          "bbox": [
+            548.9999730587006,
+            798,
+            625.999965429306,
+            854
+          ],
+          "text": "poes"
+        },
+        {
+          "bbox": [
+            632.9999675750732,
+            798,
+            702.9999599456787,
+            854
+          ],
+          "text": "that"
+        },
+        {
+          "bbox": [
+            709.9999611377716,
+            798,
+            814.9999535083771,
+            854
+          ],
+          "text": "k(x,x')"
+        },
+        {
+          "bbox": [
+            821.9999532699585,
+            798,
+            828.9999527931213,
+            854
+          ],
+          "text": "="
+        },
+        {
+          "bbox": [
+            835.9999521841428,
+            797.8250010601579,
+            922.3414438833615,
+            854.4083331219255
+          ],
+          "text": "Ex.k"
+        }
+      ],
+      "bbox": [
+        135.8048808707034,
+        797.8250010601579,
+        922.3414409292972,
+        854.4083331219255
+      ],
+      "confidence": 0.5,
+      "text": "Keels ust the rike in part b poes that k(x,x') = Ex.k",
+      "alternatives": {
+        "vision_enhanced": "Keels ust the rike in part b poes that k(x,x') = Ex.k",
+        "paddle_rec": "kermels ush thrkn prt b pves thk(xx)=x",
+        "vision_color": "Keels ush the rule in part b proves thut k(x, x'):"
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "Keels ust the rike in part b poes that k(x,x') = Ex.k",
+        "paddle_rec": "kermels ush thrkn prt b pves thk(xx)=x",
+        "vision_color": "Keels ush the rule in part b proves thut k(x, x'):"
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.7059240341186523,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.3333,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            832.0000001999999,
+            849.9999999285714,
+            860.0000001999999,
+            867.9999999285715
+          ],
+          "text": "151"
+        }
+      ],
+      "bbox": [
+        832.0000001999999,
+        849.9999999285714,
+        860.0000001999999,
+        867.9999999285715
+      ],
+      "confidence": 0.5,
+      "text": "151",
+      "alternatives": {
+        "vision_enhanced": "151",
+        "paddle_rec": "11",
+        "vision_color": ""
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "151",
+        "paddle_rec": "11",
+        "vision_color": ""
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.42778244614601135,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.3333,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            146.00000300734862,
+            860,
+            209.74999919265136,
+            894
+          ],
+          "text": "en"
+        },
+        {
+          "bbox": [
+            214,
+            860,
+            243.75,
+            894
+          ],
+          "text": "is"
+        },
+        {
+          "bbox": [
+            247.99999987142857,
+            860,
+            317.99999987142854,
+            894
+          ],
+          "text": "valia."
+        }
+      ],
+      "bbox": [
+        146.00000097142856,
+        859.9999997571429,
+        318.00000097142856,
+        893.9999997571429
+      ],
+      "confidence": 0.5,
+      "text": "en is valia.",
+      "alternatives": {
+        "vision_enhanced": "en is valia.",
+        "paddle_rec": "a is val仙.",
+        "vision_color": "sea is valia."
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "en is valia.",
+        "paddle_rec": "a is val仙.",
+        "vision_color": "sea is valia."
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.7061561346054077,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.4444,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            107.76545514300588,
+            943.193116044339,
+            153.59112347796682,
+            996.0451172345246
+          ],
+          "text": "2.)."
+        },
+        {
+          "bbox": [
+            159.7680188213888,
+            943.5160934200985,
+            251.08923158994352,
+            996.0802985897761
+          ],
+          "text": "Leto"
+        },
+        {
+          "bbox": [
+            257.2661292946415,
+            944.1216731980538,
+            290.08847502828405,
+            996.3225284531808
+          ],
+          "text": "be"
+        },
+        {
+          "bbox": [
+            296.2653735841464,
+            944.3639045420382,
+            316.08797069668066,
+            996.4840159860345
+          ],
+          "text": "a"
+        },
+        {
+          "bbox": [
+            322.26487056389124,
+            944.5253910854547,
+            420.0859536327389,
+            997.1299671962945
+          ],
+          "text": "feature"
+        },
+        {
+          "bbox": [
+            426.2628529467853,
+            945.1713422635275,
+            485.0846951403889,
+            997.5336850980004
+          ],
+          "text": "map"
+        },
+        {
+          "bbox": [
+            491.261593083487,
+            945.5750597205832,
+            530.5838129321198,
+            997.8162897315696
+          ],
+          "text": "for"
+        },
+        {
+          "bbox": [
+            536.7607110540181,
+            945.8576629343698,
+            576.0829309026509,
+            998.0988929453562
+          ],
+          "text": "the"
+        },
+        {
+          "bbox": [
+            582.2598287861489,
+            946.1402661338512,
+            647.5815450947426,
+            998.5429837241834
+          ],
+          "text": "given"
+        },
+        {
+          "bbox": [
+            653.7584426206406,
+            946.5843578448948,
+            732.0799071592148,
+            999.0678173175511
+          ],
+          "text": "te"
+        },
+        {
+          "bbox": [
+            738.2568064136611,
+            947.109192858045,
+            823.0781412525283,
+            999.6330232718635
+          ],
+          "text": "Kernel."
+        },
+        {
+          "bbox": [
+            829.2550406261747,
+            947.674397865836,
+            894.5767569347685,
+            1000.077115456168
+          ],
+          "text": "wite"
+        },
+        {
+          "bbox": [
+            900.7536551926307,
+            948.1184900966325,
+            926.2218618670018,
+            1000.8440652160799
+          ],
+          "text": "u"
+        }
+      ],
+      "bbox": [
+        107.76544850179175,
+        943.1931177481615,
+        926.2218694002293,
+        1000.8440653189623
+      ],
+      "confidence": 0.5,
+      "text": "2.). Leto be a feature map for the given te Kernel. wite u",
+      "alternatives": {
+        "vision_enhanced": "2.). Leto be a feature map for the given te Kernel. wite u",
+        "paddle_rec": "2.1.let be a feature mp For th yvenke wit",
+        "vision_color": "2.). Let 4 be a feature mup for the yiven ter kenel. unte u"
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "2.). Leto be a feature map for the given te Kernel. wite u",
+        "paddle_rec": "2.1.let be a feature mp For th yvenke wit",
+        "vision_color": "2.). Let 4 be a feature mup for the yiven ter kenel. unte u"
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.7701294422149658,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.3256,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            142.00000933092298,
+            992,
+            216.99999407213392,
+            1052
+          ],
+          "text": "where"
+        },
+        {
+          "bbox": [
+            224.49999475479126,
+            992,
+            254.49999284744263,
+            1052
+          ],
+          "text": "a"
+        },
+        {
+          "bbox": [
+            261.99999237060547,
+            992,
+            291.99999046325684,
+            1052
+          ],
+          "text": "ss"
+        },
+        {
+          "bbox": [
+            299.4999907016754,
+            992,
+            336.99998688697815,
+            1052
+          ],
+          "text": "the"
+        },
+        {
+          "bbox": [
+            344.49998712539673,
+            992,
+            464.49997949600225,
+            1052
+          ],
+          "text": "cellent"
+        },
+        {
+          "bbox": [
+            471.9999797344208,
+            992,
+            509.4999759197235,
+            1052
+          ],
+          "text": "of"
+        },
+        {
+          "bbox": [
+            516.9999775886536,
+            992,
+            591.999969959259,
+            1052
+          ],
+          "text": "qx),"
+        },
+        {
+          "bbox": [
+            599.4999709129333,
+            992,
+            719.4999632835388,
+            1052
+          ],
+          "text": "substitutiny"
+        },
+        {
+          "bbox": [
+            726.9999630451202,
+            992,
+            779.499959230423,
+            1052
+          ],
+          "text": "into"
+        },
+        {
+          "bbox": [
+            786.9999589920044,
+            992,
+            846.9999551773071,
+            1052
+          ],
+          "text": "the"
+        },
+        {
+          "bbox": [
+            854.49995470047,
+            992,
+            876.9999532699585,
+            1052
+          ],
+          "text": "="
+        },
+        {
+          "bbox": [
+            884.4999519940914,
+            992,
+            925.9999977704585,
+            1052
+          ],
+          "text": "2?"
+        }
+      ],
+      "bbox": [
+        142.00000257142858,
+        992.0000004285714,
+        926.0000025714286,
+        1052.0000004285714
+      ],
+      "confidence": 0.5,
+      "text": "where a ss the cellent of qx), substitutiny into the = 2?",
+      "alternatives": {
+        "vision_enhanced": "where a ss the cellent of qx), substitutiny into the = 2?",
+        "paddle_rec": "whee xh ",
+        "vision_color": "where ox is the coeticent of q(x), subtithy into the : 2"
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "where a ss the cellent of qx), substitutiny into the = 2?",
+        "paddle_rec": "whee xh ",
+        "vision_color": "where ox is the coeticent of q(x), subtithy into the : 2"
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.5366480350494385,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.8636,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            148.00000759803055,
+            1042,
+            257.249999968636,
+            1088
+          ],
+          "text": "objective"
+        },
+        {
+          "bbox": [
+            263,
+            1042,
+            320.5,
+            1088
+          ],
+          "text": "and"
+        },
+        {
+          "bbox": [
+            326.25,
+            1042,
+            447,
+            1088
+          ],
+          "text": "constrats"
+        },
+        {
+          "bbox": [
+            452.75,
+            1042,
+            533.25,
+            1088
+          ],
+          "text": "gives"
+        },
+        {
+          "bbox": [
+            539,
+            1042,
+            602,
+            1088
+          ],
+          "text": "min"
+        }
+      ],
+      "bbox": [
+        148.00000378333323,
+        1041.9999998833332,
+        602.0000037833332,
+        1087.9999998833332
+      ],
+      "confidence": 1,
+      "text": "objective and constrats gives min",
+      "alternatives": {
+        "vision_enhanced": "objective and constrats gives min",
+        "paddle_rec": "objecthre and constrats gives min",
+        "vision_color": ""
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "objective and constrats gives min",
+        "paddle_rec": "objecthre and constrats gives min",
+        "vision_color": ""
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.8321331739425659,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.069,
+      "needs_review": false
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            560.0000006399999,
+            1075.99999978,
+            644.0000006399999,
+            1097.99999978
+          ],
+          "text": "AERATI"
+        }
+      ],
+      "bbox": [
+        560.0000006399999,
+        1075.99999978,
+        644.0000006399999,
+        1097.99999978
+      ],
+      "confidence": 0.30000001192092896,
+      "text": "AERATI",
+      "alternatives": {
+        "vision_enhanced": "AERATI",
+        "paddle_rec": "aERIl",
+        "vision_color": ""
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "AERATI",
+        "paddle_rec": "aERIl",
+        "vision_color": ""
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.565381646156311,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.5,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            152.00000012,
+            1104,
+            177.9999996,
+            1143.9999992
+          ],
+          "text": "4"
+        }
+      ],
+      "bbox": [
+        151.99999986,
+        1103.9999996000001,
+        177.99999986,
+        1143.9999996000001
+      ],
+      "confidence": 0.30000001192092896,
+      "text": "4",
+      "alternatives": {
+        "vision_enhanced": "4",
+        "paddle_rec": "Y",
+        "vision_color": ""
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "4",
+        "paddle_rec": "Y",
+        "vision_color": ""
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.45946043729782104,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 1.0,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            174.81771581935502,
+            1088.9502083459772,
+            230.99815100001908,
+            1140.3093392053522
+          ],
+          "text": "[x;"
+        },
+        {
+          "bbox": [
+            234.79809532923926,
+            1091.6924393634972,
+            338.88529167933694,
+            1144.3040726642785
+          ],
+          "text": "k(,x:)"
+        },
+        {
+          "bbox": [
+            342.68523736162416,
+            1096.6284537438032,
+            350.8727510110878,
+            1144.8525172371146
+          ],
+          "text": ">"
+        },
+        {
+          "bbox": [
+            354.67269749803773,
+            1097.1768996391174,
+            374.84767128391496,
+            1145.949409027743
+          ],
+          "text": "l"
+        },
+        {
+          "bbox": [
+            378.6476181582951,
+            1098.273791817176,
+            428.79124151034586,
+            1148.4174151692268
+          ],
+          "text": "for"
+        },
+        {
+          "bbox": [
+            432.5911885337375,
+            1100.741797396141,
+            512.7034627036594,
+            1152.2565373863754
+          ],
+          "text": "every"
+        },
+        {
+          "bbox": [
+            516.4603440675171,
+            1104.5809178199515,
+            545.3815944108399,
+            1154.6928963508353
+          ],
+          "text": "1."
+        }
+      ],
+      "bbox": [
+        174.81771904562424,
+        1088.9502073573017,
+        545.3815923366399,
+        1154.6928983973407
+      ],
+      "confidence": 0.5,
+      "text": "[x; k(,x:) > l for every 1.",
+      "alternatives": {
+        "vision_enhanced": "[x; k(,x:) > l for every 1.",
+        "paddle_rec": "x;k(x},x:)≥foreeryy",
+        "vision_color": "[x; k(&s,xi) > I for every i."
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "[x; k(,x:) > l for every 1.",
+        "paddle_rec": "x;k(x},x:)≥foreeryy",
+        "vision_color": "[x; k(&s,xi) > I for every i."
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.5120647549629211,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.4118,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            141.46341393633588,
+            1176.9333343648877,
+            203.0000006978105,
+            1239.1749992513624
+          ],
+          "text": "sime"
+        },
+        {
+          "bbox": [
+            210.75,
+            1177,
+            257.25,
+            1239
+          ],
+          "text": "all"
+        },
+        {
+          "bbox": [
+            265,
+            1177,
+            358,
+            1239
+          ],
+          "text": "tra"
+        },
+        {
+          "bbox": [
+            365.75,
+            1177,
+            435.5,
+            1239
+          ],
+          "text": "pots"
+        },
+        {
+          "bbox": [
+            443.25,
+            1177,
+            536.25,
+            1239
+          ],
+          "text": "trinny"
+        },
+        {
+          "bbox": [
+            544,
+            1177,
+            621.5,
+            1239
+          ],
+          "text": "mputs"
+        },
+        {
+          "bbox": [
+            629.25,
+            1177,
+            668,
+            1239
+          ],
+          "text": "are"
+        },
+        {
+          "bbox": [
+            675.75,
+            1177,
+            792,
+            1239
+          ],
+          "text": "distinct,"
+        },
+        {
+          "bbox": [
+            799.75,
+            1177,
+            877.25,
+            1239
+          ],
+          "text": "k(xy,"
+        },
+        {
+          "bbox": [
+            885.0000003312257,
+            1176.9333343648877,
+            922.3414500687745,
+            1239.1749992513624
+          ],
+          "text": "Xi)"
+        }
+      ],
+      "bbox": [
+        141.46340663816704,
+        1176.9333343648877,
+        922.3414583959794,
+        1239.1749992513624
+      ],
+      "confidence": 0.5,
+      "text": "sime all tra pots trinny mputs are distinct, k(xy, Xi)",
+      "alternatives": {
+        "vision_enhanced": "sime all tra pots trinny mputs are distinct, k(xy, Xi)",
+        "paddle_rec": "Sme alruc",
+        "vision_color": "sime all that pots trainy puts are distinet, k(x, xi.)"
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "sime all tra pots trinny mputs are distinct, k(xy, Xi)",
+        "paddle_rec": "Sme alruc",
+        "vision_color": "sime all that pots trainy puts are distinet, k(x, xi.)"
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.6633559465408325,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.814,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            152.78049435960475,
+            1227.8583340506793,
+            235.12499966966337,
+            1301.4166684012653
+          ],
+          "text": "eaty"
+        },
+        {
+          "bbox": [
+            244.25,
+            1228,
+            299,
+            1301
+          ],
+          "text": "when"
+        },
+        {
+          "bbox": [
+            308.125,
+            1228,
+            326.375,
+            1301
+          ],
+          "text": ";"
+        },
+        {
+          "bbox": [
+            335.5,
+            1228,
+            372,
+            1301
+          ],
+          "text": "1."
+        },
+        {
+          "bbox": [
+            381.125,
+            1228,
+            426.75,
+            1301
+          ],
+          "text": "ONf"
+        },
+        {
+          "bbox": [
+            435.875,
+            1228,
+            472.37500000000006,
+            1301
+          ],
+          "text": "the"
+        },
+        {
+          "bbox": [
+            481.49999999999994,
+            1228,
+            581.875,
+            1301
+          ],
+          "text": "diagon"
+        },
+        {
+          "bbox": [
+            591,
+            1228,
+            664,
+            1301
+          ],
+          "text": "tams"
+        },
+        {
+          "bbox": [
+            673.125,
+            1228,
+            773.5,
+            1301
+          ],
+          "text": "vemal,"
+        },
+        {
+          "bbox": [
+            782.6249991491952,
+            1227.8583340506793,
+            814.8292532995858,
+            1301.4166684012653
+          ],
+          "text": "so"
+        }
+      ],
+      "bbox": [
+        152.78048969410264,
+        1227.8583340506793,
+        814.8292567839464,
+        1301.4166684012653
+      ],
+      "confidence": 0.5,
+      "text": "eaty when ; 1. ONf the diagon tams vemal, so",
+      "alternatives": {
+        "vision_enhanced": "eaty when ; 1. ONf the diagon tams vemal, so",
+        "paddle_rec": "exactlywhen.eddtems rem",
+        "vision_color": "xactly when joí. On the diagona tems remal, so"
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "eaty when ; 1. ONf the diagon tams vemal, so",
+        "paddle_rec": "exactlywhen.eddtems rem",
+        "vision_color": "xactly when joí. On the diagona tems remal, so"
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.6067605018615723,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.625,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    },
+    {
+      "words": [
+        {
+          "bbox": [
+            331.57133729136297,
+            1280.611646809868,
+            452.37614686167547,
+            1331.5219213154833
+          ],
+          "text": "subject"
+        },
+        {
+          "bbox": [
+            457.56868800667405,
+            1282.7289954350342,
+            500.36936625984794,
+            1331.4280005619873
+          ],
+          "text": "to"
+        },
+        {
+          "bbox": [
+            505.5619097068655,
+            1283.5356039145042,
+            566.3600473716605,
+            1332.5370878317406
+          ],
+          "text": "lix;"
+        },
+        {
+          "bbox": [
+            571.552590997492,
+            1284.6446912699391,
+            608.3541161134588,
+            1333.2428701334645
+          ],
+          "text": "3l"
+        },
+        {
+          "bbox": [
+            613.5466600969182,
+            1285.3504737430264,
+            662.3464914872991,
+            1334.1503051334073
+          ],
+          "text": "For"
+        },
+        {
+          "bbox": [
+            667.5390361264098,
+            1286.2579081431975,
+            746.3346293881285,
+            1335.561870850717
+          ],
+          "text": "eneM"
+        },
+        {
+          "bbox": [
+            751.5120381299298,
+            1287.669475062566,
+            784.6686829510968,
+            1337.1066717941335
+          ],
+          "text": "1."
+        }
+      ],
+      "bbox": [
+        331.57133537099014,
+        1280.6116487644358,
+        784.6686864452089,
+        1337.1066705845042
+      ],
+      "confidence": 0.5,
+      "text": "subject to lix; 3l For eneM 1.",
+      "alternatives": {
+        "vision_enhanced": "subject to lix; 3l For eneM 1.",
+        "paddle_rec": "subject to Yii≥For enry.",
+        "vision_color": "subject to lix; 71 For eneM 1."
+      },
+      "normalized_alternatives": {
+        "vision_enhanced": "subject to lix; 3l For eneM 1.",
+        "paddle_rec": "subject to Yii≥For enry.",
+        "vision_color": "subject to lix; 71 For eneM 1."
+      },
+      "text_postprocess": [],
+      "verifier_confidence": 0.6676724553108215,
+      "selected_by": "primary_retained",
+      "ocr_disagreement": 0.3182,
+      "needs_review": true,
+      "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "bbox": [
+        157,
+        96,
+        325,
+        127
+      ],
+      "text": "CIS 520 HW3",
+      "confidence": 0.30000001192092896,
+      "alternatives": {
+        "vision_enhanced": "CIS 520 HW3",
+        "paddle_rec": "CSS520HW3",
+        "vision_color": "(IS 520 HW3"
+      },
+      "ocr_disagreement": 0.1111,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR",
+      "needs_review": true,
+      "id": "b001",
+      "reading_order": 1
+    },
+    {
+      "type": "formula",
+      "bbox": [
+        140,
+        135,
+        825,
+        178
+      ],
+      "text": "1.1. a. 0(x) : Sc P,(x). ф(хр(х') = (Ф(х) ф,(x) = (k,(x,x)",
+      "confidence": 0.30000001192092896,
+      "alternatives": {
+        "vision_enhanced": "1.1. a. 0(x) : Sc P,(x). ф(хр(х') = (Ф(х) ф,(x) = (k,(x,x)",
+        "paddle_rec": "1.1、a.(（x）φ，x）(）（）=（，（(x）φ，）=（k，（x，x）",
+        "vision_color": "1.1. a. d(x) : [cP, Lx). Ф(хф(х'\") = (Ф(x)T, Ux) = (k,x,x)"
+      },
+      "ocr_disagreement": 0.4054,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR math heuristic",
+      "needs_review": true,
+      "id": "b002",
+      "reading_order": 2
+    },
+    {
+      "type": "text",
+      "bbox": [
+        152,
+        179,
+        569,
+        216
+      ],
+      "text": "b. Concatenate the 2 feature vectvs:",
+      "confidence": 0.5,
+      "alternatives": {
+        "vision_enhanced": "b. Concatenate the 2 feature vectvs:",
+        "paddle_rec": "b.concatenate the,2feature vectors!:",
+        "vision_color": "b. Concatenate the 2 teature vectvs:"
+      },
+      "ocr_disagreement": 0.0667,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR",
+      "needs_review": true,
+      "id": "b003",
+      "reading_order": 3
+    },
+    {
+      "type": "text",
+      "bbox": [
+        162,
+        215,
+        303,
+        274
+      ],
+      "text": "Фа) (41%)",
+      "confidence": 0.30000001192092896,
+      "alternatives": {
+        "vision_enhanced": "Фа) (41%)",
+        "paddle_rec": "φ(x)[($",
+        "vision_color": ""
+      },
+      "ocr_disagreement": 1.0,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR",
+      "needs_review": true,
+      "id": "b004",
+      "reading_order": 4
+    },
+    {
+      "type": "text",
+      "bbox": [
+        137,
+        257,
+        677,
+        319
+      ],
+      "text": "c. Not always a valid kemel. e.g. k(x, x'1",
+      "confidence": 0.5,
+      "alternatives": {
+        "vision_enhanced": "c. Not always a valid kemel. e.g. k(x, x'1",
+        "paddle_rec": "C. Not always a valid kernel e.g.kx,x'",
+        "vision_color": "c. Not always a valid kemel. e.g. k/x, x\"I"
+      },
+      "ocr_disagreement": 0.1429,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR",
+      "needs_review": true,
+      "id": "b005",
+      "reading_order": 5
+    },
+    {
+      "type": "formula",
+      "bbox": [
+        663,
+        283,
+        928.9283124533451,
+        370
+      ],
+      "text": "• K2 x, N) =2. Their diffe",
+      "confidence": 0.5,
+      "alternatives": {
+        "vision_enhanced": "• K2 x, N) =2. Their diffe",
+        "paddle_rec": "K2(:x2hefn",
+        "vision_color": ""
+      },
+      "ocr_disagreement": 0.6471,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR math heuristic",
+      "needs_review": true,
+      "id": "b006",
+      "reading_order": 6
+    },
+    {
+      "type": "text",
+      "bbox": [
+        152,
+        310,
+        593,
+        361
+      ],
+      "text": "gives k(x, x)s -1, whích is not valid.",
+      "confidence": 0.5,
+      "alternatives": {
+        "vision_enhanced": "gives k(x, x)s -1, whích is not valid.",
+        "paddle_rec": "gives k(x,x)s-1, which is not vadldl.",
+        "vision_color": "gives k(x, x)s - 1, whích is not valid."
+      },
+      "ocr_disagreement": 0.1429,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR",
+      "needs_review": true,
+      "id": "b007",
+      "reading_order": 7
+    },
+    {
+      "type": "text",
+      "bbox": [
+        131,
+        349,
+        927,
+        409
+      ],
+      "text": "1 For a feature-vector with one coordinate for each pair (i,s)",
+      "confidence": 0.5,
+      "alternatives": {
+        "vision_enhanced": "1 For a feature-vector with one coordinate for each pair (i,s)",
+        "paddle_rec": "om eature-veco with on codhatfor each pr(",
+        "vision_color": "1. form a: feature vector with one coordinate for each pair (i, 5)"
+      },
+      "ocr_disagreement": 0.36,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR",
+      "needs_review": true,
+      "id": "b008",
+      "reading_order": 8
+    },
+    {
+      "type": "formula",
+      "bbox": [
+        295,
+        515,
+        521,
+        557
+      ],
+      "text": "= K(x, x)k<(x,x)",
+      "confidence": 0.30000001192092896,
+      "alternatives": {
+        "vision_enhanced": "= K(x, x)k<(x,x)",
+        "paddle_rec": "=k(x,×^2)k2}(×(x{)",
+        "vision_color": "= 14(x, x)kz(x, x')"
+      },
+      "ocr_disagreement": 0.4706,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR math heuristic",
+      "needs_review": true,
+      "id": "b009",
+      "reading_order": 9
+    },
+    {
+      "type": "text",
+      "bbox": [
+        124,
+        661,
+        923,
+        719
+      ],
+      "text": "2. For ead integer i» 1, KCx,x) is a valid keel by negat",
+      "confidence": 0.5,
+      "alternatives": {
+        "vision_enhanced": "2. For ead integer i» 1, KCx,x) is a valid keel by negat",
+        "paddle_rec": "2.Fr each integeri1K(xxs vald keeby",
+        "vision_color": "1,2. For each integer is 1, Kx,\" ' is a valid kennel by negat"
+      },
+      "ocr_disagreement": 0.3659,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR",
+      "needs_review": true,
+      "id": "b010",
+      "reading_order": 10
+    },
+    {
+      "type": "text",
+      "bbox": [
+        135,
+        715,
+        926,
+        764
+      ],
+      "text": "repeater application of the product rule in Part d. Since a,?",
+      "confidence": 1.0,
+      "alternatives": {
+        "vision_enhanced": "repeater application of the product rule in Part d. Since a,?",
+        "paddle_rec": "repeatet applico of the Pot ae Part dine ",
+        "vision_color": "repeater appiration of the Product vale in Part d. Since a,?"
+      },
+      "ocr_disagreement": 0.3542,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR",
+      "needs_review": true,
+      "id": "b011",
+      "reading_order": 11
+    },
+    {
+      "type": "text",
+      "bbox": [
+        135,
+        758,
+        926,
+        805
+      ],
+      "text": "the rule in part a implies that ox, kx, X'i is also valid. Adding th",
+      "confidence": 0.5,
+      "alternatives": {
+        "vision_enhanced": "the rule in part a imples that ox, kx, X'i is also valid. Adding th",
+        "paddle_rec": "the ru nPartme thxxis ao va",
+        "vision_color": "the rule in part a implies that a k, x')i is ako valid. Adding th"
+      },
+      "ocr_disagreement": 0.56,
+      "selected_by": "primary_retained",
+      "text_postprocess": [
+        "page_connective_lexicon"
+      ],
+      "detector": "OCR",
+      "needs_review": true,
+      "id": "b012",
+      "reading_order": 12
+    },
+    {
+      "type": "formula",
+      "bbox": [
+        135,
+        797,
+        923,
+        855
+      ],
+      "text": "Keels ust the rike in part b poes that k(x,x') = Ex.k",
+      "confidence": 0.5,
+      "alternatives": {
+        "vision_enhanced": "Keels ust the rike in part b poes that k(x,x') = Ex.k",
+        "paddle_rec": "kermels ush thrkn prt b pves thk(xx)=x",
+        "vision_color": "Keels ush the rule in part b proves thut k(x, x'):"
+      },
+      "ocr_disagreement": 0.3333,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR math heuristic",
+      "needs_review": true,
+      "id": "b013",
+      "reading_order": 13
+    },
+    {
+      "type": "text",
+      "bbox": [
+        832,
+        849,
+        861,
+        868
+      ],
+      "text": "151",
+      "confidence": 0.5,
+      "alternatives": {
+        "vision_enhanced": "151",
+        "paddle_rec": "11",
+        "vision_color": ""
+      },
+      "ocr_disagreement": 0.3333,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR",
+      "needs_review": true,
+      "id": "b014",
+      "reading_order": 14
+    },
+    {
+      "type": "text",
+      "bbox": [
+        146,
+        859,
+        319,
+        894
+      ],
+      "text": "en is valia.",
+      "confidence": 0.5,
+      "alternatives": {
+        "vision_enhanced": "en is valia.",
+        "paddle_rec": "a is val仙.",
+        "vision_color": "sea is valia."
+      },
+      "ocr_disagreement": 0.4444,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR",
+      "needs_review": true,
+      "id": "b015",
+      "reading_order": 15
+    },
+    {
+      "type": "text",
+      "bbox": [
+        107,
+        943,
+        927,
+        1001
+      ],
+      "text": "2.). Leto be a feature map for the given te Kernel. wite u",
+      "confidence": 0.5,
+      "alternatives": {
+        "vision_enhanced": "2.). Leto be a feature map for the given te Kernel. wite u",
+        "paddle_rec": "2.1.let be a feature mp For th yvenke wit",
+        "vision_color": "2.). Let 4 be a feature mup for the yiven ter kenel. unte u"
+      },
+      "ocr_disagreement": 0.3256,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR",
+      "needs_review": true,
+      "id": "b016",
+      "reading_order": 16
+    },
+    {
+      "type": "formula",
+      "bbox": [
+        142,
+        992,
+        927,
+        1053
+      ],
+      "text": "where a ss the cellent of qx), substitutiny into the = 2?",
+      "confidence": 0.5,
+      "alternatives": {
+        "vision_enhanced": "where a ss the cellent of qx), substitutiny into the = 2?",
+        "paddle_rec": "whee xh ",
+        "vision_color": "where ox is the coeticent of q(x), subtithy into the : 2"
+      },
+      "ocr_disagreement": 0.8636,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR math heuristic",
+      "needs_review": true,
+      "id": "b017",
+      "reading_order": 17
+    },
+    {
+      "type": "text",
+      "bbox": [
+        148,
+        1041,
+        603,
+        1088
+      ],
+      "text": "objective and constrats gives min",
+      "confidence": 1.0,
+      "alternatives": {
+        "vision_enhanced": "objective and constrats gives min",
+        "paddle_rec": "objecthre and constrats gives min",
+        "vision_color": ""
+      },
+      "ocr_disagreement": 0.069,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR",
+      "needs_review": false,
+      "id": "b018",
+      "reading_order": 18
+    },
+    {
+      "type": "text",
+      "bbox": [
+        560,
+        1075,
+        645,
+        1098
+      ],
+      "text": "AERATI",
+      "confidence": 0.30000001192092896,
+      "alternatives": {
+        "vision_enhanced": "AERATI",
+        "paddle_rec": "aERIl",
+        "vision_color": ""
+      },
+      "ocr_disagreement": 0.5,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR",
+      "needs_review": true,
+      "id": "b019",
+      "reading_order": 19
+    },
+    {
+      "type": "formula",
+      "bbox": [
+        174,
+        1088,
+        546,
+        1155
+      ],
+      "text": "[x; k(,x:) > l for every 1.",
+      "confidence": 0.5,
+      "alternatives": {
+        "vision_enhanced": "[x; k(,x:) > l for every 1.",
+        "paddle_rec": "x;k(x},x:)≥foreeryy",
+        "vision_color": "[x; k(&s,xi) > I for every i."
+      },
+      "ocr_disagreement": 0.4118,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR math heuristic",
+      "needs_review": true,
+      "id": "b020",
+      "reading_order": 20
+    },
+    {
+      "type": "text",
+      "bbox": [
+        151,
+        1103,
+        178,
+        1144
+      ],
+      "text": "4",
+      "confidence": 0.30000001192092896,
+      "alternatives": {
+        "vision_enhanced": "4",
+        "paddle_rec": "Y",
+        "vision_color": ""
+      },
+      "ocr_disagreement": 1.0,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR",
+      "needs_review": true,
+      "id": "b021",
+      "reading_order": 21
+    },
+    {
+      "type": "text",
+      "bbox": [
+        141,
+        1176,
+        923,
+        1240
+      ],
+      "text": "sime all tra pots trinny mputs are distinct, k(xy, Xi)",
+      "confidence": 0.5,
+      "alternatives": {
+        "vision_enhanced": "sime all tra pots trinny mputs are distinct, k(xy, Xi)",
+        "paddle_rec": "Sme alruc",
+        "vision_color": "sime all that pots trainy puts are distinet, k(x, xi.)"
+      },
+      "ocr_disagreement": 0.814,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR",
+      "needs_review": true,
+      "id": "b022",
+      "reading_order": 22
+    },
+    {
+      "type": "text",
+      "bbox": [
+        152,
+        1227,
+        815,
+        1302
+      ],
+      "text": "eaty when ; 1. ONf the diagon tams vemal, so",
+      "confidence": 0.5,
+      "alternatives": {
+        "vision_enhanced": "eaty when ; 1. ONf the diagon tams vemal, so",
+        "paddle_rec": "exactlywhen.eddtems rem",
+        "vision_color": "xactly when joí. On the diagona tems remal, so"
+      },
+      "ocr_disagreement": 0.625,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR",
+      "needs_review": true,
+      "id": "b023",
+      "reading_order": 23
+    },
+    {
+      "type": "text",
+      "bbox": [
+        331,
+        1280,
+        785,
+        1338
+      ],
+      "text": "subject to lix; 3l For eneM 1.",
+      "confidence": 0.5,
+      "alternatives": {
+        "vision_enhanced": "subject to lix; 3l For eneM 1.",
+        "paddle_rec": "subject to Yii≥For enry.",
+        "vision_color": "subject to lix; 71 For eneM 1."
+      },
+      "ocr_disagreement": 0.3182,
+      "selected_by": "primary_retained",
+      "text_postprocess": [],
+      "detector": "OCR",
+      "needs_review": true,
+      "id": "b024",
+      "reading_order": 24
+    }
+  ],
+  "warnings": [
+    "Document touches photo boundary.",
+    "OCR confidence is not a calibrated correctness probability."
+  ],
+  "ocr_streams": {
+    "vision_enhanced": [
+      {
+        "words": [
+          {
+            "bbox": [
+              157.38301862005727,
+              97.82076301727372,
+              199.5764142346813,
+              126.80169239196857
+            ],
+            "text": "CIS"
+          },
+          {
+            "bbox": [
+              202.881967136152,
+              97.44147473945748,
+              255.57040555167939,
+              125.79641706123469
+            ],
+            "text": "520"
+          },
+          {
+            "bbox": [
+              258.88067915650845,
+              96.97178289023441,
+              324.92085554811,
+              126.11423036185299
+            ],
+            "text": "HW3"
+          }
+        ],
+        "bbox": [
+          157.38302313631004,
+          96.97178363163067,
+          324.920849674396,
+          126.80169200260238
+        ],
+        "confidence": 0.30000001192092896,
+        "text": "CIS 520 HW3"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              140.0000077146972,
+              135.99999999999997,
+              182.00000008530267,
+              177.99999999999997
+            ],
+            "text": "1.1."
+          },
+          {
+            "bbox": [
+              187.25,
+              135.99999999999997,
+              213.5,
+              177.99999999999997
+            ],
+            "text": "a."
+          },
+          {
+            "bbox": [
+              218.75,
+              135.99999999999997,
+              276.5,
+              177.99999999999997
+            ],
+            "text": "0(x)"
+          },
+          {
+            "bbox": [
+              281.75,
+              135.99999999999997,
+              292.25,
+              177.99999999999997
+            ],
+            "text": ":"
+          },
+          {
+            "bbox": [
+              297.5,
+              135.99999999999997,
+              323.75,
+              177.99999999999997
+            ],
+            "text": "Sc"
+          },
+          {
+            "bbox": [
+              329,
+              135.99999999999997,
+              418.25,
+              177.99999999999997
+            ],
+            "text": "P,(x)."
+          },
+          {
+            "bbox": [
+              423.5,
+              135.99999999999997,
+              539,
+              177.99999999999997
+            ],
+            "text": "ф(хр(х')"
+          },
+          {
+            "bbox": [
+              544.25,
+              135.99999999999997,
+              554.75,
+              177.99999999999997
+            ],
+            "text": "="
+          },
+          {
+            "bbox": [
+              560,
+              135.99999999999997,
+              628.25,
+              177.99999999999997
+            ],
+            "text": "(Ф(х)"
+          },
+          {
+            "bbox": [
+              633.5,
+              135.99999999999997,
+              701.75,
+              177.99999999999997
+            ],
+            "text": "ф,(x)"
+          },
+          {
+            "bbox": [
+              707,
+              135.99999999999997,
+              717.5,
+              177.99999999999997
+            ],
+            "text": "="
+          },
+          {
+            "bbox": [
+              722.7500008746973,
+              135.99999999999997,
+              823.9999932453028,
+              177.99999999999997
+            ],
+            "text": "(k,(x,x)"
+          }
+        ],
+        "bbox": [
+          140.00000096000002,
+          135.99999958000006,
+          824.0000009600002,
+          177.99999957999992
+        ],
+        "confidence": 0.30000001192092896,
+        "text": "1.1. a. 0(x) : Sc P,(x). ф(хр(х') = (Ф(х) ф,(x) = (k,(x,x)"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              152.0000058324515,
+              179.99999999999997,
+              179.0000001104056,
+              216
+            ],
+            "text": "b."
+          },
+          {
+            "bbox": [
+              183.5,
+              179.99999999999997,
+              318.5,
+              216
+            ],
+            "text": "Concatenate"
+          },
+          {
+            "bbox": [
+              323,
+              179.99999999999997,
+              372.5,
+              216
+            ],
+            "text": "the"
+          },
+          {
+            "bbox": [
+              377,
+              179.99999999999997,
+              395,
+              216
+            ],
+            "text": "2"
+          },
+          {
+            "bbox": [
+              399.5,
+              179.99999999999997,
+              485.00000000000006,
+              216
+            ],
+            "text": "feature"
+          },
+          {
+            "bbox": [
+              489.5,
+              179.99999999999997,
+              568,
+              216
+            ],
+            "text": "vectvs:"
+          }
+        ],
+        "bbox": [
+          152.00000297142856,
+          179.99999994285713,
+          568.0000029714286,
+          215.99999994285716
+        ],
+        "confidence": 0.5,
+        "text": "b. Concatenate the 2 feature vectvs:"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              162.00000053333332,
+              216,
+              212.75000053333332,
+              273.99999999999994
+            ],
+            "text": "Фа)"
+          },
+          {
+            "bbox": [
+              219.99999975555556,
+              216,
+              301.99999975555556,
+              273.99999999999994
+            ],
+            "text": "(41%)"
+          }
+        ],
+        "bbox": [
+          162.00000028888888,
+          215.99999967777785,
+          302.0000002888889,
+          273.9999996777778
+        ],
+        "confidence": 0.30000001192092896,
+        "text": "Фа) (41%)"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              137.40094340107632,
+              266.3934256364162,
+              163.8338333394308,
+              318.70473545086935
+            ],
+            "text": "c."
+          },
+          {
+            "bbox": [
+              169.2707356002091,
+              265.47188926583203,
+              214.8099850203751,
+              317.2699086750117
+            ],
+            "text": "Not"
+          },
+          {
+            "bbox": [
+              220.26241017243848,
+              263.62881715877023,
+              316.79333210847363,
+              316.3483720598933
+            ],
+            "text": "always"
+          },
+          {
+            "bbox": [
+              322.24575652479217,
+              263.0528572898083,
+              348.66312970890687,
+              314.50529929694767
+            ],
+            "text": "a"
+          },
+          {
+            "bbox": [
+              354.1155528288244,
+              261.6705534137045,
+              425.1506404142736,
+              313.9293386615072
+            ],
+            "text": "valid"
+          },
+          {
+            "bbox": [
+              430.6030643071888,
+              260.0578646091935,
+              514.386069067931,
+              312.54703468365636
+            ],
+            "text": "kemel."
+          },
+          {
+            "bbox": [
+              519.8384935717938,
+              259.13632761083596,
+              565.3777429919598,
+              310.9343470200156
+            ],
+            "text": "e.g."
+          },
+          {
+            "bbox": [
+              570.8301674585698,
+              258.2147913701091,
+              616.3694168787358,
+              310.01281077928894
+            ],
+            "text": "k(x,"
+          },
+          {
+            "bbox": [
+              621.8218397635823,
+              257.12925191119905,
+              676.4514479178791,
+              309.9501404304861
+            ],
+            "text": "x'1"
+          }
+        ],
+        "bbox": [
+          137.40095693281552,
+          257.129253163497,
+          676.4514330070342,
+          318.704734578292
+        ],
+        "confidence": 0.5,
+        "text": "c. Not always a valid kemel. e.g. k(x, x'1"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              152.00000821469717,
+              309.99999999999994,
+              214.50000058530264,
+              359.99999999999994
+            ],
+            "text": "gives"
+          },
+          {
+            "bbox": [
+              220.75,
+              309.99999999999994,
+              277,
+              359.99999999999994
+            ],
+            "text": "k(x,"
+          },
+          {
+            "bbox": [
+              283.25,
+              309.99999999999994,
+              320.75,
+              359.99999999999994
+            ],
+            "text": "x)s"
+          },
+          {
+            "bbox": [
+              327,
+              309.99999999999994,
+              358.25,
+              359.99999999999994
+            ],
+            "text": "-1,"
+          },
+          {
+            "bbox": [
+              364.5,
+              309.99999999999994,
+              427,
+              359.99999999999994
+            ],
+            "text": "whích"
+          },
+          {
+            "bbox": [
+              433.25,
+              309.99999999999994,
+              458.25,
+              359.99999999999994
+            ],
+            "text": "is"
+          },
+          {
+            "bbox": [
+              464.5,
+              309.99999999999994,
+              508.24999999999994,
+              359.99999999999994
+            ],
+            "text": "not"
+          },
+          {
+            "bbox": [
+              514.5,
+              309.99999999999994,
+              592,
+              359.99999999999994
+            ],
+            "text": "valid."
+          }
+        ],
+        "bbox": [
+          152.00000439999997,
+          310.00000013999994,
+          592.0000044,
+          360.00000014000005
+        ],
+        "confidence": 0.5,
+        "text": "gives k(x, x)s -1, whích is not valid."
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              663.0657238308765,
+              283.64467059139236,
+              682.4857524264842,
+              335.8720447385964
+            ],
+            "text": "•"
+          },
+          {
+            "bbox": [
+              682.1533325355738,
+              286.13946331406964,
+              720.4089019935816,
+              340.861753353132
+            ],
+            "text": "K2"
+          },
+          {
+            "bbox": [
+              720.0764820505171,
+              291.1291727742461,
+              752.0115272928267,
+              345.0198435506132
+            ],
+            "text": "x,"
+          },
+          {
+            "bbox": [
+              751.6791069660574,
+              295.28726352772685,
+              783.6141522083669,
+              349.1779343040941
+            ],
+            "text": "N)"
+          },
+          {
+            "bbox": [
+              783.2817322653025,
+              299.4453537252081,
+              821.5373017233103,
+              354.16764376427045
+            ],
+            "text": "=2."
+          },
+          {
+            "bbox": [
+              821.2048823613911,
+              304.43506286873486,
+              878.4220263738423,
+              361.652206881186
+            ],
+            "text": "Their"
+          },
+          {
+            "bbox": [
+              877.9635733194092,
+              311.9196245551428,
+              928.9283217019776,
+              369.25542472604116
+            ],
+            "text": "diffe"
+          }
+        ],
+        "bbox": [
+          663.065733107642,
+          283.64460713924797,
+          928.9283124533451,
+          369.25542409481443
+        ],
+        "confidence": 0.5,
+        "text": "• K2 x, N) =2. Their diffe"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              131.65899643048698,
+              349.5302060281449,
+              156.29358885316498,
+              397.91656574250646
+            ],
+            "text": "1"
+          },
+          {
+            "bbox": [
+              161.6615453946436,
+              349.92490765575394,
+              222.2878767239893,
+              398.7101592731856
+            ],
+            "text": "For"
+          },
+          {
+            "bbox": [
+              227.65583326546795,
+              350.79325377691623,
+              252.28528044252042,
+              399.10486171145067
+            ],
+            "text": "a"
+          },
+          {
+            "bbox": [
+              257.65323412297613,
+              351.1879557420694,
+              438.26918566106207,
+              401.55201900500896
+            ],
+            "text": "feature-vector"
+          },
+          {
+            "bbox": [
+              443.6371394383753,
+              353.6351127990715,
+              504.26347076772095,
+              402.4203644165033
+            ],
+            "text": "with"
+          },
+          {
+            "bbox": [
+              509.6314278828943,
+              354.5034594939285,
+              558.2587968098962,
+              403.13082842093036
+            ],
+            "text": "one"
+          },
+          {
+            "bbox": [
+              563.626753686651,
+              355.2139236669249,
+              678.2484120118463,
+              404.70963976189574
+            ],
+            "text": "coordinate"
+          },
+          {
+            "bbox": [
+              683.6163686501825,
+              356.79273460276505,
+              738.2432187783563,
+              405.49904487498185
+            ],
+            "text": "for"
+          },
+          {
+            "bbox": [
+              743.6111770856226,
+              357.5821406443797,
+              816.2364670026147,
+              406.5252711375438
+            ],
+            "text": "each"
+          },
+          {
+            "bbox": [
+              821.604425309881,
+              358.60836690694185,
+              876.2312754380548,
+              407.31467717915865
+            ],
+            "text": "pair"
+          },
+          {
+            "bbox": [
+              881.594093463724,
+              359.39777224163583,
+              926.6318170049838,
+              408.36835711102066
+            ],
+            "text": "(i,s)"
+          }
+        ],
+        "bbox": [
+          131.65898590782103,
+          349.53020472683784,
+          926.6318252632898,
+          408.3683585659493
+        ],
+        "confidence": 0.5,
+        "text": "1 For a feature-vector with one coordinate for each pair (i,s)"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              295.88832059017284,
+              516.5507243820465,
+              311.11504610069096,
+              556.6351939964442
+            ],
+            "text": "="
+          },
+          {
+            "bbox": [
+              315.88799500465393,
+              516.1818989617751,
+              376.11400055885315,
+              556.5217083794996
+            ],
+            "text": "K(x,"
+          },
+          {
+            "bbox": [
+              380.8869503128291,
+              515.3648051754055,
+              520.1116817581416,
+              556.152883483511
+            ],
+            "text": "x)k<(x,x)"
+          }
+        ],
+        "bbox": [
+          295.88832252201524,
+          515.3648050696239,
+          520.1116806763121,
+          556.6351946265087
+        ],
+        "confidence": 0.30000001192092896,
+        "text": "= K(x, x)k<(x,x)"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              124.48781128941079,
+              662.0000000000001,
+              159.62499924717446,
+              719
+            ],
+            "text": "2."
+          },
+          {
+            "bbox": [
+              166.75,
+              662.0000000000001,
+              209.5,
+              719
+            ],
+            "text": "For"
+          },
+          {
+            "bbox": [
+              216.625,
+              662.0000000000001,
+              273.625,
+              719
+            ],
+            "text": "ead"
+          },
+          {
+            "bbox": [
+              280.75,
+              662.0000000000001,
+              366.25,
+              719
+            ],
+            "text": "integer"
+          },
+          {
+            "bbox": [
+              373.375,
+              662.0000000000001,
+              409,
+              719
+            ],
+            "text": "i»"
+          },
+          {
+            "bbox": [
+              416.125,
+              662.0000000000001,
+              437.5,
+              719
+            ],
+            "text": "1,"
+          },
+          {
+            "bbox": [
+              444.625,
+              662.0000000000001,
+              530.125,
+              719
+            ],
+            "text": "KCx,x)"
+          },
+          {
+            "bbox": [
+              537.25,
+              662.0000000000001,
+              572.875,
+              719
+            ],
+            "text": "is"
+          },
+          {
+            "bbox": [
+              580,
+              662.0000000000001,
+              601.375,
+              719
+            ],
+            "text": "a"
+          },
+          {
+            "bbox": [
+              608.5,
+              662.0000000000001,
+              679.75,
+              719
+            ],
+            "text": "valid"
+          },
+          {
+            "bbox": [
+              686.875,
+              662.0000000000001,
+              772.375,
+              719
+            ],
+            "text": "keel"
+          },
+          {
+            "bbox": [
+              779.5,
+              662.0000000000001,
+              822.25,
+              719
+            ],
+            "text": "by"
+          },
+          {
+            "bbox": [
+              829.3750016019891,
+              662.0000000000001,
+              922.3414475248406,
+              719
+            ],
+            "text": "negat"
+          }
+        ],
+        "bbox": [
+          124.48781098405117,
+          661.9999998171957,
+          922.3414486793637,
+          718.9999998171958
+        ],
+        "confidence": 0.5,
+        "text": "2. For ead integer i» 1, KCx,x) is a valid keel by negat"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              136.000000575,
+              716,
+              250.00000057499997,
+              764
+            ],
+            "text": "repeater"
+          },
+          {
+            "bbox": [
+              256,
+              716,
+              388,
+              764
+            ],
+            "text": "application"
+          },
+          {
+            "bbox": [
+              394,
+              716,
+              430,
+              764
+            ],
+            "text": "of"
+          },
+          {
+            "bbox": [
+              436,
+              716,
+              484,
+              764
+            ],
+            "text": "the"
+          },
+          {
+            "bbox": [
+              490.00000000000006,
+              716,
+              580,
+              764
+            ],
+            "text": "product"
+          },
+          {
+            "bbox": [
+              586,
+              716,
+              640,
+              764
+            ],
+            "text": "rule"
+          },
+          {
+            "bbox": [
+              646,
+              716,
+              682,
+              764
+            ],
+            "text": "in"
+          },
+          {
+            "bbox": [
+              688,
+              716,
+              748,
+              764
+            ],
+            "text": "Part"
+          },
+          {
+            "bbox": [
+              754,
+              716,
+              790,
+              764
+            ],
+            "text": "d."
+          },
+          {
+            "bbox": [
+              796,
+              716,
+              862,
+              764
+            ],
+            "text": "Since"
+          },
+          {
+            "bbox": [
+              867.9999994521974,
+              716,
+              925.9999918228028,
+              764
+            ],
+            "text": "a,?"
+          }
+        ],
+        "bbox": [
+          135.99999621250004,
+          715.9999996999999,
+          925.9999962125,
+          763.9999997000001
+        ],
+        "confidence": 1,
+        "text": "repeater application of the product rule in Part d. Since a,?"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              136,
+              758,
+              176.25,
+              804
+            ],
+            "text": "the"
+          },
+          {
+            "bbox": [
+              182,
+              758,
+              239.5,
+              804
+            ],
+            "text": "rule"
+          },
+          {
+            "bbox": [
+              245.25000000000003,
+              758,
+              274,
+              804
+            ],
+            "text": "in"
+          },
+          {
+            "bbox": [
+              279.75,
+              758,
+              337.25,
+              804
+            ],
+            "text": "part"
+          },
+          {
+            "bbox": [
+              343,
+              758,
+              360.25,
+              804
+            ],
+            "text": "a"
+          },
+          {
+            "bbox": [
+              366,
+              758,
+              446.5,
+              804
+            ],
+            "text": "imples"
+          },
+          {
+            "bbox": [
+              452.25,
+              758,
+              504,
+              804
+            ],
+            "text": "that"
+          },
+          {
+            "bbox": [
+              509.75,
+              758,
+              538.5,
+              804
+            ],
+            "text": "ox,"
+          },
+          {
+            "bbox": [
+              544.25,
+              758,
+              584.5,
+              804
+            ],
+            "text": "kx,"
+          },
+          {
+            "bbox": [
+              590.25,
+              758,
+              630.5,
+              804
+            ],
+            "text": "X'i"
+          },
+          {
+            "bbox": [
+              636.25,
+              758,
+              659.25,
+              804
+            ],
+            "text": "is"
+          },
+          {
+            "bbox": [
+              665,
+              758,
+              716.75,
+              804
+            ],
+            "text": "also"
+          },
+          {
+            "bbox": [
+              722.5,
+              758,
+              803,
+              804
+            ],
+            "text": "valid."
+          },
+          {
+            "bbox": [
+              808.75,
+              758,
+              895,
+              804
+            ],
+            "text": "Adding"
+          },
+          {
+            "bbox": [
+              900.7500003794828,
+              758,
+              925.9999908427396,
+              804
+            ],
+            "text": "th"
+          }
+        ],
+        "bbox": [
+          135.99999561111122,
+          758.0000000777777,
+          925.9999956111112,
+          804.0000000777777
+        ],
+        "confidence": 0.5,
+        "text": "the rule in part a imples that ox, kx, X'i is also valid. Adding th"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              135.80487909549618,
+              797.8250010601579,
+              219.99999323123836,
+              854.4083331219255
+            ],
+            "text": "Keels"
+          },
+          {
+            "bbox": [
+              226.99999499320984,
+              798,
+              303.9999873638153,
+              854
+            ],
+            "text": "ust"
+          },
+          {
+            "bbox": [
+              310.9999883174896,
+              798,
+              359.99998450279236,
+              854
+            ],
+            "text": "the"
+          },
+          {
+            "bbox": [
+              366.99998450279236,
+              798,
+              415.9999806880951,
+              854
+            ],
+            "text": "rike"
+          },
+          {
+            "bbox": [
+              422.9999804496765,
+              798,
+              450.9999785423279,
+              854
+            ],
+            "text": "in"
+          },
+          {
+            "bbox": [
+              457.99997782707214,
+              798,
+              520.9999740123749,
+              854
+            ],
+            "text": "part"
+          },
+          {
+            "bbox": [
+              527.9999732971191,
+              798,
+              541.9999723434448,
+              854
+            ],
+            "text": "b"
+          },
+          {
+            "bbox": [
+              548.9999730587006,
+              798,
+              625.999965429306,
+              854
+            ],
+            "text": "poes"
+          },
+          {
+            "bbox": [
+              632.9999675750732,
+              798,
+              702.9999599456787,
+              854
+            ],
+            "text": "that"
+          },
+          {
+            "bbox": [
+              709.9999611377716,
+              798,
+              814.9999535083771,
+              854
+            ],
+            "text": "k(x,x')"
+          },
+          {
+            "bbox": [
+              821.9999532699585,
+              798,
+              828.9999527931213,
+              854
+            ],
+            "text": "="
+          },
+          {
+            "bbox": [
+              835.9999521841428,
+              797.8250010601579,
+              922.3414438833615,
+              854.4083331219255
+            ],
+            "text": "Ex.k"
+          }
+        ],
+        "bbox": [
+          135.8048808707034,
+          797.8250010601579,
+          922.3414409292972,
+          854.4083331219255
+        ],
+        "confidence": 0.5,
+        "text": "Keels ust the rike in part b poes that k(x,x') = Ex.k"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              832.0000001999999,
+              849.9999999285714,
+              860.0000001999999,
+              867.9999999285715
+            ],
+            "text": "151"
+          }
+        ],
+        "bbox": [
+          832.0000001999999,
+          849.9999999285714,
+          860.0000001999999,
+          867.9999999285715
+        ],
+        "confidence": 0.5,
+        "text": "151"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              146.00000300734862,
+              860,
+              209.74999919265136,
+              894
+            ],
+            "text": "en"
+          },
+          {
+            "bbox": [
+              214,
+              860,
+              243.75,
+              894
+            ],
+            "text": "is"
+          },
+          {
+            "bbox": [
+              247.99999987142857,
+              860,
+              317.99999987142854,
+              894
+            ],
+            "text": "valia."
+          }
+        ],
+        "bbox": [
+          146.00000097142856,
+          859.9999997571429,
+          318.00000097142856,
+          893.9999997571429
+        ],
+        "confidence": 0.5,
+        "text": "en is valia."
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              107.76545514300588,
+              943.193116044339,
+              153.59112347796682,
+              996.0451172345246
+            ],
+            "text": "2.)."
+          },
+          {
+            "bbox": [
+              159.7680188213888,
+              943.5160934200985,
+              251.08923158994352,
+              996.0802985897761
+            ],
+            "text": "Leto"
+          },
+          {
+            "bbox": [
+              257.2661292946415,
+              944.1216731980538,
+              290.08847502828405,
+              996.3225284531808
+            ],
+            "text": "be"
+          },
+          {
+            "bbox": [
+              296.2653735841464,
+              944.3639045420382,
+              316.08797069668066,
+              996.4840159860345
+            ],
+            "text": "a"
+          },
+          {
+            "bbox": [
+              322.26487056389124,
+              944.5253910854547,
+              420.0859536327389,
+              997.1299671962945
+            ],
+            "text": "feature"
+          },
+          {
+            "bbox": [
+              426.2628529467853,
+              945.1713422635275,
+              485.0846951403889,
+              997.5336850980004
+            ],
+            "text": "map"
+          },
+          {
+            "bbox": [
+              491.261593083487,
+              945.5750597205832,
+              530.5838129321198,
+              997.8162897315696
+            ],
+            "text": "for"
+          },
+          {
+            "bbox": [
+              536.7607110540181,
+              945.8576629343698,
+              576.0829309026509,
+              998.0988929453562
+            ],
+            "text": "the"
+          },
+          {
+            "bbox": [
+              582.2598287861489,
+              946.1402661338512,
+              647.5815450947426,
+              998.5429837241834
+            ],
+            "text": "given"
+          },
+          {
+            "bbox": [
+              653.7584426206406,
+              946.5843578448948,
+              732.0799071592148,
+              999.0678173175511
+            ],
+            "text": "te"
+          },
+          {
+            "bbox": [
+              738.2568064136611,
+              947.109192858045,
+              823.0781412525283,
+              999.6330232718635
+            ],
+            "text": "Kernel."
+          },
+          {
+            "bbox": [
+              829.2550406261747,
+              947.674397865836,
+              894.5767569347685,
+              1000.077115456168
+            ],
+            "text": "wite"
+          },
+          {
+            "bbox": [
+              900.7536551926307,
+              948.1184900966325,
+              926.2218618670018,
+              1000.8440652160799
+            ],
+            "text": "u"
+          }
+        ],
+        "bbox": [
+          107.76544850179175,
+          943.1931177481615,
+          926.2218694002293,
+          1000.8440653189623
+        ],
+        "confidence": 0.5,
+        "text": "2.). Leto be a feature map for the given te Kernel. wite u"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              142.00000933092298,
+              992,
+              216.99999407213392,
+              1052
+            ],
+            "text": "where"
+          },
+          {
+            "bbox": [
+              224.49999475479126,
+              992,
+              254.49999284744263,
+              1052
+            ],
+            "text": "a"
+          },
+          {
+            "bbox": [
+              261.99999237060547,
+              992,
+              291.99999046325684,
+              1052
+            ],
+            "text": "ss"
+          },
+          {
+            "bbox": [
+              299.4999907016754,
+              992,
+              336.99998688697815,
+              1052
+            ],
+            "text": "the"
+          },
+          {
+            "bbox": [
+              344.49998712539673,
+              992,
+              464.49997949600225,
+              1052
+            ],
+            "text": "cellent"
+          },
+          {
+            "bbox": [
+              471.9999797344208,
+              992,
+              509.4999759197235,
+              1052
+            ],
+            "text": "of"
+          },
+          {
+            "bbox": [
+              516.9999775886536,
+              992,
+              591.999969959259,
+              1052
+            ],
+            "text": "qx),"
+          },
+          {
+            "bbox": [
+              599.4999709129333,
+              992,
+              719.4999632835388,
+              1052
+            ],
+            "text": "substitutiny"
+          },
+          {
+            "bbox": [
+              726.9999630451202,
+              992,
+              779.499959230423,
+              1052
+            ],
+            "text": "into"
+          },
+          {
+            "bbox": [
+              786.9999589920044,
+              992,
+              846.9999551773071,
+              1052
+            ],
+            "text": "the"
+          },
+          {
+            "bbox": [
+              854.49995470047,
+              992,
+              876.9999532699585,
+              1052
+            ],
+            "text": "="
+          },
+          {
+            "bbox": [
+              884.4999519940914,
+              992,
+              925.9999977704585,
+              1052
+            ],
+            "text": "2?"
+          }
+        ],
+        "bbox": [
+          142.00000257142858,
+          992.0000004285714,
+          926.0000025714286,
+          1052.0000004285714
+        ],
+        "confidence": 0.5,
+        "text": "where a ss the cellent of qx), substitutiny into the = 2?"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              148.00000759803055,
+              1042,
+              257.249999968636,
+              1088
+            ],
+            "text": "objective"
+          },
+          {
+            "bbox": [
+              263,
+              1042,
+              320.5,
+              1088
+            ],
+            "text": "and"
+          },
+          {
+            "bbox": [
+              326.25,
+              1042,
+              447,
+              1088
+            ],
+            "text": "constrats"
+          },
+          {
+            "bbox": [
+              452.75,
+              1042,
+              533.25,
+              1088
+            ],
+            "text": "gives"
+          },
+          {
+            "bbox": [
+              539,
+              1042,
+              602,
+              1088
+            ],
+            "text": "min"
+          }
+        ],
+        "bbox": [
+          148.00000378333323,
+          1041.9999998833332,
+          602.0000037833332,
+          1087.9999998833332
+        ],
+        "confidence": 1,
+        "text": "objective and constrats gives min"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              560.0000006399999,
+              1075.99999978,
+              644.0000006399999,
+              1097.99999978
+            ],
+            "text": "AERATI"
+          }
+        ],
+        "bbox": [
+          560.0000006399999,
+          1075.99999978,
+          644.0000006399999,
+          1097.99999978
+        ],
+        "confidence": 0.30000001192092896,
+        "text": "AERATI"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              152.00000012,
+              1104,
+              177.9999996,
+              1143.9999992
+            ],
+            "text": "4"
+          }
+        ],
+        "bbox": [
+          151.99999986,
+          1103.9999996000001,
+          177.99999986,
+          1143.9999996000001
+        ],
+        "confidence": 0.30000001192092896,
+        "text": "4"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              174.81771581935502,
+              1088.9502083459772,
+              230.99815100001908,
+              1140.3093392053522
+            ],
+            "text": "[x;"
+          },
+          {
+            "bbox": [
+              234.79809532923926,
+              1091.6924393634972,
+              338.88529167933694,
+              1144.3040726642785
+            ],
+            "text": "k(,x:)"
+          },
+          {
+            "bbox": [
+              342.68523736162416,
+              1096.6284537438032,
+              350.8727510110878,
+              1144.8525172371146
+            ],
+            "text": ">"
+          },
+          {
+            "bbox": [
+              354.67269749803773,
+              1097.1768996391174,
+              374.84767128391496,
+              1145.949409027743
+            ],
+            "text": "l"
+          },
+          {
+            "bbox": [
+              378.6476181582951,
+              1098.273791817176,
+              428.79124151034586,
+              1148.4174151692268
+            ],
+            "text": "for"
+          },
+          {
+            "bbox": [
+              432.5911885337375,
+              1100.741797396141,
+              512.7034627036594,
+              1152.2565373863754
+            ],
+            "text": "every"
+          },
+          {
+            "bbox": [
+              516.4603440675171,
+              1104.5809178199515,
+              545.3815944108399,
+              1154.6928963508353
+            ],
+            "text": "1."
+          }
+        ],
+        "bbox": [
+          174.81771904562424,
+          1088.9502073573017,
+          545.3815923366399,
+          1154.6928983973407
+        ],
+        "confidence": 0.5,
+        "text": "[x; k(,x:) > l for every 1."
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              141.46341393633588,
+              1176.9333343648877,
+              203.0000006978105,
+              1239.1749992513624
+            ],
+            "text": "sime"
+          },
+          {
+            "bbox": [
+              210.75,
+              1177,
+              257.25,
+              1239
+            ],
+            "text": "all"
+          },
+          {
+            "bbox": [
+              265,
+              1177,
+              358,
+              1239
+            ],
+            "text": "tra"
+          },
+          {
+            "bbox": [
+              365.75,
+              1177,
+              435.5,
+              1239
+            ],
+            "text": "pots"
+          },
+          {
+            "bbox": [
+              443.25,
+              1177,
+              536.25,
+              1239
+            ],
+            "text": "trinny"
+          },
+          {
+            "bbox": [
+              544,
+              1177,
+              621.5,
+              1239
+            ],
+            "text": "mputs"
+          },
+          {
+            "bbox": [
+              629.25,
+              1177,
+              668,
+              1239
+            ],
+            "text": "are"
+          },
+          {
+            "bbox": [
+              675.75,
+              1177,
+              792,
+              1239
+            ],
+            "text": "distinct,"
+          },
+          {
+            "bbox": [
+              799.75,
+              1177,
+              877.25,
+              1239
+            ],
+            "text": "k(xy,"
+          },
+          {
+            "bbox": [
+              885.0000003312257,
+              1176.9333343648877,
+              922.3414500687745,
+              1239.1749992513624
+            ],
+            "text": "Xi)"
+          }
+        ],
+        "bbox": [
+          141.46340663816704,
+          1176.9333343648877,
+          922.3414583959794,
+          1239.1749992513624
+        ],
+        "confidence": 0.5,
+        "text": "sime all tra pots trinny mputs are distinct, k(xy, Xi)"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              152.78049435960475,
+              1227.8583340506793,
+              235.12499966966337,
+              1301.4166684012653
+            ],
+            "text": "eaty"
+          },
+          {
+            "bbox": [
+              244.25,
+              1228,
+              299,
+              1301
+            ],
+            "text": "when"
+          },
+          {
+            "bbox": [
+              308.125,
+              1228,
+              326.375,
+              1301
+            ],
+            "text": ";"
+          },
+          {
+            "bbox": [
+              335.5,
+              1228,
+              372,
+              1301
+            ],
+            "text": "1."
+          },
+          {
+            "bbox": [
+              381.125,
+              1228,
+              426.75,
+              1301
+            ],
+            "text": "ONf"
+          },
+          {
+            "bbox": [
+              435.875,
+              1228,
+              472.37500000000006,
+              1301
+            ],
+            "text": "the"
+          },
+          {
+            "bbox": [
+              481.49999999999994,
+              1228,
+              581.875,
+              1301
+            ],
+            "text": "diagon"
+          },
+          {
+            "bbox": [
+              591,
+              1228,
+              664,
+              1301
+            ],
+            "text": "tams"
+          },
+          {
+            "bbox": [
+              673.125,
+              1228,
+              773.5,
+              1301
+            ],
+            "text": "vemal,"
+          },
+          {
+            "bbox": [
+              782.6249991491952,
+              1227.8583340506793,
+              814.8292532995858,
+              1301.4166684012653
+            ],
+            "text": "so"
+          }
+        ],
+        "bbox": [
+          152.78048969410264,
+          1227.8583340506793,
+          814.8292567839464,
+          1301.4166684012653
+        ],
+        "confidence": 0.5,
+        "text": "eaty when ; 1. ONf the diagon tams vemal, so"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              331.57133729136297,
+              1280.611646809868,
+              452.37614686167547,
+              1331.5219213154833
+            ],
+            "text": "subject"
+          },
+          {
+            "bbox": [
+              457.56868800667405,
+              1282.7289954350342,
+              500.36936625984794,
+              1331.4280005619873
+            ],
+            "text": "to"
+          },
+          {
+            "bbox": [
+              505.5619097068655,
+              1283.5356039145042,
+              566.3600473716605,
+              1332.5370878317406
+            ],
+            "text": "lix;"
+          },
+          {
+            "bbox": [
+              571.552590997492,
+              1284.6446912699391,
+              608.3541161134588,
+              1333.2428701334645
+            ],
+            "text": "3l"
+          },
+          {
+            "bbox": [
+              613.5466600969182,
+              1285.3504737430264,
+              662.3464914872991,
+              1334.1503051334073
+            ],
+            "text": "For"
+          },
+          {
+            "bbox": [
+              667.5390361264098,
+              1286.2579081431975,
+              746.3346293881285,
+              1335.561870850717
+            ],
+            "text": "eneM"
+          },
+          {
+            "bbox": [
+              751.5120381299298,
+              1287.669475062566,
+              784.6686829510968,
+              1337.1066717941335
+            ],
+            "text": "1."
+          }
+        ],
+        "bbox": [
+          331.57133537099014,
+          1280.6116487644358,
+          784.6686864452089,
+          1337.1066705845042
+        ],
+        "confidence": 0.5,
+        "text": "subject to lix; 3l For eneM 1."
+      }
+    ],
+    "vision_color": [
+      {
+        "words": [
+          {
+            "bbox": [
+              157.9570153341009,
+              94.11639488345165,
+              198.04344493004817,
+              126.2244995892622
+            ],
+            "text": "(IS"
+          },
+          {
+            "bbox": [
+              201.95685344934464,
+              93.96488780993971,
+              254.04324108362198,
+              126.1054555894807
+            ],
+            "text": "520"
+          },
+          {
+            "bbox": [
+              257.95665097667194,
+              93.77550037049878,
+              324.04298520518756,
+              125.95394809388738
+            ],
+            "text": "HW3"
+          }
+        ],
+        "bbox": [
+          157.95701694773192,
+          93.77550102006057,
+          324.04298496531004,
+          126.22449851761915
+        ],
+        "confidence": 0.30000001192092896,
+        "text": "(IS 520 HW3"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              140,
+              135.99999999999997,
+              182,
+              177.99999999999997
+            ],
+            "text": "1.1."
+          },
+          {
+            "bbox": [
+              187.25,
+              135.99999999999997,
+              218.75,
+              177.99999999999997
+            ],
+            "text": "a."
+          },
+          {
+            "bbox": [
+              224,
+              135.99999999999997,
+              276.5,
+              177.99999999999997
+            ],
+            "text": "d(x)"
+          },
+          {
+            "bbox": [
+              281.75,
+              135.99999999999997,
+              292.25,
+              177.99999999999997
+            ],
+            "text": ":"
+          },
+          {
+            "bbox": [
+              297.5,
+              135.99999999999997,
+              350,
+              177.99999999999997
+            ],
+            "text": "[cP,"
+          },
+          {
+            "bbox": [
+              355.25,
+              135.99999999999997,
+              418.25,
+              177.99999999999997
+            ],
+            "text": "Lx)."
+          },
+          {
+            "bbox": [
+              423.5,
+              135.99999999999997,
+              539,
+              177.99999999999997
+            ],
+            "text": "Ф(хф(х'\")"
+          },
+          {
+            "bbox": [
+              544.25,
+              135.99999999999997,
+              554.75,
+              177.99999999999997
+            ],
+            "text": "="
+          },
+          {
+            "bbox": [
+              560,
+              135.99999999999997,
+              659.75,
+              177.99999999999997
+            ],
+            "text": "(Ф(x)T,"
+          },
+          {
+            "bbox": [
+              665,
+              135.99999999999997,
+              701.75,
+              177.99999999999997
+            ],
+            "text": "Ux)"
+          },
+          {
+            "bbox": [
+              707,
+              135.99999999999997,
+              717.5,
+              177.99999999999997
+            ],
+            "text": "="
+          },
+          {
+            "bbox": [
+              722.749998928983,
+              135.99999999999997,
+              823.9999912995885,
+              177.99999999999997
+            ],
+            "text": "(k,x,x)"
+          }
+        ],
+        "bbox": [
+          139.99999511428575,
+          136.00000010000005,
+          823.9999951142858,
+          178.00000010000005
+        ],
+        "confidence": 0.30000001192092896,
+        "text": "1.1. a. d(x) : [cP, Lx). Ф(хф(х'\") = (Ф(x)T, Ux) = (k,x,x)"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              152.00000210367432,
+              179.99999999999997,
+              179.0000001963257,
+              216
+            ],
+            "text": "b."
+          },
+          {
+            "bbox": [
+              183.5,
+              179.99999999999997,
+              318.5,
+              216
+            ],
+            "text": "Concatenate"
+          },
+          {
+            "bbox": [
+              323,
+              179.99999999999997,
+              372.5,
+              216
+            ],
+            "text": "the"
+          },
+          {
+            "bbox": [
+              377,
+              179.99999999999997,
+              395,
+              216
+            ],
+            "text": "2"
+          },
+          {
+            "bbox": [
+              399.5,
+              179.99999999999997,
+              485.00000000000006,
+              216
+            ],
+            "text": "teature"
+          },
+          {
+            "bbox": [
+              489.49999856249997,
+              179.99999999999997,
+              565.9999985625,
+              216
+            ],
+            "text": "vectvs:"
+          }
+        ],
+        "bbox": [
+          151.99999971249997,
+          179.999999775,
+          565.9999997125,
+          215.99999977500002
+        ],
+        "confidence": 0.5,
+        "text": "b. Concatenate the 2 teature vectvs:"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              139.4342287742605,
+              266.4376283882701,
+              164.83633029098414,
+              316.72108328328966
+            ],
+            "text": "c."
+          },
+          {
+            "bbox": [
+              170.054171105377,
+              265.54686589882607,
+              213.8128495416563,
+              315.3181862418437
+            ],
+            "text": "Not"
+          },
+          {
+            "bbox": [
+              219.0460777929943,
+              263.6539976598593,
+              317.92064291750603,
+              314.42742371576736
+            ],
+            "text": "always"
+          },
+          {
+            "bbox": [
+              323.1538714556914,
+              263.09727067983613,
+              348.54058531065994,
+              312.5345556225525
+            ],
+            "text": "a"
+          },
+          {
+            "bbox": [
+              353.7738122395199,
+              261.64978363010005,
+              428.1524285725277,
+              311.97782852145747
+            ],
+            "text": "valid"
+          },
+          {
+            "bbox": [
+              433.3856576285284,
+              260.09094941773355,
+              513.8882592520636,
+              310.53034150757736
+            ],
+            "text": "kemel."
+          },
+          {
+            "bbox": [
+              519.1214886060875,
+              259.08884344733224,
+              569.0041523328941,
+              308.9715071741388
+            ],
+            "text": "e.g."
+          },
+          {
+            "bbox": [
+              574.23737927293,
+              258.1980806791121,
+              617.9960577092093,
+              307.96940102212966
+            ],
+            "text": "k/x,"
+          },
+          {
+            "bbox": [
+              623.2292838989229,
+              257.1368092429033,
+              676.3813644348115,
+              307.92480934971485
+            ],
+            "text": "x\"I"
+          }
+        ],
+        "bbox": [
+          139.4342251778166,
+          257.13680835923304,
+          676.3813687325041,
+          316.7210845585738
+        ],
+        "confidence": 0.5,
+        "text": "c. Not always a valid kemel. e.g. k/x, x\"I"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              150,
+              309.99999999999994,
+              218.75,
+              359.99999999999994
+            ],
+            "text": "gives"
+          },
+          {
+            "bbox": [
+              225,
+              309.99999999999994,
+              281.25,
+              359.99999999999994
+            ],
+            "text": "k(x,"
+          },
+          {
+            "bbox": [
+              287.5,
+              309.99999999999994,
+              318.75,
+              359.99999999999994
+            ],
+            "text": "x)s"
+          },
+          {
+            "bbox": [
+              325,
+              309.99999999999994,
+              331.25,
+              359.99999999999994
+            ],
+            "text": "-"
+          },
+          {
+            "bbox": [
+              337.5,
+              309.99999999999994,
+              356.25,
+              359.99999999999994
+            ],
+            "text": "1,"
+          },
+          {
+            "bbox": [
+              362.5,
+              309.99999999999994,
+              425,
+              359.99999999999994
+            ],
+            "text": "whích"
+          },
+          {
+            "bbox": [
+              431.25,
+              309.99999999999994,
+              462.5,
+              359.99999999999994
+            ],
+            "text": "is"
+          },
+          {
+            "bbox": [
+              468.75000000000006,
+              309.99999999999994,
+              506.25,
+              359.99999999999994
+            ],
+            "text": "not"
+          },
+          {
+            "bbox": [
+              512.4999994146974,
+              309.99999999999994,
+              589.9999917853029,
+              359.99999999999994
+            ],
+            "text": "valid."
+          }
+        ],
+        "bbox": [
+          149.9999956000001,
+          310.00000013999994,
+          589.9999956000001,
+          360.00000014000005
+        ],
+        "confidence": 0.5,
+        "text": "gives k(x, x)s - 1, whích is not valid."
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              132,
+              357.99999999999994,
+              157,
+              408.00000000000006
+            ],
+            "text": "1."
+          },
+          {
+            "bbox": [
+              163.25,
+              357.99999999999994,
+              219.5,
+              408.00000000000006
+            ],
+            "text": "form"
+          },
+          {
+            "bbox": [
+              225.75,
+              357.99999999999994,
+              257,
+              408.00000000000006
+            ],
+            "text": "a:"
+          },
+          {
+            "bbox": [
+              263.25,
+              357.99999999999994,
+              350.75,
+              408.00000000000006
+            ],
+            "text": "feature"
+          },
+          {
+            "bbox": [
+              357,
+              357.99999999999994,
+              438.25,
+              408.00000000000006
+            ],
+            "text": "vector"
+          },
+          {
+            "bbox": [
+              444.5,
+              357.99999999999994,
+              507,
+              408.00000000000006
+            ],
+            "text": "with"
+          },
+          {
+            "bbox": [
+              513.25,
+              357.99999999999994,
+              557,
+              408.00000000000006
+            ],
+            "text": "one"
+          },
+          {
+            "bbox": [
+              563.25,
+              357.99999999999994,
+              682,
+              408.00000000000006
+            ],
+            "text": "coordinate"
+          },
+          {
+            "bbox": [
+              688.25,
+              357.99999999999994,
+              738.25,
+              408.00000000000006
+            ],
+            "text": "for"
+          },
+          {
+            "bbox": [
+              744.5,
+              357.99999999999994,
+              813.25,
+              408.00000000000006
+            ],
+            "text": "each"
+          },
+          {
+            "bbox": [
+              819.5,
+              357.99999999999994,
+              875.75,
+              408.00000000000006
+            ],
+            "text": "pair"
+          },
+          {
+            "bbox": [
+              882,
+              357.99999999999994,
+              907,
+              408.00000000000006
+            ],
+            "text": "(i,"
+          },
+          {
+            "bbox": [
+              913.2499998804234,
+              357.99999999999994,
+              925.9999912973545,
+              408.00000000000006
+            ],
+            "text": "5)"
+          }
+        ],
+        "bbox": [
+          131.99999558888896,
+          358.0000001,
+          925.999995588889,
+          408.00000009999997
+        ],
+        "confidence": 0.5,
+        "text": "1. form a: feature vector with one coordinate for each pair (i, 5)"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              453.7224383969351,
+              399.9063903763925,
+              580.2853809018179,
+              449.4041740372811
+            ],
+            "text": "Isisdi"
+          },
+          {
+            "bbox": [
+              585.7130725605588,
+              399.1200543365007,
+              646.2806956989865,
+              447.8314991912372
+            ],
+            "text": "sjs"
+          },
+          {
+            "bbox": [
+              651.7083874916596,
+              398.59582835121904,
+              690.2775632118744,
+              447.0451615421371
+            ],
+            "text": "d2"
+          }
+        ],
+        "bbox": [
+          453.72243586892944,
+          398.5958274923071,
+          690.2775658738123,
+          449.40417519433345
+        ],
+        "confidence": 0.30000001192092896,
+        "text": "Isisdi sjs d2"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              295.88886861612207,
+              514.5170667575601,
+              311.8641444550658,
+              556.6010215798019
+            ],
+            "text": "="
+          },
+          {
+            "bbox": [
+              316.88857235003434,
+              514.1788215308496,
+              374.86323513079606,
+              556.4882735877343
+            ],
+            "text": "14(x,"
+          },
+          {
+            "bbox": [
+              379.8876620678993,
+              513.6150784927465,
+              479.8617221264931,
+              556.1500287490941
+            ],
+            "text": "x)kz(x,"
+          },
+          {
+            "bbox": [
+              484.88614992561725,
+              513.398977198176,
+              520.111129326252,
+              555.5862864633127
+            ],
+            "text": "x')"
+          }
+        ],
+        "bbox": [
+          295.8888623079885,
+          513.3989769312789,
+          520.111137088262,
+          556.6010223719527
+        ],
+        "confidence": 0.30000001192092896,
+        "text": "= 14(x, x)kz(x, x')"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              118.82929189502272,
+              662.0000000000001,
+              161.74999959765944,
+              719
+            ],
+            "text": "1,2."
+          },
+          {
+            "bbox": [
+              168.875,
+              662.0000000000001,
+              204.5,
+              719
+            ],
+            "text": "For"
+          },
+          {
+            "bbox": [
+              211.625,
+              662.0000000000001,
+              282.875,
+              719
+            ],
+            "text": "each"
+          },
+          {
+            "bbox": [
+              290,
+              662.0000000000001,
+              368.375,
+              719
+            ],
+            "text": "integer"
+          },
+          {
+            "bbox": [
+              375.5,
+              662.0000000000001,
+              404,
+              719
+            ],
+            "text": "is"
+          },
+          {
+            "bbox": [
+              411.125,
+              662.0000000000001,
+              432.5,
+              719
+            ],
+            "text": "1,"
+          },
+          {
+            "bbox": [
+              439.625,
+              662.0000000000001,
+              510.87500000000006,
+              719
+            ],
+            "text": "Kx,\""
+          },
+          {
+            "bbox": [
+              518,
+              662.0000000000001,
+              539.375,
+              719
+            ],
+            "text": "'"
+          },
+          {
+            "bbox": [
+              546.5,
+              662.0000000000001,
+              575,
+              719
+            ],
+            "text": "is"
+          },
+          {
+            "bbox": [
+              582.125,
+              662.0000000000001,
+              603.5,
+              719
+            ],
+            "text": "a"
+          },
+          {
+            "bbox": [
+              610.625,
+              662.0000000000001,
+              681.875,
+              719
+            ],
+            "text": "valid"
+          },
+          {
+            "bbox": [
+              689,
+              662.0000000000001,
+              774.5,
+              719
+            ],
+            "text": "kennel"
+          },
+          {
+            "bbox": [
+              781.625,
+              662.0000000000001,
+              824.375,
+              719
+            ],
+            "text": "by"
+          },
+          {
+            "bbox": [
+              831.499999324627,
+              662.0000000000001,
+              922.3414605062676,
+              719
+            ],
+            "text": "negat"
+          }
+        ],
+        "bbox": [
+          118.82930266374136,
+          662.0000000529595,
+          922.3414486598351,
+          719.0000000529595
+        ],
+        "confidence": 0.5,
+        "text": "1,2. For each integer is 1, Kx,\" ' is a valid kennel by negat"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              136.00001402939444,
+              718,
+              249.99999877060537,
+              766
+            ],
+            "text": "repeater"
+          },
+          {
+            "bbox": [
+              256,
+              718,
+              388,
+              766
+            ],
+            "text": "appiration"
+          },
+          {
+            "bbox": [
+              394,
+              718,
+              430,
+              766
+            ],
+            "text": "of"
+          },
+          {
+            "bbox": [
+              436,
+              718,
+              484,
+              766
+            ],
+            "text": "the"
+          },
+          {
+            "bbox": [
+              490.00000000000006,
+              718,
+              580,
+              766
+            ],
+            "text": "Product"
+          },
+          {
+            "bbox": [
+              586,
+              718,
+              640,
+              766
+            ],
+            "text": "vale"
+          },
+          {
+            "bbox": [
+              646,
+              718,
+              682,
+              766
+            ],
+            "text": "in"
+          },
+          {
+            "bbox": [
+              688,
+              718,
+              748,
+              766
+            ],
+            "text": "Part"
+          },
+          {
+            "bbox": [
+              754,
+              718,
+              790,
+              766
+            ],
+            "text": "d."
+          },
+          {
+            "bbox": [
+              796,
+              718,
+              862,
+              766
+            ],
+            "text": "Since"
+          },
+          {
+            "bbox": [
+              867.9999998166667,
+              718,
+              925.9999998166667,
+              766
+            ],
+            "text": "a,?"
+          }
+        ],
+        "bbox": [
+          136.00000621666652,
+          718.0000004000001,
+          926.0000062166664,
+          766.0000004
+        ],
+        "confidence": 1,
+        "text": "repeater appiration of the Product vale in Part d. Since a,?"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              136.0000126539682,
+              758,
+              173.49999739517915,
+              818
+            ],
+            "text": "the"
+          },
+          {
+            "bbox": [
+              180.99999713897705,
+              758,
+              240.99999332427979,
+              818
+            ],
+            "text": "rule"
+          },
+          {
+            "bbox": [
+              248.4999930858612,
+              758,
+              270.9999911785126,
+              818
+            ],
+            "text": "in"
+          },
+          {
+            "bbox": [
+              278.499990940094,
+              758,
+              338.49998712539673,
+              818
+            ],
+            "text": "part"
+          },
+          {
+            "bbox": [
+              345.99998664855957,
+              758,
+              353.4999861717224,
+              818
+            ],
+            "text": "a"
+          },
+          {
+            "bbox": [
+              360.99998688697815,
+              758,
+              443.4999792575836,
+              818
+            ],
+            "text": "implies"
+          },
+          {
+            "bbox": [
+              450.99998021125793,
+              758,
+              503.49997639656067,
+              818
+            ],
+            "text": "that"
+          },
+          {
+            "bbox": [
+              510.99997615814203,
+              758,
+              533.4999747276306,
+              818
+            ],
+            "text": "a"
+          },
+          {
+            "bbox": [
+              540.9999747276306,
+              758,
+              585.9999709129333,
+              818
+            ],
+            "text": "k,"
+          },
+          {
+            "bbox": [
+              593.4999716281891,
+              758,
+              630.9999678134918,
+              818
+            ],
+            "text": "x')i"
+          },
+          {
+            "bbox": [
+              638.4999680519104,
+              758,
+              668.4999661445618,
+              818
+            ],
+            "text": "is"
+          },
+          {
+            "bbox": [
+              675.9999663829803,
+              758,
+              713.4999625682831,
+              818
+            ],
+            "text": "ako"
+          },
+          {
+            "bbox": [
+              720.9999639987946,
+              758,
+              803.4999563694,
+              818
+            ],
+            "text": "valid."
+          },
+          {
+            "bbox": [
+              810.9999582767487,
+              758,
+              893.4999506473541,
+              818
+            ],
+            "text": "Adding"
+          },
+          {
+            "bbox": [
+              900.9999514727804,
+              758,
+              925.9999991564962,
+              818
+            ],
+            "text": "th"
+          }
+        ],
+        "bbox": [
+          136.00000584999987,
+          758.0000004999999,
+          926.0000058499999,
+          818.0000004999999
+        ],
+        "confidence": 0.5,
+        "text": "the rule in part a implies that a k, x')i is ako valid. Adding th"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              139.13640963354882,
+              813.4354458745628,
+              221.9067419699746,
+              866.5939961370138
+            ],
+            "text": "Keels"
+          },
+          {
+            "bbox": [
+              226.59502354472568,
+              810.9366308798913,
+              303.0972818455069,
+              863.2195784201745
+            ],
+            "text": "ush"
+          },
+          {
+            "bbox": [
+              307.8065904697745,
+              809.398896490819,
+              353.07363072246005,
+              860.7207615726061
+            ],
+            "text": "the"
+          },
+          {
+            "bbox": [
+              357.78294125407626,
+              807.4767290876612,
+              415.5440649113028,
+              859.1830279157862
+            ],
+            "text": "rule"
+          },
+          {
+            "bbox": [
+              420.25337544291904,
+              806.3234290295645,
+              453.0263284763663,
+              857.2608603650136
+            ],
+            "text": "in"
+          },
+          {
+            "bbox": [
+              457.7356371006339,
+              804.2090456331048,
+              521.7438081821768,
+              856.1075594270501
+            ],
+            "text": "part"
+          },
+          {
+            "bbox": [
+              526.4531173969029,
+              803.440177561612,
+              546.7319820301949,
+              853.9931766152281
+            ],
+            "text": "b"
+          },
+          {
+            "bbox": [
+              551.441291244921,
+              800.9413611510668,
+              627.9435495457022,
+              853.22430869135
+            ],
+            "text": "proves"
+          },
+          {
+            "bbox": [
+              632.6528600773185,
+              798.634759564548,
+              702.9080709537833,
+              850.7254921390108
+            ],
+            "text": "thut"
+          },
+          {
+            "bbox": [
+              707.6173814853994,
+              796.520376610932,
+              771.6255525669424,
+              848.4188904048773
+            ],
+            "text": "k(x,"
+          },
+          {
+            "bbox": [
+              776.3348616465328,
+              794.5816978899909,
+              834.653583417773,
+              846.9878906695319
+            ],
+            "text": "x'):"
+          }
+        ],
+        "bbox": [
+          139.1363910153853,
+          794.5816975346606,
+          834.6536029294476,
+          866.5939961186449
+        ],
+        "confidence": 0.5,
+        "text": "Keels ush the rule in part b proves thut k(x, x'):"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              136,
+              856,
+              209.5,
+              898
+            ],
+            "text": "sea"
+          },
+          {
+            "bbox": [
+              214.75,
+              856,
+              246.25,
+              898
+            ],
+            "text": "is"
+          },
+          {
+            "bbox": [
+              251.4999989777778,
+              856,
+              319.9999989777778,
+              898
+            ],
+            "text": "valia."
+          }
+        ],
+        "bbox": [
+          135.9999989777778,
+          856.0000001666667,
+          319.9999989777778,
+          898.0000001666667
+        ],
+        "confidence": 0.5,
+        "text": "sea is valia."
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              106.0000040073486,
+              942,
+              156.75000019265133,
+              1000.0000000000001
+            ],
+            "text": "2.)."
+          },
+          {
+            "bbox": [
+              164,
+              942,
+              214.75,
+              1000.0000000000001
+            ],
+            "text": "Let"
+          },
+          {
+            "bbox": [
+              222,
+              942,
+              243.75,
+              1000.0000000000001
+            ],
+            "text": "4"
+          },
+          {
+            "bbox": [
+              251,
+              942,
+              287.25,
+              1000.0000000000001
+            ],
+            "text": "be"
+          },
+          {
+            "bbox": [
+              294.5,
+              942,
+              316.25,
+              1000.0000000000001
+            ],
+            "text": "a"
+          },
+          {
+            "bbox": [
+              323.5,
+              942,
+              417.75,
+              1000.0000000000001
+            ],
+            "text": "feature"
+          },
+          {
+            "bbox": [
+              425,
+              942,
+              483,
+              1000.0000000000001
+            ],
+            "text": "mup"
+          },
+          {
+            "bbox": [
+              490.25,
+              942,
+              533.75,
+              1000.0000000000001
+            ],
+            "text": "for"
+          },
+          {
+            "bbox": [
+              541,
+              942,
+              577.25,
+              1000.0000000000001
+            ],
+            "text": "the"
+          },
+          {
+            "bbox": [
+              584.5,
+              942,
+              649.75,
+              1000.0000000000001
+            ],
+            "text": "yiven"
+          },
+          {
+            "bbox": [
+              657,
+              942,
+              729.5,
+              1000.0000000000001
+            ],
+            "text": "ter"
+          },
+          {
+            "bbox": [
+              736.75,
+              942,
+              823.75,
+              1000.0000000000001
+            ],
+            "text": "kenel."
+          },
+          {
+            "bbox": [
+              831,
+              942,
+              896.25,
+              1000.0000000000001
+            ],
+            "text": "unte"
+          },
+          {
+            "bbox": [
+              903.5,
+              942,
+              925.999995088889,
+              1000.0000000000001
+            ],
+            "text": "u"
+          }
+        ],
+        "bbox": [
+          105.99999964444442,
+          942.0000003222223,
+          925.9999996444444,
+          1000.0000003222221
+        ],
+        "confidence": 0.5,
+        "text": "2.). Let 4 be a feature mup for the yiven ter kenel. unte u"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              144.00000955505584,
+              992,
+              211.49999429626678,
+              1052
+            ],
+            "text": "where"
+          },
+          {
+            "bbox": [
+              218.99999523162842,
+              992,
+              248.99999332427976,
+              1052
+            ],
+            "text": "ox"
+          },
+          {
+            "bbox": [
+              256.49999356269836,
+              992,
+              293.9999897480011,
+              1052
+            ],
+            "text": "is"
+          },
+          {
+            "bbox": [
+              301.4999907016754,
+              992,
+              338.99998688697815,
+              1052
+            ],
+            "text": "the"
+          },
+          {
+            "bbox": [
+              346.49998712539673,
+              992,
+              466.4999794960022,
+              1052
+            ],
+            "text": "coeticent"
+          },
+          {
+            "bbox": [
+              473.9999797344207,
+              992,
+              511.49997591972357,
+              1052
+            ],
+            "text": "of"
+          },
+          {
+            "bbox": [
+              518.9999775886536,
+              992,
+              593.999969959259,
+              1052
+            ],
+            "text": "q(x),"
+          },
+          {
+            "bbox": [
+              601.4999709129333,
+              992,
+              721.4999632835388,
+              1052
+            ],
+            "text": "subtithy"
+          },
+          {
+            "bbox": [
+              728.9999630451202,
+              992,
+              781.499959230423,
+              1052
+            ],
+            "text": "into"
+          },
+          {
+            "bbox": [
+              788.9999589920044,
+              992,
+              848.9999551773071,
+              1052
+            ],
+            "text": "the"
+          },
+          {
+            "bbox": [
+              856.49995470047,
+              992,
+              878.9999532699585,
+              1052
+            ],
+            "text": ":"
+          },
+          {
+            "bbox": [
+              886.4999527931213,
+              992,
+              925.9999969714286,
+              1052
+            ],
+            "text": "2"
+          }
+        ],
+        "bbox": [
+          144.0000025571428,
+          992.0000004285714,
+          926.0000025571427,
+          1052.0000004285714
+        ],
+        "confidence": 0.5,
+        "text": "where ox is the coeticent of q(x), subtithy into the : 2"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              141.46341584368452,
+              1034.999999811389,
+              251.49999879046186,
+              1103.374999811389
+            ],
+            "text": "objective"
+          },
+          {
+            "bbox": [
+              260,
+              1035,
+              319.5,
+              1103
+            ],
+            "text": "and"
+          },
+          {
+            "bbox": [
+              328,
+              1035,
+              447,
+              1103
+            ],
+            "text": "contrasts"
+          },
+          {
+            "bbox": [
+              455.5,
+              1035,
+              532,
+              1103
+            ],
+            "text": "gives"
+          },
+          {
+            "bbox": [
+              540.5,
+              1035,
+              600,
+              1103
+            ],
+            "text": "me"
+          },
+          {
+            "bbox": [
+              608.5,
+              1035,
+              634,
+              1103
+            ],
+            "text": "e"
+          },
+          {
+            "bbox": [
+              642.5,
+              1035,
+              719,
+              1103
+            ],
+            "text": "via,"
+          },
+          {
+            "bbox": [
+              727.5,
+              1035,
+              812.5,
+              1103
+            ],
+            "text": "(siX)"
+          },
+          {
+            "bbox": [
+              820.9999984238771,
+              1034.999999811389,
+              922.3414519761232,
+              1103.374999811389
+            ],
+            "text": "sub're."
+          }
+        ],
+        "bbox": [
+          141.46340663816704,
+          1035.0000009515506,
+          922.3414583959794,
+          1103.3750009515506
+        ],
+        "confidence": 0.5,
+        "text": "objective and contrasts gives me e via, (siX) sub're."
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              174.7737561907299,
+              1088.909499936592,
+              231.03841988701896,
+              1140.319646649849
+            ],
+            "text": "[x;"
+          },
+          {
+            "bbox": [
+              234.74850223750502,
+              1091.7634089846351,
+              338.91618107051283,
+              1144.560726489518
+            ],
+            "text": "k(&s,xi)"
+          },
+          {
+            "bbox": [
+              342.62626357168585,
+              1096.900445326809,
+              350.9025998243752,
+              1145.1315082680621
+            ],
+            "text": ">"
+          },
+          {
+            "bbox": [
+              354.6126815804902,
+              1097.4712271388807,
+              374.87543584198386,
+              1146.2730718922057
+            ],
+            "text": "I"
+          },
+          {
+            "bbox": [
+              378.58551828355223,
+              1098.6127914484778,
+              428.8143161961499,
+              1148.8415893610754
+            ],
+            "text": "for"
+          },
+          {
+            "bbox": [
+              432.5244010517064,
+              1101.1813049648144,
+              512.7192405292454,
+              1152.8370666835644
+            ],
+            "text": "every"
+          },
+          {
+            "bbox": [
+              516.3866594634692,
+              1105.176783175594,
+              543.3167513213793,
+              1155.1900430632893
+            ],
+            "text": "i."
+          }
+        ],
+        "bbox": [
+          174.77375447114014,
+          1088.9094994241734,
+          543.3167537387183,
+          1155.1900437051793
+        ],
+        "confidence": 0.5,
+        "text": "[x; k(&s,xi) > I for every i."
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              141.46342108956966,
+              1171.0000016098184,
+              200.50000022164974,
+              1239.1749970321816
+            ],
+            "text": "sime"
+          },
+          {
+            "bbox": [
+              209,
+              1171,
+              260,
+              1239
+            ],
+            "text": "all"
+          },
+          {
+            "bbox": [
+              268.5,
+              1171,
+              353.5,
+              1239
+            ],
+            "text": "that"
+          },
+          {
+            "bbox": [
+              362,
+              1171,
+              438.5,
+              1239
+            ],
+            "text": "pots"
+          },
+          {
+            "bbox": [
+              447,
+              1171,
+              532,
+              1239
+            ],
+            "text": "trainy"
+          },
+          {
+            "bbox": [
+              540.5,
+              1171,
+              617,
+              1239
+            ],
+            "text": "puts"
+          },
+          {
+            "bbox": [
+              625.5,
+              1171,
+              668,
+              1239
+            ],
+            "text": "are"
+          },
+          {
+            "bbox": [
+              676.5,
+              1171,
+              787,
+              1239
+            ],
+            "text": "distinet,"
+          },
+          {
+            "bbox": [
+              795.5,
+              1171,
+              872,
+              1239
+            ],
+            "text": "k(x,"
+          },
+          {
+            "bbox": [
+              880.5000004609502,
+              1171.0000016098184,
+              922.3414540131963,
+              1239.1749970321816
+            ],
+            "text": "xi.)"
+          }
+        ],
+        "bbox": [
+          141.46341201377663,
+          1171.000000846879,
+          922.3414637715891,
+          1239.1750000839395
+        ],
+        "confidence": 0.5,
+        "text": "sime all that pots trainy puts are distinet, k(x, xi.)"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              157.62398942568268,
+              1238.2543804448392,
+              235.6513560638663,
+              1292.134928922012
+            ],
+            "text": "xactly"
+          },
+          {
+            "bbox": [
+              240.46095736353138,
+              1236.130430826229,
+              305.72639925806266,
+              1289.0378938999595
+            ],
+            "text": "when"
+          },
+          {
+            "bbox": [
+              310.55378504498344,
+              1234.1995674644234,
+              369.4471528123174,
+              1286.913945821357
+            ],
+            "text": "joí."
+          },
+          {
+            "bbox": [
+              374.2745387519751,
+              1232.6548777569653,
+              420.4237544502173,
+              1284.983082865608
+            ],
+            "text": "On"
+          },
+          {
+            "bbox": [
+              425.25113863526326,
+              1231.3032731723608,
+              465.0282840210054,
+              1283.4383935642065
+            ],
+            "text": "the"
+          },
+          {
+            "bbox": [
+              469.85566891758185,
+              1227.6346339669647,
+              586.0977114590858,
+              1282.0867900338592
+            ],
+            "text": "diagona"
+          },
+          {
+            "bbox": [
+              590.9250973726664,
+              1225.3175991822602,
+              662.5626172090922,
+              1278.4181507874848
+            ],
+            "text": "tems"
+          },
+          {
+            "bbox": [
+              667.3900006304536,
+              1221.8420473311664,
+              777.2599728594575,
+              1276.1011148665668
+            ],
+            "text": "remal,"
+          },
+          {
+            "bbox": [
+              782.087357118816,
+              1220.8503001654362,
+              810.0065255911061,
+              1273.2124751532292
+            ],
+            "text": "so"
+          }
+        ],
+        "bbox": [
+          157.62400408078156,
+          1220.8503039992856,
+          810.0065114050003,
+          1292.1349261916685
+        ],
+        "confidence": 0.5,
+        "text": "xactly when joí. On the diagona tems remal, so"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              209.47692204912073,
+              1275.1076945599164,
+              262.8629770417965,
+              1324.184793406352
+            ],
+            "text": "mm"
+          },
+          {
+            "bbox": [
+              262.8629775952434,
+              1281.7745624408094,
+              289.5304450999832,
+              1327.109257198867
+            ],
+            "text": "2"
+          },
+          {
+            "bbox": [
+              289.4793249432133,
+              1285.1079939713973,
+              345.3230749432133,
+              1334.4923075547713
+            ],
+            "text": "ac"
+          }
+        ],
+        "bbox": [
+          209.47691807575103,
+          1275.1076944219246,
+          345.3230789644229,
+          1334.492307459034
+        ],
+        "confidence": 0.30000001192092896,
+        "text": "mm 2 ac"
+      },
+      {
+        "words": [
+          {
+            "bbox": [
+              335.4415907552059,
+              1279.1155498238327,
+              454.0853972127254,
+              1329.272623798442
+            ],
+            "text": "subject"
+          },
+          {
+            "bbox": [
+              458.78392548163004,
+              1282.1989639701362,
+              501.0707144220597,
+              1330.21208652873
+            ],
+            "text": "to"
+          },
+          {
+            "bbox": [
+              505.7692459305055,
+              1283.3735960495699,
+              571.5486953933961,
+              1331.9740370285738
+            ],
+            "text": "lix;"
+          },
+          {
+            "bbox": [
+              576.2472279151208,
+              1285.1355470255523,
+              606.7876846869714,
+              1332.855010373941
+            ],
+            "text": "71"
+          },
+          {
+            "bbox": [
+              611.486217298103,
+              1286.0165201314533,
+              659.646171369148,
+              1334.1764742024982
+            ],
+            "text": "For"
+          },
+          {
+            "bbox": [
+              664.344704665733,
+              1287.3379827710608,
+              747.7436457057721,
+              1336.3789106580236
+            ],
+            "text": "eneM"
+          },
+          {
+            "bbox": [
+              752.4362995819924,
+              1289.5404196762815,
+              784.9419243531106,
+              1337.5440360092894
+            ],
+            "text": "1."
+          }
+        ],
+        "bbox": [
+          335.4415918396877,
+          1279.1155515080268,
+          784.9419275330471,
+          1337.5440354710395
+        ],
+        "confidence": 0.5,
+        "text": "subject to lix; 71 For eneM 1."
+      }
+    ],
+    "paddle_rec": [
+      {
+        "text": "CSS520HW3",
+        "confidence": 0.9308258891105652
+      },
+      {
+        "text": "1.1、a.(（x）φ，x）(）（）=（，（(x）φ，）=（k，（x，x）",
+        "confidence": 0.5752943158149719
+      },
+      {
+        "text": "b.concatenate the,2feature vectors!:",
+        "confidence": 0.8829057216644287
+      },
+      {
+        "text": "φ(x)[($",
+        "confidence": 0.5640969276428223
+      },
+      {
+        "text": "C. Not always a valid kernel e.g.kx,x'",
+        "confidence": 0.7387949228286743
+      },
+      {
+        "text": "gives k(x,x)s-1, which is not vadldl.",
+        "confidence": 0.7591995596885681
+      },
+      {
+        "text": "K2(:x2hefn",
+        "confidence": 0.3629039525985718
+      },
+      {
+        "text": "om eature-veco with on codhatfor each pr(",
+        "confidence": 0.538119912147522
+      },
+      {
+        "text": "=k(x,×^2)k2}(×(x{)",
+        "confidence": 0.5622245073318481
+      },
+      {
+        "text": "2.Fr each integeri1K(xxs vald keeby",
+        "confidence": 0.6853691339492798
+      },
+      {
+        "text": "repeatet applico of the Pot ae Part dine ",
+        "confidence": 0.6979290246963501
+      },
+      {
+        "text": "the ru nPartme thxxis ao va",
+        "confidence": 0.6176526546478271
+      },
+      {
+        "text": "kermels ush thrkn prt b pves thk(xx)=x",
+        "confidence": 0.7059240341186523
+      },
+      {
+        "text": "11",
+        "confidence": 0.42778244614601135
+      },
+      {
+        "text": "a is val仙.",
+        "confidence": 0.7061561346054077
+      },
+      {
+        "text": "2.1.let be a feature mp For th yvenke wit",
+        "confidence": 0.7701294422149658
+      },
+      {
+        "text": "whee xh ",
+        "confidence": 0.5366480350494385
+      },
+      {
+        "text": "objecthre and constrats gives min",
+        "confidence": 0.8321331739425659
+      },
+      {
+        "text": "aERIl",
+        "confidence": 0.565381646156311
+      },
+      {
+        "text": "Y",
+        "confidence": 0.45946043729782104
+      },
+      {
+        "text": "x;k(x},x:)≥foreeryy",
+        "confidence": 0.5120647549629211
+      },
+      {
+        "text": "Sme alruc",
+        "confidence": 0.6633559465408325
+      },
+      {
+        "text": "exactlywhen.eddtems rem",
+        "confidence": 0.6067605018615723
+      },
+      {
+        "text": "subject to Yii≥For enry.",
+        "confidence": 0.6676724553108215
+      }
+    ]
+  },
+  "quality": {
+    "laplacian_variance": 4702.021633681983
+  },
+  "processing_seconds": 8.73
+}

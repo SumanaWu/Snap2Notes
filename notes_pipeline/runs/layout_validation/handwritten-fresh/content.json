@@ -1,0 +1,435 @@
+{
+  "pages": [
+    {
+      "items": [
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "latex": "\\Rightarrow T(n)"
+            },
+            {
+              "text": " is "
+            },
+            {
+              "latex": "\\Omega (n^{4})"
+            }
+          ],
+          "layout": {
+            "region": "p001_000",
+            "bbox": [
+              50,
+              52,
+              580,
+              220
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "Therefore, "
+            },
+            {
+              "latex": "T(n)"
+            },
+            {
+              "text": " is "
+            },
+            {
+              "latex": "\\theta (n^{4})"
+            }
+          ],
+          "layout": {
+            "region": "p001_000",
+            "bbox": [
+              50,
+              52,
+              580,
+              220
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "(4) "
+            },
+            {
+              "latex": "T(n) = \\log(3 \\times 2^n)"
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              22,
+              228,
+              946,
+              1217
+            ]
+          }
+        },
+        {
+          "kind": "math",
+          "latex": "T(n) = \\log(3) + \\log(2^n) = \\log(3) + \\log ( 2 ) \\cdot n",
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              22,
+              228,
+              946,
+              1217
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "thus, "
+            },
+            {
+              "latex": "f(n) = n"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              22,
+              228,
+              946,
+              1217
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "for Big-"
+            },
+            {
+              "latex": "O"
+            },
+            {
+              "text": " : "
+            },
+            {
+              "latex": "T(n) \\leq c \\cdot f(n)"
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              22,
+              228,
+              946,
+              1217
+            ]
+          }
+        },
+        {
+          "kind": "math",
+          "latex": "\\Rightarrow \\log ( 3 ) + \\log ( 2 ) n \\leq c \\cdot f ( n )",
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              22,
+              228,
+              946,
+              1217
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "break down:"
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              22,
+              228,
+              946,
+              1217
+            ],
+            "line_bbox": [
+              75.62326236318455,
+              528.2540780238497,
+              300.3767413670908,
+              581.7459241084443
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "latex": "\\log ( 2 ) n \\leq c \\cdot n"
+            },
+            {
+              "text": ", let "
+            },
+            {
+              "latex": "C_1 = \\log ( 2 )"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "latex": "n_1 = 1"
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              22,
+              228,
+              946,
+              1217
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "latex": "\\log(3) \\leq c \\cdot n"
+            },
+            {
+              "text": ", let "
+            },
+            {
+              "latex": "C_2 = \\log(3)"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "latex": "n_2 = 1"
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              22,
+              228,
+              946,
+              1217
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "latex": "C = C_1 + C_2 = \\log(6)"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "latex": "n_0 = \\max\\{n_1, n_2\\} = 1"
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              22,
+              228,
+              946,
+              1217
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "latex": "\\Rightarrow T(n)"
+            },
+            {
+              "text": " is "
+            },
+            {
+              "latex": "O(n)"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              22,
+              228,
+              946,
+              1217
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "for Big-"
+            },
+            {
+              "latex": "\\Omega"
+            },
+            {
+              "text": " : "
+            },
+            {
+              "latex": "T(n) \\geq c \\cdot f(n)"
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              22,
+              228,
+              946,
+              1217
+            ]
+          }
+        },
+        {
+          "kind": "math",
+          "latex": "\\Rightarrow \\log(3) + \\log ( 2 ) n \\geq c \\cdot n",
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              22,
+              228,
+              946,
+              1217
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "clearly: when "
+            },
+            {
+              "latex": "C = 1"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "latex": "n \\geq 1"
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              22,
+              228,
+              946,
+              1217
+            ],
+            "line_bbox": [
+              96.00000451666659,
+              947.9999999500001,
+              638.0000045166666,
+              997.99999995
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "latex": "\\log(3) + \\log ( 2 ) n \\geq 1 \\cdot n"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "latex": "\\Rightarrow C = 1"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "latex": "n_0 = 1"
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              22,
+              228,
+              946,
+              1217
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "latex": "\\Rightarrow T(n)"
+            },
+            {
+              "text": " is "
+            },
+            {
+              "latex": "\\Omega(n)"
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              22,
+              228,
+              946,
+              1217
+            ]
+          }
+        },
+        {
+          "kind": "paragraph",
+          "segments": [
+            {
+              "text": "Therefore, "
+            },
+            {
+              "latex": "T(n)"
+            },
+            {
+              "text": " is "
+            },
+            {
+              "latex": "\\Theta(n)"
+            }
+          ],
+          "layout": {
+            "region": "p001_001",
+            "bbox": [
+              22,
+              228,
+              946,
+              1217
+            ]
+          }
+        }
+      ],
+      "source_size": [
+        970,
+        1302
+      ]
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "p001_000": {
+    "draft": {
+      "text": "CSS520 HW3",
+      "seconds": 0.62,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "CSS520 HW3",
+      "seconds": 2.47,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  },
+  "p001_001": {
+    "draft": {
+      "text": "1.1. a. $\\phi(x) = \\sqrt{c} \\phi_1(x)$. $\\phi(x)^T \\phi(x') = \\phi_1(x)^T \\phi_2(x') = k_1(x, x')$\nb. concatenate the 2 feature vectors:\n$$\\phi(x) = \\begin{bmatrix} \\phi_1(x) \\\\ \\phi_2(x) \\end{bmatrix} \\in Rd_1 + d_2$$\n$$\\phi^T(x) \\phi(x') = \\phi_1(x)^T \\phi_1(x') + \\phi_2(x)^T \\phi_2(x')$$\nc. Not always a valid kernel. e.g. $k_1(x, x') = 1 = k_1(x, x') + k_2(x, x')$\ngives $k(x, x') = -1$, which is not valid.\nd. form a feature-vector with one coordinate for each pair $(i, j)$\n$$\\phi(x)_{i,j} = \\phi_1(x) \\phi_2(j(x)) \\quad 1 \\leq i \\leq d_1, \\quad 1 \\leq j \\leq d_2$$\n$$\\phi(x)^T \\phi(x') = \\left( \\frac{d_2}{2} \\phi_1(x) \\phi_2(j(x)) \\right) \\left( \\frac{d_2}{2} \\phi_2(j(x)) \\right)$$\n$$= k_1(x, x') k_2(x, x')$$\ne. $\\phi(x) = \\phi_1(f(x))$",
+      "seconds": 12.67,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "1.1. a. $\\phi(x) = \\sqrt{c} \\phi_1(x)$. $\\phi(x)^T \\phi(x') = \\phi_1(x)^T \\phi_2(x') = k_1(x, x')$\nb. concatenate the 2 feature vectors:\n$$\\phi(x) = \\begin{bmatrix} \\phi_1(x) \\\\ \\phi_2(x) \\end{bmatrix} \\in Rd_1 + d_2$$\n$$\\phi^T(x) \\phi(x') = \\phi_1(x)^T \\phi_1(x') + \\phi_2(x)^T \\phi_2(x')$$\nc. Not always a valid kernel. e.g. $k_1(x, x') = 1 = k_1(x, x') + k_2(x, x')$\ngives $k(x, x') = -1$, which is not valid.\nd. form a feature-vector with one coordinate for each pair $(i, j)$\n$$\\phi(x)_{i,j} = \\phi_1(x) \\phi_2(j(x)) \\quad 1 \\leq i \\leq d_1, \\quad 1 \\leq j \\leq d_2$$\n$$\\phi(x)^T \\phi(x') = \\left( \\frac{d_2}{2} \\phi_1(x) \\phi_2(j(x)) \\right) \\left( \\frac{d_2}{2} \\phi_2(j(x)) \\right)$$\n$$= k_1(x, x') k_2(x, x')$$\ne. $\\phi(x) = \\phi_1(f(x))$",
+      "seconds": 32.66,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  },
+  "p001_002": {
+    "draft": {
+      "text": "e. $ \\phi (x)=\\phi_{1} (f (x)) $ , so $ \\phi (x)^{T} \\phi (x^{\\prime})=\\phi_{1} (f (x))^{T} \\phi_{1} (f (x^{\\prime}))=k_{1} (f (x), f (x^{\\prime}) $",
+      "seconds": 1.94,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "e. $ \\phi (x)=\\phi_{1} (f (x)) $ , so $ \\phi (x)^{T} \\phi (x^{\\prime})=\\phi_{1} (f (x))^{T} \\phi_{1} (f (x^{\\prime}))=k_{1} (f (x), f (x^{\\prime}) $",
+      "seconds": 6.95,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  },
+  "p001_003": {
+    "draft": {
+      "text": "```markdown\n\n```",
+      "seconds": 0.23,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "```markdown\n\n```",
+      "seconds": 1.87,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  },
+  "p001_004": {
+    "draft": {
+      "text": "1.2. For each integer $i \\geq 1$, $k(x,x')^i$ is a valid kernel by repeated application of the product rule in Part d. Since $x_i \\geq 1$ the rule in part a implies that $x_i; k(x,x')^i$ is also valid. Adding the kernels using the rule in Part b proves that $k'(x,x') = \\sum_{i=1}^{d} x_i; k(x_i)$ is valid.",
+      "seconds": 5.04,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "1.2. For each integer $i \\geq 1$, $k(x,x')^i$ is a valid kernel by repeated application of the product rule in Part d. Since $x_i \\geq 1$ the rule in part a implies that $x_i; k(x,x')^i$ is also valid. Adding the kernels using the rule in Part b proves that $k'(x,x') = \\sum_{i=1}^{d} x_i; k(x_i)$ is valid.",
+      "seconds": 11.96,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  },
+  "p001_005": {
+    "draft": {
+      "text": "2.1. Let $\\phi$ be a feature map for the given kernel. Write $u$ where $\\alpha_j$ is the coefficient of $\\phi(x_j)$, substituting into the objective and constraints gives $\\min_{\\alpha \\in \\mathbb{R}} \\sum_{j=1}^{m} \\sum_{j=1}^{m} x_j \\alpha_j k(x_j, x_i)$ subject to $f \\sum_{j=1}^{m} x_j k(x_j, x_i) \\geq 1$ for every $i$.",
+      "seconds": 4.52,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "2.1. Let $\\phi$ be a feature map for the given kernel. Write $u$ where $\\alpha_j$ is the coefficient of $\\phi(x_j)$, substituting into the objective and constraints gives $\\min_{\\alpha \\in \\mathbb{R}^m} \\sum_{i=1}^{m} \\sum_{j=1}^{m} \\alpha_i \\alpha_j k(x_i, x_j)$ subject to $\\sum_{j=1}^{m} \\alpha_j k(x_j, x_i) \\geq 1$ for every $i$.",
+      "seconds": 12.35,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  },
+  "p001_006": {
+    "draft": {
+      "text": "Since all training inputs are distinct, $ k_{i}(x_{j}, x_{i})= $ exactly when $ j=i. $ Only the diagonal terms remain, so $ \\min_{a \\in R^{m}} \\sum_{i=1}^{m} \\alpha_{i}^{2} $ subject to $ Y_{i} \\alpha_{i} \\geq 1 $ for every $ i. $",
+      "seconds": 3.67,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "Since all training inputs are distinct, $ k(x_{j}, x_{i})= $ exactly when $ j=i. $ Only the diagonal terms remain, so $ \\min_{a \\in R^{m}} \\sum_{i=1}^{m} \\alpha_{i}^{2} $ subject to $ Y_{i} \\alpha_{i} \\geq 1 $ for every $ i. $",
+      "seconds": 9.71,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  },
+  "p001_focus_00": {
+    "draft": {
+      "text": "$$\nR d _ {1} + d _ {2}\n$$",
+      "seconds": 0.35,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "$$R d t + d z$$",
+      "seconds": 1.64,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  },
+  "p001_focus_01": {
+    "draft": {
+      "text": "$$\n\\phi_ {1, 1}\n$$",
+      "seconds": 0.62,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "$$x) - 1 \\leq 4 \\text{ or } 4 \\text{ or } 4 \\text{ or } 4$$",
+      "seconds": 2.89,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  },
+  "p001_focus_02": {
+    "draft": {
+      "text": "$$\n(x) ^ {T}\n$$",
+      "seconds": 0.31,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "$$ ( x ) ^ { T }$$",
+      "seconds": 1.69,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  },
+  "p001_focus_03": {
+    "draft": {
+      "text": "$$\n1 \\leq 1 \\leq 4 1,: 1 x\n$$",
+      "seconds": 0.58,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "$$1 \\leq i \\leq$$\n$$4 , i \\in \\mathbb{X}$$",
+      "seconds": 2.29,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  },
+  "p001_focus_04": {
+    "draft": {
+      "text": "$$\n\\phi (x)\n$$",
+      "seconds": 0.3,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "$$\\phi ( x )$$",
+      "seconds": 1.61,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  },
+  "p001_focus_05": {
+    "draft": {
+      "text": "$$\n\\phi_ {2, j} (X)\n$$",
+      "seconds": 0.52,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "$$ - \\mathrm { v e c t o r } \\\\ \\phi _ { 2 , j } X$$",
+      "seconds": 2.27,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  },
+  "p001_focus_06": {
+    "draft": {
+      "text": "$$\nwhc\n$$",
+      "seconds": 0.28,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "$$ \\text{valid} $$",
+      "seconds": 1.61,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  },
+  "p001_focus_07": {
+    "draft": {
+      "text": "$$\nx ^ {\\prime}) k _ {2} \\left(x _ {1} x ^ {\\prime}\\right)\n$$",
+      "seconds": 0.74,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "$$x ^ { \\prime } ) \\in \\mathbb { R } \\left( x _ { 1 } , x ^ { \\prime } \\right)$$",
+      "seconds": 3.03,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  },
+  "p001_focus_08": {
+    "draft": {
+      "text": "$$\n\\phi (x) \\mathrm {T} \\phi \\left(x ^ {\\prime}\\right) \\left\\{\\frac {d _ {2}}{2} \\phi_ {1 1} (x) \\phi_ {1 1} \\left(x ^ {\\prime}\\right) \\right\\} \\left(\\frac {d _ {2}}{2} \\phi_ {2 j} (x) \\phi_ {2 j} \\left(x ^ {\\prime}\\right)\\right)\n$$",
+      "seconds": 1.71,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "$$\\phi ( x ) ^ { T } \\phi ( x ^ { \\prime } ) = \\left| \\frac { \\partial } { \\partial x } \\phi _ { i } ( x ) \\right| \\left| \\frac { \\partial } { \\partial x ^ { \\prime } } \\phi _ { i } ( x ^ { \\prime } ) \\right| \\left| \\frac { \\partial } { \\partial x } \\phi _ { i } ( x ) \\right| \\left| \\frac { \\partial } { \\partial x ^ { \\prime } } \\phi _ { i } ( x ^ { \\prime } ) \\right|$$",
+      "seconds": 7.91,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  },
+  "p001_focus_09": {
+    "draft": {
+      "text": "$$\na E R ^ {m} \\sum_ {i = 1} ^ {m} \\alpha_ {i} ^ {2}\n$$",
+      "seconds": 0.98,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "$$ \\forall \\alpha \\in \\mathbb{R}^m \\sum_{i=1}^n \\alpha_i^2 $$",
+      "seconds": 3.09,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  },
+  "p001_focus_10": {
+    "draft": {
+      "text": "$$\n\\min _ {a \\in R ^ {m}} \\sum_ {j = 1} ^ {m} \\sum_ {i = 1} ^ {m} x _ {j} x _ {i} k (x _ {j}, x _ {i}) \\mathrm {s i n b j e c t} ^ {\\phi}\n$$",
+      "seconds": 1.62,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    },
+    "verified": {
+      "text": "$$ \\min _ { \\alpha \\in \\mathbb { R } ^ { n } } \\sum _ { i = 1 } ^ { m } \\sum _ { k = 1 } ^ { n } \\alpha _ { i } \\alpha _ { k } k ( x _ { i } , x _ { k } ) \\quad \\mathrm { s u b j e c t \\ t o } $$",
+      "seconds": 5.82,
+      "backend": "mlx",
+      "device": "auto",
+      "quantization": "none"
+    }
+  }
+}

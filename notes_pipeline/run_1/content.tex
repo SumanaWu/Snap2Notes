@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,graphicx,booktabs,array,adjustbox,enumitem}
+\IfFontExistsTF{LibertinusSerif-Regular.otf}
+  {\setmainfont{LibertinusSerif-Regular.otf}[BoldFont=LibertinusSerif-Bold.otf,ItalicFont=LibertinusSerif-Italic.otf,BoldItalicFont=LibertinusSerif-BoldItalic.otf]}
+  {\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.8}
+\begin{document}
+
+\noindent\hspace*{0.1239\linewidth}%
+\begin{minipage}[t]{0.8761\linewidth}
+\typeout{CONTENT_ITEM_0_0}
+CSS520 HW3\par
+
+\end{minipage}\par
+\noindent\hspace*{0.0864\linewidth}%
+\begin{minipage}[t]{0.9136\linewidth}
+\typeout{CONTENT_ITEM_0_1}
+1.1. a.  \(\phi (x) = \sqrt{c} \phi_1(x)\) .  \(\phi (x) ^ {T} \phi(x') = \phi_1(x)^T \phi_2(x') = k_1(x, x')\)\par
+
+\end{minipage}\par
+\noindent\hspace*{0.0864\linewidth}%
+\begin{minipage}[t]{0.9136\linewidth}
+\typeout{CONTENT_ITEM_0_2}
+b. concatenate the 2 feature vectors:\par
+
+\end{minipage}\par
+\noindent\hspace*{0.0864\linewidth}%
+\begin{minipage}[t]{0.9136\linewidth}
+\typeout{CONTENT_ITEM_0_3}
+\begin{adjustbox}{max width=\linewidth}$\displaystyle \phi (x) = \begin{bmatrix} \phi_1(x) \\ \phi_2(x) \end{bmatrix} \in Rd_1 + d_2$\end{adjustbox}\par
+\end{minipage}\par
+\noindent\hspace*{0.0864\linewidth}%
+\begin{minipage}[t]{0.9136\linewidth}
+\typeout{CONTENT_ITEM_0_4}
+\begin{adjustbox}{max width=\linewidth}$\displaystyle \phi^T(x) \phi(x') = \phi_1(x) ^ {T} \phi_1(x') + \phi_2(x)^T \phi_2(x')$\end{adjustbox}\par
+\end{minipage}\par
+\noindent\hspace*{0.0864\linewidth}%
+\begin{minipage}[t]{0.9136\linewidth}
+\typeout{CONTENT_ITEM_0_5}
+c. Not always a valid kernel. e.g.  \(k_1(x, x') = 1 = k_1(x, x') + k_2(x, x')\)\par
+
+\end{minipage}\par
+\noindent\hspace*{0.0864\linewidth}%
+\begin{minipage}[t]{0.9136\linewidth}
+\typeout{CONTENT_ITEM_0_6}
+gives  \(k(x, x') = -1\) , which is not valid.\par
+
+\end{minipage}\par
+\noindent\hspace*{0.0864\linewidth}%
+\begin{minipage}[t]{0.9136\linewidth}
+\typeout{CONTENT_ITEM_0_7}
+d. form a feature-vector with one coordinate for each pair  \((i, j)\)\par
+
+\end{minipage}\par
+\noindent\hspace*{0.0864\linewidth}%
+\begin{minipage}[t]{0.9136\linewidth}
+\typeout{CONTENT_ITEM_0_8}
+\begin{adjustbox}{max width=\linewidth}$\displaystyle \phi (x)_{i,j} = \phi_1(x) \phi_2(j(x)) \quad 1 \leq i \leq d_1, \quad 1 \leq j \leq d_2$\end{adjustbox}\par
+\end{minipage}\par
+\noindent\hspace*{0.0864\linewidth}%
+\begin{minipage}[t]{0.9136\linewidth}
+\typeout{CONTENT_ITEM_0_9}
+\begin{adjustbox}{max width=\linewidth}$\displaystyle \phi (x) ^ {T} \phi(x') = \left( \frac{d_2}{2} \phi_1(x) \phi_2(j(x)) \right) \left( \frac{d_2}{2} \phi_2(j(x)) \right)$\end{adjustbox}\par
+\end{minipage}\par
+\noindent\hspace*{0.0864\linewidth}%
+\begin{minipage}[t]{0.9136\linewidth}
+\typeout{CONTENT_ITEM_0_10}
+\begin{adjustbox}{max width=\linewidth}$\displaystyle = k_1(x, x') k_2(x, x')$\end{adjustbox}\par
+\end{minipage}\par
+\noindent\hspace*{0.0864\linewidth}%
+\begin{minipage}[t]{0.9136\linewidth}
+\typeout{CONTENT_ITEM_0_11}
+e.  \(\phi (x) = \phi_1(f(x))\)\par
+
+\end{minipage}\par
+\noindent\hspace*{0.0841\linewidth}%
+\begin{minipage}[t]{0.9159\linewidth}
+\typeout{CONTENT_ITEM_0_12}
+e.  \(\phi (x)=\phi_{1} (f (x))\)  , so  \(\phi (x)^{T} \phi (x^{\prime})=\phi_{1} (f (x))^{T} \phi_{1} (f (x^{\prime}))=k_{1} (f (x), f (x^{\prime})\)\par
+
+\end{minipage}\par
+\typeout{CONTENT_ITEM_0_13}
+{\large\bfseries ```\par}
+\noindent\hspace*{0.0818\linewidth}%
+\begin{minipage}[t]{0.9182\linewidth}
+\typeout{CONTENT_ITEM_0_14}
+1.2. For each integer  \(i \geq 1\) ,  \(k(x,x')^i\)  is a valid kernel by repeated application of the product rule in Part d. Since  \(x_i \geq 1\)  the rule in part a implies that  \(x_i; k(x,x')^i\)  is also valid. Adding the kernels using the rule in Part b proves that  \(k'(x,x') = \sum_{i=1}^{d} x_i; k(x_i)\)  is valid.\par
+
+\end{minipage}\par
+\noindent\hspace*{0.0716\linewidth}%
+\begin{minipage}[t]{0.9284\linewidth}
+\typeout{CONTENT_ITEM_0_15}
+2.1. Let  \(\phi\)  be a feature map for the given kernel. Write  \(u\)  where  \(\alpha_j\)  is the coefficient of  \(\phi(x_j)\) , substituting into the objective and constraints gives  \(\min_{\alpha \in \mathbb{R}^m} \sum_{i=1}^{m} \sum_{j=1}^{m} \alpha_i \alpha_j k(x_i, x_j)\)  subject to  \(\sum_{j=1}^{m} \alpha_j k(x_j, x_i) \geq 1\)  for every  \(i\) .\par
+
+\end{minipage}\par
+\noindent\hspace*{0.1057\linewidth}%
+\begin{minipage}[t]{0.8943\linewidth}
+\typeout{CONTENT_ITEM_0_16}
+Since all training inputs are distinct,  \(k(x_{j}, x_{i})=\)  exactly when  \(j=i.\)  Only the diagonal terms remain, so  \(\min_{a \in R^{m}} \sum_{i=1}^{m} \alpha_{i}^{2}\)  subject to  \(Y_{i} \alpha_{i} \geq 1\)  for every  \(i.\)\par
+
+\end{minipage}\par
+\end{document}

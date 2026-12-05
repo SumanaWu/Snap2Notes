@@ -1,0 +1,92 @@
+[
+  {
+    "before": "\\phi(x)^T \\phi(x') = \\phi_1(x)^T \\phi_2(x') = k_1(x, x')",
+    "after": "\\phi(x) ^ {T} \\phi(x') = \\phi_1(x)^T \\phi_2(x') = k_1(x, x')",
+    "bbox": [
+      417,
+      574,
+      473,
+      616
+    ]
+  },
+  {
+    "before": "\\phi^T(x) \\phi(x') = \\phi_1(x)^T \\phi_1(x') + \\phi_2(x)^T \\phi_2(x')",
+    "after": "\\phi^T(x) \\phi(x') = \\phi_1(x) ^ {T} \\phi_1(x') + \\phi_2(x)^T \\phi_2(x')",
+    "bbox": [
+      417,
+      574,
+      473,
+      616
+    ]
+  },
+  {
+    "before": "\\phi(x)^T \\phi(x') = \\left( \\frac{d_2}{2} \\phi_1(x) \\phi_2(j(x)) \\right) \\left( \\frac{d_2}{2} \\phi_2(j(x)) \\right)",
+    "after": "\\phi(x) ^ {T} \\phi(x') = \\left( \\frac{d_2}{2} \\phi_1(x) \\phi_2(j(x)) \\right) \\left( \\frac{d_2}{2} \\phi_2(j(x)) \\right)",
+    "bbox": [
+      417,
+      574,
+      473,
+      616
+    ]
+  },
+  {
+    "before": "\\phi(x) = \\sqrt{c} \\phi_1(x)",
+    "after": "\\phi (x) = \\sqrt{c} \\phi_1(x)",
+    "bbox": [
+      149,
+      399,
+      208,
+      442
+    ]
+  },
+  {
+    "before": "\\phi(x) ^ {T} \\phi(x') = \\phi_1(x)^T \\phi_2(x') = k_1(x, x')",
+    "after": "\\phi (x) ^ {T} \\phi(x') = \\phi_1(x)^T \\phi_2(x') = k_1(x, x')",
+    "bbox": [
+      149,
+      399,
+      208,
+      442
+    ]
+  },
+  {
+    "before": "\\phi(x) = \\begin{bmatrix} \\phi_1(x) \\\\ \\phi_2(x) \\end{bmatrix} \\in Rd_1 + d_2",
+    "after": "\\phi (x) = \\begin{bmatrix} \\phi_1(x) \\\\ \\phi_2(x) \\end{bmatrix} \\in Rd_1 + d_2",
+    "bbox": [
+      149,
+      399,
+      208,
+      442
+    ]
+  },
+  {
+    "before": "\\phi(x)_{i,j} = \\phi_1(x) \\phi_2(j(x)) \\quad 1 \\leq i \\leq d_1, \\quad 1 \\leq j \\leq d_2",
+    "after": "\\phi (x)_{i,j} = \\phi_1(x) \\phi_2(j(x)) \\quad 1 \\leq i \\leq d_1, \\quad 1 \\leq j \\leq d_2",
+    "bbox": [
+      149,
+      399,
+      208,
+      442
+    ]
+  },
+  {
+    "before": "\\phi(x) ^ {T} \\phi(x') = \\left( \\frac{d_2}{2} \\phi_1(x) \\phi_2(j(x)) \\right) \\left( \\frac{d_2}{2} \\phi_2(j(x)) \\right)",
+    "after": "\\phi (x) ^ {T} \\phi(x') = \\left( \\frac{d_2}{2} \\phi_1(x) \\phi_2(j(x)) \\right) \\left( \\frac{d_2}{2} \\phi_2(j(x)) \\right)",
+    "bbox": [
+      149,
+      399,
+      208,
+      442
+    ]
+  },
+  {
+    "before": "\\phi(x) = \\phi_1(f(x))",
+    "after": "\\phi (x) = \\phi_1(f(x))",
+    "bbox": [
+      149,
+      399,
+      208,
+      442
+    ]
+  }
+]

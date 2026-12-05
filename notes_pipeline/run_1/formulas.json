@@ -1,0 +1,512 @@
+[
+  {
+    "id": "p001_001",
+    "bbox": [
+      119,
+      135,
+      928,
+      608
+    ],
+    "hint": "",
+    "latex": "\\phi (x) = \\sqrt{c} \\phi_1(x)",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "\\phi (x) = \\sqrt{c} \\phi_1(x)"
+      }
+    ]
+  },
+  {
+    "id": "p001_001",
+    "bbox": [
+      119,
+      135,
+      928,
+      608
+    ],
+    "hint": "",
+    "latex": "\\phi (x) ^ {T} \\phi(x') = \\phi_1(x)^T \\phi_2(x') = k_1(x, x')",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "\\phi (x) ^ {T} \\phi(x') = \\phi_1(x)^T \\phi_2(x') = k_1(x, x')"
+      }
+    ]
+  },
+  {
+    "id": "p001_001",
+    "bbox": [
+      119,
+      135,
+      928,
+      608
+    ],
+    "hint": "",
+    "latex": "\\phi (x) = \\begin{bmatrix} \\phi_1(x) \\\\ \\phi_2(x) \\end{bmatrix} \\in Rd_1 + d_2",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "\\phi (x) = \\begin{bmatrix} \\phi_1(x) \\\\ \\phi_2(x) \\end{bmatrix} \\in Rd_1 + d_2"
+      }
+    ]
+  },
+  {
+    "id": "p001_001",
+    "bbox": [
+      119,
+      135,
+      928,
+      608
+    ],
+    "hint": "",
+    "latex": "\\phi^T(x) \\phi(x') = \\phi_1(x) ^ {T} \\phi_1(x') + \\phi_2(x)^T \\phi_2(x')",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "\\phi^T(x) \\phi(x') = \\phi_1(x) ^ {T} \\phi_1(x') + \\phi_2(x)^T \\phi_2(x')"
+      }
+    ]
+  },
+  {
+    "id": "p001_001",
+    "bbox": [
+      119,
+      135,
+      928,
+      608
+    ],
+    "hint": "",
+    "latex": "k_1(x, x') = 1 = k_1(x, x') + k_2(x, x')",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "k_1(x, x') = 1 = k_1(x, x') + k_2(x, x')"
+      }
+    ]
+  },
+  {
+    "id": "p001_001",
+    "bbox": [
+      119,
+      135,
+      928,
+      608
+    ],
+    "hint": "",
+    "latex": "k(x, x') = -1",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "k(x, x') = -1"
+      }
+    ]
+  },
+  {
+    "id": "p001_001",
+    "bbox": [
+      119,
+      135,
+      928,
+      608
+    ],
+    "hint": "",
+    "latex": "(i, j)",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "(i, j)"
+      }
+    ]
+  },
+  {
+    "id": "p001_001",
+    "bbox": [
+      119,
+      135,
+      928,
+      608
+    ],
+    "hint": "",
+    "latex": "\\phi (x)_{i,j} = \\phi_1(x) \\phi_2(j(x)) \\quad 1 \\leq i \\leq d_1, \\quad 1 \\leq j \\leq d_2",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "\\phi (x)_{i,j} = \\phi_1(x) \\phi_2(j(x)) \\quad 1 \\leq i \\leq d_1, \\quad 1 \\leq j \\leq d_2"
+      }
+    ]
+  },
+  {
+    "id": "p001_001",
+    "bbox": [
+      119,
+      135,
+      928,
+      608
+    ],
+    "hint": "",
+    "latex": "\\phi (x) ^ {T} \\phi(x') = \\left( \\frac{d_2}{2} \\phi_1(x) \\phi_2(j(x)) \\right) \\left( \\frac{d_2}{2} \\phi_2(j(x)) \\right)",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "\\phi (x) ^ {T} \\phi(x') = \\left( \\frac{d_2}{2} \\phi_1(x) \\phi_2(j(x)) \\right) \\left( \\frac{d_2}{2} \\phi_2(j(x)) \\right)"
+      }
+    ]
+  },
+  {
+    "id": "p001_001",
+    "bbox": [
+      119,
+      135,
+      928,
+      608
+    ],
+    "hint": "",
+    "latex": "= k_1(x, x') k_2(x, x')",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "= k_1(x, x') k_2(x, x')"
+      }
+    ]
+  },
+  {
+    "id": "p001_001",
+    "bbox": [
+      119,
+      135,
+      928,
+      608
+    ],
+    "hint": "",
+    "latex": "\\phi (x) = \\phi_1(f(x))",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "\\phi (x) = \\phi_1(f(x))"
+      }
+    ]
+  },
+  {
+    "id": "p001_002",
+    "bbox": [
+      117,
+      557,
+      928,
+      634
+    ],
+    "hint": "",
+    "latex": "\\phi (x)=\\phi_{1} (f (x))",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "\\phi (x)=\\phi_{1} (f (x))"
+      }
+    ]
+  },
+  {
+    "id": "p001_002",
+    "bbox": [
+      117,
+      557,
+      928,
+      634
+    ],
+    "hint": "",
+    "latex": "\\phi (x)^{T} \\phi (x^{\\prime})=\\phi_{1} (f (x))^{T} \\phi_{1} (f (x^{\\prime}))=k_{1} (f (x), f (x^{\\prime})",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "\\phi (x)^{T} \\phi (x^{\\prime})=\\phi_{1} (f (x))^{T} \\phi_{1} (f (x^{\\prime}))=k_{1} (f (x), f (x^{\\prime})"
+      }
+    ]
+  },
+  {
+    "id": "p001_004",
+    "bbox": [
+      115,
+      652,
+      928,
+      907
+    ],
+    "hint": "",
+    "latex": "i \\geq 1",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "i \\geq 1"
+      }
+    ]
+  },
+  {
+    "id": "p001_004",
+    "bbox": [
+      115,
+      652,
+      928,
+      907
+    ],
+    "hint": "",
+    "latex": "k(x,x')^i",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "k(x,x')^i"
+      }
+    ]
+  },
+  {
+    "id": "p001_004",
+    "bbox": [
+      115,
+      652,
+      928,
+      907
+    ],
+    "hint": "",
+    "latex": "x_i \\geq 1",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "x_i \\geq 1"
+      }
+    ]
+  },
+  {
+    "id": "p001_004",
+    "bbox": [
+      115,
+      652,
+      928,
+      907
+    ],
+    "hint": "",
+    "latex": "x_i; k(x,x')^i",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "x_i; k(x,x')^i"
+      }
+    ]
+  },
+  {
+    "id": "p001_004",
+    "bbox": [
+      115,
+      652,
+      928,
+      907
+    ],
+    "hint": "",
+    "latex": "k'(x,x') = \\sum_{i=1}^{d} x_i; k(x_i)",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "k'(x,x') = \\sum_{i=1}^{d} x_i; k(x_i)"
+      }
+    ]
+  },
+  {
+    "id": "p001_005",
+    "bbox": [
+      106,
+      929,
+      928,
+      1163
+    ],
+    "hint": "",
+    "latex": "\\phi",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "\\phi"
+      }
+    ]
+  },
+  {
+    "id": "p001_005",
+    "bbox": [
+      106,
+      929,
+      928,
+      1163
+    ],
+    "hint": "",
+    "latex": "u",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "u"
+      }
+    ]
+  },
+  {
+    "id": "p001_005",
+    "bbox": [
+      106,
+      929,
+      928,
+      1163
+    ],
+    "hint": "",
+    "latex": "\\alpha_j",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "\\alpha_j"
+      }
+    ]
+  },
+  {
+    "id": "p001_005",
+    "bbox": [
+      106,
+      929,
+      928,
+      1163
+    ],
+    "hint": "",
+    "latex": "\\phi(x_j)",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "\\phi(x_j)"
+      }
+    ]
+  },
+  {
+    "id": "p001_005",
+    "bbox": [
+      106,
+      929,
+      928,
+      1163
+    ],
+    "hint": "",
+    "latex": "\\min_{\\alpha \\in \\mathbb{R}^m} \\sum_{i=1}^{m} \\sum_{j=1}^{m} \\alpha_i \\alpha_j k(x_i, x_j)",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "\\min_{\\alpha \\in \\mathbb{R}^m} \\sum_{i=1}^{m} \\sum_{j=1}^{m} \\alpha_i \\alpha_j k(x_i, x_j)"
+      }
+    ]
+  },
+  {
+    "id": "p001_005",
+    "bbox": [
+      106,
+      929,
+      928,
+      1163
+    ],
+    "hint": "",
+    "latex": "\\sum_{j=1}^{m} \\alpha_j k(x_j, x_i) \\geq 1",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "\\sum_{j=1}^{m} \\alpha_j k(x_j, x_i) \\geq 1"
+      }
+    ]
+  },
+  {
+    "id": "p001_005",
+    "bbox": [
+      106,
+      929,
+      928,
+      1163
+    ],
+    "hint": "",
+    "latex": "i",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "i"
+      }
+    ]
+  },
+  {
+    "id": "p001_006",
+    "bbox": [
+      136,
+      1164,
+      928,
+      1352
+    ],
+    "hint": "",
+    "latex": "k(x_{j}, x_{i})=",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "k(x_{j}, x_{i})="
+      }
+    ]
+  },
+  {
+    "id": "p001_006",
+    "bbox": [
+      136,
+      1164,
+      928,
+      1352
+    ],
+    "hint": "",
+    "latex": "j=i.",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "j=i."
+      }
+    ]
+  },
+  {
+    "id": "p001_006",
+    "bbox": [
+      136,
+      1164,
+      928,
+      1352
+    ],
+    "hint": "",
+    "latex": "\\min_{a \\in R^{m}} \\sum_{i=1}^{m} \\alpha_{i}^{2}",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "\\min_{a \\in R^{m}} \\sum_{i=1}^{m} \\alpha_{i}^{2}"
+      }
+    ]
+  },
+  {
+    "id": "p001_006",
+    "bbox": [
+      136,
+      1164,
+      928,
+      1352
+    ],
+    "hint": "",
+    "latex": "Y_{i} \\alpha_{i} \\geq 1",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "Y_{i} \\alpha_{i} \\geq 1"
+      }
+    ]
+  },
+  {
+    "id": "p001_006",
+    "bbox": [
+      136,
+      1164,
+      928,
+      1352
+    ],
+    "hint": "",
+    "latex": "i.",
+    "candidates": [
+      {
+        "engine": "Qwen3-VL-4B",
+        "latex": "i."
+      }
+    ]
+  }
+]

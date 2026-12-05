@@ -1,0 +1,4781 @@
+{
+  "version": "0.5.0",
+  "coordinate_system": "rectified image pixels; top-left origin; xyxy",
+  "ocr_engine": "ensemble",
+  "layout_model": "PP-DocLayoutV3",
+  "layout_weights_sha256": "70bd316b0582769ec968829fd1feb1a6a58b7c941b938327e551b6b12b45c137",
+  "verifier_weights_sha256": "63853f062a5f4089befc16f565a68277618e0da5cb45468b49d11079de0ada77",
+  "pages": [
+    {
+      "id": "p001",
+      "source_name": "p001_source.png",
+      "source_sha256": "1742fed884e837e44c8063409f936c5bcadc698ad4bfcab72e2c06c9cbaf15af",
+      "cache_signature": "0.5.0|1742fed884e837e44c8063409f936c5bcadc698ad4bfcab72e2c06c9cbaf15af|ensemble|0.35|70bd316b0582769ec968829fd1feb1a6a58b7c941b938327e551b6b12b45c137|63853f062a5f4089befc16f565a68277618e0da5cb45468b49d11079de0ada77|",
+      "original_path": "originals/p001.jpg",
+      "original_file_path": "originals/p001_source.png",
+      "original_size": [
+        970,
+        1302
+      ],
+      "rectified_path": "pages/p001.png",
+      "rectified_size": [
+        970,
+        1302
+      ],
+      "original_to_rectified": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "boundary": {
+        "method": "original",
+        "edge_score": 0.2665443875007536,
+        "needs_review": true,
+        "reason": "Weak document boundary; original retained."
+      },
+      "ocr_lines": [
+        {
+          "words": [
+            {
+              "bbox": [
+                62.000003739999926,
+                57.99999999999999,
+                134,
+                121.99999999999996
+              ],
+              "text": "="
+            },
+            {
+              "bbox": [
+                142,
+                57.99999999999999,
+                230,
+                121.99999999999996
+              ],
+              "text": "Tin"
+            },
+            {
+              "bbox": [
+                238,
+                57.99999999999999,
+                310,
+                121.99999999999996
+              ],
+              "text": "is"
+            },
+            {
+              "bbox": [
+                318,
+                57.99999999999999,
+                382,
+                121.99999999999996
+              ],
+              "text": "s2"
+            },
+            {
+              "bbox": [
+                389.99999975000003,
+                57.99999999999999,
+                485.99999975000003,
+                121.99999999999996
+              ],
+              "text": "(n*,"
+            }
+          ],
+          "bbox": [
+            62.00000161999992,
+            57.99999967999999,
+            486.00000162,
+            121.99999967999995
+          ],
+          "confidence": 0.5,
+          "text": "= Tin is s2 (n*,",
+          "alternatives": {
+            "vision_enhanced": "= Tin is s2 (n*,",
+            "paddle_rec": "T(n) is Ω(n{4)",
+            "vision_color": "→ Tun is saint,"
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "= Tin is s2 (n*,",
+            "paddle_rec": "T(n) is Ω(n{4)",
+            "vision_color": "→ Tun is saint,"
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.7411369681358337,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.6667,
+          "needs_review": true,
+          "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+        },
+        {
+          "words": [
+            {
+              "bbox": [
+                56.000003728571414,
+                157.99999999999994,
+                251.75000372857141,
+                212
+              ],
+              "text": "Therefore,"
+            },
+            {
+              "bbox": [
+                258.5,
+                157.99999999999994,
+                366.5,
+                212
+              ],
+              "text": "Tin)"
+            },
+            {
+              "bbox": [
+                373.25,
+                157.99999999999994,
+                434,
+                212
+              ],
+              "text": "is"
+            },
+            {
+              "bbox": [
+                440.75,
+                157.99999999999994,
+                578,
+                212
+              ],
+              "text": "Din*)"
+            }
+          ],
+          "bbox": [
+            56.00000372857136,
+            157.9999999285715,
+            578.0000037285713,
+            211.9999999285714
+          ],
+          "confidence": 0.5,
+          "text": "Therefore, Tin) is Din*)",
+          "alternatives": {
+            "vision_enhanced": "Therefore, Tin) is Din*)",
+            "paddle_rec": "Therefore, T(n) is Ocn4)",
+            "vision_color": "Therefore, Tin) is Oin*)"
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "Therefore, Tin) is Din*)",
+            "paddle_rec": "Therefore, T(n) is Ocn4)",
+            "vision_color": "Therefore, Tin) is Oin*)"
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.8802464604377747,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.2,
+          "needs_review": true,
+          "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+        },
+        {
+          "words": [
+            {
+              "bbox": [
+                34.764200627725415,
+                249.98163816619578,
+                120.62185138456135,
+                320.88367292571724
+              ],
+              "text": "(4)"
+            },
+            {
+              "bbox": [
+                125.39136076655097,
+                242.68683811390804,
+                260.6455416747541,
+                315.4631976720135
+              ],
+              "text": "Tins="
+            },
+            {
+              "bbox": [
+                265.4515255981297,
+                239.25399140335645,
+                326.5562047057957,
+                308.16839722611047
+              ],
+              "text": "log"
+            },
+            {
+              "bbox": [
+                331.3621818365843,
+                230.92132534174132,
+                486.5798179449827,
+                305.4358593383233
+              ],
+              "text": "(3x2\")"
+            }
+          ],
+          "bbox": [
+            34.764202590031516,
+            230.9213277619855,
+            486.5798153830003,
+            320.88366907057923
+          ],
+          "confidence": 0.5,
+          "text": "(4) Tins= log (3x2\")",
+          "alternatives": {
+            "vision_enhanced": "(4) Tins= log (3x2\")",
+            "paddle_rec": "(4) T(n)= log(3×2)",
+            "vision_color": "(4) Tin) = log (3x2\")"
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "(4) Tins= log (3x2\")",
+            "paddle_rec": "(4) T(n)= log(3×2)",
+            "vision_color": "(4) Tin) = log (3x2\")"
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.8952047824859619,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.1875,
+          "needs_review": true,
+          "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+        },
+        {
+          "words": [
+            {
+              "bbox": [
+                99.05720518491066,
+                283.6880741112535,
+                185.5653457488755,
+                354.38697242668314
+              ],
+              "text": "Tin)"
+            },
+            {
+              "bbox": [
+                192.53412681205032,
+                282.74386858045483,
+                228.03647297007797,
+                351.4824536949339
+              ],
+              "text": "="
+            },
+            {
+              "bbox": [
+                235.02363703531978,
+                281.2331290304603,
+                296.01968882364986,
+                350.538243776554
+              ],
+              "text": "10g"
+            },
+            {
+              "bbox": [
+                303.0068512199616,
+                279.5335483759583,
+                372.50080873949287,
+                349.0275058954895
+              ],
+              "text": "(3)"
+            },
+            {
+              "bbox": [
+                379.48797094208953,
+                278.7781809776965,
+                406.4924150942063,
+                347.3279238253774
+              ],
+              "text": "+"
+            },
+            {
+              "bbox": [
+                413.4795791594481,
+                277.26744142770195,
+                474.4756309477782,
+                346.57255617379565
+              ],
+              "text": "log"
+            },
+            {
+              "bbox": [
+                481.4627934782004,
+                275.001337027544,
+                576.4504567472434,
+                345.0618152379932
+              ],
+              "text": "(2\")"
+            },
+            {
+              "bbox": [
+                583.4376190839505,
+                274.2459665745439,
+                610.4420632360673,
+                342.79570942222483
+              ],
+              "text": "="
+            },
+            {
+              "bbox": [
+                617.4292273013091,
+                272.7352270245494,
+                678.4252790896392,
+                342.04034177064307
+              ],
+              "text": "log"
+            },
+            {
+              "bbox": [
+                685.4124433038926,
+                271.4133314102831,
+                737.9105931757188,
+                340.5296033829394
+              ],
+              "text": "13)"
+            },
+            {
+              "bbox": [
+                744.8977571962571,
+                270.65796350538153,
+                771.9022013483739,
+                339.2077063530625
+              ],
+              "text": "+"
+            },
+            {
+              "bbox": [
+                778.8893653689122,
+                269.3360664755048,
+                831.3875152407384,
+                338.45233844816113
+              ],
+              "text": "Log"
+            },
+            {
+              "bbox": [
+                838.3746794102883,
+                268.01417060791874,
+                890.8728292821145,
+                337.1304425805749
+              ],
+              "text": "(2)"
+            },
+            {
+              "bbox": [
+                897.8599933026528,
+                267.0335600736958,
+                935.0187598957792,
+                335.84402755787164
+              ],
+              "text": "n"
+            }
+          ],
+          "bbox": [
+            99.05721041302672,
+            267.0335608492043,
+            935.0187582645892,
+            354.3869696626808
+          ],
+          "confidence": 0.5,
+          "text": "Tin) = 10g (3) + log (2\") = log 13) + Log (2) n",
+          "alternatives": {
+            "vision_enhanced": "Tin) = 10g (3) + log (2\") = log 13) + Log (2) n",
+            "paddle_rec": "T(n=g(3)+g2)og（3)+g(2)n",
+            "vision_color": "Tin) = log (3) + log (2\") = log 13) + log (2) n"
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "Tin) = 10g (3) + log (2\") = log 13) + Log (2) n",
+            "paddle_rec": "T(n=g(3)+g2)og（3)+g(2)n",
+            "vision_color": "Tin) = log (3) + log (2\") = log 13) + log (2) n"
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.6546536087989807,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.3636,
+          "needs_review": true,
+          "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+        },
+        {
+          "words": [
+            {
+              "bbox": [
+                98.00000186249997,
+                333.99999999999994,
+                212.00000186249997,
+                382.00000000000006
+              ],
+              "text": "Thus,"
+            },
+            {
+              "bbox": [
+                218,
+                333.99999999999994,
+                308,
+                382.00000000000006
+              ],
+              "text": "fim"
+            },
+            {
+              "bbox": [
+                314,
+                333.99999999999994,
+                344,
+                382.00000000000006
+              ],
+              "text": "="
+            },
+            {
+              "bbox": [
+                350,
+                333.99999999999994,
+                396,
+                382.00000000000006
+              ],
+              "text": "n."
+            }
+          ],
+          "bbox": [
+            98.00000186249997,
+            333.99999999999994,
+            396.00000186249997,
+            382.00000000000006
+          ],
+          "confidence": 0.5,
+          "text": "Thus, fim = n.",
+          "alternatives": {
+            "vision_enhanced": "Thus, fim = n.",
+            "paddle_rec": "Thus, f(m)=n.",
+            "vision_color": "Thus, fin) = n."
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "Thus, fim = n.",
+            "paddle_rec": "Thus, f(m)=n.",
+            "vision_color": "Thus, fin) = n."
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.8041878938674927,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.2,
+          "needs_review": true,
+          "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+        },
+        {
+          "words": [
+            {
+              "bbox": [
+                86.00000104285715,
+                400.0000000000001,
+                165.75000104285715,
+                458.0000000000001
+              ],
+              "text": "for"
+            },
+            {
+              "bbox": [
+                173,
+                400.0000000000001,
+                238.25,
+                458.0000000000001
+              ],
+              "text": "Big"
+            },
+            {
+              "bbox": [
+                245.5,
+                400.0000000000001,
+                347,
+                458.0000000000001
+              ],
+              "text": "-O:"
+            },
+            {
+              "bbox": [
+                354.25,
+                400.0000000000001,
+                434,
+                458.0000000000001
+              ],
+              "text": "Tn"
+            },
+            {
+              "bbox": [
+                441.25,
+                400.0000000000001,
+                477.5,
+                458.0000000000001
+              ],
+              "text": "="
+            },
+            {
+              "bbox": [
+                484.75,
+                400.0000000000001,
+                528.25,
+                458.0000000000001
+              ],
+              "text": "c."
+            },
+            {
+              "bbox": [
+                535.500001028983,
+                400.0000000000001,
+                621.9999933995884,
+                458.0000000000001
+              ],
+              "text": "fin)"
+            }
+          ],
+          "bbox": [
+            85.9999982571428,
+            400.0000004142857,
+            621.9999982571428,
+            458.0000004142857
+          ],
+          "confidence": 0.5,
+          "text": "for Big -O: Tn = c. fin)",
+          "alternatives": {
+            "vision_enhanced": "for Big -O: Tn = c. fin)",
+            "paddle_rec": "for Big-O:T(n) ≤ C.fin)",
+            "vision_color": "for Big-O: Thi = c. fin)"
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "for Big -O: Tn = c. fin)",
+            "paddle_rec": "for Big-O:T(n) ≤ C.fin)",
+            "vision_color": "for Big-O: Thi = c. fin)"
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.8095241785049438,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.1765,
+          "needs_review": true,
+          "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+        },
+        {
+          "words": [
+            {
+              "bbox": [
+                66.00000819999993,
+                486.00000000000006,
+                133.5,
+                540
+              ],
+              "text": "→"
+            },
+            {
+              "bbox": [
+                140.25,
+                486.00000000000006,
+                194.25,
+                540
+              ],
+              "text": "10g"
+            },
+            {
+              "bbox": [
+                201,
+                486.00000000000006,
+                255,
+                540
+              ],
+              "text": "(3)"
+            },
+            {
+              "bbox": [
+                261.75,
+                486.00000000000006,
+                295.5,
+                540
+              ],
+              "text": "+"
+            },
+            {
+              "bbox": [
+                302.25,
+                486.00000000000006,
+                450.75,
+                540
+              ],
+              "text": "109(21n"
+            },
+            {
+              "bbox": [
+                457.5,
+                486.00000000000006,
+                491.25,
+                540
+              ],
+              "text": "≤"
+            },
+            {
+              "bbox": [
+                497.99999999999994,
+                486.00000000000006,
+                545.25,
+                540
+              ],
+              "text": "C•"
+            },
+            {
+              "bbox": [
+                552,
+                486.00000000000006,
+                640,
+                540
+              ],
+              "text": "fin)"
+            }
+          ],
+          "bbox": [
+            66.00000409999996,
+            485.9999998142858,
+            640.0000041,
+            539.9999998142857
+          ],
+          "confidence": 0.5,
+          "text": "→ 10g (3) + 109(21n ≤ C• fin)",
+          "alternatives": {
+            "vision_enhanced": "→ 10g (3) + 109(21n ≤ C• fin)",
+            "paddle_rec": "⇒l0g(3)+log(2)n≤c.f(n)",
+            "vision_color": "→ 10g (3) + 109121n ≤ C. fin)"
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "→ 10g (3) + 109(21n ≤ C• fin)",
+            "paddle_rec": "⇒l0g(3)+log(2)n≤c.f(n)",
+            "vision_color": "→ 10g (3) + 109121n ≤ C. fin)"
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.7983885407447815,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.3333,
+          "needs_review": true,
+          "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+        },
+        {
+          "words": [
+            {
+              "bbox": [
+                75.62326714990479,
+                528.2540783298102,
+                188.89034173486573,
+                580.0047611606207
+              ],
+              "text": "break"
+            },
+            {
+              "bbox": [
+                194.35878696601657,
+                530.108456498503,
+                300.3767389313486,
+                581.7459229291671
+              ],
+              "text": "down:"
+            }
+          ],
+          "bbox": [
+            75.62326236318455,
+            528.2540780238497,
+            300.3767413670908,
+            581.7459241084443
+          ],
+          "confidence": 1,
+          "text": "break down:",
+          "alternatives": {
+            "vision_enhanced": "break down:",
+            "paddle_rec": "break down:",
+            "vision_color": "break down:"
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "break down:",
+            "paddle_rec": "break down:",
+            "vision_color": "break down:"
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.9824867844581604,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.0,
+          "needs_review": false
+        },
+        {
+          "words": [
+            {
+              "bbox": [
+                102.00000594576716,
+                572,
+                262.9999906869781,
+                628
+              ],
+              "text": "109(2)n"
+            },
+            {
+              "bbox": [
+                269.9999885559082,
+                572,
+                311.99998569488525,
+                628
+              ],
+              "text": "≤"
+            },
+            {
+              "bbox": [
+                318.99998569488525,
+                572,
+                416.9999780654907,
+                628
+              ],
+              "text": "C.n"
+            },
+            {
+              "bbox": [
+                423.9999780654907,
+                572,
+                444.99997663497925,
+                628
+              ],
+              "text": ","
+            },
+            {
+              "bbox": [
+                451.99997758865356,
+                572,
+                521.999969959259,
+                628
+              ],
+              "text": "let"
+            },
+            {
+              "bbox": [
+                528.9999711513519,
+                572,
+                577.9999673366547,
+                628
+              ],
+              "text": "C,"
+            },
+            {
+              "bbox": [
+                584.9999670982361,
+                572,
+                612.9999651908875,
+                628
+              ],
+              "text": "="
+            },
+            {
+              "bbox": [
+                619.9999647140503,
+                572,
+                675.999960899353,
+                628
+              ],
+              "text": "10g"
+            },
+            {
+              "bbox": [
+                682.9999604225159,
+                572,
+                738.9999566078186,
+                628
+              ],
+              "text": "(2)"
+            },
+            {
+              "bbox": [
+                745.9999561309814,
+                572,
+                766.99995470047,
+                628
+              ],
+              "text": ","
+            },
+            {
+              "bbox": [
+                773.9999554157257,
+                572,
+                850.9999477863312,
+                628
+              ],
+              "text": "n,="
+            },
+            {
+              "bbox": [
+                857.9999485015869,
+                572,
+                877.9999965142857,
+                628
+              ],
+              "text": "1"
+            }
+          ],
+          "bbox": [
+            102.00000205714286,
+            571.9999996000001,
+            878.0000020571429,
+            627.9999996000001
+          ],
+          "confidence": 0.5,
+          "text": "109(2)n ≤ C.n , let C, = 10g (2) , n,= 1",
+          "alternatives": {
+            "vision_enhanced": "109(2)n ≤ C.n , let C, = 10g (2) , n,= 1",
+            "paddle_rec": "10g(2)n≤Cn，letC_1=log(2)，n_1=1",
+            "vision_color": "109(2)n ≤ C.n, let C, = log (2) , N,= 1"
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "109(2)n ≤ C.n , let C, = 10g (2) , n,= 1",
+            "paddle_rec": "10g(2)n≤Cn，letC_1=log(2)，n_1=1",
+            "vision_color": "109(2)n ≤ C.n, let C, = log (2) , N,= 1"
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.7802308201789856,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.1923,
+          "needs_review": true,
+          "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+        },
+        {
+          "words": [
+            {
+              "bbox": [
+                106,
+                628,
+                154,
+                676.0000000000001
+              ],
+              "text": "log"
+            },
+            {
+              "bbox": [
+                160,
+                628,
+                244,
+                676.0000000000001
+              ],
+              "text": "(3)"
+            },
+            {
+              "bbox": [
+                249.99999999999997,
+                628,
+                304,
+                676.0000000000001
+              ],
+              "text": "≤"
+            },
+            {
+              "bbox": [
+                310,
+                628,
+                418,
+                676.0000000000001
+              ],
+              "text": "C.n"
+            },
+            {
+              "bbox": [
+                424,
+                628,
+                442,
+                676.0000000000001
+              ],
+              "text": ","
+            },
+            {
+              "bbox": [
+                448,
+                628,
+                526,
+                676.0000000000001
+              ],
+              "text": "let"
+            },
+            {
+              "bbox": [
+                532,
+                628,
+                580,
+                676.0000000000001
+              ],
+              "text": "C2"
+            },
+            {
+              "bbox": [
+                586,
+                628,
+                616,
+                676.0000000000001
+              ],
+              "text": "="
+            },
+            {
+              "bbox": [
+                622,
+                628,
+                676,
+                676.0000000000001
+              ],
+              "text": "10g"
+            },
+            {
+              "bbox": [
+                682,
+                628,
+                748,
+                676.0000000000001
+              ],
+              "text": "(3)"
+            },
+            {
+              "bbox": [
+                754,
+                628,
+                766,
+                676.0000000000001
+              ],
+              "text": "."
+            },
+            {
+              "bbox": [
+                772,
+                628,
+                826,
+                676.0000000000001
+              ],
+              "text": "n2"
+            },
+            {
+              "bbox": [
+                832,
+                628,
+                856,
+                676.0000000000001
+              ],
+              "text": "="
+            },
+            {
+              "bbox": [
+                862,
+                628,
+                879.9999871000002,
+                676.0000000000001
+              ],
+              "text": "1"
+            }
+          ],
+          "bbox": [
+            105.99999355000011,
+            627.9999999333334,
+            879.9999935500001,
+            675.9999999333334
+          ],
+          "confidence": 0.5,
+          "text": "log (3) ≤ C.n , let C2 = 10g (3) . n2 = 1",
+          "alternatives": {
+            "vision_enhanced": "log (3) ≤ C.n , let C2 = 10g (3) . n2 = 1",
+            "paddle_rec": "log(3)≤C·n，let C₂=log(3)N=1",
+            "vision_color": "log(3) ≤ C.N, let C2 = 109(3) . n2=1"
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "log (3) ≤ C.n , let C2 = 10g (3) . n2 = 1",
+            "paddle_rec": "log(3)≤C·n，let C₂=log(3)N=1",
+            "vision_color": "log(3) ≤ C.N, let C2 = 109(3) . n2=1"
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.7326050996780396,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.12,
+          "needs_review": true,
+          "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+        },
+        {
+          "words": [
+            {
+              "bbox": [
+                106.0000111791887,
+                666,
+                157.99999592039964,
+                718
+              ],
+              "text": "C="
+            },
+            {
+              "bbox": [
+                164.49999618530273,
+                666,
+                203.49999237060547,
+                718
+              ],
+              "text": "C,"
+            },
+            {
+              "bbox": [
+                209.99999237060547,
+                666,
+                229.499990940094,
+                718
+              ],
+              "text": "+"
+            },
+            {
+              "bbox": [
+                235.999990940094,
+                666,
+                274.99998712539673,
+                718
+              ],
+              "text": "(z"
+            },
+            {
+              "bbox": [
+                281.49998712539673,
+                666,
+                313.99998474121094,
+                718
+              ],
+              "text": "="
+            },
+            {
+              "bbox": [
+                320.4999840259552,
+                666,
+                378.99998021125793,
+                718
+              ],
+              "text": "log"
+            },
+            {
+              "bbox": [
+                385.4999809265137,
+                666,
+                450.49997329711914,
+                718
+              ],
+              "text": "(b)"
+            },
+            {
+              "bbox": [
+                456.99997425079346,
+                666,
+                482.9999723434448,
+                718
+              ],
+              "text": ","
+            },
+            {
+              "bbox": [
+                489.49997162818914,
+                666,
+                547.9999678134918,
+                718
+              ],
+              "text": "no"
+            },
+            {
+              "bbox": [
+                554.4999670982361,
+                666,
+                586.9999647140503,
+                718
+              ],
+              "text": "="
+            },
+            {
+              "bbox": [
+                593.4999651908875,
+                666,
+                671.4999575614929,
+                718
+              ],
+              "text": "max"
+            },
+            {
+              "bbox": [
+                677.9999594688416,
+                666,
+                742.999951839447,
+                718
+              ],
+              "text": "n.,"
+            },
+            {
+              "bbox": [
+                749.4999527931213,
+                666,
+                801.4999489784241,
+                718
+              ],
+              "text": "n2"
+            },
+            {
+              "bbox": [
+                807.9999485015869,
+                666,
+                840.4999461174011,
+                718
+              ],
+              "text": "="
+            },
+            {
+              "bbox": [
+                846.999945640564,
+                666,
+                870,
+                718
+              ],
+              "text": "1"
+            }
+          ],
+          "bbox": [
+            106.00000545714278,
+            665.9999998285714,
+            870.0000054571428,
+            717.9999998285715
+          ],
+          "confidence": 0.5,
+          "text": "C= C, + (z = log (b) , no = max n., n2 = 1",
+          "alternatives": {
+            "vision_enhanced": "C= C, + (z = log (b) , no = max n., n2 = 1",
+            "paddle_rec": "C=C1+(z=log(b)，N0=max{n，nz}=1",
+            "vision_color": "C= C, + (2 = log (b) , No = max, n. n2) = 1"
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "C= C, + (z = log (b) , no = max n., n2 = 1",
+            "paddle_rec": "C=C1+(z=log(b)，N0=max{n，nz}=1",
+            "vision_color": "C= C, + (2 = log (b) , No = max, n. n2) = 1"
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.708251416683197,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.1852,
+          "needs_review": true,
+          "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+        },
+        {
+          "words": [
+            {
+              "bbox": [
+                63.333816903183845,
+                735.1193975243887,
+                127.68660241070286,
+                782.6297032718812
+              ],
+              "text": "→"
+            },
+            {
+              "bbox": [
+                132.32682213450863,
+                736.7815670207874,
+                231.15656456614926,
+                785.12295572318
+              ],
+              "text": "Tins"
+            },
+            {
+              "bbox": [
+                235.79678172881796,
+                739.2748195908299,
+                317.3815366726656,
+                787.2006656906833
+              ],
+              "text": "is"
+            },
+            {
+              "bbox": [
+                322.0087259342845,
+                741.3525284645465,
+                456.94994907881573,
+                791.1043099281695
+              ],
+              "text": "O(n)."
+            }
+          ],
+          "bbox": [
+            63.33382247265116,
+            735.1193966641827,
+            456.94994185741683,
+            791.1043095364971
+          ],
+          "confidence": 0.5,
+          "text": "→ Tins is O(n).",
+          "alternatives": {
+            "vision_enhanced": "→ Tins is O(n).",
+            "paddle_rec": "⇒T(n) is O(n).",
+            "vision_color": "→ Tins is O(h)."
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "→ Tins is O(n).",
+            "paddle_rec": "⇒T(n) is O(n).",
+            "vision_color": "→ Tins is O(h)."
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.8348398208618164,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.2727,
+          "needs_review": true,
+          "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+        },
+        {
+          "words": [
+            {
+              "bbox": [
+                76.00000168209289,
+                820,
+                158.49999405269836,
+                880
+              ],
+              "text": "for"
+            },
+            {
+              "bbox": [
+                165.9999942779541,
+                820,
+                225.99999046325684,
+                880
+              ],
+              "text": "Big"
+            },
+            {
+              "bbox": [
+                233.49998998641968,
+                820,
+                255.9999885559082,
+                880
+              ],
+              "text": "-"
+            },
+            {
+              "bbox": [
+                263.4999883174896,
+                820,
+                375.9999806880951,
+                880
+              ],
+              "text": "22:"
+            },
+            {
+              "bbox": [
+                383.49998116493225,
+                820,
+                480.9999735355377,
+                880
+              ],
+              "text": "Tin)"
+            },
+            {
+              "bbox": [
+                488.49997377395636,
+                820,
+                548.499969959259,
+                880
+              ],
+              "text": ">"
+            },
+            {
+              "bbox": [
+                555.999969959259,
+                820,
+                600.9999661445618,
+                880
+              ],
+              "text": "c."
+            },
+            {
+              "bbox": [
+                608.4999653134919,
+                820,
+                673.99999583107,
+                880
+              ],
+              "text": "fin"
+            }
+          ],
+          "bbox": [
+            75.99999799000005,
+            819.9999997,
+            673.9999979900001,
+            879.9999997
+          ],
+          "confidence": 0.5,
+          "text": "for Big - 22: Tin) > c. fin",
+          "alternatives": {
+            "vision_enhanced": "for Big - 22: Tin) > c. fin",
+            "paddle_rec": "for Big-Ω:Tcn)≥c.fin",
+            "vision_color": "for Big - 12: Tin, > c. fin"
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "for Big - 22: Tin) > c. fin",
+            "paddle_rec": "for Big-Ω:Tcn)≥c.fin",
+            "vision_color": "for Big - 12: Tin, > c. fin"
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.8428983688354492,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.2353,
+          "needs_review": true,
+          "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+        },
+        {
+          "words": [
+            {
+              "bbox": [
+                60.00000515999991,
+                898,
+                129.99999523162842,
+                954.0000000000001
+              ],
+              "text": "→"
+            },
+            {
+              "bbox": [
+                136.99999475479126,
+                898,
+                192.999990940094,
+                954.0000000000001
+              ],
+              "text": "10g"
+            },
+            {
+              "bbox": [
+                199.99999046325684,
+                898,
+                255.99998664855957,
+                954.0000000000001
+              ],
+              "text": "(3)"
+            },
+            {
+              "bbox": [
+                262.9999861717224,
+                898,
+                290.9999842643738,
+                954.0000000000001
+              ],
+              "text": "+"
+            },
+            {
+              "bbox": [
+                297.999986410141,
+                898,
+                444.99997115135193,
+                954.0000000000001
+              ],
+              "text": "10g/21n"
+            },
+            {
+              "bbox": [
+                451.99997329711914,
+                898,
+                486.9999709129334,
+                954.0000000000001
+              ],
+              "text": ">"
+            },
+            {
+              "bbox": [
+                493.99996995925903,
+                898,
+                576.0000004768372,
+                954.0000000000001
+              ],
+              "text": "c.n"
+            }
+          ],
+          "bbox": [
+            60.00000257999994,
+            897.9999999000001,
+            576.00000258,
+            953.9999999
+          ],
+          "confidence": 0.5,
+          "text": "→ 10g (3) + 10g/21n > c.n",
+          "alternatives": {
+            "vision_enhanced": "→ 10g (3) + 10g/21n > c.n",
+            "paddle_rec": "⇒l0g(3)+10g(2)n≥c·n",
+            "vision_color": "→ 10g(3) + 109021n > c.n"
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "→ 10g (3) + 10g/21n > c.n",
+            "paddle_rec": "⇒l0g(3)+10g(2)n≥c·n",
+            "vision_color": "→ 10g(3) + 109021n > c.n"
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.7616857290267944,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.2778,
+          "needs_review": true,
+          "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+        },
+        {
+          "words": [
+            {
+              "bbox": [
+                96.00001214606112,
+                947.9999999999999,
+                252.24999688727206,
+                998.0000000000001
+              ],
+              "text": "clearly:"
+            },
+            {
+              "bbox": [
+                258.5,
+                947.9999999999999,
+                371,
+                998.0000000000001
+              ],
+              "text": "When"
+            },
+            {
+              "bbox": [
+                377.25,
+                947.9999999999999,
+                408.5,
+                998.0000000000001
+              ],
+              "text": "C"
+            },
+            {
+              "bbox": [
+                414.75,
+                947.9999999999999,
+                446,
+                998.0000000000001
+              ],
+              "text": "="
+            },
+            {
+              "bbox": [
+                452.25,
+                947.9999999999999,
+                489.75,
+                998.0000000000001
+              ],
+              "text": "1"
+            },
+            {
+              "bbox": [
+                495.99999999999994,
+                947.9999999999999,
+                527.25,
+                998.0000000000001
+              ],
+              "text": "."
+            },
+            {
+              "bbox": [
+                533.5,
+                947.9999999999999,
+                638,
+                998.0000000000001
+              ],
+              "text": "U>1"
+            }
+          ],
+          "bbox": [
+            96.00000451666659,
+            947.9999999500001,
+            638.0000045166666,
+            997.99999995
+          ],
+          "confidence": 0.5,
+          "text": "clearly: When C = 1 . U>1",
+          "alternatives": {
+            "vision_enhanced": "clearly: When C = 1 . U>1",
+            "paddle_rec": "Clearly: When C=I，N≥1",
+            "vision_color": "Clearly: When C = 1. U>1"
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "clearly: When C = 1 . U>1",
+            "paddle_rec": "Clearly: When C=I，N≥1",
+            "vision_color": "Clearly: When C = 1. U>1"
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.7777342200279236,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.1765,
+          "needs_review": true,
+          "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+        },
+        {
+          "words": [
+            {
+              "bbox": [
+                92.12290347221844,
+                992.7750001085001,
+                179.75000155571453,
+                1047.0250001085
+              ],
+              "text": "(ogc3)+log"
+            },
+            {
+              "bbox": [
+                186.5,
+                993,
+                247.24999999999997,
+                1047
+              ],
+              "text": "+log"
+            },
+            {
+              "bbox": [
+                254,
+                993,
+                355.25,
+                1047
+              ],
+              "text": "(2)n"
+            },
+            {
+              "bbox": [
+                362,
+                993,
+                422.75,
+                1047
+              ],
+              "text": "≥"
+            },
+            {
+              "bbox": [
+                429.5,
+                993,
+                564.5,
+                1047
+              ],
+              "text": "1.n,"
+            },
+            {
+              "bbox": [
+                571.25,
+                993,
+                638.75,
+                1047
+              ],
+              "text": "→"
+            },
+            {
+              "bbox": [
+                645.5,
+                993,
+                706.25,
+                1047
+              ],
+              "text": "C="
+            },
+            {
+              "bbox": [
+                713,
+                993,
+                767,
+                1047
+              ],
+              "text": "1,"
+            },
+            {
+              "bbox": [
+                773.75,
+                993,
+                834.5,
+                1047
+              ],
+              "text": "no"
+            },
+            {
+              "bbox": [
+                841.25,
+                993,
+                868.25,
+                1047
+              ],
+              "text": "="
+            },
+            {
+              "bbox": [
+                875,
+                992.775000651,
+                888.7150678670395,
+                1047.024999566
+              ],
+              "text": "1"
+            }
+          ],
+          "bbox": [
+            92.1229049045175,
+            992.7750001085,
+            888.7150679904549,
+            1047.0250001085
+          ],
+          "confidence": 0.30000001192092896,
+          "text": "(ogc3)+log +log (2)n ≥ 1.n, → C= 1, no = 1",
+          "alternatives": {
+            "vision_enhanced": "(ogc3)+log +log (2)n ≥ 1.n, → C= 1, no = 1",
+            "paddle_rec": "log(3)+10g(2)n≥1h，⇒C=1，n{0=1",
+            "vision_color": "loges+log 2)n > 1h, = C=1, no =1"
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "(ogc3)+log +log (2)n ≥ 1.n, → C= 1, no = 1",
+            "paddle_rec": "log(3)+10g(2)n≥1h，⇒C=1，n{0=1",
+            "vision_color": "loges+log 2)n > 1h, = C=1, no =1"
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.774201512336731,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.4138,
+          "needs_review": true,
+          "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+        },
+        {
+          "words": [
+            {
+              "bbox": [
+                42.00000439999992,
+                1076,
+                113.49999475479126,
+                1128
+              ],
+              "text": "→"
+            },
+            {
+              "bbox": [
+                119.9999942779541,
+                1076,
+                223.99998664855957,
+                1128
+              ],
+              "text": "Tin"
+            },
+            {
+              "bbox": [
+                230.4999873638153,
+                1076,
+                301.9999797344208,
+                1128
+              ],
+              "text": "is"
+            },
+            {
+              "bbox": [
+                308.4999825954437,
+                1076,
+                437.9999978542328,
+                1128
+              ],
+              "text": "s2(n)"
+            }
+          ],
+          "bbox": [
+            42.00000219999998,
+            1076,
+            438.0000022,
+            1128
+          ],
+          "confidence": 0.30000001192092896,
+          "text": "→ Tin is s2(n)",
+          "alternatives": {
+            "vision_enhanced": "→ Tin is s2(n)",
+            "paddle_rec": "⇒T(n) is Ω(n)",
+            "vision_color": "→ Tin is sa(n)"
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "→ Tin is s2(n)",
+            "paddle_rec": "⇒T(n) is Ω(n)",
+            "vision_color": "→ Tin is sa(n)"
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.8427239060401917,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.4545,
+          "needs_review": true,
+          "review_reason": "OCR models disagree or primary score is low. Use the source crop."
+        },
+        {
+          "words": [
+            {
+              "bbox": [
+                50.00001181272779,
+                1160,
+                260.24999655393873,
+                1218
+              ],
+              "text": "Therefore,"
+            },
+            {
+              "bbox": [
+                267.5,
+                1160,
+                361.75,
+                1218
+              ],
+              "text": "Tin,"
+            },
+            {
+              "bbox": [
+                369,
+                1160,
+                427,
+                1218
+              ],
+              "text": "is"
+            },
+            {
+              "bbox": [
+                434.25,
+                1160,
+                477.75,
+                1218
+              ],
+              "text": "A"
+            },
+            {
+              "bbox": [
+                485,
+                1160,
+                552,
+                1218
+              ],
+              "text": "(n)"
+            }
+          ],
+          "bbox": [
+            50.00000418333326,
+            1159.9999999166666,
+            552.0000041833332,
+            1217.9999999166666
+          ],
+          "confidence": 1,
+          "text": "Therefore, Tin, is A (n)",
+          "alternatives": {
+            "vision_enhanced": "Therefore, Tin, is A (n)",
+            "paddle_rec": "Therefore, Tin) is (n)",
+            "vision_color": "Therefore, Tin, is A IN)"
+          },
+          "normalized_alternatives": {
+            "vision_enhanced": "Therefore, Tin, is A (n)",
+            "paddle_rec": "Therefore, Tin) is (n)",
+            "vision_color": "Therefore, Tin, is A IN)"
+          },
+          "text_postprocess": [],
+          "verifier_confidence": 0.9051265120506287,
+          "selected_by": "primary_retained",
+          "ocr_disagreement": 0.1111,
+          "needs_review": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "formula",
+          "bbox": [
+            62,
+            57,
+            487,
+            122
+          ],
+          "text": "= Tin is s2 (n*,",
+          "confidence": 0.5,
+          "alternatives": {
+            "vision_enhanced": "= Tin is s2 (n*,",
+            "paddle_rec": "T(n) is Ω(n{4)",
+            "vision_color": "→ Tun is saint,"
+          },
+          "ocr_disagreement": 0.6667,
+          "selected_by": "primary_retained",
+          "text_postprocess": [],
+          "detector": "OCR math heuristic",
+          "needs_review": true,
+          "id": "b001",
+          "reading_order": 1,
+          "crop_bbox": [
+            53,
+            48,
+            496,
+            131
+          ],
+          "quad_original": [
+            [
+              53.0,
+              48.0
+            ],
+            [
+              496.0,
+              48.0
+            ],
+            [
+              496.0,
+              131.0
+            ],
+            [
+              53.0,
+              131.0
+            ]
+          ],
+          "crop_path": "assets/p001/b001.png"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            56,
+            157,
+            579,
+            212
+          ],
+          "text": "Therefore, Tin) is Din*)",
+          "confidence": 0.5,
+          "alternatives": {
+            "vision_enhanced": "Therefore, Tin) is Din*)",
+            "paddle_rec": "Therefore, T(n) is Ocn4)",
+            "vision_color": "Therefore, Tin) is Oin*)"
+          },
+          "ocr_disagreement": 0.2,
+          "selected_by": "primary_retained",
+          "text_postprocess": [],
+          "detector": "OCR",
+          "needs_review": true,
+          "id": "b002",
+          "reading_order": 2,
+          "crop_bbox": [
+            47,
+            148,
+            588,
+            221
+          ],
+          "quad_original": [
+            [
+              47.0,
+              148.0
+            ],
+            [
+              588.0,
+              148.0
+            ],
+            [
+              588.0,
+              221.0
+            ],
+            [
+              47.0,
+              221.0
+            ]
+          ],
+          "crop_path": "assets/p001/b002.png"
+        },
+        {
+          "type": "formula",
+          "bbox": [
+            22,
+            228,
+            946,
+            1218
+          ],
+          "text": "",
+          "confidence": 0.8887338638305664,
+          "source_label": "text",
+          "model_order": 2,
+          "detector": "PP-DocLayoutV3",
+          "needs_review": false,
+          "id": "b003",
+          "reading_order": 3,
+          "crop_bbox": [
+            13,
+            219,
+            955,
+            1227
+          ],
+          "quad_original": [
+            [
+              13.0,
+              219.0
+            ],
+            [
+              955.0,
+              219.0
+            ],
+            [
+              955.0,
+              1227.0
+            ],
+            [
+              13.0,
+              1227.0
+            ]
+          ],
+          "crop_path": "assets/p001/b003.png"
+        }
+      ],
+      "warnings": [
+        "Weak document boundary; original retained.",
+        "OCR confidence is not a calibrated correctness probability."
+      ],
+      "ocr_streams": {
+        "vision_enhanced": [
+          {
+            "words": [
+              {
+                "bbox": [
+                  62.000003739999926,
+                  57.99999999999999,
+                  134,
+                  121.99999999999996
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  142,
+                  57.99999999999999,
+                  230,
+                  121.99999999999996
+                ],
+                "text": "Tin"
+              },
+              {
+                "bbox": [
+                  238,
+                  57.99999999999999,
+                  310,
+                  121.99999999999996
+                ],
+                "text": "is"
+              },
+              {
+                "bbox": [
+                  318,
+                  57.99999999999999,
+                  382,
+                  121.99999999999996
+                ],
+                "text": "s2"
+              },
+              {
+                "bbox": [
+                  389.99999975000003,
+                  57.99999999999999,
+                  485.99999975000003,
+                  121.99999999999996
+                ],
+                "text": "(n*,"
+              }
+            ],
+            "bbox": [
+              62.00000161999992,
+              57.99999967999999,
+              486.00000162,
+              121.99999967999995
+            ],
+            "confidence": 0.5,
+            "text": "= Tin is s2 (n*,"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  56.000003728571414,
+                  157.99999999999994,
+                  251.75000372857141,
+                  212
+                ],
+                "text": "Therefore,"
+              },
+              {
+                "bbox": [
+                  258.5,
+                  157.99999999999994,
+                  366.5,
+                  212
+                ],
+                "text": "Tin)"
+              },
+              {
+                "bbox": [
+                  373.25,
+                  157.99999999999994,
+                  434,
+                  212
+                ],
+                "text": "is"
+              },
+              {
+                "bbox": [
+                  440.75,
+                  157.99999999999994,
+                  578,
+                  212
+                ],
+                "text": "Din*)"
+              }
+            ],
+            "bbox": [
+              56.00000372857136,
+              157.9999999285715,
+              578.0000037285713,
+              211.9999999285714
+            ],
+            "confidence": 0.5,
+            "text": "Therefore, Tin) is Din*)"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  34.764200627725415,
+                  249.98163816619578,
+                  120.62185138456135,
+                  320.88367292571724
+                ],
+                "text": "(4)"
+              },
+              {
+                "bbox": [
+                  125.39136076655097,
+                  242.68683811390804,
+                  260.6455416747541,
+                  315.4631976720135
+                ],
+                "text": "Tins="
+              },
+              {
+                "bbox": [
+                  265.4515255981297,
+                  239.25399140335645,
+                  326.5562047057957,
+                  308.16839722611047
+                ],
+                "text": "log"
+              },
+              {
+                "bbox": [
+                  331.3621818365843,
+                  230.92132534174132,
+                  486.5798179449827,
+                  305.4358593383233
+                ],
+                "text": "(3x2\")"
+              }
+            ],
+            "bbox": [
+              34.764202590031516,
+              230.9213277619855,
+              486.5798153830003,
+              320.88366907057923
+            ],
+            "confidence": 0.5,
+            "text": "(4) Tins= log (3x2\")"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  99.05720518491066,
+                  283.6880741112535,
+                  185.5653457488755,
+                  354.38697242668314
+                ],
+                "text": "Tin)"
+              },
+              {
+                "bbox": [
+                  192.53412681205032,
+                  282.74386858045483,
+                  228.03647297007797,
+                  351.4824536949339
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  235.02363703531978,
+                  281.2331290304603,
+                  296.01968882364986,
+                  350.538243776554
+                ],
+                "text": "10g"
+              },
+              {
+                "bbox": [
+                  303.0068512199616,
+                  279.5335483759583,
+                  372.50080873949287,
+                  349.0275058954895
+                ],
+                "text": "(3)"
+              },
+              {
+                "bbox": [
+                  379.48797094208953,
+                  278.7781809776965,
+                  406.4924150942063,
+                  347.3279238253774
+                ],
+                "text": "+"
+              },
+              {
+                "bbox": [
+                  413.4795791594481,
+                  277.26744142770195,
+                  474.4756309477782,
+                  346.57255617379565
+                ],
+                "text": "log"
+              },
+              {
+                "bbox": [
+                  481.4627934782004,
+                  275.001337027544,
+                  576.4504567472434,
+                  345.0618152379932
+                ],
+                "text": "(2\")"
+              },
+              {
+                "bbox": [
+                  583.4376190839505,
+                  274.2459665745439,
+                  610.4420632360673,
+                  342.79570942222483
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  617.4292273013091,
+                  272.7352270245494,
+                  678.4252790896392,
+                  342.04034177064307
+                ],
+                "text": "log"
+              },
+              {
+                "bbox": [
+                  685.4124433038926,
+                  271.4133314102831,
+                  737.9105931757188,
+                  340.5296033829394
+                ],
+                "text": "13)"
+              },
+              {
+                "bbox": [
+                  744.8977571962571,
+                  270.65796350538153,
+                  771.9022013483739,
+                  339.2077063530625
+                ],
+                "text": "+"
+              },
+              {
+                "bbox": [
+                  778.8893653689122,
+                  269.3360664755048,
+                  831.3875152407384,
+                  338.45233844816113
+                ],
+                "text": "Log"
+              },
+              {
+                "bbox": [
+                  838.3746794102883,
+                  268.01417060791874,
+                  890.8728292821145,
+                  337.1304425805749
+                ],
+                "text": "(2)"
+              },
+              {
+                "bbox": [
+                  897.8599933026528,
+                  267.0335600736958,
+                  935.0187598957792,
+                  335.84402755787164
+                ],
+                "text": "n"
+              }
+            ],
+            "bbox": [
+              99.05721041302672,
+              267.0335608492043,
+              935.0187582645892,
+              354.3869696626808
+            ],
+            "confidence": 0.5,
+            "text": "Tin) = 10g (3) + log (2\") = log 13) + Log (2) n"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  98.00000186249997,
+                  333.99999999999994,
+                  212.00000186249997,
+                  382.00000000000006
+                ],
+                "text": "Thus,"
+              },
+              {
+                "bbox": [
+                  218,
+                  333.99999999999994,
+                  308,
+                  382.00000000000006
+                ],
+                "text": "fim"
+              },
+              {
+                "bbox": [
+                  314,
+                  333.99999999999994,
+                  344,
+                  382.00000000000006
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  350,
+                  333.99999999999994,
+                  396,
+                  382.00000000000006
+                ],
+                "text": "n."
+              }
+            ],
+            "bbox": [
+              98.00000186249997,
+              333.99999999999994,
+              396.00000186249997,
+              382.00000000000006
+            ],
+            "confidence": 0.5,
+            "text": "Thus, fim = n."
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  86.00000104285715,
+                  400.0000000000001,
+                  165.75000104285715,
+                  458.0000000000001
+                ],
+                "text": "for"
+              },
+              {
+                "bbox": [
+                  173,
+                  400.0000000000001,
+                  238.25,
+                  458.0000000000001
+                ],
+                "text": "Big"
+              },
+              {
+                "bbox": [
+                  245.5,
+                  400.0000000000001,
+                  347,
+                  458.0000000000001
+                ],
+                "text": "-O:"
+              },
+              {
+                "bbox": [
+                  354.25,
+                  400.0000000000001,
+                  434,
+                  458.0000000000001
+                ],
+                "text": "Tn"
+              },
+              {
+                "bbox": [
+                  441.25,
+                  400.0000000000001,
+                  477.5,
+                  458.0000000000001
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  484.75,
+                  400.0000000000001,
+                  528.25,
+                  458.0000000000001
+                ],
+                "text": "c."
+              },
+              {
+                "bbox": [
+                  535.500001028983,
+                  400.0000000000001,
+                  621.9999933995884,
+                  458.0000000000001
+                ],
+                "text": "fin)"
+              }
+            ],
+            "bbox": [
+              85.9999982571428,
+              400.0000004142857,
+              621.9999982571428,
+              458.0000004142857
+            ],
+            "confidence": 0.5,
+            "text": "for Big -O: Tn = c. fin)"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  66.00000819999993,
+                  486.00000000000006,
+                  133.5,
+                  540
+                ],
+                "text": "→"
+              },
+              {
+                "bbox": [
+                  140.25,
+                  486.00000000000006,
+                  194.25,
+                  540
+                ],
+                "text": "10g"
+              },
+              {
+                "bbox": [
+                  201,
+                  486.00000000000006,
+                  255,
+                  540
+                ],
+                "text": "(3)"
+              },
+              {
+                "bbox": [
+                  261.75,
+                  486.00000000000006,
+                  295.5,
+                  540
+                ],
+                "text": "+"
+              },
+              {
+                "bbox": [
+                  302.25,
+                  486.00000000000006,
+                  450.75,
+                  540
+                ],
+                "text": "109(21n"
+              },
+              {
+                "bbox": [
+                  457.5,
+                  486.00000000000006,
+                  491.25,
+                  540
+                ],
+                "text": "≤"
+              },
+              {
+                "bbox": [
+                  497.99999999999994,
+                  486.00000000000006,
+                  545.25,
+                  540
+                ],
+                "text": "C•"
+              },
+              {
+                "bbox": [
+                  552,
+                  486.00000000000006,
+                  640,
+                  540
+                ],
+                "text": "fin)"
+              }
+            ],
+            "bbox": [
+              66.00000409999996,
+              485.9999998142858,
+              640.0000041,
+              539.9999998142857
+            ],
+            "confidence": 0.5,
+            "text": "→ 10g (3) + 109(21n ≤ C• fin)"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  75.62326714990479,
+                  528.2540783298102,
+                  188.89034173486573,
+                  580.0047611606207
+                ],
+                "text": "break"
+              },
+              {
+                "bbox": [
+                  194.35878696601657,
+                  530.108456498503,
+                  300.3767389313486,
+                  581.7459229291671
+                ],
+                "text": "down:"
+              }
+            ],
+            "bbox": [
+              75.62326236318455,
+              528.2540780238497,
+              300.3767413670908,
+              581.7459241084443
+            ],
+            "confidence": 1,
+            "text": "break down:"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  102.00000594576716,
+                  572,
+                  262.9999906869781,
+                  628
+                ],
+                "text": "109(2)n"
+              },
+              {
+                "bbox": [
+                  269.9999885559082,
+                  572,
+                  311.99998569488525,
+                  628
+                ],
+                "text": "≤"
+              },
+              {
+                "bbox": [
+                  318.99998569488525,
+                  572,
+                  416.9999780654907,
+                  628
+                ],
+                "text": "C.n"
+              },
+              {
+                "bbox": [
+                  423.9999780654907,
+                  572,
+                  444.99997663497925,
+                  628
+                ],
+                "text": ","
+              },
+              {
+                "bbox": [
+                  451.99997758865356,
+                  572,
+                  521.999969959259,
+                  628
+                ],
+                "text": "let"
+              },
+              {
+                "bbox": [
+                  528.9999711513519,
+                  572,
+                  577.9999673366547,
+                  628
+                ],
+                "text": "C,"
+              },
+              {
+                "bbox": [
+                  584.9999670982361,
+                  572,
+                  612.9999651908875,
+                  628
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  619.9999647140503,
+                  572,
+                  675.999960899353,
+                  628
+                ],
+                "text": "10g"
+              },
+              {
+                "bbox": [
+                  682.9999604225159,
+                  572,
+                  738.9999566078186,
+                  628
+                ],
+                "text": "(2)"
+              },
+              {
+                "bbox": [
+                  745.9999561309814,
+                  572,
+                  766.99995470047,
+                  628
+                ],
+                "text": ","
+              },
+              {
+                "bbox": [
+                  773.9999554157257,
+                  572,
+                  850.9999477863312,
+                  628
+                ],
+                "text": "n,="
+              },
+              {
+                "bbox": [
+                  857.9999485015869,
+                  572,
+                  877.9999965142857,
+                  628
+                ],
+                "text": "1"
+              }
+            ],
+            "bbox": [
+              102.00000205714286,
+              571.9999996000001,
+              878.0000020571429,
+              627.9999996000001
+            ],
+            "confidence": 0.5,
+            "text": "109(2)n ≤ C.n , let C, = 10g (2) , n,= 1"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  106,
+                  628,
+                  154,
+                  676.0000000000001
+                ],
+                "text": "log"
+              },
+              {
+                "bbox": [
+                  160,
+                  628,
+                  244,
+                  676.0000000000001
+                ],
+                "text": "(3)"
+              },
+              {
+                "bbox": [
+                  249.99999999999997,
+                  628,
+                  304,
+                  676.0000000000001
+                ],
+                "text": "≤"
+              },
+              {
+                "bbox": [
+                  310,
+                  628,
+                  418,
+                  676.0000000000001
+                ],
+                "text": "C.n"
+              },
+              {
+                "bbox": [
+                  424,
+                  628,
+                  442,
+                  676.0000000000001
+                ],
+                "text": ","
+              },
+              {
+                "bbox": [
+                  448,
+                  628,
+                  526,
+                  676.0000000000001
+                ],
+                "text": "let"
+              },
+              {
+                "bbox": [
+                  532,
+                  628,
+                  580,
+                  676.0000000000001
+                ],
+                "text": "C2"
+              },
+              {
+                "bbox": [
+                  586,
+                  628,
+                  616,
+                  676.0000000000001
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  622,
+                  628,
+                  676,
+                  676.0000000000001
+                ],
+                "text": "10g"
+              },
+              {
+                "bbox": [
+                  682,
+                  628,
+                  748,
+                  676.0000000000001
+                ],
+                "text": "(3)"
+              },
+              {
+                "bbox": [
+                  754,
+                  628,
+                  766,
+                  676.0000000000001
+                ],
+                "text": "."
+              },
+              {
+                "bbox": [
+                  772,
+                  628,
+                  826,
+                  676.0000000000001
+                ],
+                "text": "n2"
+              },
+              {
+                "bbox": [
+                  832,
+                  628,
+                  856,
+                  676.0000000000001
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  862,
+                  628,
+                  879.9999871000002,
+                  676.0000000000001
+                ],
+                "text": "1"
+              }
+            ],
+            "bbox": [
+              105.99999355000011,
+              627.9999999333334,
+              879.9999935500001,
+              675.9999999333334
+            ],
+            "confidence": 0.5,
+            "text": "log (3) ≤ C.n , let C2 = 10g (3) . n2 = 1"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  106.0000111791887,
+                  666,
+                  157.99999592039964,
+                  718
+                ],
+                "text": "C="
+              },
+              {
+                "bbox": [
+                  164.49999618530273,
+                  666,
+                  203.49999237060547,
+                  718
+                ],
+                "text": "C,"
+              },
+              {
+                "bbox": [
+                  209.99999237060547,
+                  666,
+                  229.499990940094,
+                  718
+                ],
+                "text": "+"
+              },
+              {
+                "bbox": [
+                  235.999990940094,
+                  666,
+                  274.99998712539673,
+                  718
+                ],
+                "text": "(z"
+              },
+              {
+                "bbox": [
+                  281.49998712539673,
+                  666,
+                  313.99998474121094,
+                  718
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  320.4999840259552,
+                  666,
+                  378.99998021125793,
+                  718
+                ],
+                "text": "log"
+              },
+              {
+                "bbox": [
+                  385.4999809265137,
+                  666,
+                  450.49997329711914,
+                  718
+                ],
+                "text": "(b)"
+              },
+              {
+                "bbox": [
+                  456.99997425079346,
+                  666,
+                  482.9999723434448,
+                  718
+                ],
+                "text": ","
+              },
+              {
+                "bbox": [
+                  489.49997162818914,
+                  666,
+                  547.9999678134918,
+                  718
+                ],
+                "text": "no"
+              },
+              {
+                "bbox": [
+                  554.4999670982361,
+                  666,
+                  586.9999647140503,
+                  718
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  593.4999651908875,
+                  666,
+                  671.4999575614929,
+                  718
+                ],
+                "text": "max"
+              },
+              {
+                "bbox": [
+                  677.9999594688416,
+                  666,
+                  742.999951839447,
+                  718
+                ],
+                "text": "n.,"
+              },
+              {
+                "bbox": [
+                  749.4999527931213,
+                  666,
+                  801.4999489784241,
+                  718
+                ],
+                "text": "n2"
+              },
+              {
+                "bbox": [
+                  807.9999485015869,
+                  666,
+                  840.4999461174011,
+                  718
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  846.999945640564,
+                  666,
+                  870,
+                  718
+                ],
+                "text": "1"
+              }
+            ],
+            "bbox": [
+              106.00000545714278,
+              665.9999998285714,
+              870.0000054571428,
+              717.9999998285715
+            ],
+            "confidence": 0.5,
+            "text": "C= C, + (z = log (b) , no = max n., n2 = 1"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  63.333816903183845,
+                  735.1193975243887,
+                  127.68660241070286,
+                  782.6297032718812
+                ],
+                "text": "→"
+              },
+              {
+                "bbox": [
+                  132.32682213450863,
+                  736.7815670207874,
+                  231.15656456614926,
+                  785.12295572318
+                ],
+                "text": "Tins"
+              },
+              {
+                "bbox": [
+                  235.79678172881796,
+                  739.2748195908299,
+                  317.3815366726656,
+                  787.2006656906833
+                ],
+                "text": "is"
+              },
+              {
+                "bbox": [
+                  322.0087259342845,
+                  741.3525284645465,
+                  456.94994907881573,
+                  791.1043099281695
+                ],
+                "text": "O(n)."
+              }
+            ],
+            "bbox": [
+              63.33382247265116,
+              735.1193966641827,
+              456.94994185741683,
+              791.1043095364971
+            ],
+            "confidence": 0.5,
+            "text": "→ Tins is O(n)."
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  76.00000168209289,
+                  820,
+                  158.49999405269836,
+                  880
+                ],
+                "text": "for"
+              },
+              {
+                "bbox": [
+                  165.9999942779541,
+                  820,
+                  225.99999046325684,
+                  880
+                ],
+                "text": "Big"
+              },
+              {
+                "bbox": [
+                  233.49998998641968,
+                  820,
+                  255.9999885559082,
+                  880
+                ],
+                "text": "-"
+              },
+              {
+                "bbox": [
+                  263.4999883174896,
+                  820,
+                  375.9999806880951,
+                  880
+                ],
+                "text": "22:"
+              },
+              {
+                "bbox": [
+                  383.49998116493225,
+                  820,
+                  480.9999735355377,
+                  880
+                ],
+                "text": "Tin)"
+              },
+              {
+                "bbox": [
+                  488.49997377395636,
+                  820,
+                  548.499969959259,
+                  880
+                ],
+                "text": ">"
+              },
+              {
+                "bbox": [
+                  555.999969959259,
+                  820,
+                  600.9999661445618,
+                  880
+                ],
+                "text": "c."
+              },
+              {
+                "bbox": [
+                  608.4999653134919,
+                  820,
+                  673.99999583107,
+                  880
+                ],
+                "text": "fin"
+              }
+            ],
+            "bbox": [
+              75.99999799000005,
+              819.9999997,
+              673.9999979900001,
+              879.9999997
+            ],
+            "confidence": 0.5,
+            "text": "for Big - 22: Tin) > c. fin"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  60.00000515999991,
+                  898,
+                  129.99999523162842,
+                  954.0000000000001
+                ],
+                "text": "→"
+              },
+              {
+                "bbox": [
+                  136.99999475479126,
+                  898,
+                  192.999990940094,
+                  954.0000000000001
+                ],
+                "text": "10g"
+              },
+              {
+                "bbox": [
+                  199.99999046325684,
+                  898,
+                  255.99998664855957,
+                  954.0000000000001
+                ],
+                "text": "(3)"
+              },
+              {
+                "bbox": [
+                  262.9999861717224,
+                  898,
+                  290.9999842643738,
+                  954.0000000000001
+                ],
+                "text": "+"
+              },
+              {
+                "bbox": [
+                  297.999986410141,
+                  898,
+                  444.99997115135193,
+                  954.0000000000001
+                ],
+                "text": "10g/21n"
+              },
+              {
+                "bbox": [
+                  451.99997329711914,
+                  898,
+                  486.9999709129334,
+                  954.0000000000001
+                ],
+                "text": ">"
+              },
+              {
+                "bbox": [
+                  493.99996995925903,
+                  898,
+                  576.0000004768372,
+                  954.0000000000001
+                ],
+                "text": "c.n"
+              }
+            ],
+            "bbox": [
+              60.00000257999994,
+              897.9999999000001,
+              576.00000258,
+              953.9999999
+            ],
+            "confidence": 0.5,
+            "text": "→ 10g (3) + 10g/21n > c.n"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  96.00001214606112,
+                  947.9999999999999,
+                  252.24999688727206,
+                  998.0000000000001
+                ],
+                "text": "clearly:"
+              },
+              {
+                "bbox": [
+                  258.5,
+                  947.9999999999999,
+                  371,
+                  998.0000000000001
+                ],
+                "text": "When"
+              },
+              {
+                "bbox": [
+                  377.25,
+                  947.9999999999999,
+                  408.5,
+                  998.0000000000001
+                ],
+                "text": "C"
+              },
+              {
+                "bbox": [
+                  414.75,
+                  947.9999999999999,
+                  446,
+                  998.0000000000001
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  452.25,
+                  947.9999999999999,
+                  489.75,
+                  998.0000000000001
+                ],
+                "text": "1"
+              },
+              {
+                "bbox": [
+                  495.99999999999994,
+                  947.9999999999999,
+                  527.25,
+                  998.0000000000001
+                ],
+                "text": "."
+              },
+              {
+                "bbox": [
+                  533.5,
+                  947.9999999999999,
+                  638,
+                  998.0000000000001
+                ],
+                "text": "U>1"
+              }
+            ],
+            "bbox": [
+              96.00000451666659,
+              947.9999999500001,
+              638.0000045166666,
+              997.99999995
+            ],
+            "confidence": 0.5,
+            "text": "clearly: When C = 1 . U>1"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  92.12290347221844,
+                  992.7750001085001,
+                  179.75000155571453,
+                  1047.0250001085
+                ],
+                "text": "(ogc3)+log"
+              },
+              {
+                "bbox": [
+                  186.5,
+                  993,
+                  247.24999999999997,
+                  1047
+                ],
+                "text": "+log"
+              },
+              {
+                "bbox": [
+                  254,
+                  993,
+                  355.25,
+                  1047
+                ],
+                "text": "(2)n"
+              },
+              {
+                "bbox": [
+                  362,
+                  993,
+                  422.75,
+                  1047
+                ],
+                "text": "≥"
+              },
+              {
+                "bbox": [
+                  429.5,
+                  993,
+                  564.5,
+                  1047
+                ],
+                "text": "1.n,"
+              },
+              {
+                "bbox": [
+                  571.25,
+                  993,
+                  638.75,
+                  1047
+                ],
+                "text": "→"
+              },
+              {
+                "bbox": [
+                  645.5,
+                  993,
+                  706.25,
+                  1047
+                ],
+                "text": "C="
+              },
+              {
+                "bbox": [
+                  713,
+                  993,
+                  767,
+                  1047
+                ],
+                "text": "1,"
+              },
+              {
+                "bbox": [
+                  773.75,
+                  993,
+                  834.5,
+                  1047
+                ],
+                "text": "no"
+              },
+              {
+                "bbox": [
+                  841.25,
+                  993,
+                  868.25,
+                  1047
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  875,
+                  992.775000651,
+                  888.7150678670395,
+                  1047.024999566
+                ],
+                "text": "1"
+              }
+            ],
+            "bbox": [
+              92.1229049045175,
+              992.7750001085,
+              888.7150679904549,
+              1047.0250001085
+            ],
+            "confidence": 0.30000001192092896,
+            "text": "(ogc3)+log +log (2)n ≥ 1.n, → C= 1, no = 1"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  42.00000439999992,
+                  1076,
+                  113.49999475479126,
+                  1128
+                ],
+                "text": "→"
+              },
+              {
+                "bbox": [
+                  119.9999942779541,
+                  1076,
+                  223.99998664855957,
+                  1128
+                ],
+                "text": "Tin"
+              },
+              {
+                "bbox": [
+                  230.4999873638153,
+                  1076,
+                  301.9999797344208,
+                  1128
+                ],
+                "text": "is"
+              },
+              {
+                "bbox": [
+                  308.4999825954437,
+                  1076,
+                  437.9999978542328,
+                  1128
+                ],
+                "text": "s2(n)"
+              }
+            ],
+            "bbox": [
+              42.00000219999998,
+              1076,
+              438.0000022,
+              1128
+            ],
+            "confidence": 0.30000001192092896,
+            "text": "→ Tin is s2(n)"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  50.00001181272779,
+                  1160,
+                  260.24999655393873,
+                  1218
+                ],
+                "text": "Therefore,"
+              },
+              {
+                "bbox": [
+                  267.5,
+                  1160,
+                  361.75,
+                  1218
+                ],
+                "text": "Tin,"
+              },
+              {
+                "bbox": [
+                  369,
+                  1160,
+                  427,
+                  1218
+                ],
+                "text": "is"
+              },
+              {
+                "bbox": [
+                  434.25,
+                  1160,
+                  477.75,
+                  1218
+                ],
+                "text": "A"
+              },
+              {
+                "bbox": [
+                  485,
+                  1160,
+                  552,
+                  1218
+                ],
+                "text": "(n)"
+              }
+            ],
+            "bbox": [
+              50.00000418333326,
+              1159.9999999166666,
+              552.0000041833332,
+              1217.9999999166666
+            ],
+            "confidence": 1,
+            "text": "Therefore, Tin, is A (n)"
+          }
+        ],
+        "vision_color": [
+          {
+            "words": [
+              {
+                "bbox": [
+                  56.00000379999994,
+                  57.99999999999999,
+                  128,
+                  121.99999999999996
+                ],
+                "text": "→"
+              },
+              {
+                "bbox": [
+                  136,
+                  57.99999999999999,
+                  232,
+                  121.99999999999996
+                ],
+                "text": "Tun"
+              },
+              {
+                "bbox": [
+                  240,
+                  57.99999999999999,
+                  312,
+                  121.99999999999996
+                ],
+                "text": "is"
+              },
+              {
+                "bbox": [
+                  319.99999975000003,
+                  57.99999999999999,
+                  485.99999975000003,
+                  121.99999999999996
+                ],
+                "text": "saint,"
+              }
+            ],
+            "bbox": [
+              56.000001649999945,
+              57.99999967999999,
+              486.00000164999994,
+              121.99999967999995
+            ],
+            "confidence": 0.5,
+            "text": "→ Tun is saint,"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  56.00000124209291,
+                  156.00000000000006,
+                  244.99998598330384,
+                  212
+                ],
+                "text": "Therefore,"
+              },
+              {
+                "bbox": [
+                  251.99998664855957,
+                  156.00000000000006,
+                  363.99997901916504,
+                  212
+                ],
+                "text": "Tin)"
+              },
+              {
+                "bbox": [
+                  370.9999783039093,
+                  156.00000000000006,
+                  433.99997448921204,
+                  212
+                ],
+                "text": "is"
+              },
+              {
+                "bbox": [
+                  440.99997604508366,
+                  156.00000000000006,
+                  577.9999913038728,
+                  212
+                ],
+                "text": "Oin*)"
+              }
+            ],
+            "bbox": [
+              55.99999683750008,
+              155.99999965000006,
+              577.9999968375,
+              211.99999965
+            ],
+            "confidence": 0.5,
+            "text": "Therefore, Tin) is Oin*)"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  28.780435141479217,
+                  250.29328769403423,
+                  114.63808208361789,
+                  321.195326268253
+                ],
+                "text": "(4)"
+              },
+              {
+                "bbox": [
+                  119.40759322366671,
+                  244.7149139682497,
+                  221.70643660745577,
+                  315.7748504916871
+                ],
+                "text": "Tin)"
+              },
+              {
+                "bbox": [
+                  226.5124231720622,
+                  242.99849090936738,
+                  254.66176960564212,
+                  310.19647348418033
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  259.4677548887487,
+                  239.1365371917109,
+                  328.8112683775182,
+                  308.4800506804804
+                ],
+                "text": "log"
+              },
+              {
+                "bbox": [
+                  333.6172568727139,
+                  230.92132213056487,
+                  486.57981180435456,
+                  305.3184092277328
+                ],
+                "text": "(3x2\")"
+              }
+            ],
+            "bbox": [
+              28.780436002910164,
+              230.9213246840442,
+              486.57981344431647,
+              321.1953229445422
+            ],
+            "confidence": 0.5,
+            "text": "(4) Tin) = log (3x2\")"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  101.18949871463792,
+                  287.6351411731326,
+                  187.81331615848558,
+                  352.29812792850356
+                ],
+                "text": "Tin)"
+              },
+              {
+                "bbox": [
+                  194.16653616951646,
+                  286.7742453499269,
+                  226.53632237242402,
+                  349.447661189599
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  232.9069726191634,
+                  285.2246287597846,
+                  296.26910564528646,
+                  348.5867617859077
+                ],
+                "text": "log"
+              },
+              {
+                "bbox": [
+                  302.6397558696741,
+                  283.5028313903642,
+                  373.7499777324671,
+                  347.0371445922685
+                ],
+                "text": "(3)"
+              },
+              {
+                "bbox": [
+                  380.1206271223897,
+                  282.6419322176409,
+                  412.49041332529725,
+                  345.315348057313
+                ],
+                "text": "+"
+              },
+              {
+                "bbox": [
+                  418.86106357203664,
+                  281.0923156274986,
+                  482.2231965981597,
+                  344.45444865362157
+                ],
+                "text": "log"
+              },
+              {
+                "bbox": [
+                  488.5938451089138,
+                  279.02615836845155,
+                  575.2002446450466,
+                  342.9048319219183
+                ],
+                "text": "(2\")"
+              },
+              {
+                "bbox": [
+                  581.5708923213357,
+                  278.16525965766425,
+                  613.9406785242433,
+                  340.83867549733634
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  620.3113277204508,
+                  276.78782110498656,
+                  675.9253757246012,
+                  339.97777777002557
+                ],
+                "text": "log"
+              },
+              {
+                "bbox": [
+                  682.2960247047419,
+                  275.41038339422454,
+                  737.9100727088922,
+                  338.6003400592637
+                ],
+                "text": "13)"
+              },
+              {
+                "bbox": [
+                  744.2807219050998,
+                  274.7216653807592,
+                  768.902420984971,
+                  337.222901506586
+                ],
+                "text": "+"
+              },
+              {
+                "bbox": [
+                  775.2730701811785,
+                  273.3442268280816,
+                  830.8871181853289,
+                  336.5341834931207
+                ],
+                "text": "log"
+              },
+              {
+                "bbox": [
+                  837.2577680222863,
+                  272.13896906213284,
+                  885.1237271897668,
+                  335.15674555139054
+                ],
+                "text": "(2)"
+              },
+              {
+                "bbox": [
+                  891.4943772427911,
+                  271.07699654571024,
+                  932.929914640073,
+                  333.95148694352616
+                ],
+                "text": "n"
+              }
+            ],
+            "bbox": [
+              101.18949858114343,
+              271.0769956785497,
+              932.9299160616122,
+              352.2981260496434
+            ],
+            "confidence": 0.5,
+            "text": "Tin) = log (3) + log (2\") = log 13) + log (2) n"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  96.00000187499998,
+                  333.99999999999994,
+                  210.00000187499998,
+                  382.00000000000006
+                ],
+                "text": "Thus,"
+              },
+              {
+                "bbox": [
+                  216,
+                  333.99999999999994,
+                  306,
+                  382.00000000000006
+                ],
+                "text": "fin)"
+              },
+              {
+                "bbox": [
+                  312,
+                  333.99999999999994,
+                  342,
+                  382.00000000000006
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  348,
+                  333.99999999999994,
+                  396,
+                  382.00000000000006
+                ],
+                "text": "n."
+              }
+            ],
+            "bbox": [
+              96.00000187499998,
+              333.99999999999994,
+              396.00000187499995,
+              382.00000000000006
+            ],
+            "confidence": 0.5,
+            "text": "Thus, fin) = n."
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  86.00000716469722,
+                  400.0000000000001,
+                  165.7499995353027,
+                  458.0000000000001
+                ],
+                "text": "for"
+              },
+              {
+                "bbox": [
+                  173,
+                  400.0000000000001,
+                  347,
+                  458.0000000000001
+                ],
+                "text": "Big-O:"
+              },
+              {
+                "bbox": [
+                  354.25,
+                  400.0000000000001,
+                  434,
+                  458.0000000000001
+                ],
+                "text": "Thi"
+              },
+              {
+                "bbox": [
+                  441.25,
+                  400.0000000000001,
+                  477.5,
+                  458.0000000000001
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  484.75,
+                  400.0000000000001,
+                  528.25,
+                  458.0000000000001
+                ],
+                "text": "c."
+              },
+              {
+                "bbox": [
+                  535.5,
+                  400.0000000000001,
+                  622,
+                  458.0000000000001
+                ],
+                "text": "fin)"
+              }
+            ],
+            "bbox": [
+              86.00000334999999,
+              399.9999999375,
+              622.00000335,
+              457.9999999375
+            ],
+            "confidence": 0.5,
+            "text": "for Big-O: Thi = c. fin)"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  66.00000463333325,
+                  486.00000000000006,
+                  133.5,
+                  540
+                ],
+                "text": "→"
+              },
+              {
+                "bbox": [
+                  140.25,
+                  486.00000000000006,
+                  194.25,
+                  540
+                ],
+                "text": "10g"
+              },
+              {
+                "bbox": [
+                  201,
+                  486.00000000000006,
+                  255,
+                  540
+                ],
+                "text": "(3)"
+              },
+              {
+                "bbox": [
+                  261.75,
+                  486.00000000000006,
+                  295.5,
+                  540
+                ],
+                "text": "+"
+              },
+              {
+                "bbox": [
+                  302.25,
+                  486.00000000000006,
+                  444,
+                  540
+                ],
+                "text": "109121n"
+              },
+              {
+                "bbox": [
+                  450.75,
+                  486.00000000000006,
+                  491.25,
+                  540
+                ],
+                "text": "≤"
+              },
+              {
+                "bbox": [
+                  497.99999999999994,
+                  486.00000000000006,
+                  545.25,
+                  540
+                ],
+                "text": "C."
+              },
+              {
+                "bbox": [
+                  552.0000013646973,
+                  486.00000000000006,
+                  637.9999937353027,
+                  540
+                ],
+                "text": "fin)"
+              }
+            ],
+            "bbox": [
+              65.99999986666671,
+              486.00000045,
+              637.9999998666667,
+              540.0000004500001
+            ],
+            "confidence": 0.5,
+            "text": "→ 10g (3) + 109121n ≤ C. fin)"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  75.94935596316003,
+                  529.9990342672376,
+                  188.5508879455819,
+                  580.2279046590833
+                ],
+                "text": "break"
+              },
+              {
+                "bbox": [
+                  194.69911011148645,
+                  529.7720991795945,
+                  300.05064972330285,
+                  579.9862105077195
+                ],
+                "text": "down:"
+              }
+            ],
+            "bbox": [
+              75.94935025055128,
+              529.7720970469134,
+              300.0506533511372,
+              580.2279056864397
+            ],
+            "confidence": 1,
+            "text": "break down:"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  102.00000594576716,
+                  572,
+                  262.9999906869781,
+                  628
+                ],
+                "text": "109(2)n"
+              },
+              {
+                "bbox": [
+                  269.9999885559082,
+                  572,
+                  311.99998569488525,
+                  628
+                ],
+                "text": "≤"
+              },
+              {
+                "bbox": [
+                  318.99998474121094,
+                  572,
+                  444.9999771118164,
+                  628
+                ],
+                "text": "C.n,"
+              },
+              {
+                "bbox": [
+                  451.99997758865356,
+                  572,
+                  521.999969959259,
+                  628
+                ],
+                "text": "let"
+              },
+              {
+                "bbox": [
+                  528.9999711513519,
+                  572,
+                  577.9999673366547,
+                  628
+                ],
+                "text": "C,"
+              },
+              {
+                "bbox": [
+                  584.9999670982361,
+                  572,
+                  619.9999647140503,
+                  628
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  626.9999644756317,
+                  572,
+                  675.9999606609344,
+                  628
+                ],
+                "text": "log"
+              },
+              {
+                "bbox": [
+                  682.9999604225159,
+                  572,
+                  738.9999566078186,
+                  628
+                ],
+                "text": "(2)"
+              },
+              {
+                "bbox": [
+                  745.9999561309814,
+                  572,
+                  759.9999551773071,
+                  628
+                ],
+                "text": ","
+              },
+              {
+                "bbox": [
+                  766.9999556541443,
+                  572,
+                  850.9999480247498,
+                  628
+                ],
+                "text": "N,="
+              },
+              {
+                "bbox": [
+                  857.9999485015869,
+                  572,
+                  879.9999964857143,
+                  628
+                ],
+                "text": "1"
+              }
+            ],
+            "bbox": [
+              102.00000204285715,
+              571.9999996000001,
+              880.0000020428572,
+              627.9999996000001
+            ],
+            "confidence": 0.5,
+            "text": "109(2)n ≤ C.n, let C, = log (2) , N,= 1"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  104.00001411272774,
+                  628,
+                  247.74999885393868,
+                  678
+                ],
+                "text": "log(3)"
+              },
+              {
+                "bbox": [
+                  254,
+                  628,
+                  304,
+                  678
+                ],
+                "text": "≤"
+              },
+              {
+                "bbox": [
+                  310.25,
+                  628,
+                  441.5,
+                  678
+                ],
+                "text": "C.N,"
+              },
+              {
+                "bbox": [
+                  447.75,
+                  628,
+                  529,
+                  678
+                ],
+                "text": "let"
+              },
+              {
+                "bbox": [
+                  535.25,
+                  628,
+                  585.25,
+                  678
+                ],
+                "text": "C2"
+              },
+              {
+                "bbox": [
+                  591.5,
+                  628,
+                  616.5,
+                  678
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  622.75,
+                  628,
+                  747.75,
+                  678
+                ],
+                "text": "109(3)"
+              },
+              {
+                "bbox": [
+                  754,
+                  628,
+                  766.5,
+                  678
+                ],
+                "text": "."
+              },
+              {
+                "bbox": [
+                  772.75,
+                  628,
+                  882,
+                  678
+                ],
+                "text": "n2=1"
+              }
+            ],
+            "bbox": [
+              104.00000648333321,
+              627.99999985,
+              882.0000064833332,
+              677.9999998500001
+            ],
+            "confidence": 0.5,
+            "text": "log(3) ≤ C.N, let C2 = 109(3) . n2=1"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  106.00000737719722,
+                  666,
+                  157.99999593310542,
+                  718
+                ],
+                "text": "C="
+              },
+              {
+                "bbox": [
+                  164.49999618530273,
+                  666,
+                  203.49999237060547,
+                  718
+                ],
+                "text": "C,"
+              },
+              {
+                "bbox": [
+                  209.99999237060547,
+                  666,
+                  229.499990940094,
+                  718
+                ],
+                "text": "+"
+              },
+              {
+                "bbox": [
+                  235.999990940094,
+                  666,
+                  274.99998712539673,
+                  718
+                ],
+                "text": "(2"
+              },
+              {
+                "bbox": [
+                  281.49998712539673,
+                  666,
+                  313.99998474121094,
+                  718
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  320.4999840259552,
+                  666,
+                  378.99998021125793,
+                  718
+                ],
+                "text": "log"
+              },
+              {
+                "bbox": [
+                  385.4999809265137,
+                  666,
+                  450.49997329711914,
+                  718
+                ],
+                "text": "(b)"
+              },
+              {
+                "bbox": [
+                  456.99997425079346,
+                  666,
+                  482.9999723434448,
+                  718
+                ],
+                "text": ","
+              },
+              {
+                "bbox": [
+                  489.49997162818914,
+                  666,
+                  547.9999678134918,
+                  718
+                ],
+                "text": "No"
+              },
+              {
+                "bbox": [
+                  554.4999670982361,
+                  666,
+                  586.9999647140503,
+                  718
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  593.4999644756317,
+                  666,
+                  690.9999568462372,
+                  718
+                ],
+                "text": "max,"
+              },
+              {
+                "bbox": [
+                  697.4999573230743,
+                  666,
+                  729.9999535083771,
+                  718
+                ],
+                "text": "n."
+              },
+              {
+                "bbox": [
+                  736.4999551773071,
+                  666,
+                  801.4999475479126,
+                  718
+                ],
+                "text": "n2)"
+              },
+              {
+                "bbox": [
+                  807.9999485015869,
+                  666,
+                  840.4999461174011,
+                  718
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  846.999945640564,
+                  666,
+                  869.9999975750001,
+                  718
+                ],
+                "text": "1"
+              }
+            ],
+            "bbox": [
+              106.00000234999999,
+              665.999999675,
+              870.0000023499999,
+              717.999999675
+            ],
+            "confidence": 0.5,
+            "text": "C= C, + (2 = log (b) , No = max, n. n2) = 1"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  61.53695386418838,
+                  736.8325326732366,
+                  128.3336721460288,
+                  782.0108728106698
+                ],
+                "text": "→"
+              },
+              {
+                "bbox": [
+                  133.04249413934997,
+                  738.1167571112146,
+                  232.8168166491156,
+                  783.8878142401209
+                ],
+                "text": "Tins"
+              },
+              {
+                "bbox": [
+                  237.5256396743422,
+                  739.9936994375292,
+                  315.30350985256484,
+                  785.3696111501758
+                ],
+                "text": "is"
+              },
+              {
+                "bbox": [
+                  319.99524510374715,
+                  741.475492102019,
+                  456.72005284300496,
+                  788.8607078612963
+                ],
+                "text": "O(h)."
+              }
+            ],
+            "bbox": [
+              61.536948533420684,
+              736.8325320635022,
+              456.7200540021707,
+              788.8607074175062
+            ],
+            "confidence": 0.5,
+            "text": "→ Tins is O(h)."
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  76.00000168209289,
+                  820,
+                  158.49999405269836,
+                  880
+                ],
+                "text": "for"
+              },
+              {
+                "bbox": [
+                  165.9999942779541,
+                  820,
+                  225.99999046325684,
+                  880
+                ],
+                "text": "Big"
+              },
+              {
+                "bbox": [
+                  233.49998998641968,
+                  820,
+                  255.9999885559082,
+                  880
+                ],
+                "text": "-"
+              },
+              {
+                "bbox": [
+                  263.4999883174896,
+                  820,
+                  375.9999806880951,
+                  880
+                ],
+                "text": "12:"
+              },
+              {
+                "bbox": [
+                  383.49998116493225,
+                  820,
+                  480.9999735355377,
+                  880
+                ],
+                "text": "Tin,"
+              },
+              {
+                "bbox": [
+                  488.49997377395636,
+                  820,
+                  548.499969959259,
+                  880
+                ],
+                "text": ">"
+              },
+              {
+                "bbox": [
+                  555.999969959259,
+                  820,
+                  600.9999661445618,
+                  880
+                ],
+                "text": "c."
+              },
+              {
+                "bbox": [
+                  608.4999653134919,
+                  820,
+                  673.99999583107,
+                  880
+                ],
+                "text": "fin"
+              }
+            ],
+            "bbox": [
+              75.99999799000005,
+              819.9999997,
+              673.9999979900001,
+              879.9999997
+            ],
+            "confidence": 0.5,
+            "text": "for Big - 12: Tin, > c. fin"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  60.000001074999986,
+                  898,
+                  132.5,
+                  956
+                ],
+                "text": "→"
+              },
+              {
+                "bbox": [
+                  139.75,
+                  898,
+                  255.75,
+                  956
+                ],
+                "text": "10g(3)"
+              },
+              {
+                "bbox": [
+                  263,
+                  898,
+                  292,
+                  956
+                ],
+                "text": "+"
+              },
+              {
+                "bbox": [
+                  299.25,
+                  898,
+                  444.25,
+                  956
+                ],
+                "text": "109021n"
+              },
+              {
+                "bbox": [
+                  451.5,
+                  898,
+                  487.75,
+                  956
+                ],
+                "text": ">"
+              },
+              {
+                "bbox": [
+                  495.0000011271973,
+                  898,
+                  575.9999934978027,
+                  956
+                ],
+                "text": "c.n"
+              }
+            ],
+            "bbox": [
+              59.99999785000006,
+              897.9999996375,
+              575.99999785,
+              955.9999996375
+            ],
+            "confidence": 0.5,
+            "text": "→ 10g(3) + 109021n > c.n"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  98.00001212939446,
+                  950,
+                  253.99999687060543,
+                  998.0000000000001
+                ],
+                "text": "Clearly:"
+              },
+              {
+                "bbox": [
+                  260,
+                  950,
+                  374,
+                  998.0000000000001
+                ],
+                "text": "When"
+              },
+              {
+                "bbox": [
+                  380,
+                  950,
+                  410,
+                  998.0000000000001
+                ],
+                "text": "C"
+              },
+              {
+                "bbox": [
+                  416,
+                  950,
+                  452,
+                  998.0000000000001
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  458,
+                  950,
+                  530,
+                  998.0000000000001
+                ],
+                "text": "1."
+              },
+              {
+                "bbox": [
+                  536,
+                  950,
+                  638,
+                  998.0000000000001
+                ],
+                "text": "U>1"
+              }
+            ],
+            "bbox": [
+              98.00000449999993,
+              949.9999999333334,
+              638.0000044999999,
+              997.9999999333335
+            ],
+            "confidence": 0.5,
+            "text": "Clearly: When C = 1. U>1"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  92.12290728691568,
+                  992.7750001085001,
+                  247.24999774101727,
+                  1047.0250001085
+                ],
+                "text": "loges+log"
+              },
+              {
+                "bbox": [
+                  254,
+                  993,
+                  355.25,
+                  1047
+                ],
+                "text": "2)n"
+              },
+              {
+                "bbox": [
+                  362,
+                  993,
+                  422.75,
+                  1047
+                ],
+                "text": ">"
+              },
+              {
+                "bbox": [
+                  429.5,
+                  993,
+                  557.75,
+                  1047
+                ],
+                "text": "1h,"
+              },
+              {
+                "bbox": [
+                  564.5,
+                  993,
+                  638.75,
+                  1047
+                ],
+                "text": "="
+              },
+              {
+                "bbox": [
+                  645.5,
+                  993,
+                  773.75,
+                  1047
+                ],
+                "text": "C=1,"
+              },
+              {
+                "bbox": [
+                  780.5,
+                  993,
+                  834.5,
+                  1047
+                ],
+                "text": "no"
+              },
+              {
+                "bbox": [
+                  841.2499995249505,
+                  992.7750001085,
+                  888.7150683420891,
+                  1047.0250001085
+                ],
+                "text": "=1"
+              }
+            ],
+            "bbox": [
+              92.1229049045175,
+              992.7750001085,
+              888.7150679904549,
+              1047.0250001085
+            ],
+            "confidence": 0.5,
+            "text": "loges+log 2)n > 1h, = C=1, no =1"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  36.00000446666659,
+                  1076,
+                  113.9999942779541,
+                  1128
+                ],
+                "text": "→"
+              },
+              {
+                "bbox": [
+                  120.49999380111694,
+                  1076,
+                  224.4999861717224,
+                  1128
+                ],
+                "text": "Tin"
+              },
+              {
+                "bbox": [
+                  230.99998712539673,
+                  1076,
+                  295.9999794960022,
+                  1128
+                ],
+                "text": "is"
+              },
+              {
+                "bbox": [
+                  302.4999825954437,
+                  1076,
+                  437.9999978542328,
+                  1128
+                ],
+                "text": "sa(n)"
+              }
+            ],
+            "bbox": [
+              36.00000223333328,
+              1076,
+              438.00000223333325,
+              1128
+            ],
+            "confidence": 0.30000001192092896,
+            "text": "→ Tin is sa(n)"
+          },
+          {
+            "words": [
+              {
+                "bbox": [
+                  46.000003614285674,
+                  1160,
+                  256.2500036142857,
+                  1218
+                ],
+                "text": "Therefore,"
+              },
+              {
+                "bbox": [
+                  263.5,
+                  1160,
+                  365,
+                  1218
+                ],
+                "text": "Tin,"
+              },
+              {
+                "bbox": [
+                  372.25,
+                  1160,
+                  423,
+                  1218
+                ],
+                "text": "is"
+              },
+              {
+                "bbox": [
+                  430.25,
+                  1160,
+                  473.75,
+                  1218
+                ],
+                "text": "A"
+              },
+              {
+                "bbox": [
+                  481,
+                  1160,
+                  552,
+                  1218
+                ],
+                "text": "IN)"
+              }
+            ],
+            "bbox": [
+              46.000003614285674,
+              1159.9999999285715,
+              552.0000036142857,
+              1217.9999999285715
+            ],
+            "confidence": 1,
+            "text": "Therefore, Tin, is A IN)"
+          }
+        ],
+        "paddle_rec": [
+          {
+            "text": "T(n) is Ω(n{4)",
+            "confidence": 0.7411369681358337
+          },
+          {
+            "text": "Therefore, T(n) is Ocn4)",
+            "confidence": 0.8802464604377747
+          },
+          {
+            "text": "(4) T(n)= log(3×2)",
+            "confidence": 0.8952047824859619
+          },
+          {
+            "text": "T(n=g(3)+g2)og（3)+g(2)n",
+            "confidence": 0.6546536087989807
+          },
+          {
+            "text": "Thus, f(m)=n.",
+            "confidence": 0.8041878938674927
+          },
+          {
+            "text": "for Big-O:T(n) ≤ C.fin)",
+            "confidence": 0.8095241785049438
+          },
+          {
+            "text": "⇒l0g(3)+log(2)n≤c.f(n)",
+            "confidence": 0.7983885407447815
+          },
+          {
+            "text": "break down:",
+            "confidence": 0.9824867844581604
+          },
+          {
+            "text": "10g(2)n≤Cn，letC_1=log(2)，n_1=1",
+            "confidence": 0.7802308201789856
+          },
+          {
+            "text": "log(3)≤C·n，let C₂=log(3)N=1",
+            "confidence": 0.7326050996780396
+          },
+          {
+            "text": "C=C1+(z=log(b)，N0=max{n，nz}=1",
+            "confidence": 0.708251416683197
+          },
+          {
+            "text": "⇒T(n) is O(n).",
+            "confidence": 0.8348398208618164
+          },
+          {
+            "text": "for Big-Ω:Tcn)≥c.fin",
+            "confidence": 0.8428983688354492
+          },
+          {
+            "text": "⇒l0g(3)+10g(2)n≥c·n",
+            "confidence": 0.7616857290267944
+          },
+          {
+            "text": "Clearly: When C=I，N≥1",
+            "confidence": 0.7777342200279236
+          },
+          {
+            "text": "log(3)+10g(2)n≥1h，⇒C=1，n{0=1",
+            "confidence": 0.774201512336731
+          },
+          {
+            "text": "⇒T(n) is Ω(n)",
+            "confidence": 0.8427239060401917
+          },
+          {
+            "text": "Therefore, Tin) is (n)",
+            "confidence": 0.9051265120506287
+          }
+        ]
+      },
+      "quality": {
+        "laplacian_variance": 920.03862422184
+      },
+      "processing_seconds": 7.25,
+      "overlay_path": "pages/p001_overlay.jpg"
+    }
+  ],
+  "limitations": [
+    "No ground-truth accuracy measurement provided.",
+    "Automatic transcription may contain symbol or handwriting errors.",
+    "Content mode renders native LaTeX; compilation does not prove transcription correctness.",
+    "Bright-page/screen boundary detection may fail on dark boards.",
+    "All input photos retained; no automatic deduplication."
+  ],
+  "failures": [],
+  "summary": {
+    "images_processed": 1,
+    "blocks": {
+      "text": 1,
+      "formula": 2,
+      "figure": 0,
+      "table": 0
+    },
+    "blocks_flagged_for_review": 2,
+    "ignored_regions": 0,
+    "human_action_required": false
+  },
+  "content_engine": "local_document_vlm",
+  "vlm_runtime": {
+    "backend": "mlx",
+    "python": "/Users/dongyingxuan/Documents/Codex/2026-11-21/new-chat/.venv-vlm/bin/python",
+    "model": "/Users/dongyingxuan/Documents/Codex/2026-11-21/new-chat/outputs/notes_pipeline/models/GLM-OCR-4bit",
+    "verifier": "/Users/dongyingxuan/Documents/Codex/2026-11-21/new-chat/outputs/notes_pipeline/models/Qwen3-VL-4B-Instruct-4bit",
+    "device": "auto",
+    "quantization": "none"
+  }
+}
