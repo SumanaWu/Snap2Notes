@@ -2,7 +2,9 @@ import sys
 from pathlib import Path
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from recognition.vlm_content import markdown_items,recognition_regions,apply_focus,focus_answer
+from recognition.vlm_content import (
+    apply_focus, focus_answer, markdown_items, recognition_regions, region_transcription,
+)
 from export.latex_content import make_tex
 from recognition.math_geometry import superscript_loop_count
 import numpy as np
@@ -77,6 +79,35 @@ class DocumentVLMTests(unittest.TestCase):
     def test_unsafe_model_math_fails_explicitly(self):
         with self.assertRaises(ValueError):markdown_items(r'$$\input{/etc/passwd}$$')
 
+    def test_unbalanced_fraction_has_unique_repair(self):
+        region = {'id': 'p003_003', 'task': 'text'}
+        broken = r'The weights sum to $1$ so $\frac{e^{-x}{Z_t}$ $\Rightarrow Z_t>0$'
+        corrected = broken.replace(r'e^{-x}{Z_t}', r'e^{-x}}{Z_t}')
+        checked, used_verifier = region_transcription(region, broken, corrected)
+        self.assertTrue(used_verifier)
+        self.assertIn({'latex': r'\frac{e^{-x}}{Z_t}'}, checked[0]['segments'])
+
+        fallback, used_verifier = region_transcription(region, broken, None)
+        self.assertFalse(used_verifier)
+        self.assertEqual(fallback, checked)
+
+    def test_unrecoverable_formula_is_escaped_and_surrounding_math_survives(self):
+        region = {'id': 'p003_003', 'task': 'text'}
+        for malformed in (r'\frac{a}{b', r'\frac{e^{x}{a}{b}'):
+            with self.subTest(malformed=malformed):
+                broken = f'Given $x$, consider ${malformed}$, so $x>0$.'
+                items, _ = region_transcription(region, broken, broken)
+                segments = items[0]['segments']
+                self.assertEqual([segment['latex'] for segment in segments if 'latex' in segment], ['x', 'x>0'])
+                self.assertIn({'text': malformed}, segments)
+                self.assertIn(r'\textbackslash{}frac', make_tex({'pages': [{'items': items}]}))
+
+    def test_invalid_verification_uses_valid_model_draft(self):
+        region = {'id': 'p001_000', 'task': 'formula'}
+        items, used_verifier = region_transcription(region, r'\frac{1}{x}', r'$$\frac{1}{x$$')
+        self.assertFalse(used_verifier)
+        self.assertEqual(items, [{'kind':'math','latex':r'\frac{1}{x}'}])
+
     def test_focused_subscript_is_replaced_inside_a_larger_fraction(self):
         items=[{'kind':'math','latex':r'\frac{k}{(1+R\ast(T))^T}'}]
         changes=apply_focus(items,[{'latex':r'R_{\ast}(T)','bbox':[1,2,3,4]}])
@@ -128,6 +159,18 @@ class DocumentVLMTests(unittest.TestCase):
         raw=[{'label':'text','score':.9,'coordinate':[10,80,900,350]}]
         regions=recognition_regions(page,raw)
         self.assertEqual(sum(r['role']=='recovered_text' for r in regions),1)
+
+    def test_weak_ocr_only_ghost_is_skipped_but_dark_uncovered_text_is_kept(self):
+        rgb = np.full((140, 440, 3), 245, np.uint8)
+        lines = [
+            {'text': 'Light ghost', 'bbox': [10, 10, 220, 55], 'confidence': .37},
+            {'text': 'Dark heading', 'bbox': [10, 70, 240, 115], 'confidence': .37},
+        ]
+        cv2.putText(rgb, 'Light ghost', (15, 42), cv2.FONT_HERSHEY_SIMPLEX, 1, (175, 175, 175), 2)
+        cv2.putText(rgb, 'Dark heading', (15, 104), cv2.FONT_HERSHEY_SIMPLEX, 1, (25, 25, 25), 2)
+        page = {'rectified_size': [440, 140], 'blocks': [], 'ocr_lines': lines}
+        regions = recognition_regions(page, [], rgb=rgb)
+        self.assertEqual(regions, [{'bbox': lines[1]['bbox'], 'task': 'text', 'role': 'recovered_text'}])
 
 
 if __name__=='__main__':unittest.main()

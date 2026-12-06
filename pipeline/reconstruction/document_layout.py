@@ -112,6 +112,42 @@ def whitespace_splits(groups, axis, minimum):
         end = max(end, box[axis + 2])
 
 
+def join_source_rows(items, page_width):
+    """Join consecutive text and math fragments supported by a shared source baseline."""
+    output = []
+    for item in items:
+        previous = output[-1] if output else None
+        if previous is None or previous['kind'] not in {'paragraph', 'math'} or item['kind'] not in {'paragraph', 'math'}:
+            output.append(item)
+            continue
+        left, right = previous['layout'], item['layout']
+        a, b = left.get('line_bbox', left['bbox']), right.get('line_bbox', right['bbox'])
+        height = min(a[3] - a[1], b[3] - b[1])
+        common = min(a[3], b[3]) - max(a[1], b[1])
+        if (left['region'] != right['region'] and previous.get('same_row') and item['kind'] == 'math'
+                and overlap(a, b) > .9 * (b[2] - b[0]) * (b[3] - b[1])):
+            formula = comparable(item['latex'])
+            if len(formula) >= 3 and any(formula in comparable(s.get('text', ''))
+                                         for s in previous['segments']):
+                continue
+        if (left['region'] != right['region'] and 0 <= b[0] - a[2] <= min(.06 * page_width, height)
+                and common >= .7 * height and abs(a[1] + a[3] - b[1] - b[3]) <= .8 * height):
+            segments = []
+            for fragment in (previous, item):
+                if segments:
+                    segments.append({'text': ' '})
+                if fragment['kind'] == 'paragraph':
+                    segments.extend(fragment['segments'])
+                else:
+                    segments.append({key: fragment[key] for key in ('latex', 'ink_color') if key in fragment})
+            box = enclosing_box([a, b])
+            output[-1] = {'kind': 'paragraph', 'segments': segments, 'same_row': True,
+                          'layout': {'region': left['region'] + '+' + right['region'], 'bbox': box}}
+        else:
+            output.append(item)
+    return output
+
+
 def layout_bands(items: Sequence, page_width):
     """Return top-to-bottom bands, each with one or more left-to-right columns."""
     regions = {}

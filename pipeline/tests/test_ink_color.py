@@ -69,7 +69,10 @@ class InkColorTests(unittest.TestCase):
         self.rgb[14:52, 8:110] = (248, 247, 135)
         line = self.write('Series', 15, 42, '111111')
         content = self.recognize_colors('Series', [line])
-        self.assertNotIn('ink_color', content['pages'][0]['items'][0]['segments'][0])
+        segment = content['pages'][0]['items'][0]['segments'][0]
+        self.assertNotIn('ink_color', segment)
+        self.assertTrue(segment['highlight'])
+        self.assertIn(r'\colorbox[HTML]{FFF47A}{\strut Series}', make_tex(content))
 
     def test_table_inline_math_and_adjacent_alignment_cells(self):
         lines = [self.write('rate', 8, 32, '000000'), self.write('x', 130, 32, 'E02018'),

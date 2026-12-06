@@ -518,6 +518,12 @@ def main():
         if not document["pages"]:
             write_json(out / "failures.json", failures)
             raise RuntimeError("All images failed; see failures.json")
+        if sys.platform == "darwin" and args.pdf_mode == "content":
+            # Replace the OCR process so Paddle's native destructors do not run
+            # alongside the next inference stage.
+            write_json(out / "document.json", document)
+            print("OCR saved; starting content export in a fresh process.", flush=True)
+            os.execv(sys.executable, [*sys.orig_argv, "--render-only"])
     if args.corrections:
         apply_corrections(document, json.loads(args.corrections.read_text(encoding="utf-8")))
     for page in document["pages"]:

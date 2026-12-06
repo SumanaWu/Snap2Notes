@@ -114,6 +114,10 @@ def ink_tex(body, color):
     return '{' + tint + body + '}' if tint else body
 
 
+def highlight_tex(body, enabled):
+    return r'{\setlength{\fboxsep}{1pt}\colorbox[HTML]{FFF47A}{\strut ' + body + '}}' if enabled else body
+
+
 def display_math_tex(item):
     latex = item['latex']
     colors = item.get('ink_row_colors', [])
@@ -137,10 +141,11 @@ def segment_tex(segment):
         for run in segment.get('ink_runs', []):
             start, end = run['start'], run['end']
             parts.append(text_tex(literal[offset:start]))
-            parts.append(ink_tex(text_tex(literal[start:end]), run['color']))
+            styled = ink_tex(text_tex(literal[start:end]), run.get('color'))
+            parts.append(highlight_tex(styled, run.get('highlight')))
             offset = end
         body = ''.join(parts) + text_tex(literal[offset:])
-    return ink_tex(body, segment.get('ink_color'))
+    return highlight_tex(ink_tex(body, segment.get('ink_color')), segment.get('highlight'))
 
 
 def segments_tex(segments):
@@ -182,6 +187,14 @@ def source_layout_tex(page, marker, render):
     bands = layout_bands(items, page_width)
     page_box = enclosing_box([box for band in bands for box, _ in band])
 
+    def alignment(item):
+        if item['kind'] != 'math':
+            return None, None
+        layout = item['layout']
+        if item['latex'].lstrip().startswith(r'\Rightarrow') and 'line_bbox' in layout:
+            return layout['line_bbox'][0], 0
+        return layout.get('equals_x'), first_equals(item['latex'])
+
     def column_tex(indices, left, width):
         output = []
         position = 0
@@ -194,21 +207,21 @@ def source_layout_tex(page, marker, render):
             centered = (item['kind'] in {'heading', 'math'} and indent > .12 and
                         abs((box[0] + box[2]) / 2 - (left + width / 2)) < width * .055)
             group = [index]
-            anchor = layout.get('equals_x') if item['kind'] == 'math' else None
-            if anchor is not None and first_equals(item['latex']) is not None:
+            anchor, split = alignment(item)
+            if anchor is not None and split is not None:
                 for candidate in indices[position + 1:]:
                     other = items[candidate]
-                    other_anchor = other['layout'].get('equals_x')
-                    if (other['kind'] != 'math' or other_anchor is None
+                    other_anchor, other_split = alignment(other)
+                    if (other_anchor is None or other_split is None
                             or abs(anchor - other_anchor) > width * .025
-                            or first_equals(other['latex']) is None):
+                            or (split == 0) != (other_split == 0)):
                         break
                     group.append(candidate)
             if len(group) > 1:
                 equations = []
                 for member in group:
                     latex = items[member]['latex']
-                    split = first_equals(latex)
+                    _, split = alignment(items[member])
                     color = items[member].get('ink_color')
                     # Each aligned cell has its own TeX group. A declaration
                     # keeps the relation's math spacing and resets at the cell end.
@@ -267,6 +280,8 @@ def make_tex(content):
         if kind == 'heading':
             return r'{\large\bfseries ' + segments_tex(item['segments']) + r'\par}'
         if kind == 'paragraph':
+            if item.get('same_row'):
+                return r'\begin{adjustbox}{max width=\linewidth}' + segments_tex(item['segments']) + r'\end{adjustbox}\par'
             return paragraph_tex(item['segments']) + '\n'
         if kind == 'math':
             math = display_math_tex(item)
