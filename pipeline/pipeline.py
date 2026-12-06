@@ -384,6 +384,8 @@ def main():
                         help="Verifier crops are not enlarged beyond this factor (0: same crop as the draft model)")
     parser.add_argument("--fast", action="store_true",
                         help="Speed preset: --ocr-passes 1 --verify-scale 1 (about 27%% faster; see PLAN.md M6)")
+    parser.add_argument("--second-verifier", type=Path,
+                        help="Optional second verifier (e.g. models/Qwen3-VL-8B-Instruct-4bit); differing lines are voted with the draft")
     parser.add_argument("--column-mode", choices=["stacked", "side-by-side"], default="stacked",
                         help="Whole-page columns (e.g. a two-panel whiteboard): one after another, or next to each other")
     args = parser.parse_args()
@@ -576,7 +578,7 @@ def main():
         content_timings = {}
         build_vlm(out,out,args.formula_work/'vlm',vlm_options['model'],vlm_options['python'],vlm_options['verifier'],
             backend=vlm_options['backend'],device=vlm_options['device'],quantization=vlm_options['quantization'],paddle_device=args.paddle_device,
-            use_verifier=not args.no_vlm_verifier, timings=content_timings, column_mode=args.column_mode, line_height=args.crop_line_height, verify_policy=args.verify_policy, verify_scale=args.verify_scale)
+            use_verifier=not args.no_vlm_verifier, timings=content_timings, column_mode=args.column_mode, line_height=args.crop_line_height, verify_policy=args.verify_policy, verify_scale=args.verify_scale, second_verifier=args.second_verifier)
         document["content_engine"] = "local_document_vlm"
         document['vlm_runtime']={k:str(v) if isinstance(v,Path) else v for k,v in vlm_options.items()}
         document["summary"]["human_action_required"] = False

@@ -7,11 +7,14 @@ from pathlib import Path
 import platform
 import shutil
 import subprocess
+import re
 import sys
 
 MODEL_REPOS={
-    'mlx':{'primary':'mlx-community/GLM-OCR-4bit','verifier':'mlx-community/Qwen3-VL-4B-Instruct-4bit'},
-    'transformers':{'primary':'zai-org/GLM-OCR','verifier':'Qwen/Qwen3-VL-4B-Instruct'},
+    'mlx':{'primary':'mlx-community/GLM-OCR-4bit','verifier':'mlx-community/Qwen3-VL-4B-Instruct-4bit',
+           'verifier-8b':'mlx-community/Qwen3-VL-8B-Instruct-4bit'},
+    'transformers':{'primary':'zai-org/GLM-OCR','verifier':'Qwen/Qwen3-VL-4B-Instruct',
+                    'verifier-8b':'Qwen/Qwen3-VL-8B-Instruct'},
 }
 
 
@@ -66,8 +69,11 @@ def model_ready(path):
     if index.is_file():
         value=json.loads(index.read_text(encoding='utf-8'))
         shards=set(value.get('weight_map',{}).values())
-        return bool(shards) and all((path/name).is_file() for name in shards)
-    return False
+        if shards and all((path/name).is_file() for name in shards):return True
+    # A quantized repository can ship its own shard set next to a stale upstream index.
+    local=[re.fullmatch(r'model-(\d+)-of-(\d+)\.safetensors',file.name) for file in path.glob('model-*-of-*.safetensors')]
+    local=[match for match in local if match]
+    return bool(local) and len(local)==int(local[0].group(2)) and len({m.group(2) for m in local})==1
 
 
 def model_fingerprint(path):
@@ -94,6 +100,7 @@ def resolve_vlm(root,backend='auto',python=None,model=None,verifier=None,device=
         elif model_format(primary) not in (None,selected):reason='Model format does not match '+selected+'; MLX and PyTorch weights are not interchangeable.'
         elif not model_ready(primary):reason='Primary model is incomplete: '+str(primary)
         elif model_ready(secondary) and model_format(secondary)!=selected:reason='Verifier model format does not match '+selected
+        elif verifier and not model_ready(secondary):reason='Verifier model is incomplete: '+str(secondary)
         if reason:attempts.append(reason);continue
         return {'backend':selected,'python':runtime,'model':primary.resolve(),
                 'verifier':secondary.resolve() if model_ready(secondary) else None,'device':device,'quantization':quantization}

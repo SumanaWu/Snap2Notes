@@ -10,7 +10,7 @@ MODELS = {"layout": "PP-DocLayoutV3", "recognizer": "PP-OCRv5_server_rec", "base
           "detector": "PP-OCRv5_server_det"}
 # Optional faster OCR (``pipeline.py --ocr-models mobile``); not part of the default download.
 OPTIONAL = {"mobile-detector": "PP-OCRv5_mobile_det", "mobile-recognizer": "PP-OCRv5_mobile_rec"}
-VLM_MODELS={"document-vlm":"primary","vlm-verifier":"verifier"}
+VLM_MODELS={"document-vlm":"primary","vlm-verifier":"verifier","vlm-verifier-8b":"verifier-8b"}
 
 def main():
     configure_environment()

@@ -10,7 +10,8 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from recognition import vlm_server
-from recognition.vlm_content import crop_scale, needs_verification, token_budget
+from recognition.vlm_content import crop_scale, needs_verification, token_budget, vote_lines
+from runtime.runtime_support import model_ready
 
 
 def line(box, text='word'):
@@ -61,6 +62,26 @@ class SelectiveVerificationTests(unittest.TestCase):
         self.assertEqual(token_budget({'task': 'text'}), 3072)
         self.assertEqual(token_budget({'task': 'text', 'draft': 'x' * 100}, True), 1224)
         self.assertEqual(token_budget({'task': 'text', 'draft': 'x' * 5000}, True), 3072)
+
+
+class VerifierTests(unittest.TestCase):
+    def test_vote_keeps_lines_the_draft_supports(self):
+        draft = 'a = 1\nsum of x^a y^b'
+        first = 'a = 1\nsum of x^n y^n'
+        second = 'a = 1\nsum of x^a y^b'
+        self.assertEqual(vote_lines(draft, first, second), second)
+        self.assertEqual(vote_lines(draft, first, None), first)
+        self.assertEqual(vote_lines('zzz', first, second), first)
+
+    def test_model_with_own_shards_and_stale_index_is_ready(self):
+        import json
+        folder = Path(tempfile.mkdtemp())
+        (folder / 'config.json').write_text('{}')
+        (folder / 'model.safetensors.index.json').write_text(json.dumps({'weight_map': {'a': 'model-00001-of-00004.safetensors'}}))
+        (folder / 'model-00001-of-00002.safetensors').write_bytes(b'0')
+        self.assertFalse(model_ready(folder))
+        (folder / 'model-00002-of-00002.safetensors').write_bytes(b'0')
+        self.assertTrue(model_ready(folder))
 
 
 class FakeModel:
