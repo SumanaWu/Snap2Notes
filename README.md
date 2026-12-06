@@ -1,6 +1,6 @@
 # Snap2Notes
 
-Snap2Notes turns local classroom photos into a readable PDF and editable LaTeX. The web app runs the same recognition pipeline as the command-line tool. Select and order photos, generate notes, compare the PDF with the original images, then download the PDF or a LaTeX archive with its figures.
+Snap2Notes turns local classroom photos into a readable PDF, editable LaTeX, and Markdown. The web app runs the same recognition pipeline as the command-line tool. Select and order photos, generate notes, compare the PDF with the original images, then download your preferred format. Markdown downloads as `notes.md` or, for notes with figures, a ZIP containing the Markdown and its images.
 
 ## Start on Apple Silicon
 
@@ -25,9 +25,9 @@ For Windows or Linux, use the `transformers` backend in bootstrap, and use each 
 1. Validate and normalize uploaded photos, preserving their selected order.
 2. Estimate the board or page boundary and rectify the image when evidence supports it. Paddle OCR provides line and word positions. PP-DocLayoutV3 and a second layout detector propose reading regions.
 3. GLM-OCR drafts region content. Qwen3-VL reads the image and draft together, with focused crops for small mathematical symbols. Original figures are retained.
-4. Reconstruct headings, indentation, columns and equation alignment from source geometry. XeLaTeX compiles native text and math to PDF. Inspect the result against the photos, especially small handwritten symbols.
+4. Reconstruct headings, indentation, columns and equation alignment from source geometry. Sample pen colors from the rectified photo for editable LaTeX and the compiled PDF. Markdown uses the reader's default text color. Inspect the result against the photos, especially small handwritten symbols.
 
-The web app queues one recognition process at a time. Run data and logs are stored under `data/web_runs/`. `result/content.json` stores structured notes, `result/content.tex` contains editable LaTeX, and `result/notes.pdf` is the compiled document. A retry can reuse the job's cached recognition. Earlier saved Markdown notes remain available from Recent runs.
+The web app queues one recognition process at a time. Run data and logs are stored under `data/web_runs/`. `result/content.json` stores structured notes, `result/content.tex` contains editable LaTeX, `result/notes.pdf` is the compiled document, and `result/notes.md` contains the Markdown. A retry can reuse the job's cached recognition. Earlier saved Markdown notes remain available from Recent runs.
 
 ## Project layout
 

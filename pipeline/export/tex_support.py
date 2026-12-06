@@ -11,7 +11,7 @@ REQUIRED_FILES={
     'geometry.sty':'geometry','fontspec.sty':'fontspec','xeCJK.sty':'xecjk',
     'amsmath.sty':'amsmath','amssymb.sty':'amsfonts','graphicx.sty':'graphics',
     'booktabs.sty':'booktabs','array.sty':'tools','adjustbox.sty':'adjustbox','enumitem.sty':'enumitem',
-    'tabularx.sty':'tools',
+    'tabularx.sty':'tools','xcolor.sty':'xcolor',
 }
 
 

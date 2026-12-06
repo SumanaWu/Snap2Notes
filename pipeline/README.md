@@ -14,7 +14,7 @@ python3.12 bootstrap.py --backend auto
 
 On Windows use the Transformers backend and `.venv/Scripts/python.exe`. Apple Silicon uses MLX by default. Use `--vlm-backend transformers --vlm-device cpu` to select the PyTorch CPU path, or `--vlm-device cuda` with an appropriate NVIDIA PyTorch installation. MLX and PyTorch weights are distinct. See `models/SOURCE.json` for weight provenance. Paddle model/device settings are independent of the VLM device.
 
-The input may be an image or a recursively scanned folder. Number filenames to specify order. The default content mode produces `content.json`, `content.tex`, `notes.pdf` and original figure crops. The diagnostic CLI mode retains raw OCR, overlays, and the optional correction workflow. CLI diagnostic tools are separate from the web app.
+The input may be an image or a recursively scanned folder. Number filenames to specify order. The default content mode produces `content.json`, `content.tex`, `notes.pdf`, `notes.md` and original figure crops. Keep the `figures/` folder alongside `notes.md` when moving notes with images. The diagnostic CLI mode retains raw OCR, overlays, and the optional correction workflow. CLI diagnostic tools are separate from the web app.
 
 To reuse compatible cached recognition, add `--resume` to the same command. To regenerate with saved document geometry use `--render-only`. To compile saved structured content without recognition run `.venv/bin/python -m export.latex_content --output <run-directory> --compile-only`. XeLaTeX can be set with `NOTES_TEX_ENGINE` or `--tex-engine`. The TeX preflight checks for the required packages and fonts.
 

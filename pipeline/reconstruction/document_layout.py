@@ -16,6 +16,17 @@ def comparable(text):
     return ''.join(char for char in text.casefold() if char.isalnum() or char == '=')
 
 
+def aligned_parts(latex):
+    """Expose simple display rows without splitting nested matrices or text groups."""
+    match = re.fullmatch(r'(\s*\\begin\{(aligned|gathered)\})(.*)(\\end\{\2\}\s*)', latex, re.S)
+    if not match or r'\begin' in match[3] or re.search(r'\\\\\s*\[', match[3]):
+        return None
+    rows = match[3].split(r'\\')
+    if len(rows) < 2 or not all(row.strip() and row.count('{') == row.count('}') for row in rows):
+        return None
+    return match[1], rows, match[4]
+
+
 def paired_table_rows(items, region, ocr_lines):
     """Recover two-column tables flattened to one transcription line per row."""
     if len(items) < 2 or any(item['kind'] != 'paragraph' or len(item['segments']) != 1

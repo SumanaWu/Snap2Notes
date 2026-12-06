@@ -18,6 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from recognition.image_geometry import area, clip_box, detect_document, enhance_for_ocr, intersection
+from recognition.ink_color import annotate_ink
 
 ROOT = Path(__file__).resolve().parent
 VERSION = "0.5.0"
@@ -258,8 +259,9 @@ def reading_order(blocks, width):
     return sorted(blocks, key=lambda b: (b["bbox"][1], b["bbox"][0]))
 
 
-def save_assets(page, out):
+def save_assets(page, out, diagnostic=False):
     image = Image.open(out / page["rectified_path"]).convert("RGB")
+    rgb = np.asarray(image) if diagnostic else None
     w, h = image.size
     inverse = np.linalg.inv(np.array(page["original_to_rectified"]))
     overlay = image.copy()
@@ -267,6 +269,11 @@ def save_assets(page, out):
     active = set()
     for b in page["blocks"]:
         b["bbox"] = clip_box(b["bbox"], w, h)
+        if diagnostic and b["type"] == "text" and b.get("text") and not b.get("needs_review"):
+            b.pop("ink_color", None)
+            b.pop("ink_runs", None)
+            item = {"kind": "paragraph", "layout": {}, "segments": [b]}
+            annotate_ink([item], rgb, b["bbox"], page["ocr_lines"])
         x1, y1, x2, y2 = b["bbox"]
         pad = max(8, int(min(w, h) * 0.01))
         crop = [max(0, x1 - pad), max(0, y1 - pad), min(w, x2 + pad), min(h, y2 + pad)]
@@ -514,7 +521,7 @@ def main():
     if args.corrections:
         apply_corrections(document, json.loads(args.corrections.read_text(encoding="utf-8")))
     for page in document["pages"]:
-        save_assets(page, out)
+        save_assets(page, out, diagnostic=args.pdf_mode == "diagnostic")
     document["summary"] = {"images_processed": len(document["pages"]),
         "blocks": {kind: sum(b["type"] == kind for p in document["pages"] for b in p["blocks"]) for kind in COLORS},
         "blocks_flagged_for_review": sum(bool(b.get("needs_review")) for p in document["pages"] for b in p["blocks"])}

@@ -9,7 +9,8 @@ import shutil
 import subprocess
 import unicodedata
 from export.font_support import latex_font_setup
-from reconstruction.document_layout import enclosing_box, layout_bands
+from export.markdown_content import make_markdown
+from reconstruction.document_layout import aligned_parts, enclosing_box, layout_bands
 
 ROOT=Path(__file__).resolve().parents[1]
 MATH_MAP={'≤':r'\leq ','≥':r'\geq ','≠':r'\neq ','∈':r'\in ','∉':r'\notin ',
@@ -91,7 +92,7 @@ def math_risk(s):
 
 PREAMBLE=r'''\documentclass[11pt,a4paper]{article}
 \usepackage[margin=22mm]{geometry}
-\usepackage{fontspec,xeCJK,amsmath,amssymb,graphicx,booktabs,array,adjustbox,enumitem,tabularx}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,graphicx,booktabs,array,adjustbox,enumitem,tabularx,xcolor}
 __NOTES_FONTS__
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -102,8 +103,48 @@ __NOTES_FONTS__
 '''
 
 
+def ink_command(color):
+    if isinstance(color, str) and re.fullmatch(r'[0-9A-Fa-f]{6}', color):
+        return r'\color[HTML]{' + color + '}'
+    return ''
+
+
+def ink_tex(body, color):
+    tint = ink_command(color)
+    return '{' + tint + body + '}' if tint else body
+
+
+def display_math_tex(item):
+    latex = item['latex']
+    colors = item.get('ink_row_colors', [])
+    parts = aligned_parts(latex) if colors else None
+    if parts and len(parts[1]) == len(colors):
+        rows = []
+        for row, color in zip(parts[1], colors):
+            tint = ink_command(color)
+            rows.append(tint + re.sub(r'(?<!\\)&', lambda m: '&' + tint, row))
+        latex = parts[0] + r'\\'.join(rows) + parts[2]
+    return ink_tex(r'$\displaystyle ' + latex + '$', item.get('ink_color'))
+
+
+def segment_tex(segment):
+    if 'latex' in segment:
+        body = r'\(' + segment['latex'] + r'\)'
+    else:
+        literal = segment.get('text', '')
+        parts = []
+        offset = 0
+        for run in segment.get('ink_runs', []):
+            start, end = run['start'], run['end']
+            parts.append(text_tex(literal[offset:start]))
+            parts.append(ink_tex(text_tex(literal[start:end]), run['color']))
+            offset = end
+        body = ''.join(parts) + text_tex(literal[offset:])
+    return ink_tex(body, segment.get('ink_color'))
+
+
 def segments_tex(segments):
-    return ' '.join(r'\('+s['latex']+r'\)' if 'latex' in s else text_tex(s.get('text','')) for s in segments)
+    return ' '.join(map(segment_tex, segments))
 
 
 def paragraph_tex(segments):
@@ -112,7 +153,8 @@ def paragraph_tex(segments):
         latex=segment.get('latex','')
         if latex and (len(latex)>150 or re.search(r'\\begin\{(?:array|aligned|cases|[pbvBV]?matrix)',latex)):
             if pending:result.append(segments_tex(pending)+r'\par');pending=[]
-            result.append(r'\begin{center}\begin{adjustbox}{max width=\linewidth}$\displaystyle '+latex+r'$\end{adjustbox}\end{center}')
+            math = display_math_tex(segment)
+            result.append(r'\begin{center}\begin{adjustbox}{max width=\linewidth}'+math+r'\end{adjustbox}\end{center}')
         else:pending.append(segment)
     if pending:result.append(segments_tex(pending)+r'\par')
     return '\n'.join(result)
@@ -167,7 +209,11 @@ def source_layout_tex(page, marker, render):
                 for member in group:
                     latex = items[member]['latex']
                     split = first_equals(latex)
-                    equations.append(marker(member) + '\n' + latex[:split] + '&' + latex[split:])
+                    color = items[member].get('ink_color')
+                    # Each aligned cell has its own TeX group. A declaration
+                    # keeps the relation's math spacing and resets at the cell end.
+                    tint = ink_command(color)
+                    equations.append(marker(member) + '\n' + tint + latex[:split] + '&' + tint + latex[split:])
                 body = r'\begin{adjustbox}{max width=\linewidth}$\displaystyle\begin{aligned}' + (
                     ' \\\\ \n'.join(equations)) + r'\end{aligned}$\end{adjustbox}\par'
             else:
@@ -223,7 +269,8 @@ def make_tex(content):
         if kind == 'paragraph':
             return paragraph_tex(item['segments']) + '\n'
         if kind == 'math':
-            body = r'\begin{adjustbox}{max width=\linewidth}$\displaystyle ' + item['latex'] + r'$\end{adjustbox}'
+            math = display_math_tex(item)
+            body = r'\begin{adjustbox}{max width=\linewidth}' + math + r'\end{adjustbox}'
         elif kind == 'figure':
             fraction = round(figure_width if positioned else item['width_fraction'], 4)
             body = r'\includegraphics[width=' + str(fraction) + r'\linewidth,height=.8\textheight,keepaspectratio]{' + item['path'] + '}'
@@ -292,6 +339,7 @@ def compile_content(content,out):
         pi,ii=map(int,markers[-1]);item=content['pages'][pi]['items'][ii]
         def fix(segment):
             if 'latex' in segment:
+                segment.pop('ink_row_colors', None)
                 before=segment['latex'];segment['latex']=repair(before);changes.append({'before':before,'after':segment['latex']})
         if item['kind']=='math':fix(item)
         elif item['kind'] in {'paragraph','heading'}:
@@ -304,6 +352,7 @@ def compile_content(content,out):
     else:raise RuntimeError('Automatic LaTeX repair exhausted; see '+str(out/'compile.log'))
     (out/'content.json').write_text(json.dumps(content,ensure_ascii=False,indent=2), encoding='utf-8')
     (out/'automatic_diagnostics.json').write_text(json.dumps({'compile_repairs':changes,'human_action_required':False},ensure_ascii=False,indent=2), encoding='utf-8')
+    (out/'notes.md').write_text(make_markdown(content), encoding='utf-8')
     shutil.copy2(out/'content.pdf',out/'notes.pdf')
 
 

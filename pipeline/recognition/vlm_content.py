@@ -16,6 +16,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 from recognition.image_geometry import area, intersection, clip_box
+from recognition.ink_color import annotate_ink
 from export.latex_content import clean_math, math_risk, compile_content
 from reconstruction.document_layout import describe_items, paired_table_rows
 from recognition.math_geometry import isolated_superscripts,superscript_loop_count
@@ -410,6 +411,14 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
         answers=json.loads(verify_cache.read_text(encoding='utf-8'));verified={r['original_key']:answers[r['cache_key']] for r in verify_requests}
     pages=[];records=[];focus_changes=[]
     for page, plan in zip(document['pages'], plans):
+        with Image.open(source / page['rectified_path']) as image:
+            rgb = np.array(image.convert('RGB'))
+        # Sample only the content visible to the transcription model.
+        excluded = [b['bbox'] for b in page['blocks'] if b['type'] == 'ignore']
+        excluded.extend(r['source_bbox'] for r in plan if 'figure' in r)
+        for box in excluded:
+            x1, y1, x2, y2 = clip_box(box, *page['rectified_size'])
+            rgb[y1:y2, x1:x2] = 255
         items=[]
         for region in plan:
             if 'figure' in region:
@@ -456,6 +465,7 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
                         segments[index-1]['text']=segments[index-1]['text'].rstrip().rstrip('=').rstrip()
             if region['role']=='heading' and len(parsed)==1 and parsed[0]['kind']=='paragraph':parsed[0]['kind']='heading'
             describe_items(parsed,region,page['ocr_lines'])
+            annotate_ink(parsed, rgb, region['source_bbox'], page['ocr_lines'])
             items.extend(parsed)
             def record(value):
                 if isinstance(value,dict):

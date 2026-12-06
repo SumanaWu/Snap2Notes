@@ -1,10 +1,12 @@
 """Regression tests for the web adapter without local model weights."""
 
+from contextlib import ExitStack
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
+from uuid import uuid4
 from zipfile import ZipFile
 
 from fastapi.testclient import TestClient
@@ -25,11 +27,13 @@ class WebRoutesTests(TestCase):
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         root = Path(temporary.name)
-        self.enterContext(patch.object(jobs, "DATA", root))
-        self.enterContext(patch.object(jobs, "JOBS", root / "web_runs"))
-        self.enterContext(patch.object(jobs, "readiness", return_value={"ready": True}))
-        self.enterContext(patch.object(jobs, "enqueue", return_value=True))
-        self.client = self.enterContext(TestClient(app))
+        stack = ExitStack()
+        self.addCleanup(stack.close)
+        stack.enter_context(patch.object(jobs, "DATA", root))
+        stack.enter_context(patch.object(jobs, "JOBS", root / "web_runs"))
+        stack.enter_context(patch.object(jobs, "readiness", return_value={"ready": True}))
+        stack.enter_context(patch.object(jobs, "enqueue", return_value=True))
+        self.client = stack.enter_context(TestClient(app))
 
     def submit(self, files):
         return self.client.post("/api/notes", files=[
@@ -66,3 +70,39 @@ class WebRoutesTests(TestCase):
         self.assertTrue(preview.headers["content-disposition"].startswith("inline"))
         with ZipFile(BytesIO(self.client.get(f"{base}/tex").content)) as archive:
             self.assertEqual(set(archive.namelist()), {"content.tex", "figures/diagram.png"})
+
+        # Runs saved before Markdown was added have only structured content.
+        jobs.save(output / "content.json", {"pages": [{"items": [
+            {"kind": "figure", "path": "figures/diagram.png"},
+        ]}]})
+        response = self.client.get(f"{base}/md")
+        self.assertEqual(response.headers["content-type"], "application/zip")
+        with ZipFile(BytesIO(response.content)) as archive:
+            self.assertEqual(set(archive.namelist()), {"notes.md", "figures/diagram.png"})
+            self.assertIn(b"![Figure](figures/diagram.png)", archive.read("notes.md"))
+            self.assertEqual(archive.read("figures/diagram.png"), photo("white"))
+
+    def test_markdown_download_after_completion(self):
+        note = self.submit([("a.png", photo("white"))]).json()
+        url = f"/api/notes/{note['id']}/export/md"
+        self.assertEqual(self.client.get(url).status_code, 409)
+        path = jobs.directory(note["id"])
+        output = path / "result"
+        output.mkdir()
+        jobs.save(output / "content.json", {"pages": [{"items": [{"kind": "math", "latex": "x=1"}]}]})
+        jobs.save(path / "job.json", {**note, "status": "complete"})
+        expected = "$$\nx=1\n$$\n"
+        for saved in (False, True):
+            if saved:
+                (output / "notes.md").write_text(expected, encoding="utf-8")
+            response = self.client.get(url)
+            self.assertEqual(response.text, expected)
+            self.assertTrue(response.headers["content-type"].startswith("text/markdown"))
+            self.assertIn('filename="notes.md"', response.headers["content-disposition"])
+
+    def test_legacy_markdown_download(self):
+        path = jobs.DATA / str(uuid4())
+        path.mkdir()
+        jobs.save(path / "note.json", {"pages": [], "markdown": "# 笔记"})
+        response = self.client.get(f"/api/notes/{path.name}/export/md")
+        self.assertEqual(response.text, "# 笔记")

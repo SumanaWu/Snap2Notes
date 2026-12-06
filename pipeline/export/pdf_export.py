@@ -83,7 +83,16 @@ def main(out):
             if b["type"] == "text" and b.get("text", "").strip():
                 # Uncertain transcription stays in review/search data; visible notes use its source crop.
                 if not b.get("needs_review"):
-                    text = escape(b["text"]).replace("\n", "<br/>")
+                    literal = b["text"]
+                    parts, offset = [], 0
+                    for run in b.get("ink_runs", []):
+                        start, end = run["start"], run["end"]
+                        parts.append(escape(literal[offset:start]))
+                        parts.append('<font color="#%s">%s</font>' % (run['color'], escape(literal[start:end])))
+                        offset = end
+                    parts.append(escape(literal[offset:]))
+                    text = ('<font color="#%s">%s</font>' %
+                            (b.get("ink_color", "000000"), ''.join(parts).replace("\n", "<br/>")))
                     story.append(Paragraph(text, body))
                     continue
             path = out / b["crop_path"]

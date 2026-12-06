@@ -143,6 +143,13 @@ def export(job_id: str, kind: str):
                         headers={"Content-Disposition": 'attachment; filename="notes.md"'})
     if old or jobs.status(path)["status"] not in {"complete", "partial"}:
         raise HTTPException(409, "Results are not available yet.")
+    if kind == "md":
+        try:
+            filename, media_type, data = jobs.markdown_download(output)
+        except FileNotFoundError as error:
+            raise HTTPException(404, "Saved note content or figure is missing.") from error
+        return Response(data, media_type=media_type,
+                        headers={"Content-Disposition": f'attachment; filename="{filename}"'})
     if kind in {"pdf", "preview"}:
         return FileResponse(output / "notes.pdf", media_type="application/pdf",
                             filename="notes.pdf", content_disposition_type="inline" if kind == "preview" else "attachment",

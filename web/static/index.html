@@ -1,30 +1,103 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Snap2Notes</title>
-<link rel="stylesheet" href="/static/style.css">
-<script src="/static/app.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f3">
+  <title>Snap2Notes · Workspace</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
 </head>
 <body>
-<header><div class="identity"><span class="mark" aria-hidden="true">S</span><span>Snap2Notes</span></div><select id="history" aria-label="Recent runs"><option value="">Recent runs</option></select></header>
-<main>
-<section class="intro"><h1>Turn photos into notes.</h1><p>Upload classroom photos to reconstruct text, equations, and figures as PDF and editable LaTeX.</p></section>
-<form id="upload" class="panel upload">
-<div class="upload-head"><div><h2>Source photos</h2><p>Choose up to 12 images. Set their order before starting.</p></div>
-<label class="pick">Choose photos <input id="files" type="file" accept=".jpg,.jpeg,.png,.heic,.heif,.webp,.tif,.tiff" multiple></label></div>
-<ol id="selection"></ol>
-<button id="start" disabled type="submit">Generate notes</button>
-</form>
-<p id="setup" class="notice" hidden></p>
-<p id="status" role="status" aria-live="polite"></p>
-<section id="result" hidden>
-<div class="result-head"><h2>Results</h2><div class="actions"><button id="retry" hidden>Retry run</button><a id="pdf" hidden>Download PDF</a><a id="tex" hidden>Download LaTeX</a><a id="md" hidden>Download Markdown</a></div></div>
-<div class="workspace">
-<section class="panel"><div class="pane-head"><h3>Original photo</h3><select id="pages" aria-label="Original photo"></select></div><div class="photo"><img id="photo" alt="Uploaded classroom photo"></div></section>
-<section class="panel"><div class="pane-head"><h3>Generated notes</h3><a id="open-pdf" target="_blank" rel="noopener" hidden>Open PDF</a></div><p id="empty" class="empty">The PDF will appear here after recognition.</p><iframe id="preview" title="Generated notes PDF" hidden></iframe><pre id="legacy" hidden></pre></section>
-</div>
-</section>
-</main>
-</body></html>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 32 32"><path d="M4 7h10l3 3v16l-4-3H4zM28 7h-8l-3 3v16l4-3h7z"/><path d="M8 12h5m-5 4h5m8-4h3m-3 4h3"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6m3-4v6l4 2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 5 5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="/" aria-label="Snap2Notes home"><svg class="brand-mark icon" aria-hidden="true"><use href="#i-brand"/></svg>Snap2Notes</a>
+      <nav aria-label="Workspace navigation">
+        <a class="nav-current" href="#upload" aria-current="page">Workspace</a>
+        <div class="history-control">
+          <svg class="icon" aria-hidden="true"><use href="#i-history"/></svg>
+          <span>Recent runs</span>
+          <select id="history" aria-label="Recent runs"><option value="">Recent runs</option></select>
+          <svg class="icon small" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <h1 id="intro-title">From photos to<br><em>editable notes.</em></h1>
+        <p>Turn classroom photos into typeset notes. Capture text, equations, and figures, then download your notes as PDF, LaTeX, or Markdown.</p>
+      </div>
+      <figure class="specimen" aria-label="Sample conversion from handwriting to typeset math">
+        <div class="sample-source">
+          <span class="sample-label"><svg class="icon small"><use href="#i-photo"/></svg>Source photo</span>
+          <img src="/static/examples/complexity-source.webp" alt="Handwritten steps for simplifying a logarithm on ruled paper" width="700" height="440">
+        </div>
+        <div class="sample-output">
+          <span class="sample-label"><svg class="icon small"><use href="#i-file"/></svg>Generated notes</span>
+          <div class="equations"><div>T(n) = log(3 × 2<sup>n</sup>)</div><div>= log(3) + n log(2)</div><strong>T(n) = Θ(n)</strong></div>
+        </div>
+        <figcaption>Sample <span>/</span> Asymptotic complexity</figcaption>
+      </figure>
+    </section>
+
+    <div class="input-layout">
+      <form id="upload" aria-labelledby="upload-title">
+        <div class="section-heading"><h2 id="upload-title">Source photos</h2><span id="count" class="counter">0 / 12 photos</span></div>
+        <p class="section-description">Add your photos in the order you want them to appear.</p>
+        <label id="dropzone" class="dropzone">
+          <input id="files" type="file" accept=".jpg,.jpeg,.png,.heic,.heif,.webp,.tif,.tiff" multiple aria-label="Choose source photos" aria-describedby="formats">
+          <span class="upload-icon"><svg class="icon"><use href="#i-upload"/></svg></span>
+          <span class="drop-title">Drop photos here or <span>browse files</span></span>
+          <span id="formats">JPG, PNG, HEIC, HEIF, WebP, TIFF · 20 MB per photo</span>
+        </label>
+        <p id="selection-message" class="notice" role="alert" hidden></p>
+        <ol id="selection" aria-label="Photos in page order"></ol>
+        <div class="submit-row"><button id="start" class="primary" disabled type="submit"><span>Generate notes</span><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        <p id="setup" class="notice" hidden></p>
+      </form>
+
+      <aside class="formats" aria-labelledby="formats-title">
+        <h2 id="formats-title">Output formats</h2>
+        <p class="section-description">Explore the files from the sample above.</p>
+        <a class="format-row" href="/static/examples/complexity.pdf" download aria-label="Download sample PDF">
+          <span class="file-icon pdf-icon"><svg class="icon"><use href="#i-file"/></svg></span>
+          <span><strong>PDF document</strong><small>Typeset, ready to share</small></span>
+          <svg class="icon download"><use href="#i-download"/></svg>
+        </a>
+        <a class="format-row" href="/static/examples/complexity-latex.zip" download aria-label="Download sample LaTeX source">
+          <span class="file-icon tex-icon"><svg class="icon"><use href="#i-code"/></svg></span>
+          <span><strong>LaTeX source</strong><small>Editable project · ZIP</small></span>
+          <svg class="icon download"><use href="#i-download"/></svg>
+        </a>
+        <a class="format-row" href="/static/examples/complexity.md" download aria-label="Download sample Markdown">
+          <span class="file-icon tex-icon"><svg class="icon"><use href="#i-file"/></svg></span>
+          <span><strong>Markdown</strong><small>Editable notes · MD</small></span>
+          <svg class="icon download"><use href="#i-download"/></svg>
+        </a>
+      </aside>
+    </div>
+
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="result" aria-labelledby="result-title" hidden>
+      <div class="result-head"><h2 id="result-title">Run results</h2><div class="actions"><button id="retry" hidden>Retry run</button><a id="pdf" hidden>Download PDF</a><a id="tex" hidden>Download LaTeX</a><a id="md" hidden>Download Markdown</a></div></div>
+      <div class="workspace">
+        <section class="pane"><div class="pane-head"><h3>Original photo</h3><select id="pages" aria-label="Original photo"></select></div><div class="photo"><img id="photo" alt="Uploaded classroom photo"></div></section>
+        <section class="pane"><div class="pane-head"><h3>Generated notes</h3><a id="open-pdf" target="_blank" rel="noopener" hidden>Open PDF ↗</a></div><p id="empty">The PDF will appear here after recognition.</p><iframe id="preview" title="Generated notes PDF" hidden></iframe><pre id="legacy" hidden></pre></section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

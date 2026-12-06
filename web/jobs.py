@@ -9,6 +9,8 @@ from pathlib import Path
 from uuid import UUID
 from zipfile import ZipFile
 
+from pipeline.export.markdown_content import make_markdown
+
 ROOT = Path(__file__).resolve().parents[1]
 PIPELINE = ROOT / "pipeline"
 DATA = ROOT / "data"
@@ -112,3 +114,23 @@ def latex_archive(output):
         for image in sorted((output / "figures").glob("*.png")):
             archive.write(image, f"figures/{image.name}")
     return buffer.getvalue()
+
+
+def markdown_download(output):
+    content = read_json(output / "content.json")
+    saved = output / "notes.md"
+    markdown = saved.read_bytes() if saved.is_file() else make_markdown(content).encode("utf-8")
+    figures = sorted({item["path"] for page in content["pages"] for item in page["items"]
+                      if item["kind"] == "figure"})
+    if not figures:
+        return "notes.md", "text/markdown", markdown
+
+    buffer = io.BytesIO()
+    with ZipFile(buffer, "w") as archive:
+        archive.writestr("notes.md", markdown)
+        for name in figures:
+            image = (output / name).resolve()
+            if image.parent != (output / "figures").resolve() or name != f"figures/{image.name}":
+                raise ValueError("Invalid figure path in saved notes.")
+            archive.write(image, name)
+    return "notes-markdown.zip", "application/zip", buffer.getvalue()
