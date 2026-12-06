@@ -5,9 +5,9 @@ from urllib.parse import quote
 
 # The CLI runs inside pipeline/, while the web app imports from the repo root.
 if __package__ == "pipeline.export":
-    from ..reconstruction.document_layout import layout_bands
+    from ..reconstruction.document_layout import plan_page
 else:
-    from reconstruction.document_layout import layout_bands
+    from reconstruction.document_layout import plan_page
 
 
 def uncolored_math(latex):
@@ -53,6 +53,8 @@ def block_markdown(item):
         return "$$\n" + uncolored_math(item["latex"]) + "\n$$"
     if kind == "table":
         return table_markdown(item)
+    if kind == "rule":
+        return "***"
     if kind == "figure":
         return "![Figure](" + quote(item["path"]) + ")"
     raise ValueError(f"Unknown note item: {kind}")
@@ -63,7 +65,7 @@ def make_markdown(content):
     for page in content["pages"]:
         items = page["items"]
         if page.get("source_size") and all("layout" in item for item in items):
-            bands = layout_bands(items, page["source_size"][0])
-            items = [items[i] for band in bands for _, indices in band for i in indices]
+            plan = plan_page(items, page["source_size"], content.get("column_mode", "stacked"))
+            items = [items[entry["index"]] for band in plan for column in band["columns"] for entry in column["entries"]]
         pages.append("\n\n".join(filter(None, map(block_markdown, items))))
     return "\n\n---\n\n".join(pages) + "\n"

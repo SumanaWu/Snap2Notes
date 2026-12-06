@@ -71,3 +71,84 @@ class SourceLayoutTests(unittest.TestCase):
                for box in ([50, 90, 460, 700], [530, 90, 950, 520])]
         regions = recognition_regions(page, raw)
         self.assertEqual([r['role'] for r in regions], ['column', 'column', 'figure'])
+
+
+class Iteration3LayoutTests(unittest.TestCase):
+    def item(self, kind, region, box, line=None, role=None, text='x'):
+        item = {'kind': kind, 'layout': {'region': region, 'bbox': box}}
+        if kind == 'math':
+            item['latex'] = text
+        elif kind not in ('figure', 'rule'):
+            item['segments'] = [{'text': text}]
+        if line:
+            item['layout']['line_bbox'] = line
+        if role:
+            item['layout']['role'] = role
+        return item
+
+    def test_page_columns_are_never_joined_without_measured_lines(self):
+        from reconstruction.document_layout import join_source_rows
+        left = self.item('paragraph', 'L', [52, 227, 707, 886], role='column', text='then sr(T)=|A|.')
+        right = self.item('paragraph', 'R', [718, 231, 1194, 779], role='column', text='Define a tensor on')
+        self.assertEqual(len(join_source_rows([left, right], 1206)), 2)
+        a = self.item('paragraph', 'A', [0, 0, 300, 40], line=[0, 0, 300, 40], text='x = ')
+        b = self.item('math', 'B', [305, 0, 400, 40], line=[305, 0, 400, 40], text='y')
+        self.assertEqual(len(join_source_rows([a, b], 1000)), 1)
+
+    def test_transcription_split_at_source_line_breaks(self):
+        from reconstruction.document_layout import split_source_rows
+        items = markdown_items(r'How wide is each page table entry ? $\Rightarrow 4$ How many entries in the page table ? $\Rightarrow 2^{7}$')
+        region = {'id': 'r', 'source_bbox': [15, 792, 827, 908]}
+        lines = [{'text': 'How wide is each page fable evitry', 'bbox': [22, 794, 615, 856]},
+                 {'text': '27', 'bbox': [684, 801, 751, 852]}, {'text': '7', 'bbox': [611, 835, 653, 883]},
+                 {'text': 'How many entries in the page table', 'bbox': [18, 845, 604, 910]},
+                 {'text': '2', 'bbox': [772, 864, 805, 897]}]
+        describe_items(items, region, lines)
+        result = split_source_rows(items, region, lines)
+        self.assertEqual(len(result), 2)
+        self.assertEqual(result[0]['segments'][0]['text'], 'How wide is each page table entry ? ')
+        self.assertTrue(result[1]['segments'][0]['text'].startswith('How many'))
+        self.assertLess(result[0]['layout']['line_bbox'][1], result[1]['layout']['line_bbox'][1])
+
+    def test_two_page_columns_are_stacked_from_the_margin(self):
+        from reconstruction.document_layout import plan_page
+        items = [self.item('paragraph', 'L', [52, 227, 600, 886], line=[60, 240, 590, 280], role='column', text='left'),
+                 self.item('paragraph', 'R', [618, 231, 1194, 779], line=[720, 250, 1180, 290], role='column', text='right')]
+        plan = plan_page(items, [1206, 918])
+        self.assertEqual(plan[0]['mode'], 'stack')
+        self.assertEqual([e['indent'] for c in plan[0]['columns'] for e in c['entries']][1], .1771)
+        items[1]['layout']['line_bbox'] = [620, 250, 1180, 290]
+        self.assertLess(plan_page(items, [1206, 918])[0]['columns'][1]['entries'][0]['indent'], .01)
+        self.assertEqual(plan_page(items, [1206, 918], 'side-by-side')[0]['mode'], 'side')
+        source = make_tex({'pages': [{'items': items, 'source_size': [1206, 918]}]})
+        self.assertNotIn('max totalsize', source)
+
+    def test_text_beside_a_figure_is_not_indented_or_centred(self):
+        from reconstruction.document_layout import plan_page
+        items = [self.item('paragraph', 'p', [0, 900, 930, 1230], line=[0, 946, 729, 1024], text='17 bit VA'),
+                 self.item('figure', 'f', [97, 1000, 280, 1175]),
+                 self.item('heading', 'p', [0, 900, 930, 1230], line=[324, 1035, 918, 1101], text='How many entries?'),
+                 self.item('paragraph', 'p', [0, 900, 930, 1230], line=[294, 1152, 836, 1224], text='How wide? 5')]
+        entries = {e['index']: e for band in plan_page(items, [936, 1254]) for c in band['columns'] for e in c['entries']}
+        self.assertLess(entries[2]['indent'], .06)
+        self.assertFalse(entries[2]['centered'])
+        self.assertLess(entries[3]['indent'], .03)
+        order = [e['index'] for band in plan_page(items, [936, 1254]) for c in band['columns'] for e in c['entries']]
+        self.assertEqual(order, [0, 1, 2, 3])
+
+
+class RuleTests(unittest.TestCase):
+    def test_separator_between_text_rows_but_not_notebook_ruling(self):
+        import numpy as np
+        import cv2
+        from recognition.marks import detect_rules
+        page = np.full((400, 600, 3), 235, np.uint8)
+        for y in range(40, 400, 30):
+            cv2.line(page, (0, y), (599, y), (205, 215, 230), 1)  # printed ruling
+        text = [[40, 60, 400, 90], [40, 220, 420, 250]]
+        for box in text:
+            cv2.putText(page, 'Def Slice Rank', (box[0], box[3] - 6), cv2.FONT_HERSHEY_SIMPLEX, .9, (20, 20, 20), 2)
+        cv2.line(page, (35, 152), (480, 158), (30, 30, 30), 3)
+        rules = detect_rules(page, [20, 30, 560, 300], text)
+        self.assertEqual(len(rules), 1)
+        self.assertAlmostEqual(rules[0]['y'], 155, delta=4)

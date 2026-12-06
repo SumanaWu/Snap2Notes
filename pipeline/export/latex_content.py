@@ -10,7 +10,7 @@ import subprocess
 import unicodedata
 from export.font_support import latex_font_setup
 from export.markdown_content import make_markdown
-from reconstruction.document_layout import aligned_parts, enclosing_box, layout_bands
+from reconstruction.document_layout import aligned_parts, item_box, plan_page
 
 ROOT=Path(__file__).resolve().parents[1]
 MATH_MAP={'≤':r'\leq ','≥':r'\geq ','≠':r'\neq ','∈':r'\in ','∉':r'\notin ',
@@ -114,6 +114,10 @@ def ink_tex(body, color):
     return '{' + tint + body + '}' if tint else body
 
 
+def math_color(item):
+    return (item.get('style') or {}).get('color') or item.get('ink_color')
+
+
 def highlight_tex(body, enabled):
     return r'{\setlength{\fboxsep}{1pt}\colorbox[HTML]{FFF47A}{\strut ' + body + '}}' if enabled else body
 
@@ -181,11 +185,9 @@ def first_equals(latex):
     return None
 
 
-def source_layout_tex(page, marker, render):
+def source_layout_tex(page, marker, render, column_mode='stacked'):
     items = page['items']
-    page_width = page['source_size'][0]
-    bands = layout_bands(items, page_width)
-    page_box = enclosing_box([box for band in bands for box, _ in band])
+    plan = plan_page(items, page['source_size'], column_mode)
 
     def alignment(item):
         if item['kind'] != 'math':
@@ -195,34 +197,32 @@ def source_layout_tex(page, marker, render):
             return layout['line_bbox'][0], 0
         return layout.get('equals_x'), first_equals(item['latex'])
 
-    def column_tex(indices, left, width):
+    def column_tex(entries, width):
         output = []
         position = 0
-        while position < len(indices):
-            index = indices[position]
+        while position < len(entries):
+            entry = entries[position]
+            index = entry['index']
             item = items[index]
-            layout = item['layout']
-            box = layout.get('line_bbox', layout['bbox'])
-            indent = max(0, min(.45, (box[0] - left) / width))
-            centered = (item['kind'] in {'heading', 'math'} and indent > .12 and
-                        abs((box[0] + box[2]) / 2 - (left + width / 2)) < width * .055)
+            box = item_box(item)
+            indent, centered = entry['indent'], entry['centered']
             group = [index]
             anchor, split = alignment(item)
             if anchor is not None and split is not None:
-                for candidate in indices[position + 1:]:
-                    other = items[candidate]
+                for candidate in entries[position + 1:]:
+                    other = items[candidate['index']]
                     other_anchor, other_split = alignment(other)
                     if (other_anchor is None or other_split is None
                             or abs(anchor - other_anchor) > width * .025
                             or (split == 0) != (other_split == 0)):
                         break
-                    group.append(candidate)
+                    group.append(candidate['index'])
             if len(group) > 1:
                 equations = []
                 for member in group:
                     latex = items[member]['latex']
                     _, split = alignment(items[member])
-                    color = items[member].get('ink_color')
+                    color = math_color(items[member])
                     # Each aligned cell has its own TeX group. A declaration
                     # keeps the relation's math spacing and resets at the cell end.
                     tint = ink_command(color)
@@ -244,17 +244,25 @@ def source_layout_tex(page, marker, render):
         return '\n'.join(output)
 
     output = []
-    for band in bands:
-        if len(band) == 1:
-            output.append(column_tex(band[0][1], page_box[0], max(1, page_box[2] - page_box[0])))
+    for band in plan:
+        columns = band['columns']
+        if band['mode'] != 'side':
+            # A single column, or page columns stacked top to bottom; each is measured from
+            # its own left edge, so every part starts at the text margin.
+            for number, column in enumerate(columns):
+                if number:
+                    output.append(r'\par\medskip')
+                box = column['box']
+                output.append(column_tex(column['entries'], max(1, box[2] - box[0])))
             continue
-        gap = min(.045, .12 / (len(band) - 1))
-        total = sum(box[2] - box[0] for box, _ in band)
+        gap = min(.045, .12 / (len(columns) - 1))
+        total = sum(column['box'][2] - column['box'][0] for column in columns)
         sections = []
-        for box, indices in band:
-            fraction = (1 - gap * (len(band) - 1)) * (box[2] - box[0]) / total
+        for column in columns:
+            box = column['box']
+            fraction = (1 - gap * (len(columns) - 1)) * (box[2] - box[0]) / total
             start = r'\begin{minipage}[t]{' + f'{fraction:.6f}' + r'\linewidth}\vspace{0pt}'
-            sections.append(start + '\n' + column_tex(indices, box[0], box[2] - box[0]) +
+            sections.append(start + '\n' + column_tex(column['entries'], box[2] - box[0]) +
                             '\n' + r'\end{minipage}')
         output.append(r'\noindent\begin{adjustbox}{max totalsize={\linewidth}{.88\textheight}}%' + '\n' +
                       (f'%\n\\hspace*{{{gap:.6f}\\linewidth}}%\n').join(sections) +
@@ -289,6 +297,9 @@ def make_tex(content):
         elif kind == 'figure':
             fraction = round(figure_width if positioned else item['width_fraction'], 4)
             body = r'\includegraphics[width=' + str(fraction) + r'\linewidth,height=.8\textheight,keepaspectratio]{' + item['path'] + '}'
+        elif kind == 'rule':
+            tint = ink_command(math_color(item))
+            return r'{\noindent' + tint + r'\rule[.5ex]{\linewidth}{.6pt}\par}'
         elif kind == 'table':
             body = table_tex(item)
             if positioned:
@@ -304,7 +315,7 @@ def make_tex(content):
         def marker(index):
             return rf'\typeout{{CONTENT_ITEM_{pi}_{index}}}'
         if page.get('source_size') and all('layout' in item for item in page['items']):
-            rows.extend(source_layout_tex(page, marker, render))
+            rows.extend(source_layout_tex(page, marker, render, content.get('column_mode', 'stacked')))
             continue
         paired=set()
         for ii,item in enumerate(page['items']):

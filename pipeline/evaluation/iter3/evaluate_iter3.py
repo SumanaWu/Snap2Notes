@@ -194,7 +194,7 @@ def markdown_pages(text):
         page = re.sub(r'\$\$\s*\n?(.*?)\n?\s*\$\$', lambda m: '$' + ' '.join(m.group(1).split('\n')) + '$', page, flags=re.S)
         for raw in page.split('\n'):
             line = raw.strip()
-            if not line or re.fullmatch(r'!\[[^\]]*\]\([^)]*\)', line) or line.startswith('<img'):
+            if not line or re.fullmatch(r'!\[[^\]]*\]\([^)]*\)', line) or line.startswith('<img') or re.fullmatch(r'\*{3,}|<hr\s*/?>', line):
                 continue
             if line.startswith('|'):
                 cells = [cell.strip() for cell in re.split(r'(?<!\\)\|', line.strip('|'))]

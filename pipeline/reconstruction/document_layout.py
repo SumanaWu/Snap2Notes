@@ -74,6 +74,8 @@ def describe_items(items, region, ocr_lines):
     next_line = 0
     for item in items:
         item['layout'] = {'region': region['id'], 'bbox': box}
+        if region.get('role'):
+            item['layout']['role'] = region['role']
         if item['kind'] == 'math':
             wanted = comparable(re.sub(r'\\[A-Za-z]+', '', item['latex']))
         else:
@@ -130,7 +132,14 @@ def join_source_rows(items, page_width):
             if len(formula) >= 3 and any(formula in comparable(s.get('text', ''))
                                          for s in previous['segments']):
                 continue
-        if (left['region'] != right['region'] and 0 <= b[0] - a[2] <= min(.06 * page_width, height)
+        # Only source lines can be joined (a measured line, or a one-line region): a tall
+        # region box spans a whole column, so two columns "share a baseline".  Page columns
+        # are never joined.
+        measured = all('line_bbox' in side or box[3] - box[1] < .12 * page_width
+                       for side, box in ((left, a), (right, b)))
+        columns = 'column' in (left.get('role'), right.get('role'))
+        if (measured and not columns and left['region'] != right['region']
+                and 0 <= b[0] - a[2] <= min(.06 * page_width, height)
                 and common >= .7 * height and abs(a[1] + a[3] - b[1] - b[3]) <= .8 * height):
             segments = []
             for fragment in (previous, item):
@@ -142,7 +151,7 @@ def join_source_rows(items, page_width):
                     segments.append({key: fragment[key] for key in ('latex', 'ink_color') if key in fragment})
             box = enclosing_box([a, b])
             output[-1] = {'kind': 'paragraph', 'segments': segments, 'same_row': True,
-                          'layout': {'region': left['region'] + '+' + right['region'], 'bbox': box}}
+                          'layout': {'region': left['region'] + '+' + right['region'], 'bbox': box, 'line_bbox': box}}
         else:
             output.append(item)
     return output
@@ -164,12 +173,38 @@ def layout_bands(items: Sequence, page_width):
         return min(a[3], b[3]) - max(a[1], b[1]) >= .2 * min(a[3] - a[1], b[3] - b[1])
 
     def column(groups):
-        return span(groups), [i for _, indices in sorted(groups, key=lambda g: (g[0][1], g[0][0]))
-                              for i in indices]
+        # Regions stay contiguous, in order of their tops.  A single-item region (a figure,
+        # a one-line formula) lying between two measured lines of a taller region is placed
+        # between those lines instead of after the whole region.
+        ordered = [list(indices) for _, indices in sorted(groups, key=lambda g: (g[0][1], g[0][0]))]
+        boxes = {id(indices): box for (box, _), indices in zip(sorted(groups, key=lambda g: (g[0][1], g[0][0])), ordered)}
+        for single in [indices for indices in ordered if len(indices) == 1]:
+            box = boxes[id(single)]
+            for host in ordered:
+                if host is single or len(host) < 2:
+                    continue
+                lines = [items[i]['layout'].get('line_bbox') for i in host]
+                if not all(lines) or not (lines[0][1] < box[1] < lines[-1][3]):
+                    continue
+                # Only content in the host's own flow: a region beside it is a separate column.
+                flow = enclosing_box(lines)
+                if min(box[2], flow[2]) - max(box[0], flow[0]) < .5 * (box[2] - box[0]):
+                    continue
+                position = next((k for k, line in enumerate(lines) if (line[1] + line[3]) / 2 > box[1]), None)
+                if position:
+                    host.insert(position, single[0])
+                    ordered.remove(single)
+                    break
+        return span(groups), [index for indices in ordered for index in indices]
+
+    def page_column(groups):
+        return any(items[indices[0]]['layout'].get('role') == 'column' for _, indices in groups)
 
     def columns(groups):
+        # Recognition already found whole-page columns (a two-panel whiteboard); their
+        # gutter can be narrow, so the detector's decision stands.
         splits = [(gap, left, right) for gap, left, right in whitespace_splits(groups, 0, page_width * .005)
-                  if share_height(left, right) and (gap >= page_width * .035 or any(
+                  if share_height(left, right) and (gap >= page_width * .035 or (page_column(left) and page_column(right)) or any(
                       items[i]['kind'] == 'table' for _, indices in left + right for i in indices))]
         if not splits:
             return [column(groups)]
@@ -192,3 +227,243 @@ def layout_bands(items: Sequence, page_width):
         return [side_by_side]
 
     return bands(list(regions.values())) if regions else []
+
+
+def source_rows(box, ocr_lines):
+    """OCR lines inside a region, grouped into visual rows (top to bottom).
+
+    Rows are seeded by text lines and matched by vertical centre, not by box overlap:
+    tilted handwriting gives tall boxes that overlap the next line.  Short fragments
+    (exponents, single digits) join the row whose centre is nearest.
+    """
+    lines = [line for line in ocr_lines if overlap(box, line['bbox']) >=
+             .55 * max(1, (line['bbox'][2] - line['bbox'][0]) * (line['bbox'][3] - line['bbox'][1]))]
+    centre = lambda b: (b[1] + b[3]) / 2
+    height = lambda b: max(1, b[3] - b[1])
+    rows = []
+    for long_pass in (True, False):
+        for line in sorted(lines, key=lambda line: centre(line['bbox'])):
+            text_line = len(line['text'].strip()) > 3
+            if text_line != long_pass:
+                continue
+            b = line['bbox']
+            candidates = [row for row in rows if abs(centre(b) - row['centre']) < .45 * min(height(b), row['height'])]
+            if not candidates and not text_line:
+                candidates = [row for row in rows if row['bbox'][1] <= centre(b) <= row['bbox'][3]]
+            if candidates:
+                row = min(candidates, key=lambda row: abs(centre(b) - row['centre']))
+                row['lines'].append(line)
+                row['bbox'] = enclosing_box([row['bbox'], b])
+            else:
+                rows.append({'bbox': list(b), 'lines': [line], 'centre': centre(b), 'height': height(b)})
+    for row in rows:
+        row['lines'].sort(key=lambda line: line['bbox'][0])
+        row['text'] = ' '.join(line['text'] for line in row['lines'])
+    rows.sort(key=lambda row: (row['centre'], row['bbox'][0]))
+    return rows
+
+
+def _latex_letters(latex):
+    return comparable(re.sub(r'\\[A-Za-z]+', '', latex))
+
+
+def split_source_rows(items, region, ocr_lines):
+    """Split transcribed paragraphs at source line breaks measured by OCR.
+
+    The VLM often joins two handwritten lines into one paragraph.  Each OCR row's start is
+    located in the transcription by sequence alignment; a paragraph is split there when the
+    boundary falls on whitespace or between segments (never inside a formula).  Every
+    resulting item receives the row box as its ``line_bbox``.
+    """
+    from difflib import SequenceMatcher
+    rows = source_rows(region['source_bbox'], ocr_lines)
+    if len(rows) < 2 or not items:
+        return items
+    # Flatten the transcription to comparable characters with a map back to (item, segment, offset).
+    flat, where = [], []
+    for item_index, item in enumerate(items):
+        if item['kind'] in ('paragraph', 'heading'):
+            for segment_index, segment in enumerate(item['segments']):
+                if 'text' in segment:
+                    for offset, char in enumerate(segment['text']):
+                        key = comparable(char)
+                        if key:
+                            flat.append(key)
+                            where.append((item_index, segment_index, offset))
+                else:
+                    for k, char in enumerate(_latex_letters(segment['latex'])):
+                        flat.append(char)
+                        where.append((item_index, segment_index, ('latex', k)))
+        elif item['kind'] == 'math':
+            for k, char in enumerate(_latex_letters(item['latex'])):
+                flat.append(char)
+                where.append((item_index, None, ('latex', k)))
+    row_text, row_starts = [], []
+    for row in rows:
+        row_starts.append(len(row_text))
+        row_text.extend(comparable(row['text']))
+    if len(flat) < 4 or len(row_text) < 4:
+        return items
+    matcher = SequenceMatcher(None, flat, row_text, autojunk=False)
+    if matcher.ratio() < .6:
+        return items
+    blocks = matcher.get_matching_blocks()
+
+    def locate(position):
+        for block in blocks:
+            if block.b <= position < block.b + block.size:
+                return block.a + position - block.b
+        following = [block for block in blocks if block.b > position and block.size]
+        return following[0].a if following else None
+
+    starts = [locate(start) for start in row_starts]
+    # Rows mapped to transcription positions; drop rows whose start cannot be located.
+    owner = {}
+    cuts = {}
+    for row_index, position in enumerate(starts):
+        if position is None or position >= len(where):
+            continue
+        item_index, segment_index, offset = where[position]
+        owner.setdefault(item_index, []).append(row_index)
+        first = next(i for i, w in enumerate(where) if w[0] == item_index)
+        if position == first or items[item_index]['kind'] not in ('paragraph', 'heading'):
+            continue
+        # A line break returns to the left below the previous row; a row that starts to the
+        # right of it (a tall fraction on the same line) continues the line.
+        previous = rows[row_index - 1]['bbox'] if row_index else None
+        current = rows[row_index]['bbox']
+        if previous is None or current[0] >= previous[2] - .1 * (previous[2] - previous[0]) or current[1] < (previous[1] + previous[3]) / 2:
+            continue
+        cuts.setdefault(item_index, []).append((position, row_index))
+    result = []
+    for item_index, item in enumerate(items):
+        assigned = owner.get(item_index, [])
+        pieces = [(item, assigned)]
+        if item_index in cuts:
+            pieces = _cut(item, [(where[p][1], where[p][2], r) for p, r in cuts[item_index]], assigned) or pieces
+        for piece, row_indices in pieces:
+            if row_indices and 'line_bbox' not in piece['layout']:
+                piece['layout']['line_bbox'] = enclosing_box([rows[r]['bbox'] for r in row_indices])
+            result.append(piece)
+    return result
+
+
+def _cut(item, cuts, assigned):
+    """Cut one paragraph where source rows start; return [(item, rows)] or None.
+
+    ``cuts`` holds (segment index, offset, row index); the offset is a character offset in
+    a text segment, or ('latex', k) for the k-th letter of a formula, which only permits a
+    cut directly before that formula.
+    """
+    segments = item['segments']
+    points = {}
+    for segment_index, offset, row_index in cuts:
+        if isinstance(offset, tuple):
+            if offset[1] != 0 or segment_index == 0:
+                continue
+            point = (segment_index, 0)
+        else:
+            text = segments[segment_index]['text']
+            position = offset
+            while position > 0 and not text[position - 1].isspace() and offset - position < 3:
+                position -= 1
+            if position > 0 and not text[position - 1].isspace():
+                continue
+            if position == 0 and segment_index == 0:
+                continue
+            point = (segment_index, position)
+        points.setdefault(point, row_index)
+    if not points:
+        return None
+    pieces, current = [], []
+    for segment_index, segment in enumerate(segments):
+        if 'text' not in segment:
+            if (segment_index, 0) in points:
+                pieces.append(current)
+                current = []
+            current.append(dict(segment))
+            continue
+        text, last = segment['text'], 0
+        for offset in sorted(o for s, o in points if s == segment_index):
+            if offset:
+                current.append(dict(segment, text=text[last:offset]))
+            pieces.append(current)
+            current = []
+            last = offset
+        current.append(dict(segment, text=text[last:]))
+    pieces.append(current)
+    cleaned = []
+    for piece in pieces:
+        piece = [s for s in piece if 'latex' in s or s.get('text')]
+        if piece and 'text' in piece[0]:
+            piece[0] = dict(piece[0], text=piece[0]['text'].lstrip())
+        if piece and 'text' in piece[-1]:
+            piece[-1] = dict(piece[-1], text=piece[-1]['text'].rstrip())
+        cleaned.append([s for s in piece if 'latex' in s or s.get('text')])
+    letters = lambda piece: comparable(''.join(s['text'] if 'text' in s else _latex_letters(s['latex']) for s in piece))
+    if len(cleaned) != len(points) + 1 or any(len(letters(piece)) < 2 for piece in cleaned):
+        return None
+    starts = [min(assigned) if assigned else None] + [points[p] for p in sorted(points)]
+    result = []
+    for number, piece in enumerate(cleaned):
+        first = starts[number]
+        following = starts[number + 1] if number + 1 < len(starts) else None
+        rows = [r for r in assigned if first is not None and r >= first and (following is None or r < following)]
+        layout = {k: v for k, v in item['layout'].items() if k not in ('line_bbox', 'equals_x')}
+        result.append(({**{k: v for k, v in item.items() if k not in ('segments', 'layout')},
+                        'segments': piece, 'layout': layout}, rows))
+    return result
+
+
+def item_box(item):
+    layout = item['layout']
+    return layout.get('line_bbox', layout['bbox'])
+
+
+def plan_page(items, source_size, column_mode='stacked'):
+    """Shared placement plan for every exporter.
+
+    Returns bands top to bottom.  A band has ``mode`` 'single', 'side' (columns rendered
+    next to each other) or 'stack' (whole page columns rendered one after another, each
+    left-aligned to the text margin), and ``columns``: dicts with ``box`` and ``entries``.
+    An entry has the item ``index``, its ``indent`` as a fraction of the column width and
+    whether it is ``centered``.
+    """
+    width, height = source_size
+    bands = layout_bands(items, width)
+    page_box = enclosing_box([box for band in bands for box, _ in band]) if bands else [0, 0, width, height]
+    planned = []
+    for band in bands:
+        boxes = [box for box, _ in band]
+        major = (len(band) > 1 and all(box[2] - box[0] >= .22 * width for box in boxes)
+                 and max(box[3] for box in boxes) - min(box[1] for box in boxes) >= .25 * height)
+        mode = 'single' if len(band) == 1 else ('stack' if major and column_mode != 'side-by-side' else 'side')
+        columns = []
+        for box, indices in band:
+            # A single band column is measured against the page's text block; a stacked
+            # column against its own left edge, so both page columns start at the margin.
+            left, right = (page_box[0], page_box[2]) if mode == 'single' else (box[0], box[2])
+            columns.append({'box': box, 'entries': column_entries(items, indices, left, max(1, right - left))})
+        planned.append({'mode': mode, 'columns': columns})
+    return planned
+
+
+def column_entries(items, indices, left, width):
+    entries = []
+    for index in indices:
+        item = items[index]
+        box = item_box(item)
+        # Content to the left on the same rows (a figure, a margin note) explains the offset;
+        # exported in reading order it is no longer there, so the indentation is measured from it.
+        obstacles = [item_box(items[other])[2] for other in indices if other != index
+                     and items[other]['layout']['region'] != item['layout']['region']
+                     and item_box(items[other])[2] <= box[0] + 2
+                     and min(box[3], item_box(items[other])[3]) - max(box[1], item_box(items[other])[1])
+                     >= .2 * (box[3] - box[1])]
+        start = max([left] + obstacles)
+        indent = max(0, min(.45, (box[0] - start) / width))
+        centre = (box[0] + box[2]) / 2
+        centered = (item['kind'] in {'heading', 'math'} and not obstacles and indent > .12
+                    and abs(centre - (left + width / 2)) < width * .055 and box[2] - box[0] < .8 * width)
+        entries.append({'index': index, 'indent': round(indent, 4), 'centered': centered})
+    return entries

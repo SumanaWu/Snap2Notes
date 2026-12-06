@@ -18,7 +18,8 @@ from PIL import Image, ImageDraw, ImageOps
 from recognition.image_geometry import area, intersection, clip_box
 from recognition.ink_color import InkRegion, annotate_ink
 from export.latex_content import clean_math, math_risk, compile_content
-from reconstruction.document_layout import describe_items, join_source_rows, paired_table_rows
+from reconstruction.document_layout import describe_items, join_source_rows, paired_table_rows, split_source_rows
+from recognition.marks import detect_rules, flatten
 from recognition.math_geometry import isolated_superscripts,superscript_loop_count
 from runtime.runtime_support import resolve_vlm,find_runtime,configure_environment,model_ready,model_fingerprint
 
@@ -260,6 +261,22 @@ def region_transcription(region, draft, verified):
         return parse_draft(draft, region['task'], allow_literal_math=True), False
 
 
+def insert_rules(items, region, rules):
+    """Place separator rules between the measured source lines above and below them."""
+    for rule in rules:
+        y = rule['y']
+        position = next((i for i, item in enumerate(items) if 'line_bbox' in item['layout']
+                         and (item['layout']['line_bbox'][1] + item['layout']['line_bbox'][3]) / 2 > y), None)
+        if not position or 'line_bbox' not in items[position - 1]['layout']:
+            continue
+        above = items[position - 1]['layout']['line_bbox']
+        if (above[1] + above[3]) / 2 > y:
+            continue
+        items.insert(position, {'kind': 'rule', 'layout': {'region': region['id'], 'bbox': region['source_bbox'],
+                                                             'line_bbox': rule['bbox'], **({'role': region['role']} if region.get('role') else {})}})
+    return items
+
+
 def excluded_region(box, ignored):
     return any(intersection(box, mask) > .5 * area(box) for mask in ignored)
 
@@ -382,7 +399,7 @@ def worker(requests,model_path,cache_path,verify=False,backend='mlx',device='aut
         print(request['id'],'cached' if cached else str(cache[key]['seconds'])+' seconds',flush=True)
 
 
-def build(source,out,work,model_path=None,python=None,verify_model=None,*,backend='auto',device='auto',quantization='none',paddle_device='cpu',use_verifier=True,timings=None):
+def build(source,out,work,model_path=None,python=None,verify_model=None,*,backend='auto',device='auto',quantization='none',paddle_device='cpu',use_verifier=True,timings=None,column_mode='stacked'):
     configure_environment()
     timings=timings if timings is not None else {};stage_start=time.time();layout_seconds=0.0
     runtime_config=resolve_vlm(ROOT,backend,python,model_path,verify_model,device,quantization)
@@ -505,9 +522,14 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
         # Sample only the content visible to the transcription model.
         excluded = [b['bbox'] for b in page['blocks'] if b['type'] == 'ignore']
         excluded.extend(r['source_bbox'] for r in plan if 'figure' in r)
+        source_rgb = rgb.copy()
         for box in excluded:
             x1, y1, x2, y2 = clip_box(box, *page['rectified_size'])
             rgb[y1:y2, x1:x2] = 255
+        # OCR text inside figures (cell labels, axis names) is not part of the prose rows.
+        text_lines = [line for line in page['ocr_lines'] if not any(
+            intersection(line['bbox'], box) > .5 * area(line['bbox']) for box in excluded)]
+        flat = flatten(source_rgb)
         items=[]
         for region in plan:
             if 'figure' in region:
@@ -552,8 +574,10 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
                     if segment.get('latex','').lstrip().startswith('=') and segments[index-1].get('text','').rstrip().endswith('='):
                         segments[index-1]['text']=segments[index-1]['text'].rstrip().rstrip('=').rstrip()
             if region['role']=='heading' and len(parsed)==1 and parsed[0]['kind']=='paragraph':parsed[0]['kind']='heading'
-            describe_items(parsed,region,page['ocr_lines'])
+            describe_items(parsed,region,text_lines)
+            parsed=split_source_rows(parsed,region,text_lines)
             annotate_ink(parsed, rgb, region['source_bbox'], page['ocr_lines'])
+            parsed=insert_rules(parsed,region,detect_rules(source_rgb,region['source_bbox'],[l['bbox'] for l in text_lines],flat))
             items.extend(parsed)
             def record(value):
                 if isinstance(value,dict):
@@ -569,7 +593,7 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
     (out/'transcriptions.json').write_text(json.dumps({r['id']:{'draft':cache[r['cache_key']],'verified':verified.get(r['cache_key'])} for r in requests},ensure_ascii=False,indent=2), encoding='utf-8')
     timings['assemble']=round(time.time()-assemble_start,2)
     compile_start=time.time()
-    content={'pages':pages};compile_content(content,out)
+    content={'pages':pages,'column_mode':column_mode};compile_content(content,out)
     timings['compile']=round(time.time()-compile_start,2);timings['total']=round(time.time()-stage_start,2)
     exported={item['path'] for page in pages for item in page['items'] if item['kind']=='figure'}
     for path in (out/'figures').glob('p[0-9]*_[0-9]*.png'):

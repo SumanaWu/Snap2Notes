@@ -89,7 +89,7 @@ refs['3_slice_rank'] = dict(image='images/dev/3_slice_rank.jpg', set='dev', kind
          {'type':'rule','after':'The slice rank'}],
  arrows=[], figures=[],
  layout_checks=[
-  {'type':'left_aligned','a':'Trivially','b':'Define a tensor'},
+  {'type':'left_aligned','a':'Q (Cap','b':'Define a tensor'},
   {'type':'below','a':'then','b':'Define a tensor'},
   {'type':'not_centered','text':'Define a tensor'},
   {'type':'left_aligned','a':'tensor of one','b':'Grouping monomials'},

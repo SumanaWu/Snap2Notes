@@ -373,6 +373,8 @@ def main():
     parser.add_argument("--corrections", type=Path)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--resume", action="store_true", help="Reuse matching cached per-image inference")
+    parser.add_argument("--column-mode", choices=["stacked", "side-by-side"], default="stacked",
+                        help="Whole-page columns (e.g. a two-panel whiteboard): one after another, or next to each other")
     args = parser.parse_args()
     # The OCR and content stages run in two processes on macOS; keep one wall-clock origin.
     started = float(os.environ.setdefault("SNAP2NOTES_T0", repr(time.time())))
@@ -558,7 +560,7 @@ def main():
         content_timings = {}
         build_vlm(out,out,args.formula_work/'vlm',vlm_options['model'],vlm_options['python'],vlm_options['verifier'],
             backend=vlm_options['backend'],device=vlm_options['device'],quantization=vlm_options['quantization'],paddle_device=args.paddle_device,
-            use_verifier=not args.no_vlm_verifier, timings=content_timings)
+            use_verifier=not args.no_vlm_verifier, timings=content_timings, column_mode=args.column_mode)
         document["content_engine"] = "local_document_vlm"
         document['vlm_runtime']={k:str(v) if isinstance(v,Path) else v for k,v in vlm_options.items()}
         document["summary"]["human_action_required"] = False
