@@ -148,7 +148,7 @@ def join_source_rows(items, page_width):
                 if fragment['kind'] == 'paragraph':
                     segments.extend(fragment['segments'])
                 else:
-                    segments.append({key: fragment[key] for key in ('latex', 'ink_color') if key in fragment})
+                    segments.append({key: fragment[key] for key in ('latex', 'ink_color', 'highlight', 'style') if key in fragment})
             box = enclosing_box([a, b])
             output[-1] = {'kind': 'paragraph', 'segments': segments, 'same_row': True,
                           'layout': {'region': left['region'] + '+' + right['region'], 'bbox': box, 'line_bbox': box}}

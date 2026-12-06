@@ -10,9 +10,12 @@ from recognition.image_geometry import clip_box
 from recognition.annotation_arrows import recover_leading_arrows
 from reconstruction.document_layout import aligned_parts, comparable, overlap
 
+BLACK = '000000'
+
 
 class InkRegion:
-    def __init__(self, rgb, box):
+    def __init__(self, rgb, box, palette=None):
+        self.palette = palette
         height, width = rgb.shape[:2]
         self.box = clip_box(box, width, height)
         x, y, right, bottom = self.box
@@ -44,6 +47,8 @@ class InkRegion:
         return np.mean(strong) < .1
 
     def highlight(self, box):
+        if self.palette is not None:
+            return self.palette.highlight(box)
         left, top, right, bottom = self.box
         x1, y1, x2, y2 = box
         crop = self.rgb[max(top, int(y1))-top:min(bottom, int(np.ceil(y2)))-top,
@@ -52,7 +57,7 @@ class InkRegion:
             return False
         hue, saturation, value = cv2.cvtColor(crop, cv2.COLOR_RGB2HSV).transpose(2, 0, 1)
         yellow = (hue >= 20) & (hue <= 39) & (saturation >= 75) & (value >= 180)
-        return yellow.mean() > .22
+        return bool(yellow.mean() > .22)
 
     def leading_color(self, box):
         x1, y1, x2, y2 = clip_box(box, self.box[2], self.box[3])
@@ -67,6 +72,9 @@ class InkRegion:
         return None
 
     def color(self, box):
+        if self.palette is not None:
+            # Page palette: the colour snaps to one code per pen across the page.
+            return self.palette.color(box)
         x, y, right, bottom = self.box
         x1, y1 = np.floor(box[:2]).astype(int)
         x2, y2 = np.ceil(box[2:]).astype(int)
@@ -123,10 +131,192 @@ class InkRegion:
         return colors if all(colors) and colors[0] != colors[1] else None
 
 
-def annotate_ink(items, rgb, box, ocr_lines):
+def _tokens(bounds, ocr_lines):
+    """OCR words (or whole lines without word boxes) whose centre lies in the item box."""
+    x1, y1, x2, y2 = bounds
+    pad = .25 * (y2 - y1) if y2 > y1 else 0
+    tokens = []
+    for line in ocr_lines:
+        for word in line.get('words') or [line]:
+            box = word['bbox']
+            cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+            if x1 - pad <= cx <= x2 + pad and y1 - pad <= cy <= y2 + pad:
+                tokens.append((box, word['text']))
+    # Reading order: rows by centre, then left to right.
+    tokens.sort(key=lambda token: ((token[0][1] + token[0][3]) / 2, token[0][0]))
+    rows, ordered = [], []
+    for token in tokens:
+        cy = (token[0][1] + token[0][3]) / 2
+        height = token[0][3] - token[0][1]
+        if rows and abs(cy - rows[-1][0]) < .5 * max(height, rows[-1][1]):
+            rows[-1][2].append(token)
+        else:
+            rows.append([cy, height, [token]])
+    for _, _, row in rows:
+        ordered.extend(sorted(row, key=lambda token: token[0][0]))
+    return ordered
+
+
+def positional_ink(item, bounds, ocr_lines, palette):
+    """Colour and highlight each transcribed word from the pixels where it was written (WP4.1).
+
+    Transcribed characters are aligned to the OCR characters of the item's lines; each OCR
+    character has a position inside its word box, so every transcribed word (and every
+    inline formula) gets a box on the page even when the OCR spelled it differently.
+    Returns False when too little of the text can be placed (the caller falls back).
+    """
+    tokens = _tokens(bounds, ocr_lines)
+    others = [word['bbox'] for line in ocr_lines for word in (line.get('words') or [line])]
+    ocr_keys, ocr_boxes = [], []
+    for box, text in tokens:
+        keys = comparable(text)
+        width = (box[2] - box[0]) / max(1, len(keys))
+        for index, key in enumerate(keys):
+            ocr_keys.append(key)
+            ocr_boxes.append([box[0] + index * width, box[1], box[0] + (index + 1) * width, box[3]])
+    # Words of the transcription: (segment index, start, end, comparable characters).
+    words = []
+    for index, segment in enumerate(item['segments']):
+        if 'latex' in segment:
+            words.append((index, None, None, comparable(re.sub(r'\\[A-Za-z]+', '', segment['latex']))))
+        else:
+            for match in re.finditer(r'\S+', segment.get('text', '')):
+                words.append((index, match.start(), match.end(), comparable(match.group())))
+    keys = ''.join(word[3] for word in words)
+    if not ocr_keys or not keys:
+        return False
+    matcher = SequenceMatcher(None, keys, ''.join(ocr_keys), autojunk=False)
+    placed = [None] * len(keys)
+    for block in matcher.get_matching_blocks():
+        for offset in range(block.size):
+            placed[block.a + offset] = ocr_boxes[block.b + offset]
+    if sum(box is not None for box in placed) < .5 * len(keys):
+        return False
+    results = []
+    position = 0
+    for index, start, end, chars in words:
+        boxes = [box for box in placed[position:position + len(chars)] if box is not None]
+        span = None
+        if boxes and len(boxes) >= .34 * len(chars):
+            # A word placed on two OCR rows keeps the row holding most of it.
+            rows = {}
+            for box in boxes:
+                rows.setdefault(round(box[1]), []).append(box)
+            boxes = max(rows.values(), key=len)
+            span = [min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)]
+        position += len(chars)
+        style = {}
+        if span:
+            color = palette.color(span)
+            if color and color != BLACK:
+                style['color'] = color
+            marked = palette.highlight(span)
+            if marked:
+                style['highlight'] = marked
+            frame = palette.box_color(span)
+            if frame:
+                style['box'] = {'color': frame}
+            if start is not None and len(chars) >= 2 and palette.underlined(span, others):
+                style['underline'] = True
+        results.append([index, start, end, style, span])
+    # A word that could not be placed takes the style of its placed neighbours when they agree.
+    for number, result in enumerate(results):
+        if result[4]:
+            continue
+        before = next((r for r in reversed(results[:number]) if r[4]), None)
+        after = next((r for r in results[number + 1:] if r[4]), None)
+        sides = [side for side in (before, after) if side]
+        if sides and all(side[3] == sides[0][3] for side in sides):
+            result[3] = {k: v for k, v in sides[0][3].items() if k != 'underline'}
+    for index, segment in enumerate(item['segments']):
+        mine = [result for result in results if result[0] == index]
+        # Bold is taken from the transcription only when the strokes agree (WP4.5).
+        if (segment.get('style') or {}).get('bold'):
+            spans = [r[4] for r in mine if r[4]]
+            thick = spans and sum(palette.bold(span) for span in spans) > len(spans) / 2
+            if not thick:
+                segment['style'] = {k: v for k, v in segment['style'].items() if k != 'bold'}
+                if not segment['style']:
+                    segment.pop('style')
+        if not any(r[3] for r in mine):
+            continue
+        uniform = len({repr(sorted(r[3].items())) for r in mine}) == 1
+        if 'latex' in segment or uniform:
+            apply_style(segment, mine[0][3])
+            continue
+        runs = []
+        for _, start, end, style, _ in mine:
+            if not style:
+                continue
+            if runs and runs[-1]['style'] == style and not segment['text'][runs[-1]['end']:start].strip():
+                runs[-1]['end'] = end            # the space between two marked words takes their style
+            else:
+                runs.append({'start': start, 'end': end, 'style': style})
+        segment['ink_runs'] = [{'start': run['start'], 'end': run['end'], **run['style']} for run in runs]
+    return True
+
+
+def top_level_relations(latex):
+    """Offsets of top-level '=' (outside braces and environments) in a formula."""
+    if r'\begin' in latex or r'\\' in latex:
+        return []
+    depth, found = 0, []
+    for match in re.finditer(r'\\[A-Za-z]+|\\.|.', latex, re.S):
+        token = match.group()
+        if token in ('{', '(', '['):
+            depth += 1
+        elif token in ('}', ')', ']'):
+            depth -= 1
+        elif token == '=' and depth == 0:
+            found.append(match.start())
+    return found
+
+
+def frame_math(item, bounds, palette):
+    """A detected box around a displayed formula, or around one side of its relation."""
+    width = max(1.0, bounds[2] - bounds[0])
+    area = width * max(1.0, bounds[3] - bounds[1])
+    for box in palette.boxes:
+        x1, y1, x2, y2 = box['bbox']
+        inside = max(0, min(bounds[2], x2) - max(bounds[0], x1)) * max(0, min(bounds[3], y2) - max(bounds[1], y1))
+        color = box.get('color', BLACK)
+        if inside >= .5 * area or (x1 <= bounds[0] + .05 * width and x2 >= bounds[2] - .05 * width and inside > .3 * area):
+            item['style'] = {**(item.get('style') or {}), 'box': {'color': color}}
+            return
+        if inside < .12 * area or (y2 - y1) < .5 * (bounds[3] - bounds[1]):
+            continue
+        # One side of "lhs = rhs": the frame ends (or starts) where a top-level '=' sits,
+        # judged by the share of the formula's letters before it.
+        latex = item['latex']
+        letters = len(comparable(re.sub(r'\\[A-Za-z]+', '', latex))) or 1
+        left, right = (x1 - bounds[0]) / width, (x2 - bounds[0]) / width
+        for split in top_level_relations(latex):
+            share = len(comparable(re.sub(r'\\[A-Za-z]+', '', latex[:split]))) / letters
+            if left < .1 and abs(right - share) < .15:
+                item['latex'] = r'\boxed{' + latex[:split].strip() + '} ' + latex[split:]
+            elif right > .9 and abs(left - share) < .15:
+                item['latex'] = latex[:split + 1] + r' \boxed{' + latex[split + 1:].strip() + '}'
+            else:
+                continue
+            item['style'] = {**(item.get('style') or {}), 'box': {'color': color, 'part': True}}
+            return
+
+
+def apply_style(segment, style):
+    """Write a measured style onto a segment (colour and highlight in their legacy fields)."""
+    if style.get('color'):
+        segment['ink_color'] = style['color']
+    if style.get('highlight'):
+        segment['highlight'] = style['highlight']
+    extra = {k: v for k, v in style.items() if k not in ('color', 'highlight')}
+    if extra:
+        segment['style'] = {**(segment.get('style') or {}), **extra}
+
+
+def annotate_ink(items, rgb, box, ocr_lines, palette=None):
     if not items:
         return
-    region = InkRegion(rgb, box)
+    region = InkRegion(rgb, box, palette)
     displays = [aligned_parts(item['latex']) if item['kind'] == 'math' else None for item in items]
     row_count = sum(len(parts[1]) if parts else 1 for parts in displays)
     bands = region.line_boxes() if row_count > 1 else []
@@ -188,6 +378,8 @@ def annotate_ink(items, rgb, box, ocr_lines):
                         {'latex': '@' + after, 'ink_color': colors[1]},
                     ])
                     continue
+        if palette is not None and item['kind'] == 'math' and ('line_bbox' in layout or len(items) == 1):
+            frame_math(item, layout.get('line_bbox') or list(region.box), palette)
         if display:
             row_colors = []
             for index, row in enumerate(display[1]):
@@ -197,6 +389,8 @@ def annotate_ink(items, rgb, box, ocr_lines):
             if any(color and color != '000000' for color in row_colors):
                 item['ink_row_colors'] = row_colors
                 continue
+        if palette is not None and item['kind'] in ('paragraph', 'heading') and positional_ink(item, bounds, ocr_lines, palette):
+            continue
         if item['kind'] == 'table':
             segments = [s for row in item['rows'] for cell in row for s in cell]
         elif item['kind'] == 'math':
@@ -211,8 +405,9 @@ def annotate_ink(items, rgb, box, ocr_lines):
             color = measure(local)
             relation_matches = (literal is not None or found not in relation_boxes or
                                 re.search(r'[<>=≤≥≠]|\\(?:leq?|geq?|neq?)(?![A-Za-z])', segment['latex']))
-            if found and relation_matches and region.highlight(found):
-                segment['highlight'] = True
+            marked = region.highlight(found) if found and relation_matches else None
+            if marked:
+                segment['highlight'] = marked
             if literal and len(literal.split()) > 1:
                 runs = []
                 prefix = re.match(r'^\s*•\s+\S+[.:](?=\s|$)', literal)
@@ -237,8 +432,9 @@ def annotate_ink(items, rgb, box, ocr_lines):
                         run = {'start': word.start(), 'end': word.end()}
                         if ink and ink != (color or '000000'):
                             run['color'] = ink
-                        if region.highlight(found):
-                            run['highlight'] = True
+                        marked = region.highlight(found)
+                        if marked:
+                            run['highlight'] = marked
                         if len(run) > 2:
                             runs.append(run)
                 if runs:

@@ -151,6 +151,35 @@ def styled_tex(body, style, math=False):
     return highlight_tex(body, style.get('highlight'))
 
 
+def framed_part(latex, color):
+    """Turn ``\\boxed{…}`` (a frame around one side of a relation) into a coloured frame."""
+    start = latex.find(r'\boxed{')
+    if start < 0:
+        return latex
+    depth, end = 0, None
+    for index in range(start + 6, len(latex)):
+        if latex[index] == '{' and latex[index - 1] != '\\':
+            depth += 1
+        elif latex[index] == '}' and latex[index - 1] != '\\':
+            depth -= 1
+            if depth == 0:
+                end = index
+                break
+    if end is None:
+        return latex
+    inner = latex[start + 7:end]
+    return (latex[:start] + r'\mbox{\setlength{\fboxsep}{2pt}\fcolorbox[HTML]{' + color + r'}{FFFFFF}{$\displaystyle ' +
+            inner + '$}}' + latex[end + 1:])
+
+
+def part_box(latex, style):
+    """Apply a partial frame; returns the formula and the style left for the whole formula."""
+    box = style.get('box')
+    if isinstance(box, dict) and box.get('part'):
+        return framed_part(latex, box.get('color', '000000')), {k: v for k, v in style.items() if k != 'box'}
+    return latex, style
+
+
 def display_math_tex(item):
     latex = item['latex']
     colors = item.get('row_colors') or item.get('ink_row_colors') or []
@@ -161,13 +190,15 @@ def display_math_tex(item):
             tint = ink_command(color)
             rows.append(tint + re.sub(r'(?<!\\)&', lambda m: '&' + tint, row))
         latex = parts[0] + r'\\'.join(rows) + parts[2]
-    return styled_tex(r'$\displaystyle ' + latex + '$', segment_style(item), math=True)
+    latex, style = part_box(latex, segment_style(item))
+    return styled_tex(r'$\displaystyle ' + latex + '$', style, math=True)
 
 
 def segment_tex(segment, item=None):
     style = segment_style(segment, item)
     if 'latex' in segment:
-        return styled_tex(r'\(' + segment['latex'] + r'\)', style, math=True)
+        latex, style = part_box(segment['latex'], style)
+        return styled_tex(r'\(' + latex + r'\)', style, math=True)
     literal = segment.get('text', '')
     if style.get('highlight') and not style.get('box') and ' ' in literal.strip():
         # A colour box cannot break across lines: highlight word by word so long

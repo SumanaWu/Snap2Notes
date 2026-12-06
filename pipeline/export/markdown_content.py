@@ -82,7 +82,7 @@ def block_markdown(item):
         math = "$$\n" + uncolored_math(item["latex"]) + "\n$$"
         style = item.get("style") or {}
         css = [("color:#" + style["color"]) if style.get("color") else "",
-               ("border:1px solid #" + style["box"]["color"]) if style.get("box") else "",
+               ("border:1px solid #" + style["box"]["color"]) if style.get("box") and not style["box"].get("part") else "",
                ("background-color:#" + style["highlight"]) if style.get("highlight") else ""]
         css = ";".join(filter(None, css))
         return '<div style="' + css + '">\n\n' + math + "\n\n</div>" if css else math

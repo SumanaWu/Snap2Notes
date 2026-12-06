@@ -125,7 +125,7 @@ def styled_math(math, style, row_colors=None):
 
 
 def wrap_box(math, style):
-    if not style.get('box'):
+    if not style.get('box') or style['box'].get('part'):    # a part frame is \\boxed{} in the TeX
         return math
     box = etree.Element(f'{{{M_NS}}}borderBox')
     body = etree.SubElement(box, f'{{{M_NS}}}e')
@@ -261,7 +261,7 @@ class Writer:
     def item(self, container, item, indent=0, centered=False, width_fraction=1, column_mm=TEXT_WIDTH_MM):
         kind = item['kind']
         style = item.get('style') or {}
-        if style.get('box') and kind in ('paragraph', 'math'):
+        if style.get('box') and not style['box'].get('part') and kind in ('paragraph', 'math'):
             container = self.box_cell(container, style['box']['color'], indent, column_mm)
             indent, centered = 0, False
         if kind == 'heading':

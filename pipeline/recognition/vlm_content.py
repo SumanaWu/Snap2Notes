@@ -17,6 +17,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 from recognition.image_geometry import area, intersection, clip_box
 from recognition.ink_color import InkRegion, annotate_ink
+from recognition.ink_palette import PagePalette
 from export.latex_content import clean_math, math_risk, compile_content
 from reconstruction.document_layout import describe_items, join_source_rows, paired_table_rows, split_source_rows
 from recognition.marks import detect_rules, flatten
@@ -150,6 +151,19 @@ def inline_segments(text, allow_literal_math=False):
     return segments or [{'text':text}]
 
 
+def bold_segments(line, allow_literal_math=False, heading=False):
+    """Inline segments with ``**…**`` spans marked ``style.bold`` (a heading is bold already)."""
+    parts=re.split(r'\*\*([^*]+)\*\*',line)
+    segments=[]
+    for index,part in enumerate(parts):
+        if not part:continue
+        pieces=inline_segments(part, allow_literal_math)
+        if index%2 and not heading:
+            for piece in pieces:piece['style']={**piece.get('style',{}),'bold':True}
+        segments.extend(pieces)
+    return segments or [{'text':line}]
+
+
 def table_cell(text, allow_literal_math=False):
     # A currency amount in a table cell is literal text.
     if re.fullmatch(r'\$\s*\d[\d,.]*', text):
@@ -209,14 +223,14 @@ def markdown_items(markdown, allow_literal_math=False):
                     continue
             line=line.strip()
             if not line:continue
-            line=re.sub(r'\*\*([^*]+)\*\*',r'\1',line)
             # Image placeholders and document-parser control tags are not note content.
             line=re.sub(r'<\|[^>]*\|>|<img\b[^>]*>|!\[[^\]]*\]\([^)]*\)','',line).strip()
             if not line:continue
             heading=re.match(r'^#{1,6}\s+(.+)',line)
             line=heading.group(1) if heading else line
             if not heading:line=re.sub(r'^(?:[-*+]\s+)', '• ', line)
-            segments=inline_segments(line, allow_literal_math)
+            # Bold from the transcription is kept (and later checked against stroke width).
+            segments=bold_segments(line, allow_literal_math, heading is not None)
             if len(segments)==1 and 'text' in segments[0] and re.match(r'^@.*?:\s*\\(?:sum|prod|int|frac)(?![A-Za-z])', line):
                 latex=clean_math(line)
                 if math_risk(latex)<100:segments=[{'latex':latex}]
@@ -530,6 +544,8 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
         text_lines = [line for line in page['ocr_lines'] if not any(
             intersection(line['bbox'], box) > .5 * area(line['bbox']) for box in excluded)]
         flat = flatten(source_rgb)
+        palette = PagePalette(source_rgb, flat, [line['bbox'] for line in text_lines])
+        palette.find_marks(excluded)
         items=[]
         for region in plan:
             if 'figure' in region:
@@ -576,7 +592,7 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
             if region['role']=='heading' and len(parsed)==1 and parsed[0]['kind']=='paragraph':parsed[0]['kind']='heading'
             describe_items(parsed,region,text_lines)
             parsed=split_source_rows(parsed,region,text_lines)
-            annotate_ink(parsed, rgb, region['source_bbox'], page['ocr_lines'])
+            annotate_ink(parsed, rgb, region['source_bbox'], page['ocr_lines'], palette)
             parsed=insert_rules(parsed,region,detect_rules(source_rgb,region['source_bbox'],[l['bbox'] for l in text_lines],flat))
             items.extend(parsed)
             def record(value):

@@ -465,7 +465,10 @@ def evaluate_page(reference, md_lines, items, pdf, pdf_pages):
             key = {'highlight': 'highlight', 'box': 'box', 'underline': 'underline', 'bold': 'bold'}[kind]
             candidates = [text for text, s in styled if s.get(key)]
             candidates += [item_text(item) for item in items if (item.get('style') or {}).get(key)]
-            hit = any(similar(style['text'], text) for text in candidates)
+            target = style['text']
+            if '\\' in target and '$' not in target:
+                target = '$' + target + '$'      # a formula written without delimiters in the reference
+            hit = any(similar(target, text) for text in candidates)
         style_results.append({'type': kind, 'text': style.get('text', style.get('after')), 'hit': bool(hit)})
 
     arrow_results = []

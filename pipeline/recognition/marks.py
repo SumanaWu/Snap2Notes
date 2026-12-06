@@ -82,3 +82,112 @@ def detect_rules(rgb, box, text_boxes, flat=None):
             continue
         rules.append({'bbox': [int(lo), int(y1 + top), int(hi), int(y1 + top + tall)], 'y': round(y, 1)})
     return sorted(rules, key=lambda rule: rule['y'])
+
+
+def detect_boxes(ink, labels, text_boxes, excluded=()):
+    """Hand-drawn rectangles around writing (WP4.3).
+
+    ``ink`` is the page ink mask and ``labels`` the palette label per pixel (0 black, k pen
+    k, -1 none): colours are separated first, so a red frame touching black writing is still
+    a closed outline of its own.  A box is a thin component whose pixels lie along its own
+    bounding rectangle, with all four sides drawn, enclosing OCR text.  Returns
+    [{'bbox': [x1, y1, x2, y2], 'label': k}].
+    """
+    heights = sorted(b[3] - b[1] for b in text_boxes) or [30]
+    line = heights[len(heights) // 2]
+    found = []
+    for label in np.unique(labels[labels >= 0]):
+        mask = np.uint8((labels == label) & ink)
+        gap = max(3, int(round(line / 8)) | 1)
+        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((gap, gap), np.uint8))
+        count, components, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
+        for index in range(1, count):
+            x, y, w, h, pixels = stats[index]
+            if not (.8 * line <= h <= 6 * line and w >= 1.2 * line and w <= 40 * line):
+                continue
+            band = max(3, int(round(.18 * min(w, h))))
+            part = components[y:y + h, x:x + w] == index
+            border = np.zeros_like(part)
+            border[:band], border[-band:], border[:, :band], border[:, -band:] = True, True, True, True
+            if part[border].sum() < .85 * pixels:
+                continue
+            sides = [part[:band].any(axis=0).mean(), part[-band:].any(axis=0).mean(),
+                     part[:, :band].any(axis=1).mean(), part[:, -band:].any(axis=1).mean()]
+            # A side may be hidden under writing of another colour (an integral sign drawn
+            # over a red frame): then that side must at least be covered by other ink.
+            weak = int(np.argmin(sides))
+            if sorted(sides)[1] < .7:
+                continue
+            if sides[weak] < .6:
+                # The strip reaches outward too: a side drawn as a separate stroke just beyond.
+                strips = [np.s_[max(0, y - band):y + band, x:x + w], np.s_[y + h - band:y + h + band, x:x + w],
+                          np.s_[y:y + h, max(0, x - band):x + band], np.s_[y:y + h, x + w - band:x + w + band]]
+                hidden = ink[strips[weak]]
+                covered = hidden.any(axis=0).mean() if weak < 2 else hidden.any(axis=1).mean()
+                if covered < .6:
+                    continue
+            # Thin: about one stroke along the perimeter, not a filled blob or a scribble.
+            if pixels > 2.2 * (w + h) * max(3, .12 * line) * 1.0 + 4 * band * band:
+                continue
+            box = [int(x), int(y), int(x + w), int(y + h)]
+            if any(min(box[2], e[2]) - max(box[0], e[0]) > 0 and min(box[3], e[3]) - max(box[1], e[1]) > 0
+                   and (min(box[2], e[2]) - max(box[0], e[0])) * (min(box[3], e[3]) - max(box[1], e[1])) > .3 * w * h
+                   for e in excluded):
+                continue
+            inner = [b for b in text_boxes if box[0] - .2 * line <= (b[0] + b[2]) / 2 <= box[2] + .2 * line
+                     and box[1] <= (b[1] + b[3]) / 2 <= box[3]]
+            interior = ink[y + band:y + h - band, x + band:x + w - band]
+            if not inner and (not interior.size or interior.mean() < .02):
+                continue
+            found.append({'bbox': box, 'label': int(label)})
+    return found
+
+
+def underlined(ink, word, others=(), frames=(), excluded=()):
+    """True when a thin horizontal stroke runs under a word box (WP4.4).
+
+    The stroke sits just below the word's baseline, covers most of its width and does not
+    run on far beyond it (that would be a separator rule or a fraction bar of a formula).
+    ``others`` are the other OCR word boxes: a stroke that is part of another word is not
+    an underline.
+    """
+    x1, y1, x2, y2 = (int(round(v)) for v in word)
+    height = max(1, y2 - y1)
+    width = x2 - x1
+    if width < 8:
+        return False
+    page_height, page_width = ink.shape
+    top, bottom = max(0, int(y2 - .35 * height)), min(page_height, int(y2 + .25 * height))
+    left, right = max(0, int(x1 - width)), min(page_width, int(x2 + width))
+    band = np.uint8(ink[top:bottom, left:right])
+    if not band.size:
+        return False
+    length = max(8, int(.5 * width))
+    thick = cv2.dilate(band, np.ones((3, 1), np.uint8))
+    stroke = cv2.morphologyEx(thick, cv2.MORPH_OPEN, np.ones((1, length), np.uint8)) & band
+    count, components, stats, _ = cv2.connectedComponentsWithStats(stroke, connectivity=8)
+    for index in range(1, count):
+        sx, sy, sw, sh, _ = stats[index]
+        lo, hi = left + sx, left + sx + sw
+        cover = max(0, min(hi, x2) - max(lo, x1))
+        if cover < .6 * width or sw > 1.8 * width + .6 * height or sh > max(6, .3 * height):
+            continue
+        y = top + sy + sh / 2
+        # Ruling continues on both sides of the word; an underline stops near it.
+        rows = ink[max(0, int(y) - 4):int(y) + 5]
+        beyond = [rows[:, max(0, int(lo - width)):max(0, int(lo - .15 * width))],
+                  rows[:, min(page_width, int(hi + .15 * width)):min(page_width, int(hi + width))]]
+        if all(side.shape[1] > 4 and side.any(axis=0).mean() > .6 for side in beyond):
+            continue
+        if rows.any(axis=0).mean() > .35:      # a printed ruling line across the page
+            continue
+        if any(e[0] <= lo and hi <= e[2] and e[1] <= y <= e[3] for e in excluded):
+            continue                           # inside a figure
+        # The top or bottom edge of a drawn frame is not an underline.
+        if any(f[0] - 4 <= lo and hi <= f[2] + 4 and (abs(y - f[1]) < 8 or abs(y - f[3]) < 8) for f in frames):
+            continue
+        if any(b[0] < hi and b[2] > lo and b[1] + .2 * (b[3] - b[1]) < y < b[3] - .2 * (b[3] - b[1])
+               for b in others):
+            continue
+        return True
+    return False

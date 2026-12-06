@@ -43,16 +43,18 @@ def clean_style(style):
             if value and value != '000000':
                 result[key] = value
         elif key == 'highlight':
-            if value is True:
+            if value and not isinstance(value, str):    # True (also numpy's) from older caches
                 value = DEFAULT_HIGHLIGHT
             value = hex_color(value)
             if value:
                 result[key] = value
         elif key == 'box':
-            if value is True:
+            if value and not isinstance(value, (str, dict)):
                 value = {'color': '000000'}
             if isinstance(value, dict):
                 result[key] = {'color': hex_color(value.get('color')) or '000000'}
+                if value.get('part'):
+                    result[key]['part'] = True     # only the \\boxed{…} part of the formula is framed
             elif hex_color(value):
                 result[key] = {'color': hex_color(value)}
         elif value:
