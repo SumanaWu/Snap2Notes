@@ -7,6 +7,7 @@ import cv2
 import numpy as np
 
 from recognition.image_geometry import clip_box
+from recognition.annotation_arrows import recover_leading_arrows
 from reconstruction.document_layout import aligned_parts, comparable, overlap
 
 
@@ -244,3 +245,4 @@ def annotate_ink(items, rgb, box, ocr_lines):
                     segment['ink_runs'] = runs
             if color and color != '000000':
                 segment['ink_color'] = color
+    recover_leading_arrows(items, rgb, ocr_lines, measure)

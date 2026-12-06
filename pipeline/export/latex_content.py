@@ -15,7 +15,7 @@ from reconstruction.document_layout import aligned_parts, enclosing_box, layout_
 ROOT=Path(__file__).resolve().parents[1]
 MATH_MAP={'≤':r'\leq ','≥':r'\geq ','≠':r'\neq ','∈':r'\in ','∉':r'\notin ',
           '∀':r'\forall ','∃':r'\exists ','¬':r'\neg ','∑':r'\sum ','∫':r'\int ',
-          '→':r'\to ','⇒':r'\Rightarrow ','×':r'\times ','÷':r'\div ','Σ':r'\Sigma ',
+          '→':r'\to ','⇒':r'\Rightarrow ','←':r'\leftarrow ','↑':r'\uparrow ','↓':r'\downarrow ','↔':r'\leftrightarrow ','⇐':r'\Leftarrow ','⇔':r'\Leftrightarrow ','×':r'\times ','÷':r'\div ','Σ':r'\Sigma ',
           'Γ':r'\Gamma ','δ':r'\delta ','α':r'\alpha ','β':r'\beta ','θ':r'\theta ',
           '∧':r'\land ','∨':r'\lor ','⊂':r'\subset ','∞':r'\infty '}
 MATH_HOMOGLYPHS=str.maketrans({'А':'A','В':'B','С':'C','Е':'E','Н':'H','К':'K','М':'M','О':'O','Р':'P','Т':'T','Х':'X',
