@@ -44,7 +44,10 @@ class InkColorTests(unittest.TestCase):
         tex = make_tex(content)
         self.assertIn(r'{\color[HTML]{005589}$\displaystyle x=2$}', tex)
         self.assertIn(r'{\color[HTML]{B93391}$\displaystyle x=3$}', tex)
-        self.assertEqual(make_markdown(content), '$$\nx=2\n$$\n\n$$\nx=3\n$$\n\n# Next\n')
+        # Markdown carries ink as inline HTML (IR v3); the heading stays plain.
+        self.assertEqual(make_markdown(content),
+                         '<div style="color:#005589">\n\n$$\nx=2\n$$\n\n</div>\n\n'
+                         '<div style="color:#B93391">\n\n$$\nx=3\n$$\n\n</div>\n\n# Next\n')
 
     def test_red_annotation_next_to_black_text_preserves_word_boundaries(self):
         base = self.write('Series', 8, 47, '000000')
@@ -52,7 +55,7 @@ class InkColorTests(unittest.TestCase):
         line = {'text': 'Series converges', 'words': [base, note], 'bbox': [6, 25, 270, 60]}
         content = self.recognize_colors('Series converges', [line])
         self.assertIn(r'Series {\color[HTML]{DC151A}converges}', make_tex(content))
-        self.assertEqual(make_markdown(content), 'Series converges\n')
+        self.assertEqual(make_markdown(content), 'Series <span style="color:#DC151A">converges</span>\n')
 
     def test_one_display_can_contain_rows_in_different_inks(self):
         self.write('x=1', 10, 33, '005589')
@@ -85,4 +88,6 @@ class InkColorTests(unittest.TestCase):
         self.assertIn(r'{\color[HTML]{E02018}\(x\)}', tex)
         self.assertIn(r'\color[HTML]{005589}x&\color[HTML]{005589}=1', tex)
         self.assertIn(r'\color[HTML]{B93391}x&\color[HTML]{B93391}=2', tex)
-        self.assertNotIn('color', make_markdown(content))
+        markdown = make_markdown(content)
+        self.assertIn('| rate | <span style="color:#E02018">$x$</span> |', markdown)
+        self.assertIn('<div style="color:#005589">', markdown)

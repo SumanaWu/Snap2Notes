@@ -165,7 +165,7 @@ function display(job) {
         photo();
     }
     const base = endpoint(job.id) + "/export/";
-    for (const [id, kind, show] of [["pdf", "pdf", done], ["tex", "tex", done], ["md", "md", done || old], ["open-pdf", "preview", done]]) {
+    for (const [id, kind, show] of [["pdf", "pdf", done], ["tex", "tex", done], ["docx", "docx", done], ["md", "md", done || old], ["open-pdf", "preview", done]]) {
         el(id).hidden = !show;
         el(id).href = base + kind;
     }

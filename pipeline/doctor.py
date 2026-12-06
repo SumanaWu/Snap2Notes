@@ -15,7 +15,9 @@ ROOT=Path(__file__).resolve().parent
 def inspect(backend='auto',python=None):
     report={'platform':platform.system(),'architecture':platform.machine(),'python':platform.python_version(),'checks':{}}
     checks=report['checks']
-    for module in ['numpy','PIL','cv2','paddle','paddleocr']:checks['module:'+module]=importlib.util.find_spec(module) is not None
+    for module in ['numpy','PIL','cv2','paddle','paddleocr','docx']:checks['module:'+module]=importlib.util.find_spec(module) is not None
+    from export.docx_content import pandoc_command
+    report['pandoc']=pandoc_command() if checks['module:docx'] else None;checks['pandoc']=bool(report['pandoc'])
     models=['PP-DocLayoutV3','PP-DocLayout_plus-L','PP-OCRv5_server_det','PP-OCRv5_server_rec']
     for name in models:
         checks['model:'+name]=(ROOT/'models'/(name+'_infer')/'inference.pdiparams').is_file()

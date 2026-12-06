@@ -6,8 +6,10 @@ from urllib.parse import quote
 # The CLI runs inside pipeline/, while the web app imports from the repo root.
 if __package__ == "pipeline.export":
     from ..reconstruction.document_layout import plan_page
+    from .note_ir import segment_style, upgrade
 else:
     from reconstruction.document_layout import plan_page
+    from export.note_ir import segment_style, upgrade
 
 
 def uncolored_math(latex):
@@ -16,21 +18,48 @@ def uncolored_math(latex):
     return re.sub(r'\\(?:textcolor|color)\s*(?:\[[^\[\]]*\]\s*)?\{[^{}]*\}', '', latex)
 
 
-def inline(segments):
+def styled_markdown(body, style):
+    """Bold as Markdown; colour, highlight, underline, strike and box as inline HTML."""
+    if not style:
+        return body
+    stripped = body.strip()
+    if not stripped:
+        return body
+    lead, trail = body[:len(body) - len(body.lstrip())], body[len(body.rstrip()):]
+    body = stripped
+    if style.get("bold"):
+        body = "**" + body + "**"
+    css = []
+    if style.get("color"):
+        css.append("color:#" + style["color"])
+    if style.get("highlight"):
+        css.append("background-color:#" + style["highlight"])
+    lines = [name for key, name in (("underline", "underline"), ("strike", "line-through")) if style.get(key)]
+    if lines:
+        css.append("text-decoration:" + " ".join(lines))
+    if style.get("box"):
+        css.append("border:1px solid #" + style["box"]["color"] + ";padding:0 2px")
+    if css:
+        body = '<span style="' + ";".join(css) + '">' + body + "</span>"
+    return lead + body + trail
+
+
+def inline(segments, item=None):
     parts = []
     for segment in segments:
         if "latex" in segment:
-            parts.append("$" + uncolored_math(segment["latex"]) + "$")
+            body = "$" + uncolored_math(segment["latex"]) + "$"
         else:
             literal = escape(segment["text"], quote=False)
-            parts.append(re.sub(r"([\\`*_\[\]$#~])", r"\\\1", literal))
+            body = re.sub(r"([\\`*_\[\]$#~])", r"\\\1", literal)
+        parts.append(styled_markdown(body, segment_style(segment, item)))
     return "".join(parts)
 
 
 def table_markdown(item):
     rows = []
     for row in item["rows"]:
-        rows.append([inline(cell).replace("|", r"\|").replace("\n", "<br>") for cell in row])
+        rows.append([inline(cell, item).replace("|", r"\|").replace("\n", "<br>") for cell in row])
     width = max(map(len, rows), default=0)
     if not width:
         return ""
@@ -43,14 +72,20 @@ def table_markdown(item):
 def block_markdown(item):
     kind = item["kind"]
     if kind == "heading":
-        return "# " + inline(item["segments"])
+        return "# " + inline(item["segments"], {**item, "style": {k: v for k, v in (item.get("style") or {}).items() if k != "bold"}})
     if kind == "paragraph":
-        paragraph = inline(item["segments"])
+        paragraph = inline(item["segments"], item)
         if paragraph.startswith("• "):
             return "- " + paragraph[2:]
         return paragraph
     if kind == "math":
-        return "$$\n" + uncolored_math(item["latex"]) + "\n$$"
+        math = "$$\n" + uncolored_math(item["latex"]) + "\n$$"
+        style = item.get("style") or {}
+        css = [("color:#" + style["color"]) if style.get("color") else "",
+               ("border:1px solid #" + style["box"]["color"]) if style.get("box") else "",
+               ("background-color:#" + style["highlight"]) if style.get("highlight") else ""]
+        css = ";".join(filter(None, css))
+        return '<div style="' + css + '">\n\n' + math + "\n\n</div>" if css else math
     if kind == "table":
         return table_markdown(item)
     if kind == "rule":
@@ -61,6 +96,7 @@ def block_markdown(item):
 
 
 def make_markdown(content):
+    content = upgrade(content)
     pages = []
     for page in content["pages"]:
         items = page["items"]

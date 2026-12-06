@@ -5,6 +5,7 @@ import io
 import logging
 from pathlib import Path
 import shutil
+import subprocess
 from uuid import uuid4
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
@@ -180,6 +181,13 @@ def export(job_id: str, kind: str):
         return FileResponse(output / "notes.pdf", media_type="application/pdf",
                             filename="notes.pdf", content_disposition_type="inline" if kind == "preview" else "attachment",
                             headers={"Cache-Control": "no-store"})
+    if kind == "docx":
+        try:
+            data = jobs.docx_download(output)
+        except (FileNotFoundError, RuntimeError, subprocess.SubprocessError) as error:
+            raise HTTPException(404, "The Word export could not be created.") from error
+        return Response(data, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                        headers={"Content-Disposition": 'attachment; filename="notes.docx"'})
     if kind == "tex":
         return Response(jobs.latex_archive(output), media_type="application/zip",
                         headers={"Content-Disposition": 'attachment; filename="notes-latex.zip"'})

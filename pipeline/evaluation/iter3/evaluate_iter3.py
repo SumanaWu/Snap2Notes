@@ -209,6 +209,7 @@ def markdown_pages(text):
                     pieces.append('$' + value + '$')
                 else:
                     value = re.sub(r'<[^>]+>', '', value)
+                    value = re.sub(r'(?<!\\)\*\*', '', value)
                     value = re.sub(r'\\([\\`*_\[\]$#~|])', r'\1', value)
                     pieces.append(html.unescape(value))
             line = ''.join(pieces).replace('<br>', ' ')
@@ -279,7 +280,7 @@ def item_runs(item):
     if kind in ('paragraph', 'heading', 'margin_note'):
         return [run for segment in item.get('segments', []) for run in segment_runs(segment, inherited)]
     if kind == 'math':
-        rows = item.get('ink_row_colors')
+        rows = item.get('row_colors') or item.get('ink_row_colors')
         if rows:
             pieces = re.split(r'\\\\', item['latex'])
             if len(pieces) == len(rows):

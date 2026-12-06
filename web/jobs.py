@@ -142,6 +142,17 @@ def latex_archive(output):
     return buffer.getvalue()
 
 
+def docx_download(output):
+    """notes.docx from the run; runs from before Word export get one written on demand."""
+    target = output / "notes.docx"
+    if not target.is_file():
+        if not (output / "content.json").is_file():
+            raise FileNotFoundError(target)
+        subprocess.run([str(runtime()), "-m", "export.docx_content", "--output", str(output)],
+                       cwd=PIPELINE, capture_output=True, text=True, timeout=180, check=True)
+    return target.read_bytes()
+
+
 def markdown_download(output):
     content = read_json(output / "content.json")
     saved = output / "notes.md"

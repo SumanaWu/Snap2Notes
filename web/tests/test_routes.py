@@ -109,6 +109,41 @@ class WebRoutesTests(TestCase):
             self.assertTrue(response.headers["content-type"].startswith("text/markdown"))
             self.assertIn('filename="notes.md"', response.headers["content-disposition"])
 
+    def test_word_download_after_completion(self):
+        note = self.submit([("a.png", photo("white"))]).json()
+        url = f"/api/notes/{note['id']}/export/docx"
+        self.assertEqual(self.client.get(url).status_code, 409)
+        path = jobs.directory(note["id"])
+        output = path / "result"
+        output.mkdir()
+        jobs.save(path / "job.json", {**note, "status": "complete"})
+        (output / "notes.docx").write_bytes(b"PK-test")
+        response = self.client.get(url)
+        self.assertEqual(response.content, b"PK-test")
+        self.assertTrue(response.headers["content-type"].startswith(
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document"))
+        self.assertIn('filename="notes.docx"', response.headers["content-disposition"])
+
+    def test_word_export_is_written_for_older_runs(self):
+        try:
+            jobs.runtime()
+        except RuntimeError:
+            self.skipTest("recognition environment not installed")
+        note = self.submit([("a.png", photo("white"))]).json()
+        path = jobs.directory(note["id"])
+        output = path / "result"
+        output.mkdir()
+        jobs.save(path / "job.json", {**note, "status": "complete"})
+        jobs.save(output / "content.json", {"pages": [{"items": [
+            {"kind": "paragraph", "segments": [{"text": "Area ", "ink_color": "C0392B"}, {"latex": "x^2"}]},
+            {"kind": "math", "latex": "x=1"}]}]})
+        response = self.client.get(f"/api/notes/{note['id']}/export/docx")
+        self.assertEqual(response.status_code, 200)
+        with ZipFile(BytesIO(response.content)) as archive:
+            document = archive.read("word/document.xml").decode()
+        self.assertEqual(document.count("<m:oMath>"), 2)
+        self.assertIn('w:val="C0392B"', document)
+
     def test_photo_pages_locate_each_photo_in_the_pdf(self):
         note = self.submit([(name, photo("white")) for name in ("a.png", "b.png", "c.png")]).json()
         path = jobs.directory(note["id"])

@@ -10,6 +10,7 @@ import subprocess
 import unicodedata
 from export.font_support import latex_font_setup
 from export.markdown_content import make_markdown
+from export.note_ir import DEFAULT_HIGHLIGHT, segment_style, upgrade
 from reconstruction.document_layout import aligned_parts, item_box, plan_page
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -93,6 +94,7 @@ def math_risk(s):
 PREAMBLE=r'''\documentclass[11pt,a4paper]{article}
 \usepackage[margin=22mm]{geometry}
 \usepackage{fontspec,xeCJK,amsmath,amssymb,graphicx,booktabs,array,adjustbox,enumitem,tabularx,xcolor}
+\usepackage[normalem]{ulem}
 __NOTES_FONTS__
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -105,7 +107,7 @@ __NOTES_FONTS__
 
 def ink_command(color):
     if isinstance(color, str) and re.fullmatch(r'[0-9A-Fa-f]{6}', color):
-        return r'\color[HTML]{' + color + '}'
+        return r'\color[HTML]{' + color.upper() + '}'
     return ''
 
 
@@ -118,13 +120,40 @@ def math_color(item):
     return (item.get('style') or {}).get('color') or item.get('ink_color')
 
 
-def highlight_tex(body, enabled):
-    return r'{\setlength{\fboxsep}{1pt}\colorbox[HTML]{FFF47A}{\strut ' + body + '}}' if enabled else body
+def highlight_tex(body, color):
+    """Highlight with any colour; ``True`` (older caches) means the default yellow."""
+    if not color:
+        return body
+    color = color if isinstance(color, str) and re.fullmatch(r'[0-9A-Fa-f]{6}', color) else DEFAULT_HIGHLIGHT
+    return r'{\setlength{\fboxsep}{1pt}\colorbox[HTML]{' + color.upper() + r'}{\strut ' + body + '}}'
+
+
+def box_tex(body, box, fill=None):
+    if not box:
+        return body
+    color = (box.get('color') if isinstance(box, dict) else None) or '000000'
+    fill = fill if isinstance(fill, str) and re.fullmatch(r'[0-9A-Fa-f]{6}', fill) else 'FFFFFF'
+    return (r'{\setlength{\fboxsep}{2pt}\setlength{\fboxrule}{.6pt}\fcolorbox[HTML]{' + color.upper() + '}{' +
+            fill.upper() + r'}{\strut ' + body + '}}')
+
+
+def styled_tex(body, style, math=False):
+    """Wrap one run of TeX in its IR style: weight, lines, colour, then highlight and box."""
+    if style.get('bold'):
+        body = (r'{\boldmath ' + body + '}') if math else r'\textbf{' + body + '}'
+    if style.get('strike'):
+        body = r'\sout{' + body + '}'
+    if style.get('underline'):
+        body = r'\uline{' + body + '}'
+    body = ink_tex(body, style.get('color'))
+    if style.get('box'):
+        return box_tex(body, style['box'], style.get('highlight'))
+    return highlight_tex(body, style.get('highlight'))
 
 
 def display_math_tex(item):
     latex = item['latex']
-    colors = item.get('ink_row_colors', [])
+    colors = item.get('row_colors') or item.get('ink_row_colors') or []
     parts = aligned_parts(latex) if colors else None
     if parts and len(parts[1]) == len(colors):
         rows = []
@@ -132,40 +161,36 @@ def display_math_tex(item):
             tint = ink_command(color)
             rows.append(tint + re.sub(r'(?<!\\)&', lambda m: '&' + tint, row))
         latex = parts[0] + r'\\'.join(rows) + parts[2]
-    return ink_tex(r'$\displaystyle ' + latex + '$', item.get('ink_color'))
+    return styled_tex(r'$\displaystyle ' + latex + '$', segment_style(item), math=True)
 
 
-def segment_tex(segment):
+def segment_tex(segment, item=None):
+    style = segment_style(segment, item)
     if 'latex' in segment:
-        body = r'\(' + segment['latex'] + r'\)'
-    else:
-        literal = segment.get('text', '')
-        parts = []
-        offset = 0
-        for run in segment.get('ink_runs', []):
-            start, end = run['start'], run['end']
-            parts.append(text_tex(literal[offset:start]))
-            styled = ink_tex(text_tex(literal[start:end]), run.get('color'))
-            parts.append(highlight_tex(styled, run.get('highlight')))
-            offset = end
-        body = ''.join(parts) + text_tex(literal[offset:])
-    return highlight_tex(ink_tex(body, segment.get('ink_color')), segment.get('highlight'))
+        return styled_tex(r'\(' + segment['latex'] + r'\)', style, math=True)
+    literal = segment.get('text', '')
+    if style.get('highlight') and not style.get('box') and ' ' in literal.strip():
+        # A colour box cannot break across lines: highlight word by word so long
+        # highlighted phrases still wrap.
+        words = re.findall(r'\S+\s*|\s+', literal)
+        return r'\allowbreak '.join(styled_tex(text_tex(word), style) for word in words)
+    return styled_tex(text_tex(literal), style)
 
 
-def segments_tex(segments):
-    return ' '.join(map(segment_tex, segments))
+def segments_tex(segments, item=None):
+    return ''.join(segment_tex(segment, item) for segment in segments)
 
 
-def paragraph_tex(segments):
+def paragraph_tex(segments, item=None):
     result=[];pending=[]
     for segment in segments:
         latex=segment.get('latex','')
         if latex and (len(latex)>150 or re.search(r'\\begin\{(?:array|aligned|cases|[pbvBV]?matrix)',latex)):
-            if pending:result.append(segments_tex(pending)+r'\par');pending=[]
-            math = display_math_tex(segment)
+            if pending:result.append(segments_tex(pending,item)+r'\par');pending=[]
+            math = display_math_tex({**segment,'style':segment_style(segment,item)})
             result.append(r'\begin{center}\begin{adjustbox}{max width=\linewidth}'+math+r'\end{adjustbox}\end{center}')
         else:pending.append(segment)
-    if pending:result.append(segments_tex(pending)+r'\par')
+    if pending:result.append(segments_tex(pending,item)+r'\par')
     return '\n'.join(result)
 
 
@@ -190,7 +215,7 @@ def source_layout_tex(page, marker, render, column_mode='stacked'):
     plan = plan_page(items, page['source_size'], column_mode)
 
     def alignment(item):
-        if item['kind'] != 'math':
+        if item['kind'] != 'math' or {'box', 'highlight'} & set(item.get('style') or {}):
             return None, None
         layout = item['layout']
         if item['latex'].lstrip().startswith(r'\Rightarrow') and 'line_bbox' in layout:
@@ -271,26 +296,32 @@ def source_layout_tex(page, marker, render, column_mode='stacked'):
 
 
 def make_tex(content):
+    content=upgrade(content)
     rows=[PREAMBLE.replace('__NOTES_FONTS__',latex_font_setup())]
     def table_tex(item):
         cells=item['rows'];n=max((len(r) for r in cells),default=1)
         if item.get('header') is False and n==2:
             return '\n'.join([r'\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}\toprule',
-                              *[' & '.join(segments_tex(c) for c in row)+r' \\' for row in cells],
+                              *[' & '.join(segments_tex(c, item) for c in row)+r' \\' for row in cells],
                               r'\bottomrule\end{tabularx}'])
         result=[r'\begin{adjustbox}{max width=\linewidth}\begin{tabular}{'+r'@{\hspace{1.5em}}'.join('l' for _ in range(n))+r'}\toprule']
         for ri,row in enumerate(cells):
-            result.append(' & '.join(segments_tex(c) for c in row)+r' \\'+(r'\midrule' if ri==0 else ''))
+            result.append(' & '.join(segments_tex(c, item) for c in row)+r' \\'+(r'\midrule' if ri==0 else ''))
         result.append(r'\bottomrule\end{tabular}\end{adjustbox}')
         return '\n'.join(result)
     def render(item, positioned=False, figure_width=1):
         kind = item['kind']
         if kind == 'heading':
-            return r'{\large\bfseries ' + segments_tex(item['segments']) + r'\par}'
+            return r'{\large\bfseries ' + segments_tex(item['segments'], item) + r'\par}'
         if kind == 'paragraph':
             if item.get('same_row'):
-                return r'\begin{adjustbox}{max width=\linewidth}' + segments_tex(item['segments']) + r'\end{adjustbox}\par'
-            return paragraph_tex(item['segments']) + '\n'
+                return r'\begin{adjustbox}{max width=\linewidth}' + segments_tex(item['segments'], item) + r'\end{adjustbox}\par'
+            body = paragraph_tex(item['segments'], item)
+            box = (item.get('style') or {}).get('box')
+            if box:
+                width = max(.3, min(1, figure_width if positioned else 1))
+                body = box_tex(r'\begin{minipage}{' + f'{width - .03:.4f}' + r'\linewidth}' + body + r'\end{minipage}', box)
+            return body + '\n'
         if kind == 'math':
             math = display_math_tex(item)
             body = r'\begin{adjustbox}{max width=\linewidth}' + math + r'\end{adjustbox}'
@@ -333,6 +364,9 @@ def make_tex(content):
 
 def compile_content(content,out):
     out=Path(out).resolve();tex=out/'content.tex'
+    upgraded=upgrade(content)
+    if upgraded is not content:
+        content.clear();content.update(upgraded)
     # Persist costly transcription even if TeX is missing or compilation fails.
     out.mkdir(parents=True,exist_ok=True)
     (out/'content.json').write_text(json.dumps(content,ensure_ascii=False,indent=2),encoding='utf-8')
@@ -367,7 +401,7 @@ def compile_content(content,out):
         pi,ii=map(int,markers[-1]);item=content['pages'][pi]['items'][ii]
         def fix(segment):
             if 'latex' in segment:
-                segment.pop('ink_row_colors', None)
+                segment.pop('ink_row_colors', None);segment.pop('row_colors', None)
                 before=segment['latex'];segment['latex']=repair(before);changes.append({'before':before,'after':segment['latex']})
         if item['kind']=='math':fix(item)
         elif item['kind'] in {'paragraph','heading'}:
@@ -379,9 +413,16 @@ def compile_content(content,out):
         else:raise RuntimeError('Non-formula LaTeX failure; see '+str(out/'compile.log'))
     else:raise RuntimeError('Automatic LaTeX repair exhausted; see '+str(out/'compile.log'))
     (out/'content.json').write_text(json.dumps(content,ensure_ascii=False,indent=2), encoding='utf-8')
-    (out/'automatic_diagnostics.json').write_text(json.dumps({'compile_repairs':changes,'human_action_required':False},ensure_ascii=False,indent=2), encoding='utf-8')
     (out/'notes.md').write_text(make_markdown(content), encoding='utf-8')
     shutil.copy2(out/'content.pdf',out/'notes.pdf')
+    diagnostics={'compile_repairs':changes,'human_action_required':False}
+    try:
+        from export.docx_content import make_docx
+        diagnostics['docx']=make_docx(content,out)
+    except Exception as error:  # Word export must never cost the PDF.
+        (out/'notes.docx').unlink(missing_ok=True)
+        diagnostics['docx']={'error':f'{type(error).__name__}: {error}'}
+    (out/'automatic_diagnostics.json').write_text(json.dumps(diagnostics,ensure_ascii=False,indent=2), encoding='utf-8')
 
 
 def main():

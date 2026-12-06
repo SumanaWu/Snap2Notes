@@ -199,7 +199,7 @@
 |---|---|---|---|
 | M0 基线 | 分阶段计时 + 评测集参考答案 + 评测脚本 | 当前版本的准确率/颜色/版面/耗时基线表 | ✅ 已完成 |
 | M1 排版修复 | WP6.1–6.4（两个 bug + 换行 + 居中） | 白板第二部分与第一部分左对齐；Lecture 26 两行不再合并 | ✅ 已完成 |
-| M2 IR v3 + Word | IR 升级、旧缓存兼容、WP1 Word 导出 | 三张图都能导出可编辑 .docx | 未开始 |
+| M2 IR v3 + Word | IR 升级、旧缓存兼容、WP1 Word 导出 | 三张图都能导出可编辑 .docx | ✅ 已完成 |
 | M3 颜色与样式 | WP4.1–4.5（调色板、高亮、框、下划线、加粗） | 白板红字、绿色批注、青色高亮、红框公式正确还原 | 未开始 |
 | M4 箭头 | WP4.6–4.7 | "this means ↙"、"↓"、"VA ⟶" 等箭头保留 | 未开始 |
 | M5 矢量图 | WP5 | Lecture 26 方框变规整表格/TikZ；Circulation 坐标图平滑重绘 | 未开始 |
@@ -271,3 +271,23 @@
 
 - **偏差/说明**：M1 中途 held-out 的 CER 一度升到 0.10，我查看了 h1/h5 的输出差异来定位原因（属于通用逻辑错误：单项插入把右侧批注当成“流内”内容、一行高的小区域不再合并），修正的是通用规则而非针对这两张图调参；最终 held-out 与基线持平。问答同行对齐（WP6.5）没有单独实现，现有逐行输出已能保持 “How wide is the page table? 5” 同行。
 - 提交：见下一条 M2 记录中的哈希（M1 提交）。
+
+### M2 IR v3 + Word 导出 ✅
+- M1 的提交哈希：`c54a38c`。
+- **改动**：
+  1. `export/note_ir.py`（新）：IR v3（`schema: note-ir-3`）。段落片段统一为 `{text|latex, style}`，`style` = `color / highlight（任意颜色）/ bold / underline / strike / box{color}`；片段原样拼接（已核对现有 241 处片段边界都自带空格）。`upgrade()` 把旧缓存的 `ink_color / ink_runs / highlight / ink_row_colors` 转成 v3（按墨迹区间拆片段），`--render-only`、`--compile-only` 和网页旧任务都能直接用。`compile_content()` 开头升级并以 v3 写回 `content.json`。
+  2. LaTeX：按 `style` 输出 `\textbf`、`\uline`/`\sout`（加 `ulem`）、`\color`、任意颜色 `\colorbox`（多词高亮按词拆盒子，长句可以换行）、`\fcolorbox` 框；整段/整式框；对齐公式的逐行颜色读 `row_colors`。
+  3. Markdown：加粗用 `**`，颜色/高亮/下划线/删除线/框用 `<span style>`，彩色公式用 `<div style>` 包住（PLAN 第 4 节的设计；原先的 3 个“Markdown 不带颜色”单测随之更新）。
+  4. `export/docx_content.py`（新）：python-docx 直接从 IR 生成 `notes.docx`，与 PDF 共用 `plan_page()`（缩进、居中、整页分栏默认上下堆叠，`side-by-side` 时用无边框表格并排）。全部公式**一次** pandoc 调用转 OMML（每条公式一段 `F{n}Z $…$`，再按编号取回 `m:oMath`），插入为可编辑的 Word 公式；公式 run 写入 `w:color` / `w:shd`，对齐公式（`m:eqArr`）按行着色；行内框 `m:borderBox`，整式/整段框用单格彩色边框表格；文字颜色 `w:color`、任意颜色高亮 `w:shd`、框 `w:bdr`、加粗/下划线/删除线；分隔线 = 段落下边框；表格 = Word 表格；图 = 嵌入图片。pandoc 解析不了的公式退回斜体 LaTeX 原文并计数。位域方框转真表格、坐标图高清图、箭头行内符号分别在 M5/M4 中接入（IR 的 `diagram` 已按 `fallback_png` 插图）。
+  5. 接入：`compile_content()` 在 PDF 之后生成 `notes.docx`，统计写进 `automatic_diagnostics.json`（Word 出错不影响 PDF）；`requirements.txt` 加 `python-docx`、`pypandoc_binary`；`doctor.py` 检查 `docx` 模块和 pandoc；网页 `export/docx` 路由（旧任务没有 `notes.docx` 时用流水线环境现场生成）+ “Download Word” 按钮。
+  6. 测试：`tests/test_docx_content.py`（IR 升级、LaTeX 各样式并实际 XeLaTeX 编译、Markdown 样式、Word 中 OMML 数 = 公式数、颜色/底纹/边框/删除线/下划线/分隔线属性、表格/图片数、pandoc 失败回退、分栏堆叠/并排、真实运行导出），`web/tests` 新增 Word 下载与旧任务现场生成两个用例。pipeline 110 个、web 9 个单测全部通过。
+- **结果**（M1 转写缓存 `--render-only` 重渲染到 `data/iter3_runs/m2/`；`results/m2_ir3_word.json`）：
+
+| 集合 | CER | 公式匹配 | 颜色准确率 | 彩色词召回 | 版面错误 | Word：公式→OMML |
+|---|---|---|---|---|---|---|
+| dev（5 张） | 0.111（M1 0.111） | 66/98 | 0.974 | 0.41 | 0/9 | **100/100**，回退 0，图 4 |
+| held-out（6 张） | 0.059（M1 0.059） | 66/75 | 0.983 | 0.94 | 0/0 | **89/89**，回退 0 |
+
+  Word 生成（含一次 pandoc）：dev 5 页约 0.45 s。IR/导出改动不改变识别结果，指标与 M1 一致（评测脚本同时支持 v3 的 `row_colors` 和 Markdown 中的 `**`/HTML 标签）。
+- **偏差/说明**：本机没有 LibreOffice，也没有自动驱动 Word（不想在无人值守时打开用户的 Word）。我用 pandoc 回读 docx 核对了内容与顺序、用 macOS 快速查看检查了版式（快速查看不渲染公式）；**需要 Sumana 在 Word 里打开一次 `data/iter3_runs/m2/dev/notes.docx` 人工核对公式显示**。Markdown 现在带 HTML 样式，GitHub 等渲染器会显示颜色，纯文本查看器会看到标签。
+
