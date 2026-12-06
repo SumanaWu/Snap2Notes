@@ -1,0 +1,36 @@
+{
+ "image": "images/heldout/h2.png",
+ "set": "heldout",
+ "kind": "blackboard",
+ "lines": [
+  {
+   "text": "Proof: $\\text{range}(T) \\subseteq W$ (from the definition) $T: V \\to W$"
+  },
+  {
+   "text": "* If $u, v \\in \\text{range}(T)$, then $u + v \\in \\text{range}(T)$"
+  },
+  {
+   "text": "* If $u \\in \\text{range}(T)$, $\\lambda \\in \\mathbb{F}$, then $\\lambda u \\in \\text{range}(T)$."
+  },
+  {
+   "text": "Let $u, v \\in \\text{range}(T)$. Then there exist $x, y \\in V$ such that $Tx = u$ and $Ty = v$."
+  },
+  {
+   "text": "Since $V$ is a vector space $x + y \\in V$, so $T(x+y) \\in W$, but $T$ is linear so"
+  },
+  {
+   "text": "$T(x+y) = Tx + Ty = u + v \\in W$."
+  }
+ ],
+ "styles": [
+  {
+   "type": "underline",
+   "text": "Proof:"
+  }
+ ],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "h2",
+ "sha256": "deba2bec0453a532a74da3a9ee589c1608c7239fbfd3afa8db3cacbbfc70dcf1"
+}

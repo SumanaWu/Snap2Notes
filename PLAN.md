@@ -1,0 +1,255 @@
+# Snap2Notes 第三轮迭代计划（Iteration 3）
+
+> 状态：执行中（分支 `iteration-3`）。开放问题已全部确认（12/6）。各里程碑的交付说明见第 8 节。
+> 依据：期末报告（两轮迭代）、仓库最新提交 `c56d89a`、本地最近一次 web 运行（3 张图：Lecture 26 手写笔记、Circulation/flux 手写笔记、Slice Rank 白板），以及三张对比截图。
+
+---
+
+## 0. 一句话目标
+
+在保持"全本地、全自动"的前提下，把输出从"文字和公式大致正确"提升到"**忠实还原笔记**"：颜色、高亮、框、下划线、箭头、加粗都保留；图形变成真正的矢量图（规整的方框、平滑曲线）；排版对齐合理；新增 Word 导出；整体更快更准。
+
+---
+
+## 1. 现状诊断（从代码和这次运行结果中找到的根因）
+
+我把最近一次运行的 `content.json` 和代码逐项对照，问题基本都能定位到具体原因：
+
+### 1.1 颜色丢失
+| 现象 | 根因 |
+|---|---|
+| 白板图所有红色内容（标题、Q、Def、Diagonal Lemma、右栏红字）全部变黑 | `ink_color.InkRegion` 按**每个识别区域**估计纸色（85 分位）并要求区域内 ≥82% 的墨迹落在同一色相窗内；白板一栏里红黑混写，且光照不均、反光、红马克笔饱和度低，于是 `color()` 返回 `None`。另外按词上色依赖"VLM 文本 ↔ OCR 词"的字符串匹配，白板上 OCR 词和 VLM 文本差别大，匹配不上 |
+| Lecture 26 中绿色 "Virtual address" 变黑 | 同上，加上这段被拆成 "Virtual"/"address"/"VA" 三个独立段落，单个词太短（<6 字符）不做模糊匹配 |
+| 标题 "# Lecture 26" 的青色高亮丢失 | `InkRegion.highlight()` **只识别黄色**（H 20–39），青色/粉色/绿色荧光笔全部漏掉 |
+| Circulation 图里的手写蓝/红字其实已保留 | 说明蓝红在纸上、单色成段时可用，问题集中在"混色区域"和"白板" |
+
+### 1.2 加粗、框、下划线、箭头丢失
+- `markdown_items()` 里有一行 `re.sub(r'\*\*([^*]+)\*\*', r'\1', line)`，**主动删掉了 VLM 输出的加粗**。
+- IR 里没有"框（boxed）""下划线""删除线"字段，红框公式 `∫_C F·n ds`、`∮ M dy − N ds`、白板上的 `x+y+z=0_n` 框、`no distinct` 下划线都无处安放。
+- 箭头只有 `annotation_arrows.py` 一种：**文字左侧紧邻、同色、水平**的箭头。"this means ↙ 指向公式"的斜箭头、"↓"竖箭头、"VA → 2^10/2^6" 的长曲线箭头都不在识别范围内。
+
+### 1.3 图形是截图
+- `recognition_regions()` 把 `figure` 区域直接 `crop.save()` 成 PNG 插入。没有任何矢量化步骤。
+- Lecture 26 的 `[VF# | Page]`、`[7 | 6]`、`[8 | 9]` 其实是"位域方框"，Circulation 是三维坐标轴 + 闭合曲线 + 彩色向量。
+
+### 1.4 排版问题（白板图第二大部分右移）
+已定位到两个 bug 叠加：
+1. `join_source_rows()` 在两个**不同区域**的行基线接近时会合并它们。左栏最后一行 "then sr(T)=|A|." 和右栏首行被合并成一个 bbox 横跨两栏（`[52,227,1194,886]`）的段落。
+2. 这个横跨全宽的 bbox 让 `layout_bands()` 找不到栏间空白，双栏被当成单栏；随后 `column_tex()` 按**整页左边界**算缩进，右栏内容得到约 0.45 的缩进，于是整体右移。
+
+此外：
+- Lecture 26 中 "How wide…⇒4" 和 "How many…⇒2^7" 两行被合并成一段；"How many entries in the page table?" 被错误居中；`2^8` 识别成 `2`。
+- 页边批注（绿色 "Virtual address"）被当成正文拆散。
+- 白板上分隔各小节的手绘横线没有体现。
+
+### 1.5 准确率
+白板图上的典型错字：`O(2.7551^n)` → `O(27751^n)`，`x^α y^β z^γ` → `x^n y^n z^n`，`|α|` → `|a|`，以及 Lecture 26 的 `2^8` → `2`。共同特征：**小数点、希腊字母、上标**，都是 GLM 草稿和 Qwen 复读都容易错、且目前没有"分歧检测"去触发重读的地方。
+
+### 1.6 速度（3 张图约 3.5 分钟）
+从 `pipeline.log` 看：
+- **OCR 阶段 ≈ 69 s**（26 s + 21 s + 22 s），因为 PP-OCRv5 *server* 检测+识别对每张图跑了**两遍**（增强图 + 彩色图，`merge_paddle_views`），再加 PP-DocLayoutV3。
+- 之后 `os.execv` 开新进程，重新加载：PP-DocLayout_plus-L（第二个版面模型）→ GLM-OCR → Qwen3-VL，**每个任务都冷启动加载 4 套模型**。
+- GLM 推理合计约 25 s，Qwen 复读约 60 s；Qwen 对**每个**区域和**每个** focus crop（每页最多 12 个）都重读一遍，不管 GLM 是否已经可靠。白板两栏各一个大区域（7.5 s / 14 s）是最慢的单项。
+- 最后 XeLaTeX 编译。
+- 所有阶段串行，没有分阶段计时写进结果。
+
+---
+
+## 2. 新的核心设计：Note IR v3（统一中间表示）
+
+所有改动的基础是把 `content.json` 升级成能表达"样式 + 注释 + 矢量图"的 IR，然后 **PDF/LaTeX、Word、Markdown 三个导出器都从同一份 IR 生成**，保证三种格式一致。
+
+```jsonc
+{
+  "schema": "note-ir-3",
+  "pages": [{
+    "source_size": [w, h],
+    "palette": {"ink": ["000000", "C0392B", "2E6FD0", "2E8B57"], "paper": "FBF8EF"},
+    "sections": [                       // 新增：按版面分节（白板的两大部分、横线分隔）
+      {"id": "s1", "column": 0, "items": [...]}
+    ],
+    "items": [
+      {"kind": "paragraph", "segments": [
+        {"text": "Def (Slice Rank)", "style": {"color": "C0392B", "bold": false, "underline": true}},
+        {"latex": "T: X^3 \\to \\mathbb{F}_3", "style": {"color": "000000"}}
+      ], "layout": {...}},
+      {"kind": "math", "latex": "...", "style": {"box": {"color": "C0392B"}}},
+      {"kind": "annotation_arrow", "from": "item:12", "to": "item:9", "color": "2E6FD0", "shape": "curve"},
+      {"kind": "diagram", "diagram_type": "bitfield|axes_plot|shapes", "scene": {...}, "fallback_png": "figures/p001_002.png"},
+      {"kind": "rule"}                  // 白板上的分隔横线
+    ]
+  }]
+}
+```
+
+- `style` 统一包含：`color`、`highlight`（任意颜色）、`bold`、`underline`、`strike`、`box`（边框颜色）。
+- 保留旧字段的读取兼容（`ink_color`、`ink_runs`、`highlight`），旧缓存可以 `--render-only` 直接重渲染。
+- `diagram.scene` 是与导出格式无关的矢量场景（节点、矩形、线段、样条、箭头、文字标签），由各导出器分别翻译成 TikZ / SVG / Word 表格。
+
+---
+
+## 3. 工作分解
+
+### WP1　Word（.docx）导出
+**方案：用 python-docx 从 IR 直接生成，公式通过 pandoc 批量转成可编辑的 OMML。**
+
+不用"pandoc 直接把 .tex/.md 转 docx"，因为那样颜色、高亮、框、缩进、双栏都会丢。
+
+1. 新建 `pipeline/export/docx_content.py`：
+   - 段落/标题 → Word 段落，标题用 Heading 样式；
+   - `style.color` → `w:color`；`highlight` → `w:shd`（底纹，支持任意颜色，不受 Word 16 种高亮色限制）；`bold/underline/strike` → 对应 run 属性；
+   - `box` → 段落边框（`w:pBdr`，颜色同原框），行内框用单格表格；
+   - 缩进 → 段落左缩进；双栏 → 按 WP5 的策略，默认"分节纵向堆叠"，可选 Word 分栏；
+   - `rule` → 段落下边框横线；
+   - 图形：位域方框 → **真正的 Word 表格**（可编辑）；坐标图 → 由同一 scene 渲染的高分辨率 PNG（同时打包 SVG）。
+2. 公式：把一页所有 LaTeX 公式写进一个临时 Markdown，用 **一次** pandoc 调用转 docx，从生成的 `document.xml` 依序取出每个 `m:oMath`/`m:oMathPara` 插回 python-docx 文档；并给 OMML 的 `m:r` 补上颜色，让彩色公式在 Word 里也是彩色。pandoc 不可用时降级为 `latex2mathml` + MathML→OMML。
+3. 箭头：Word 中先降级为行内箭头符号（`→ ↓ ↙`）+ 同色；**不做**浮动绘图对象（见第 6 节开放问题 2）。
+4. 接入：`compile_content()` 末尾生成 `notes.docx`；`web/app.py` 的 `export/{kind}` 增加 `docx`；`web/static` 增加 "Word" 按钮；`bootstrap.py`/`requirements.txt` 加 `python-docx`，`doctor.py` 检查 pandoc。
+5. 测试：`tests/test_docx_content.py` 检查 OMML 数量与公式数一致、颜色/底纹/边框属性存在、表格数量、图片数量；Word 和 LibreOffice 各打开一次人工核对。
+
+**验收**：三张样例图都能导出 .docx；所有公式在 Word 中可编辑；颜色、高亮、框与 PDF 一致。
+
+### WP2　速度
+目标：**同样 3 张图，冷启动 ≤ 90 s，模型已常驻时 ≤ 45 s**（先测再定，见 2.1）。
+
+1. **分阶段计时**：在 `document.json` 写入 `timings`（加载、OCR、版面、GLM、Qwen、focus、编译），web 端显示。先拿到基线，再逐项优化，每项优化都记录前后对比（报告需要）。
+2. **OCR 只跑一遍**：彩色图 + 增强图两遍改为一遍（或只对低置信度行在第二视图上重识别）；评估 PP-OCRv5 *mobile* det/rec 替换 server 版——现在 OCR 只用来定位和辅助，不再决定最终文字，mobile 版精度足够。预计 OCR 阶段从约 69 s 降到 15–25 s。
+3. **版面模型只留一个**：PP-DocLayoutV3 + PP-DocLayout_plus-L 两遍改为默认只跑 V3，plus-L 只在 V3 没有找到 figure/formula 时补跑。
+4. **常驻模型服务**：web 端启动一个长期存活的 worker 进程（MLX GLM + Qwen + Paddle），任务通过队列发给它，避免每个任务重新加载 4 套模型；CLI 保留现有一次性模式。
+5. **选择性复读（最大收益）**：Qwen 不再无条件复读所有区域。只在以下情况复读：GLM 输出触发 `math_risk`、含希腊字母/小数/上标、与 OCR 文本分歧大、区域是白板/彩色混写、或 GLM 输出不能解析。focus crop 同样只在分歧处生成。预计 Qwen 调用减少 50–70%。
+6. **大区域切分**：白板一栏一个大区域（14 s）改为按行带切成若干中等块并行排队，降低单次生成长度，也能提升准确率。
+7. **按 crop 大小设置 `max_tokens`**，避免小 crop 用 3072 上限；
+8. **流水线重叠**：页 N 的 VLM 推理与页 N+1 的 OCR 并行（Paddle 在 CPU、MLX 在 GPU，互不抢资源）。
+9. XeLaTeX：只在需要时编译一次；Word/Markdown 生成不依赖编译完成。
+
+### WP3　准确率
+1. **评测集先行**：给这 3 张图 + 已有两个 examples 写参考答案（文字、公式、每个词的颜色、样式、图形类型、版面分节），放到 `pipeline/evaluation/iter3/`。指标：CER/WER、公式规范化后完全匹配率、颜色准确率、样式召回（框/高亮/下划线/箭头）、版面错误数、单页耗时。另外准备 3–5 张**未参与调参**的新照片作为独立测试集（报告第 5.3 节需要这个）。
+2. **GLM↔Qwen 分歧检测**：按 token 对齐两份结果，分歧集中在数字/小数点/希腊字母/上下标时，自动生成高倍 focus crop 再读一次，三方投票（GLM、Qwen、focus）。直接对应 `2.7551`、`α/β/γ`、`2^8` 这类错误。
+3. **提示词改进**：要求"一行源文本对应一行输出"、保留 `**加粗**`、明确提示"可能出现希腊字母和小数"、禁止补全。
+4. **白板预处理**：光照拉平（大核形态学背景估计后相除）、去反光，再送 VLM；白板照片目前没有透视校正成功的情况下，先做白板四边形检测（已有逻辑）+ 失败时用内容外接框裁剪。
+5. 评估 Qwen3-VL-8B 4bit 作为复读模型（已确认）：在评测集上与 4B 对比 CER、公式匹配率、颜色/样式准确率和耗时。以准确率为准，8B 更好就设为默认。
+
+### WP4　忠实转录：颜色、高亮、框、下划线、加粗、箭头
+总体思路：**像素检测负责"有没有、在哪、什么颜色"，VLM 负责"是什么内容"**，两边对齐后写入 IR。不单纯依赖 VLM 描述样式（4B 模型容易编造）。
+
+1. **整页墨迹颜色图（替代按区域估计）** `recognition/ink_palette.py`
+   - 先做整页背景拉平（白板尤其需要），再在 Lab 色彩空间对墨迹像素做聚类，得到这一页的调色板（黑、红、蓝、绿……）；每个像素得到一个颜色标签。
+   - 每个 OCR 词/行按像素多数投票得到颜色；VLM 文本按"行带 + 字符位置比例"映射回 OCR 行，不再要求字符串近似匹配。
+   - 输出颜色"吸附"到调色板中心色，避免同一支笔出现十几个略不同的色号。
+2. **任意颜色的高亮**：检测"文字下方大面积、低墨迹密度、与纸色不同"的色块（形态学开运算去掉笔画），支持青/黄/粉/绿。标题 "Lecture 26" 的青色高亮会被识别。
+3. **框**：在颜色分离后的墨迹图上找闭合轮廓，`approxPolyDP` 近似为四边形，且内部包含文字/公式 → `style.box = {color}`。输出：LaTeX `\fcolorbox`/`tcolorbox`，Word 段落边框，Markdown 用 HTML `<span style="border">`。
+4. **下划线**：词基线下方、长度与词相近的水平笔画 → `underline`。（白板 "no distinct"、"cap set"、各小节下的横线。）
+5. **加粗**：保留 VLM 的 `**…**`；同时用笔画宽度（距离变换）对比本页中位数，明显更粗的行标记为 bold，两者一致才采用。
+6. **箭头（通用化）** `recognition/annotation_arrows.py` 重写：
+   - 去掉已识别文字/公式/框后剩余的笔画连通域 → 骨架化 → 找到两端点，在端点处检测"V"形箭头头部；
+   - 箭头尾/头分别吸附到最近的内容项（段落、公式、框），生成 `annotation_arrow{from,to,color,shape}`；
+   - 渲染：PDF 用 TikZ `tikzmark`/`remember picture` 在两个内容之间画同色曲线箭头（"this means ↙ 公式"、"VA ⟶ 2^10/2^6"）；简单的紧邻箭头仍内联成 `→ ↓`；Word/Markdown 降级为内联符号。
+7. **页边批注**：位于正文左右空白处、颜色不同的小字（绿色 "Virtual address"）合并为一个批注块，渲染为同色的侧注（LaTeX `\marginpar` 或与对应行并排的小号文字）。
+
+### WP5　图形矢量化（不再截图）
+`recognition/diagrams/` 新模块，先分类再处理，**每种都保留原图截图作为低置信度时的回退**。
+
+1. **图形分类**：基于直线比例、矩形数量、长轴线 + 箭头头部等几何特征判定 `bitfield`（方框/位域）、`axes_plot`（坐标图）、`shapes`（一般几何图形）、`sketch`（无法解析，回退截图）。
+2. **方框/四边形规整化（bitfield/shapes）**
+   - 轮廓 → 四边形近似 → 角度吸附到 0°/90°、同一行的方框高度统一、边对齐到网格、内部竖分隔线检测；
+   - 格内文字由 OCR/VLM 读取（`VF#`、`Page`、`7`、`6`、`VA=17`、`14`）；
+   - 方框之间的 `⇓` 箭头和标注作为 scene 元素；
+   - 输出：LaTeX 用 TikZ 节点（或 `tabular` 带边框，更稳定），Word 用真实表格，Markdown 用 HTML 表格。手写不规整的四边形会变成规整矩形。
+3. **坐标图（axes_plot）平滑重绘**
+   - Hough/LSD 找长直线作为坐标轴，端点箭头确定方向；OCR 读轴标签（x、y、z）并放在对应端点；
+   - 彩色向量（红色 k、蓝色 T、黑色 n）按颜色图分离，作为直线箭头，标签带向量符号；
+   - 剩余曲线笔画：骨架 → 有序点列 → 平滑样条拟合（闭合曲线用周期样条/傅里叶描述子，去掉手抖），输出 12–20 个控制点；曲线上的小方向箭头保留为 `decorations.markings`；
+   - 输出：TikZ `\draw plot[smooth cycle]`；同一 scene 用 matplotlib 渲染 SVG + 300 dpi PNG 给 Word/Markdown。
+4. **场景导出器**：`export/scene_tikz.py`、`export/scene_svg.py`，一个 scene 三处复用。
+5. **自检**：把矢量结果栅格化后与原图墨迹做 Chamfer 距离/IoU，低于阈值自动回退截图，并在 diagnostics 中记录。
+
+### WP6　更聪明的排版
+1. **修 bug**：`join_source_rows()` 禁止跨栏/跨区域合并（需要两项属于同一栏且 x 间距合理）；`column_tex()` 的缩进相对**所在栏**左边界计算，而不是整页。
+2. **分节模型**：先识别"大部分"（白板左右两大块、手绘分隔横线、标题下划线），每节内部再排行。默认把双栏白板**纵向堆叠**输出，第二大部分与第一大部分左对齐（正是你提出的效果）；保留 `--column-mode side-by-side` 选项。
+3. **保留源换行**：VLM 输出按行对应 OCR 行带，同一源行内才合并，"How wide…⇒4" 与 "How many…⇒2^7" 恢复为两行。
+4. **收紧居中规则**：只有标题或明显独立居中的公式才居中，避免 "How many entries in the page table?" 被居中。
+5. **问答对齐**：问题与右侧答案（如 "How wide is the page table? 5"）同行保持，答案中的公式按 `⇒`/`=` 对齐。
+6. **分隔线**：白板上的手绘横线 → `rule` 项，PDF/Word 中画细横线。
+
+---
+
+## 4. 涉及文件
+| 模块 | 改动 |
+|---|---|
+| `recognition/vlm_content.py` | 选择性复读、分歧检测、提示词、保留加粗、大区域切分、IR v3 组装 |
+| `recognition/ink_color.py` → `ink_palette.py` | 整页调色板、任意颜色高亮、颜色吸附 |
+| `recognition/annotation_arrows.py` | 通用箭头检测与锚定 |
+| `recognition/marks.py`（新） | 框、下划线、加粗、分隔线检测 |
+| `recognition/diagrams/`（新） | 图形分类、方框规整化、坐标图重绘、自检 |
+| `reconstruction/document_layout.py` | 跨栏合并修复、分节模型、栏内缩进、换行保留 |
+| `export/latex_content.py` | 样式渲染（框/下划线/高亮任意色）、TikZ 图、箭头叠加、分节 |
+| `export/docx_content.py`（新） | Word 导出 |
+| `export/markdown_content.py` | 样式（HTML span）、SVG 图 |
+| `export/scene_tikz.py`、`scene_svg.py`（新） | 矢量场景导出 |
+| `pipeline.py`、`ocr/ocr_backends.py` | 单遍 OCR、mobile 模型选项、计时、流水线重叠 |
+| `web/jobs.py`、`web/app.py`、`web/static/*` | 常驻 worker、Word 导出按钮、耗时展示 |
+| `tests/`、`evaluation/iter3/` | 新单测 + 评测集与脚本 |
+
+---
+
+## 5. 实施顺序与里程碑
+按"先打基础、再见效、最后打磨"排序，每一步都可以单独 review：
+
+| 阶段 | 内容 | 产出/验收 | 状态 |
+|---|---|---|---|
+| M0 基线 | 分阶段计时 + 评测集参考答案 + 评测脚本 | 当前版本的准确率/颜色/版面/耗时基线表 | ✅ 已完成 |
+| M1 排版修复 | WP6.1–6.4（两个 bug + 换行 + 居中） | 白板第二部分与第一部分左对齐；Lecture 26 两行不再合并 | 未开始 |
+| M2 IR v3 + Word | IR 升级、旧缓存兼容、WP1 Word 导出 | 三张图都能导出可编辑 .docx | 未开始 |
+| M3 颜色与样式 | WP4.1–4.5（调色板、高亮、框、下划线、加粗） | 白板红字、绿色批注、青色高亮、红框公式正确还原 | 未开始 |
+| M4 箭头 | WP4.6–4.7 | "this means ↙"、"↓"、"VA ⟶" 等箭头保留 | 未开始 |
+| M5 矢量图 | WP5 | Lecture 26 方框变规整表格/TikZ；Circulation 坐标图平滑重绘 | 未开始 |
+| M6 速度 | WP2 | 达到或接近 ≤90 s 冷启动 / ≤45 s 常驻 | 未开始 |
+| M7 准确率 | WP3.2–3.5 | 2.7551、α/β/γ、2^8 类错误被修正；独立测试集结果 | 未开始 |
+| M8 收尾 | 全量测试、README、development_history/06、报告第 5.3 节素材 | 前后对比表、每项改动对应 commit | 未开始 |
+
+本轮作为报告中完整的 Iteration 3（12 月 10 日截止）。执行优先级：**M0 → M1 → M2 → M3 → M6 → M7（含 8B 评估）→ M4 → M5 → M8**。时间不够时，M4/M5 先做"方框规整化"和"坐标图"两类，其余写入报告的 Future Work。
+
+---
+
+## 6. 需要你确认的开放问题
+
+**已确认（12/6）**：
+1. 双栏白板默认**上下堆叠、左对齐**（保留 `--column-mode side-by-side` 选项）。
+2. Word 中箭头降级为**行内符号**，坐标图以**高清图片**插入（同时打包 SVG）。
+3. **评估 Qwen3-VL-8B**：先在评测集上和 4B 比较。**以准确率为主要标准，耗时不是最重要**，多花一些时间可以接受。如果 8B 准确率更好，就把 8B 设为默认复读模型。
+4. 提速目标按这台 **Apple Silicon Mac** 来定。
+5. 这一轮**写进 12 月 10 日的报告**，作为完整的 Iteration 3。所以评测集、基线和前后对比排在最前面（M0），每个阶段都记录 commit 和前后数据。
+
+1. **双栏白板默认输出**：纵向堆叠并左对齐（我的推荐，符合你描述的效果），还是保持左右并排？
+2. **Word 中的箭头和坐标图**：箭头降级为内联符号、坐标图以高清图片插入（推荐，稳定）；还是要做 Word 原生可编辑绘图对象（工作量大、兼容性差）？
+3. **是否允许更大的模型**：如果评测显示 Qwen3-VL-8B（4bit，约 5–6 GB）在分歧区域能明显提升准确率，是否可以作为可选/默认？这会增加首次下载和单次耗时。
+4. **速度测量环境**：你说的"约 3.5 分钟 CPU"是在这台 Apple Silicon Mac 上的 web 运行吗（日志显示 VLM 走 MLX/GPU，Paddle 走 CPU）？目标时间按这台机器定可以吗？
+5. **报告范围**：这一轮是否要写进 12 月 10 日的报告作为 Iteration 3？如果是，我会把评测和前后对比放在前面做，确保有可报告的数据。
+
+---
+
+## 7. 风险
+- 箭头与图形的自动解析在复杂草图上会误判 → 每一类都设置置信度阈值和截图回退，宁缺毋错。
+- 颜色聚类在照片偏色/弱光下可能把深蓝判成黑 → 调色板吸附 + 低置信度时保持黑色。
+- 常驻 worker 增加内存占用（GLM + Qwen 4bit 约 6 GB）→ 空闲超时自动释放。
+- 选择性复读可能漏掉 GLM 自信但错误的地方 → 用评测集调触发条件，并保留 `--always-verify` 选项。
+
+---
+
+## 8. 进度记录（每个里程碑的交付说明）
+
+所有数字都来自实际运行（这台 M1 Pro 16 GB Mac，冷启动 = 新进程 + 空的转写缓存），评测脚本为 `pipeline/evaluation/iter3/evaluate_iter3.py`，完整结果保存在 `pipeline/evaluation/iter3/results/`。
+
+### M0 基线 ✅
+- **改动**：`document.json` 新增 `timings`（OCR 阶段：模型加载、每页 OCR/版面；内容阶段：fine 版面、GLM、Qwen（区域/focus 分开）、组装、编译；`wall_total`）。新建 `pipeline/evaluation/iter3/`：10 张图的手写参考答案（`make_references.py` → `references/*.json`，含逐行文字与公式、每行/每段墨迹颜色、高亮/框/下划线/分隔线、箭头、图形类型、版面检查）和评测脚本（CER/WER、公式规范化完全匹配、颜色准确率与彩色召回/精确率、样式召回、箭头召回、矢量化图形、基于 PDF 文字坐标的版面错误数、每页耗时）。
+- **评测集**：dev = 这次的 3 张图 + 2 个 examples；held-out = 5 张 `test*` 上传图（2 张黑板、3 张彩色笔记），**本轮调参不看它们**。说明：这 5 张在第二轮时曾在 web 端跑过一次，并非完全独立；`data/` 中没有从未处理过的照片，**报告第 5.3 节最好由你再提供 3–5 张全新照片**作为真正的独立测试集。
+- **基线（当前代码，`c56d89a` + 计时）**：
+
+| 集合 | CER | WER | 公式完全匹配 | 颜色准确率 | 彩色词召回 | 样式召回 | 箭头 | 矢量图 | 版面错误 | 秒/页 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| dev（5 张） | 0.111 | 0.099 | 66/98 (0.67) | 0.974 | 0.41 | 0/8 | 0/4 | 0/4 | 8/9 | 73.0 |
+| held-out（5 张） | 0.059 | 0.118 | 66/75 (0.88) | 0.985 | 0.95 | 2/3 | 5/6 | – | 0/0 | 62.9 |
+
+- 耗时拆分（dev 5 张，共 365 s）：OCR 阶段 112 s（每页 OCR 两遍约 18–22 s）、fine 版面 7 s、GLM 69 s（65 个请求）、Qwen 172 s（65 个请求，其中 focus 49 s）、编译 1.6 s。
+- 基线即暴露的问题与诊断一致：白板红/蓝字 0/20 着色、右栏整体右移、Lecture 26 两问合并且被居中、`2^8`→`2`、`O(2.7551^n)`→`O(27751^n)`、complexity 页 `\log(3)` 被截成 `g(3)`。
+- 提交：见 `git log`（M0）。

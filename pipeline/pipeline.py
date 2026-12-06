@@ -374,6 +374,8 @@ def main():
     parser.add_argument("--limit", type=int)
     parser.add_argument("--resume", action="store_true", help="Reuse matching cached per-image inference")
     args = parser.parse_args()
+    # The OCR and content stages run in two processes on macOS; keep one wall-clock origin.
+    started = float(os.environ.setdefault("SNAP2NOTES_T0", repr(time.time())))
     args.model_dir = args.model_dir or ROOT / "models" / (args.layout_model + "_infer")
     args.ocr=select_ocr_engine(args.ocr,args.ocr_det_dir,args.vision_bin)
     for name,value in [("NOTES_TEXT_FONT",args.text_font),("NOTES_CJK_FONT",args.cjk_font),("NOTES_TEX_ENGINE",args.tex_engine)]:
@@ -422,6 +424,7 @@ def main():
         os.environ.setdefault("PADDLE_PDX_CACHE_HOME", str(ROOT / ".cache/paddlex"))
         os.environ.setdefault("PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK", "True")
         os.environ.setdefault("MPLCONFIGDIR", str(ROOT / ".cache/matplotlib"))
+        load_start = time.time()
         from paddleocr import LayoutDetection
         model = LayoutDetection(model_name=args.layout_model, model_dir=str(args.model_dir),
                                 device=args.paddle_device, enable_mkldnn=False, cpu_threads=4)
@@ -431,6 +434,7 @@ def main():
         if args.ocr == "ensemble":
             from ocr.ocr_ensemble import PaddleLineVerifier, fuse
             verifier = PaddleLineVerifier(args.ocr_rec_dir)
+        ocr_timings = {"model_load": round(time.time() - load_start, 2), "pages": []}
         model_digest = hashlib.sha256((args.model_dir / "inference.pdiparams").read_bytes()).hexdigest()
         verifier_digest = hashlib.sha256((args.ocr_rec_dir / "inference.pdiparams").read_bytes()).hexdigest() if verifier or args.ocr=='paddle' else ""
         detector_digest=hashlib.sha256((args.ocr_det_dir/'inference.pdiparams').read_bytes()).hexdigest() if args.ocr=='paddle' else ''
@@ -474,6 +478,7 @@ def main():
                 ocr_path = out / "pages" / f"{pid}_ocr.png"
                 enhanced = enhance_for_ocr(rectified)
                 Image.fromarray(enhanced).save(ocr_path)
+                ocr_start = time.time()
                 lines = ocr_backend.recognize(ocr_path)
                 streams = {"vision_enhanced" if verifier else args.ocr: lines}
                 if args.ocr=='paddle':
@@ -486,9 +491,14 @@ def main():
                     paddle_lines = verifier.recognize(enhanced, lines)
                     streams = {"vision_enhanced": lines, "vision_color": color_lines, "paddle_rec": paddle_lines}
                     lines = fuse(lines, color_lines, paddle_lines)
+                ocr_seconds = time.time() - ocr_start
+                layout_start = time.time()
                 # Below .30, low-score enclosing proposals can suppress valid inner layout regions.
                 result = list(model.predict(str(out / path), threshold=min(args.threshold, 0.30), layout_nms=True))[0]
                 raw = result.json["res"]["boxes"]
+                ocr_timings["pages"].append({"id": pid, "ocr": round(ocr_seconds, 2),
+                                             "layout": round(time.time() - layout_start, 2),
+                                             "total": round(time.time() - start, 2)})
                 height, width = rectified.shape[:2]
                 blocks = assemble_blocks(raw, lines, width, height, args.threshold, rectified, args.layout_model)
                 warnings = []
@@ -515,6 +525,8 @@ def main():
                 failures.append({"source": file.name, "error": str(exc)})
                 print(f"FAILED {file.name}: {exc}", file=sys.stderr, flush=True)
         document["failures"] = failures
+        ocr_timings["total"] = round(time.time() - started, 2)
+        document["timings"] = {"ocr_stage": ocr_timings}
         if not document["pages"]:
             write_json(out / "failures.json", failures)
             raise RuntimeError("All images failed; see failures.json")
@@ -543,12 +555,15 @@ def main():
             del model, verifier,ocr_backend
             import gc
             gc.collect()
+        content_timings = {}
         build_vlm(out,out,args.formula_work/'vlm',vlm_options['model'],vlm_options['python'],vlm_options['verifier'],
             backend=vlm_options['backend'],device=vlm_options['device'],quantization=vlm_options['quantization'],paddle_device=args.paddle_device,
-            use_verifier=not args.no_vlm_verifier)
+            use_verifier=not args.no_vlm_verifier, timings=content_timings)
         document["content_engine"] = "local_document_vlm"
         document['vlm_runtime']={k:str(v) if isinstance(v,Path) else v for k,v in vlm_options.items()}
         document["summary"]["human_action_required"] = False
+        document.setdefault("timings", {})["content_stage"] = content_timings
+        document["timings"]["wall_total"] = round(time.time() - started, 2)
         write_json(out / "document.json", document)
     summary = {k:v for k,v in document["summary"].items() if args.pdf_mode == "diagnostic" or k != "blocks_flagged_for_review"}
     print(json.dumps(summary, ensure_ascii=False, indent=2))

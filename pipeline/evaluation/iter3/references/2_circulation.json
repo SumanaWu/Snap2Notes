@@ -1,0 +1,96 @@
+{
+ "image": "images/dev/2_circulation.jpg",
+ "set": "dev",
+ "kind": "paper_handwritten",
+ "lines": [
+  {
+   "text": "Circulation: $\\int_C \\vec{F}\\cdot d\\vec{r} = \\int_C \\vec{F}\\cdot\\vec{T}\\,ds$ (tangent vector)"
+  },
+  {
+   "text": "How to evaluate for flux?"
+  },
+  {
+   "text": "$\\vec{n} = \\vec{T}\\times\\vec{k} = \\begin{vmatrix} \\vec{i} & \\vec{j} & \\vec{k} \\\\ \\frac{\\partial x}{\\partial s} & \\frac{\\partial y}{\\partial s} & 0 \\\\ 0 & 0 & 1 \\end{vmatrix} = \\frac{\\partial y}{\\partial s}\\vec{i} - \\frac{\\partial x}{\\partial s}\\vec{j}$"
+  },
+  {
+   "text": "counterclockwise assumed."
+  },
+  {
+   "text": "$\\int_C \\vec{F}\\cdot\\vec{n}\\,ds = \\int_C \\left(M\\frac{\\partial y}{\\partial s} - N\\frac{\\partial x}{\\partial s}\\right) ds$"
+  },
+  {
+   "text": "$= \\oint M\\,dy - N\\,ds$"
+  },
+  {
+   "text": "this means",
+   "color": "blue"
+  },
+  {
+   "text": "integration around",
+   "color": "blue"
+  },
+  {
+   "text": "a closed curve in counterclockwise direction",
+   "color": "blue"
+  },
+  {
+   "text": "starts and ends",
+   "color": "red"
+  },
+  {
+   "text": "at the same point",
+   "color": "red"
+  }
+ ],
+ "styles": [
+  {
+   "type": "box",
+   "text": "\\int_C \\vec{F}\\cdot\\vec{n}\\,ds",
+   "color": "red"
+  },
+  {
+   "type": "box",
+   "text": "\\oint M\\,dy - N\\,ds",
+   "color": "red"
+  }
+ ],
+ "arrows": [
+  {
+   "from": "\\oint M\\,dy - N\\,ds",
+   "to": "this means",
+   "shape": "curve",
+   "color": "blue"
+  },
+  {
+   "from": "a closed curve",
+   "to": "starts and ends",
+   "shape": "straight",
+   "color": "red"
+  }
+ ],
+ "figures": [
+  {
+   "type": "axes_plot",
+   "labels": [
+    "z",
+    "y",
+    "x",
+    "C"
+   ]
+  }
+ ],
+ "layout_checks": [
+  {
+   "type": "left_aligned",
+   "a": "integration around",
+   "b": "a closed curve"
+  },
+  {
+   "type": "left_aligned",
+   "a": "starts and ends",
+   "b": "at the same point"
+  }
+ ],
+ "id": "2_circulation",
+ "sha256": "f04105d6eb192fb97519eba748a03cbbf6f15e1f7920e34bbce29afb3e0271d1"
+}

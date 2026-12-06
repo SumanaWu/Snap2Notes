@@ -1,0 +1,73 @@
+{
+ "image": "images/dev/4_complexity.png",
+ "set": "dev",
+ "kind": "paper_handwritten",
+ "lines": [
+  {
+   "text": "$\\Rightarrow T(n)$ is $\\Omega(n^4)$"
+  },
+  {
+   "text": "Therefore, $T(n)$ is $\\Theta(n^4)$"
+  },
+  {
+   "text": "(4) $T(n) = \\log(3 \\times 2^n)$"
+  },
+  {
+   "text": "$T(n) = \\log(3) + \\log(2^n) = \\log(3) + \\log(2)\\cdot n$"
+  },
+  {
+   "text": "Thus, $f(n) = n$."
+  },
+  {
+   "text": "for Big-O: $T(n) \\leq c \\cdot f(n)$"
+  },
+  {
+   "text": "$\\Rightarrow \\log(3) + \\log(2)n \\leq c \\cdot f(n)$"
+  },
+  {
+   "text": "break down:"
+  },
+  {
+   "text": "$\\log(2)n \\leq c \\cdot n$, let $C_1 = \\log(2)$, $n_1 = 1$"
+  },
+  {
+   "text": "$\\log(3) \\leq c \\cdot n$, let $C_2 = \\log(3)$, $n_2 = 1$"
+  },
+  {
+   "text": "$C = C_1 + C_2 = \\log(6)$, $n_0 = \\max\\{n_1, n_2\\} = 1$"
+  },
+  {
+   "text": "$\\Rightarrow T(n)$ is $O(n)$."
+  },
+  {
+   "text": "for Big-$\\Omega$: $T(n) \\geq c \\cdot f(n)$"
+  },
+  {
+   "text": "$\\Rightarrow \\log(3) + \\log(2)n \\geq c \\cdot n$"
+  },
+  {
+   "text": "Clearly: when $C = 1$, $n \\geq 1$"
+  },
+  {
+   "text": "$\\log(3) + \\log(2)n \\geq 1 \\cdot n$, $\\Rightarrow C = 1$, $n_0 = 1$"
+  },
+  {
+   "text": "$\\Rightarrow T(n)$ is $\\Omega(n)$"
+  },
+  {
+   "text": "Therefore, $T(n)$ is $\\Theta(n)$"
+  }
+ ],
+ "styles": [
+  {
+   "type": "highlight",
+   "text": "(4)",
+   "color": "yellow"
+  }
+ ],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "4_complexity",
+ "sha256": "1742fed884e837e44c8063409f936c5bcadc698ad4bfcab72e2c06c9cbaf15af"
+}

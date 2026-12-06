@@ -1,0 +1,49 @@
+{
+ "image": "images/heldout/h1.png",
+ "set": "heldout",
+ "kind": "blackboard",
+ "lines": [
+  {
+   "text": "Analysis of randomized select"
+  },
+  {
+   "text": "$Y_d =$ length of input at level $d$ $(Y_0 = n)$"
+  },
+  {
+   "text": "$Z_d =$ rank of pivot chosen at level $d$"
+  },
+  {
+   "text": "placeholder function for the maximum input remaining after pivot of rank $z$ w/ input size $y$"
+  },
+  {
+   "text": "$E[Y_{d+1}] \\leq \\sum_y \\sum_z P(Y_d = y) \\cdot P(Z_d = z \\mid Y_d = y) \\cdot f(z,y)$"
+  },
+  {
+   "text": "$= \\sum_y \\sum_z P(Y_d = y) \\cdot \\frac{1}{y} \\cdot f(z,y)$"
+  },
+  {
+   "text": "$= \\sum_y P(Y_d = y) \\cdot \\frac{1}{y} \\cdot \\left(\\sum_z f(z,y)\\right)$"
+  },
+  {
+   "text": "$= \\sum_y P(Y_d = y) \\cdot \\frac{1}{y} \\cdot \\frac{3}{4} y^2$"
+  },
+  {
+   "text": "$= \\frac{3}{4} \\sum_y P(Y_d = y) \\cdot y$"
+  },
+  {
+   "text": "$= \\frac{3}{4} E[Y_d]$"
+  }
+ ],
+ "styles": [],
+ "arrows": [
+  {
+   "from": "placeholder function",
+   "to": "f(z,y)",
+   "shape": "straight"
+  }
+ ],
+ "figures": [],
+ "layout_checks": [],
+ "id": "h1",
+ "sha256": "edb0387e1408b0ba31264831917bb373a56fbce6f535489b69d1e1ce0e053737"
+}

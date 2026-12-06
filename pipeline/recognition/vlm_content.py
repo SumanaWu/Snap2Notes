@@ -382,8 +382,9 @@ def worker(requests,model_path,cache_path,verify=False,backend='mlx',device='aut
         print(request['id'],'cached' if cached else str(cache[key]['seconds'])+' seconds',flush=True)
 
 
-def build(source,out,work,model_path=None,python=None,verify_model=None,*,backend='auto',device='auto',quantization='none',paddle_device='cpu',use_verifier=True):
+def build(source,out,work,model_path=None,python=None,verify_model=None,*,backend='auto',device='auto',quantization='none',paddle_device='cpu',use_verifier=True,timings=None):
     configure_environment()
+    timings=timings if timings is not None else {};stage_start=time.time();layout_seconds=0.0
     runtime_config=resolve_vlm(ROOT,backend,python,model_path,verify_model,device,quantization)
     model_path=runtime_config['model'];verify_model=runtime_config['verifier'] if use_verifier else None
     backend=runtime_config['backend'];runtime=runtime_config['python']
@@ -398,6 +399,7 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
         digest=hashlib.sha256((source/page['rectified_path']).read_bytes()).hexdigest();fine_path=work/('fine_'+digest+'.json')
         if fine_path.exists():fine=json.loads(fine_path.read_text(encoding='utf-8'))
         else:
+            layout_start=time.time()
             model_dir = ROOT/'models/PP-DocLayout_plus-L_infer'
             if not (model_dir/'inference.pdiparams').is_file():
                 raise RuntimeError('Fine layout model missing. Run python download_model.py --model baseline')
@@ -406,7 +408,7 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
                 from paddleocr import LayoutDetection
                 detector=LayoutDetection(model_name='PP-DocLayout_plus-L',model_dir=str(model_dir),device=paddle_device,enable_mkldnn=False,cpu_threads=4)
             fine=list(detector.predict(str(source/page['rectified_path']),threshold=.25,layout_nms=True))[0].json['res']['boxes']
-            fine_path.write_text(json.dumps(fine), encoding='utf-8')
+            fine_path.write_text(json.dumps(fine), encoding='utf-8');layout_seconds+=time.time()-layout_start
         regions=recognition_regions(page,raw,fine,np.array(image));plan=[]
         ignored=[b['bbox'] for b in page['blocks'] if b['type']=='ignore']
         masks=ignored+[r['bbox'] for r in regions if r['task']=='figure']
@@ -475,8 +477,14 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
         plans.append(plan)
     request_path=work/'requests.json';request_path.write_text(json.dumps(requests,indent=2), encoding='utf-8');cache_path=work/'transcriptions.json'
     flags=['--backend',backend,'--device',device,'--quantization',quantization]
+    timings['fine_layout']=round(layout_seconds,2);timings['planning']=round(time.time()-stage_start-layout_seconds,2)
+    worker_start=time.time()
     subprocess.run([runtime,'-m','recognition.vlm_content','--worker',str(request_path),'--model',str(model_path),'--cache',str(cache_path),*flags],cwd=ROOT,check=True)
     cache=json.loads(cache_path.read_text(encoding='utf-8'));verified={}
+    def inference_seconds(answers,keys,focus):
+        return round(sum(answers[k].get('seconds',0) for k,r in keys if (r['task']=='focus')==focus),2)
+    timings['glm']={'wall':round(time.time()-worker_start,2),'regions':inference_seconds(cache,[(r['cache_key'],r) for r in requests],False),
+                    'focus':inference_seconds(cache,[(r['cache_key'],r) for r in requests],True),'requests':len(requests)}
     if verify_model and model_ready(verify_model):
         verify_model=Path(verify_model).resolve();verify_hash=model_fingerprint(verify_model);verify_requests=[]
         for request in requests:
@@ -484,8 +492,12 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
             key=hashlib.sha256((request['cache_key']+draft+verify_hash+(FOCUS_PROMPT if request['task']=='focus' else VERIFY_PROMPT)).encode()).hexdigest()
             verify_requests.append({**request,'draft':draft,'cache_key':key,'original_key':request['cache_key']})
         verify_path=work/'verify_requests.json';verify_path.write_text(json.dumps(verify_requests,ensure_ascii=False,indent=2), encoding='utf-8');verify_cache=work/'verified.json'
+        worker_start=time.time()
         subprocess.run([runtime,'-m','recognition.vlm_content','--worker',str(verify_path),'--model',str(verify_model),'--cache',str(verify_cache),'--verify',*flags],cwd=ROOT,check=True)
         answers=json.loads(verify_cache.read_text(encoding='utf-8'));verified={r['original_key']:answers[r['cache_key']] for r in verify_requests}
+        timings['qwen']={'wall':round(time.time()-worker_start,2),'regions':inference_seconds(answers,[(r['cache_key'],r) for r in verify_requests],False),
+                         'focus':inference_seconds(answers,[(r['cache_key'],r) for r in verify_requests],True),'requests':len(verify_requests)}
+    assemble_start=time.time()
     pages=[];records=[];focus_changes=[]
     for page, plan in zip(document['pages'], plans):
         with Image.open(source / page['rectified_path']) as image:
@@ -555,7 +567,10 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
     (out/'recognition_regions.json').write_text(json.dumps(plans,ensure_ascii=False,indent=2), encoding='utf-8')
     (out/'focus_changes.json').write_text(json.dumps(focus_changes,ensure_ascii=False,indent=2), encoding='utf-8')
     (out/'transcriptions.json').write_text(json.dumps({r['id']:{'draft':cache[r['cache_key']],'verified':verified.get(r['cache_key'])} for r in requests},ensure_ascii=False,indent=2), encoding='utf-8')
+    timings['assemble']=round(time.time()-assemble_start,2)
+    compile_start=time.time()
     content={'pages':pages};compile_content(content,out)
+    timings['compile']=round(time.time()-compile_start,2);timings['total']=round(time.time()-stage_start,2)
     exported={item['path'] for page in pages for item in page['items'] if item['kind']=='figure'}
     for path in (out/'figures').glob('p[0-9]*_[0-9]*.png'):
         if path.relative_to(out).as_posix() not in exported:path.unlink()

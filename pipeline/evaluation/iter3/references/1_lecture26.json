@@ -1,0 +1,119 @@
+{
+ "image": "images/dev/1_lecture26.jpg",
+ "set": "dev",
+ "kind": "paper_handwritten",
+ "lines": [
+  {
+   "text": "# Lecture 26",
+   "highlight": "cyan"
+  },
+  {
+   "text": "Each process assumes a complete virtual machine."
+  },
+  {
+   "text": "OS breaks physical memory into Frames (Page Frames)"
+  },
+  {
+   "text": "each process will have page table contains map of virtual"
+  },
+  {
+   "text": "page # to physical frame #, OS has own internal Table"
+  },
+  {
+   "text": "Frame #, owner"
+  },
+  {
+   "text": "For example:"
+  },
+  {
+   "text": "13 bit VA, 1K byte mem, 64 byte frame"
+  },
+  {
+   "text": "Virtual address",
+   "color": "green"
+  },
+  {
+   "text": "$\\frac{2^{10}}{2^{6}} = 2^{4} = 16$"
+  },
+  {
+   "text": "How wide is each page table entry? $\\Rightarrow 4$"
+  },
+  {
+   "text": "How many entries in the page table? $\\Rightarrow 2^{7}$"
+  },
+  {
+   "text": "17 bit VA, 16k bytes mem, 512 byte pages."
+  },
+  {
+   "text": "How many entries in the page table? $2^{8}$"
+  },
+  {
+   "text": "How wide is the page table? 5"
+  }
+ ],
+ "styles": [
+  {
+   "type": "highlight",
+   "text": "Lecture 26",
+   "color": "cyan"
+  }
+ ],
+ "arrows": [
+  {
+   "from": "1K byte mem",
+   "to": "\\frac{2^{10}}{2^{6}}",
+   "shape": "curve"
+  }
+ ],
+ "figures": [
+  {
+   "type": "bitfield",
+   "labels": [
+    "Virtual",
+    "VF#",
+    "Page",
+    "PF#",
+    "Page"
+   ]
+  },
+  {
+   "type": "bitfield",
+   "labels": [
+    "VA",
+    "7",
+    "6"
+   ]
+  },
+  {
+   "type": "bitfield",
+   "labels": [
+    "VA=17",
+    "8",
+    "9",
+    "14",
+    "5",
+    "9"
+   ]
+  }
+ ],
+ "layout_checks": [
+  {
+   "type": "separate_lines",
+   "a": "each page table entry",
+   "b": "How many entries",
+   "b_occurrence": 0
+  },
+  {
+   "type": "not_centered",
+   "text": "How many entries in the page table",
+   "occurrence": 1
+  },
+  {
+   "type": "separate_lines",
+   "a": "complete virtual machine",
+   "b": "OS breaks physical"
+  }
+ ],
+ "id": "1_lecture26",
+ "sha256": "d18cd92cf4df90bfebd00903b6406cd87f39c2727254fa6f8ff3e6533d3700c7"
+}

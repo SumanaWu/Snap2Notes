@@ -1,0 +1,80 @@
+{
+ "image": "images/heldout/h5.png",
+ "set": "heldout",
+ "kind": "tablet_handwritten",
+ "lines": [
+  {
+   "text": "test inconclusive when $(9x-1) = 1$",
+   "color": "blue"
+  },
+  {
+   "text": "diverges when $(9x-1)^2 > 1$.",
+   "color": "blue"
+  },
+  {
+   "text": "Solve $(9x-1)^2 < 1$",
+   "color": "purple"
+  },
+  {
+   "text": "$\\Rightarrow \\sqrt{(9x-1)^2} < 1$",
+   "color": "purple"
+  },
+  {
+   "text": "$\\Rightarrow |9x-1| < 1$",
+   "color": "purple"
+  },
+  {
+   "text": "$\\Rightarrow -1 < 9x - 1 < 1$",
+   "color": "purple"
+  },
+  {
+   "text": "$\\Rightarrow 0 < 9x < 2$",
+   "color": "purple"
+  },
+  {
+   "text": "$\\Rightarrow 0 < x < \\frac{2}{9}$",
+   "color": "purple"
+  },
+  {
+   "text": "Radius of convergence $\\frac{1}{9}$",
+   "color": "purple"
+  },
+  {
+   "text": "Checking $x = 0$ and $x = \\frac{2}{9}$",
+   "color": "blue"
+  },
+  {
+   "text": "$\\sum_{n=1}^{\\infty}\\frac{(9x-1)^{2n+1}}{n^2}$ @ $x = 0$: $\\sum_{n=1}^{\\infty}\\frac{(-1)^{2n+1}}{n^2} = \\sum_{n=1}^{\\infty} -\\frac{1}{n^2}$",
+   "color": "blue"
+  },
+  {
+   "text": "Converges",
+   "color": "blue"
+  },
+  {
+   "text": "@ $x = \\frac{2}{9}$: $\\sum_{n=1}^{\\infty}\\frac{(1)^{2n+1}}{n^2}$",
+   "color": "blue"
+  },
+  {
+   "text": "Converges",
+   "color": "blue"
+  },
+  {
+   "text": "Interval of convergence $[0, \\frac{2}{9}]$.",
+   "color": "blue"
+  },
+  {
+   "text": "Term by term differentiation"
+  },
+  {
+   "text": "Suppose $f(x) = \\sum_{n=0}^{\\infty} c_n (x-a)^n$",
+   "color": "blue"
+  }
+ ],
+ "styles": [],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "h5",
+ "sha256": "106d679752a23a00f1012cd3e235c127d18be7dcc5c9f1a417cc81d03506fb50"
+}

@@ -1,0 +1,106 @@
+{
+ "image": "images/heldout/h3.png",
+ "set": "heldout",
+ "kind": "paper_handwritten",
+ "lines": [
+  {
+   "text": "# Comparison Test"
+  },
+  {
+   "text": "Direct Comparison:"
+  },
+  {
+   "text": "Idea: If $a_n \\leq b_n$ for all $n$, then $\\lim_{n\\to\\infty} a_n \\leq \\lim_{n\\to\\infty} b_n$",
+   "runs": [
+    {
+     "text": "Idea:",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "Theorem: If $a_n, b_n$ are sequences of non-negative terms, and",
+   "runs": [
+    {
+     "text": "Theorem:",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "$a_n \\leq b_n$ for all $n \\geq N$ (eventually) then:"
+  },
+  {
+   "text": "(1) If $\\sum b_n$ converges, then $\\sum a_n$ also converges."
+  },
+  {
+   "text": "(2) If $\\sum a_n$ diverges, then $\\sum b_n$ also diverges."
+  },
+  {
+   "text": "Ex: $\\sum_{n=1}^{\\infty} \\frac{\\sin^2(n)}{n^2}$ ← positive terms",
+   "runs": [
+    {
+     "text": "positive terms",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "Note: $\\sin^2(n) \\leq 1$, and $\\sum_{n=1}^{\\infty} \\frac{1}{n^2}$ converges"
+  },
+  {
+   "text": "$\\frac{\\sin^2(n)}{n^2} \\leq \\frac{1}{n^2}$"
+  },
+  {
+   "text": "By Direct comparison $\\sum_{n=1}^{\\infty} \\frac{\\sin^2(n)}{n^2}$ converges."
+  },
+  {
+   "text": "If $a_n, b_n \\geq 0$ for all $n$ term."
+  },
+  {
+   "text": "$\\frac{1}{a_n + b_n} \\leq \\frac{1}{a_n}$"
+  },
+  {
+   "text": "Ex: $\\sum_{n=1}^{\\infty} \\frac{1}{3n^2 + n}$ ← positive terms",
+   "runs": [
+    {
+     "text": "positive terms",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "Note: $\\frac{1}{3n^2 + n} \\leq \\frac{1}{3n^2}$, and $\\sum_{n=1}^{\\infty} \\frac{1}{3n^2}$ converges by Integral Test."
+  }
+ ],
+ "styles": [
+  {
+   "type": "highlight",
+   "text": "non-negative",
+   "color": "yellow"
+  },
+  {
+   "type": "highlight",
+   "text": "a_n \\leq b_n",
+   "color": "yellow"
+  }
+ ],
+ "arrows": [
+  {
+   "from": "positive terms",
+   "to": "\\frac{\\sin^2(n)}{n^2}",
+   "shape": "straight",
+   "color": "red"
+  },
+  {
+   "from": "positive terms",
+   "to": "\\frac{1}{3n^2 + n}",
+   "shape": "straight",
+   "color": "red"
+  }
+ ],
+ "figures": [],
+ "layout_checks": [],
+ "id": "h3",
+ "sha256": "694edd99ad0167281947ae8c12440f186d4afc6ffe6924cf4bfcf28daca7733d"
+}

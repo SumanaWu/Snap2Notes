@@ -1,0 +1,98 @@
+{
+ "image": "images/heldout/h4.png",
+ "set": "heldout",
+ "kind": "paper_handwritten",
+ "lines": [
+  {
+   "text": "Or we can do:"
+  },
+  {
+   "text": "$\\sum_{m=3}^{\\infty} \\frac{2}{7^m} = \\frac{2}{7^3}\\left(1 + \\frac{1}{7} + \\frac{1}{7^2} + \\cdots\\right) = \\frac{2}{7^3}\\sum_{k=1}^{\\infty}\\left(\\frac{1}{7}\\right)^{k-1} = \\sum_{k=1}^{\\infty}\\frac{2}{7^3}\\left(\\frac{1}{7}\\right)^{k-1}$"
+  },
+  {
+   "text": "a r",
+   "color": "red"
+  },
+  {
+   "text": "$r = \\frac{1}{7} < 1$, tells us that series converges."
+  },
+  {
+   "text": "$\\sum_{k=1}^{\\infty}\\frac{2}{7^3}\\left(\\frac{1}{7}\\right)^{k-1} = \\frac{a}{1-r} = \\frac{\\frac{2}{7^3}}{1-\\frac{1}{7}}$"
+  },
+  {
+   "text": "# Ex: $\\sum_{n=3}^{\\infty}\\left(\\frac{1}{3}\\right)^n$"
+  },
+  {
+   "text": "# Geometric Series"
+  },
+  {
+   "text": "$\\sum_{n=0}^{\\infty} ar^n = a + ar + ar^2 + ar^3 + \\cdots$"
+  },
+  {
+   "text": "where $a, r$ is any real number"
+  },
+  {
+   "text": "$S_n = a + ar + ar^2 + ar^3 + \\cdots$"
+  },
+  {
+   "text": "$\\Rightarrow S_n(1-r) = (1-r)a + (1-r)ar + (1-r)ar^2 + (1-r)ar^3 + \\cdots$"
+  },
+  {
+   "text": "$= a - ar + ar - ar^2 + ar^2 - ar^3 + ar^3 - \\cdots + ar^n - ar^{n+1}$"
+  },
+  {
+   "text": "$\\Rightarrow S_n = \\frac{a - ar^{n+1}}{1-r}$ → Formula for the $n^{th}$ partial sum.",
+   "runs": [
+    {
+     "text": "Formula for the",
+     "color": "red"
+    },
+    {
+     "text": "partial sum.",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "converges when: $|r| < 1$",
+   "color": "red"
+  },
+  {
+   "text": "diverges when: $|r| \\geq 1$",
+   "color": "red"
+  },
+  {
+   "text": "If $|r| < 1$,",
+   "color": "red"
+  },
+  {
+   "text": "$\\lim_{n\\to\\infty}\\frac{a - ar^{n+1}}{1-r} = \\frac{a}{1-r}$",
+   "color": "red"
+  }
+ ],
+ "styles": [],
+ "arrows": [
+  {
+   "from": "\\frac{2}{7^3}",
+   "to": "a",
+   "shape": "straight",
+   "color": "red"
+  },
+  {
+   "from": "\\left(\\frac{1}{7}\\right)",
+   "to": "r",
+   "shape": "straight",
+   "color": "red"
+  },
+  {
+   "from": "\\frac{a - ar^{n+1}}{1-r}",
+   "to": "Formula for the",
+   "shape": "straight",
+   "color": "red"
+  }
+ ],
+ "figures": [],
+ "layout_checks": [],
+ "id": "h4",
+ "sha256": "af4d07c6288f80903c4efe56c62b6e8aae7f48ecc26ba154f0abf95d06f214f2"
+}

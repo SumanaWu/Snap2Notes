@@ -1,0 +1,91 @@
+{
+ "image": "images/dev/5_kernel.jpg",
+ "set": "dev",
+ "kind": "paper_handwritten",
+ "lines": [
+  {
+   "text": "CIS 520 HW3"
+  },
+  {
+   "text": "1.1. a. $\\phi(x) = \\sqrt{c}\\,\\phi_1(x)$. $\\phi(x)^T\\phi(x') = c\\,\\phi_1(x)^T\\phi_1(x') = c\\,k_1(x,x')$"
+  },
+  {
+   "text": "b. Concatenate the 2 feature vectors:"
+  },
+  {
+   "text": "$\\phi(x) = \\begin{bmatrix}\\phi_1(x)\\\\ \\phi_2(x)\\end{bmatrix} \\in \\mathbb{R}^{d_1+d_2}$. $\\phi^T(x)\\phi(x') = \\phi_1(x)^T\\phi_1(x') + \\phi_2(x)^T\\phi_2(x')$"
+  },
+  {
+   "text": "$= k_1(x,x') + k_2(x,x')$"
+  },
+  {
+   "text": "c. Not always a valid kernel e.g. $k_1(x,x') = 1$, $k_2(x,x') = 2$. Their difference"
+  },
+  {
+   "text": "gives $k(x,x) = -1$, which is not valid."
+  },
+  {
+   "text": "d. Form a feature vector with one coordinate for each pair $(i,j)$:"
+  },
+  {
+   "text": "$\\phi(x)_{(i,j)} = \\phi_{1,i}(x)\\,\\phi_{2,j}(x)$, $1 \\leq i \\leq d_1$, $1 \\leq j \\leq d_2$."
+  },
+  {
+   "text": "$\\phi(x)^T\\phi(x') = \\left(\\sum_{i=1}^{d_1} \\phi_{1,i}(x)\\phi_{1,i}(x')\\right)\\left(\\sum_{j=1}^{d_2}\\phi_{2,j}(x)\\phi_{2,j}(x')\\right)$"
+  },
+  {
+   "text": "$= k_1(x,x')\\,k_2(x,x')$"
+  },
+  {
+   "text": "e. $\\phi(x) = \\phi_1(f(x))$, so $\\phi(x)^T\\phi(x') = \\phi_1(f(x))^T\\phi_1(f(x')) = k_1(f(x), f(x'))$"
+  },
+  {
+   "text": "1.2. For each integer $i \\geq 1$, $k(x,x')^i$ is a valid kernel by"
+  },
+  {
+   "text": "repeated application of the product rule in part d. Since $\\alpha_i \\geq 0$,"
+  },
+  {
+   "text": "the rule in part a implies that $\\alpha_i k(x,x')^i$ is also valid. Adding these"
+  },
+  {
+   "text": "kernels using the rule in part b proves that $k'(x,x') = \\sum_{i=1}^{d} \\alpha_i k(x,x')^i$"
+  },
+  {
+   "text": "is valid."
+  },
+  {
+   "text": "2.1. Let $\\phi$ be a feature map for the given kernel. Write $w = \\sum_{j=1}^{m} \\alpha_j \\phi(x_j)$"
+  },
+  {
+   "text": "where $\\alpha_j$ is the coefficient of $\\phi(x_j)$. Substituting into the"
+  },
+  {
+   "text": "objective and constraints gives $\\min_{\\alpha\\in\\mathbb{R}^m} \\sum_{j=1}^{m}\\sum_{i=1}^{m} \\alpha_j\\alpha_i k(x_j,x_i)$ subject to"
+  },
+  {
+   "text": "$y_i \\sum_{j=1}^{m} \\alpha_j k(x_j, x_i) \\geq 1$ for every $i$."
+  },
+  {
+   "text": "Since all training inputs are distinct, $k(x_j, x_i) = 1$"
+  },
+  {
+   "text": "exactly when $j = i$. Only the diagonal terms remain, so"
+  },
+  {
+   "text": "$\\min_{\\alpha\\in\\mathbb{R}^m} \\sum_{i=1}^{m} \\alpha_i^2$ subject to $y_i\\alpha_i \\geq 1$ for every $i$."
+  }
+ ],
+ "styles": [],
+ "arrows": [
+  {
+   "from": "\\phi_1(x)^T\\phi_1",
+   "to": "k_1(x,x') + k_2",
+   "shape": "curve"
+  }
+ ],
+ "figures": [],
+ "layout_checks": [],
+ "id": "5_kernel",
+ "sha256": "a92a3684a7e6867765708f57a838c6aa4a681d04a3af1ab489a951119a79d312"
+}

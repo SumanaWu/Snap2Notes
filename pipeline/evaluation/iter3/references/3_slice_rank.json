@@ -1,0 +1,169 @@
+{
+ "image": "images/dev/3_slice_rank.jpg",
+ "set": "dev",
+ "kind": "whiteboard",
+ "lines": [
+  {
+   "text": "# The Slice Rank Method.",
+   "color": "red"
+  },
+  {
+   "text": "Q (Cap Set Problem). Consider $\\mathbb{F}_3 = \\{0, 1, 2\\}$",
+   "runs": [
+    {
+     "text": "Q (Cap Set Problem).",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "A set $A \\subseteq \\mathbb{F}_3^n$ is a cap set if it has no distinct",
+   "runs": [
+    {
+     "text": "cap set",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "$x, y, z \\in A$ s.t. $x + y + z = 0_n$"
+  },
+  {
+   "text": "Trivially $|A| \\leq 3^n$. Is $|A| \\leq c^n$ for some $c < 3$?"
+  },
+  {
+   "text": "Def (Slice Rank) For $T: X^3 \\to \\mathbb{F}_3$, a slice is a",
+   "runs": [
+    {
+     "text": "Def (Slice Rank)",
+     "color": "red"
+    },
+    {
+     "text": "slice",
+     "color": "blue",
+     "occurrence": 1
+    }
+   ]
+  },
+  {
+   "text": "tensor of one of the forms"
+  },
+  {
+   "text": "$f(x)g(y,z)$, $f(y)g(x,z)$, $f(z)g(x,y)$"
+  },
+  {
+   "text": "The slice rank $sr(T) := \\min\\{r : T = \\sum_{j=1}^{r} (\\text{slice})_j\\}$",
+   "runs": [
+    {
+     "text": "slice rank",
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "text": "Diagonal Lemma. If",
+   "runs": [
+    {
+     "text": "Diagonal Lemma.",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "$T(x,y,z) = \\sum_{a\\in A} c_a [x=a][y=a][z=a]$"
+  },
+  {
+   "text": "$c_a \\neq 0$."
+  },
+  {
+   "text": "then $sr(T) = |A|$.",
+   "runs": [
+    {
+     "text": "sr(T) = |A|",
+     "color": "red",
+     "math": true
+    }
+   ]
+  },
+  {
+   "text": "Define a tensor on $\\mathbb{F}_3^n \\times \\mathbb{F}_3^n \\times \\mathbb{F}_3^n$ by"
+  },
+  {
+   "text": "$T(x,y,z) = \\prod_{i=1}^{n} (1 - (x_i + y_i + z_i)^2)$."
+  },
+  {
+   "text": "Note that in $\\mathbb{F}_3$: $1 - t^2 = \\begin{cases} 1, & t = 0 \\\\ 0, & t = \\pm 1 \\end{cases} \\Rightarrow T(x,y,z) = [x+y+z=0]$"
+  },
+  {
+   "text": "If A is a cap set, then $\\forall x, y, z \\in A$ with $x+y+z=0 \\Leftrightarrow x=y=z=0$"
+  },
+  {
+   "text": "Hence $T|_{A^3} = \\sum_{a\\in A} [x=a][y=a][z=a]$, which is diagonal."
+  },
+  {
+   "text": "By Lemma, we have $sr(T|_{A^3}) = |A|$"
+  },
+  {
+   "text": "Expand $T$ using $x_i^3 = x_i$: a sum of $x^\\alpha y^\\beta z^\\gamma$"
+  },
+  {
+   "text": "Since $|\\alpha| + |\\beta| + |\\gamma| \\leq 2n$, $\\exists$ block with degree $\\leq \\frac{2}{3}n$."
+  },
+  {
+   "text": "Grouping monomials by that block, write $T$ as slices."
+  },
+  {
+   "text": "$sr(T) \\leq 3 \\cdot \\underbrace{\\left|\\{v \\in \\{0,1,2\\}^n : \\sum v_i \\leq \\frac{2}{3}n\\}\\right|}_{N}$"
+  },
+  {
+   "text": "$|A| = sr(T|_{A^3}) \\leq sr(T)$"
+  },
+  {
+   "text": "$\\leq 3N = O(2.7551^n)$"
+  }
+ ],
+ "styles": [
+  {
+   "type": "underline",
+   "text": "no"
+  },
+  {
+   "type": "box",
+   "text": "x + y + z = 0_n",
+   "color": "black"
+  },
+  {
+   "type": "rule",
+   "after": "for some"
+  },
+  {
+   "type": "rule",
+   "after": "The slice rank"
+  }
+ ],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [
+  {
+   "type": "left_aligned",
+   "a": "Trivially",
+   "b": "Define a tensor"
+  },
+  {
+   "type": "below",
+   "a": "then",
+   "b": "Define a tensor"
+  },
+  {
+   "type": "not_centered",
+   "text": "Define a tensor"
+  },
+  {
+   "type": "left_aligned",
+   "a": "tensor of one",
+   "b": "Grouping monomials"
+  }
+ ],
+ "id": "3_slice_rank",
+ "sha256": "7c7e3a18635e45cf2d1cec49a0b65afefa9b0ef15d7579047225091b8796e81e"
+}
