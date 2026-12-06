@@ -2,6 +2,7 @@
 
 from datetime import datetime, timezone
 import io
+import logging
 from pathlib import Path
 import shutil
 from uuid import uuid4
@@ -14,6 +15,7 @@ from pillow_heif import register_heif_opener
 
 from . import jobs
 
+log = logging.getLogger("snap2notes.web")
 STATIC = Path(__file__).resolve().parent / "static"
 app = FastAPI(title="Snap2Notes")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
@@ -30,6 +32,22 @@ def readiness():
     return jobs.readiness()
 
 
+def decode(name, data):
+    """Return an upright RGB image, or raise ValueError with a message for the user."""
+    try:
+        with Image.open(io.BytesIO(data)) as image:
+            if image.format not in {"JPEG", "PNG", "HEIF", "WEBP", "TIFF"}:
+                raise ValueError(f"{name} is a {image.format} image. Use JPG, PNG, HEIC, WebP or TIFF.")
+            if image.width * image.height > 40_000_000:
+                raise ValueError(f"{name} exceeds the 40 megapixel limit.")
+            return ImageOps.exif_transpose(image).convert("RGB")
+    except (UnidentifiedImageError, Image.DecompressionBombError, OSError, SyntaxError) as error:
+        log.warning("Could not decode upload %s (%d bytes, starts %r): %s", name, len(data), data[:16], error)
+        raise ValueError(f"Could not read {name}: the file is damaged or is not really a "
+                         "JPG, PNG, HEIC, WebP or TIFF image. Open it and save or export it again, "
+                         "then upload the new copy.") from error
+
+
 @app.post("/api/notes", status_code=202)
 def upload(files: list[UploadFile] = File()):
     if not 1 <= len(files) <= 12:
@@ -44,20 +62,23 @@ def upload(files: list[UploadFile] = File()):
         for index, file in enumerate(files, 1):
             name = Path(file.filename or "Untitled photo").name
             data = file.file.read(20 * 1024 * 1024 + 1)
+            if not data:
+                raise ValueError(f"{name} arrived empty. Select it again from its folder on disk and retry.")
             if len(data) > 20 * 1024 * 1024:
                 raise ValueError(f"{name} exceeds the 20 MB file limit.")
-            with Image.open(io.BytesIO(data)) as image:
-                if image.format not in {"JPEG", "PNG", "HEIF", "WEBP", "TIFF"}:
-                    raise ValueError(f"{name} is not a supported photo.")
-                if image.width * image.height > 40_000_000:
-                    raise ValueError(f"{name} exceeds the 40 megapixel limit.")
-                image = ImageOps.exif_transpose(image).convert("RGB")
+            image = decode(name, data)
+            try:
                 image.save(input_dir / f"{index:03d}.png")
+            except OSError as error:
+                log.exception("Could not save upload %s", name)
+                raise RuntimeError(f"The server could not save {name}. Check free disk space and retry.") from error
             names.append(name)
-    except (UnidentifiedImageError, Image.DecompressionBombError, OSError, ValueError) as error:
+    except ValueError as error:
         shutil.rmtree(path)
-        detail = str(error) if isinstance(error, ValueError) else f"Could not read {name}."
-        raise HTTPException(422, detail) from error
+        raise HTTPException(422, str(error)) from error
+    except RuntimeError as error:
+        shutil.rmtree(path)
+        raise HTTPException(500, str(error)) from error
     finally:
         for file in files:
             file.file.close()
@@ -101,7 +122,12 @@ def history():
 @app.get("/api/notes/{job_id}")
 def note(job_id: str):
     path, old = locate(job_id)
-    return legacy(path) if old else jobs.status(path)
+    if old:
+        return legacy(path)
+    job = jobs.status(path)
+    if job["status"] in {"complete", "partial"}:
+        job["photo_pages"] = jobs.photo_pages(path, len(job["files"]))
+    return job
 
 
 @app.get("/api/notes/{job_id}/photos/{index}")

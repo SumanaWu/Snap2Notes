@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f8f3">
   <title>Snap2Notes · Workspace</title>
-  <link rel="stylesheet" href="/static/style.css">
-  <script src="/static/app.js" defer></script>
+  <link rel="stylesheet" href="/static/style.css?v=3">
+  <script src="/static/app.js?v=3" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -95,7 +95,7 @@
       <div class="result-head"><h2 id="result-title">Run results</h2><div class="actions"><button id="retry" hidden>Retry run</button><a id="pdf" hidden>Download PDF</a><a id="tex" hidden>Download LaTeX</a><a id="md" hidden>Download Markdown</a></div></div>
       <div class="workspace">
         <section class="pane"><div class="pane-head"><h3>Original photo</h3><select id="pages" aria-label="Original photo"></select></div><div class="photo"><img id="photo" alt="Uploaded classroom photo"></div></section>
-        <section class="pane"><div class="pane-head"><h3>Generated notes</h3><a id="open-pdf" target="_blank" rel="noopener" hidden>Open PDF ↗</a></div><p id="empty">The PDF will appear here after recognition.</p><iframe id="preview" title="Generated notes PDF" hidden></iframe><pre id="legacy" hidden></pre></section>
+        <section class="pane"><div class="pane-head"><h3>Generated notes</h3><a id="open-pdf" target="_blank" rel="noopener" hidden>Open PDF ↗</a></div><p id="empty">The PDF will appear here after recognition.</p><div id="preview" role="document" aria-label="Generated notes PDF" tabindex="0" hidden></div><pre id="legacy" hidden></pre></section>
       </div>
     </section>
   </main>

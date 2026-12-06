@@ -2,6 +2,7 @@
 
 import io
 import json
+import re
 import subprocess
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -105,6 +106,31 @@ def status(path):
         if job["status"] in {"queued", "processing"} and path.name not in ACTIVE:
             job.update(status="interrupted", error="The server stopped during recognition. Retry to continue.")
         return job
+
+
+def photo_pages(path, count):
+    """Return the PDF page where each uploaded photo's notes start, or None for a photo with no notes."""
+    output = path / "result"
+    try:
+        log = (output / "compile.log").read_text(encoding="utf-8", errors="replace")
+        sources = [page["source_name"] for page in read_json(output / "document.json")["pages"]]
+    except (OSError, ValueError, KeyError):
+        return [None] * count
+    starts = {int(page): int(number) for page, number in re.findall(r"SOURCE_PAGE_(\d+)_(\d+)", log)}
+    if not starts:
+        # Runs compiled before SOURCE_PAGE markers: count shipped pages before each photo's first item.
+        shipped = 0
+        for token in re.finditer(r"CONTENT_ITEM_(\d+)_\d+|(?<![^\s])\[(\d+)(?=[\]\s{<])", log):
+            if token.group(2):
+                shipped = int(token.group(2))
+            else:
+                starts.setdefault(int(token.group(1)), shipped + 1)
+    pages = [None] * count
+    for index, name in enumerate(sources):
+        photo = int(Path(name).stem) - 1
+        if index in starts and 0 <= photo < count:
+            pages[photo] = starts[index]
+    return pages
 
 
 def latex_archive(output):

@@ -96,6 +96,56 @@ function photo() {
     const index = el("pages").value;
     el("photo").alt = "Original photo: " + current.files[index];
     el("photo").src = endpoint(current.id) + "/photos/" + index;
+    showNotes();
+}
+
+// Draw the notes PDF with pdf.js, so every browser can scroll it to a page.
+let pdfjs, rendered = null;
+async function renderNotes(url) {
+    pdfjs ||= import("/static/vendor/pdfjs/pdf.min.mjs").then(lib => {
+        lib.GlobalWorkerOptions.workerSrc = "/static/vendor/pdfjs/pdf.worker.min.mjs";
+        return lib;
+    });
+    const lib = await pdfjs;
+    const pdf = await lib.getDocument({url}).promise;
+    const width = el("preview").clientWidth * (window.devicePixelRatio || 1);
+    const canvases = [];
+    for (let number = 1; number <= pdf.numPages; number++) {
+        const page = await pdf.getPage(number);
+        const viewport = page.getViewport({scale: width / page.getViewport({scale: 1}).width});
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        canvas.dataset.page = number;
+        await page.render({canvas, viewport}).promise;
+        canvases.push(canvas);
+    }
+    return canvases;
+}
+
+// Show the notes PDF at the page where the selected photo's notes begin.
+async function showNotes() {
+    if (!["complete", "partial"].includes(current?.status)) return;
+    const job = current, preview = el("preview");
+    const url = endpoint(job.id) + "/export/preview";
+    if (rendered?.url !== url) {
+        rendered = {url, ready: renderNotes(url)};
+        preview.replaceChildren();
+        try {
+            const canvases = await rendered.ready;
+            if (rendered.url !== url) return;
+            preview.replaceChildren(...canvases);
+        } catch (error) {
+            if (rendered.url === url) preview.textContent = "Could not display the PDF. Use Open PDF instead.";
+            return;
+        }
+    } else {
+        await rendered.ready.catch(() => {});
+    }
+    if (current !== job) return;
+    const page = job.photo_pages?.[el("pages").value];
+    const target = page && preview.querySelector(`canvas[data-page="${page}"]`);
+    if (target) preview.scrollTo({top: target.offsetTop - parseFloat(getComputedStyle(preview).paddingTop), behavior: "smooth"});
 }
 
 function display(job) {
@@ -124,8 +174,10 @@ function display(job) {
     el("legacy").textContent = old ? job.markdown : "";
     el("empty").hidden = done || old;
     el("preview").hidden = !done;
-    if (done) el("preview").src = base + "preview";
-    else el("preview").removeAttribute("src");
+    if (!done) {
+        rendered = null;
+        el("preview").replaceChildren();
+    } else if (rendered?.url !== base + "preview") showNotes();
 }
 
 async function refreshHistory() {

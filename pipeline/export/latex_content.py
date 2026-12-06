@@ -299,6 +299,8 @@ def make_tex(content):
 
     for pi,page in enumerate(content['pages']):
         if pi:rows.append(r'\clearpage')
+        # The web viewer reads this to scroll the PDF to the notes from each photo.
+        rows.append(rf'\typeout{{SOURCE_PAGE_{pi}_\thepage}}')
         def marker(index):
             return rf'\typeout{{CONTENT_ITEM_{pi}_{index}}}'
         if page.get('source_size') and all('layout' in item for item in page['items']):

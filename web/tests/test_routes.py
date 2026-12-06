@@ -55,6 +55,15 @@ class WebRoutesTests(TestCase):
         self.assertEqual(result.status_code, 422)
         self.assertEqual(list(jobs.JOBS.iterdir()), [])
 
+    def test_unreadable_uploads_explain_the_problem(self):
+        empty = self.submit([("test1.jpg", b"")])
+        self.assertEqual(empty.status_code, 422)
+        self.assertIn("test1.jpg arrived empty", empty.json()["detail"])
+        fake = self.submit([("test1.jpg", b"wxgf\x00not a jpeg")])
+        self.assertEqual(fake.status_code, 422)
+        self.assertIn("Could not read test1.jpg: the file is damaged", fake.json()["detail"])
+        self.assertEqual(list(jobs.JOBS.iterdir()), [])
+
     def test_partial_run_exposes_pdf_and_portable_tex(self):
         note = self.submit([("a.png", photo("white"))]).json()
         path = jobs.directory(note["id"])
@@ -99,6 +108,21 @@ class WebRoutesTests(TestCase):
             self.assertEqual(response.text, expected)
             self.assertTrue(response.headers["content-type"].startswith("text/markdown"))
             self.assertIn('filename="notes.md"', response.headers["content-disposition"])
+
+    def test_photo_pages_locate_each_photo_in_the_pdf(self):
+        note = self.submit([(name, photo("white")) for name in ("a.png", "b.png", "c.png")]).json()
+        path = jobs.directory(note["id"])
+        output = path / "result"
+        output.mkdir()
+        jobs.save(path / "job.json", {**note, "status": "partial", "failed": ["b.png"]})
+        # b.png failed, so the PDF holds only the notes from a.png and c.png.
+        jobs.save(output / "document.json", {"pages": [{"source_name": "001.png"}, {"source_name": "003.png"}]})
+        log = output / "compile.log"
+        log.write_text("SOURCE_PAGE_0_1\nCONTENT_ITEM_0_0\n[1] [2]\nSOURCE_PAGE_1_3\n", encoding="utf-8")
+        self.assertEqual(self.client.get(f"/api/notes/{note['id']}").json()["photo_pages"], [1, None, 3])
+        # Runs compiled before the markers are located from the shipped page count.
+        log.write_text("CONTENT_ITEM_0_0\nOverfull [0,1] [1] [2{map}]\nCONTENT_ITEM_1_0\n[3]", encoding="utf-8")
+        self.assertEqual(jobs.photo_pages(path, 3), [1, None, 3])
 
     def test_legacy_markdown_download(self):
         path = jobs.DATA / str(uuid4())
