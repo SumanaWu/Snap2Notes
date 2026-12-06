@@ -6,10 +6,10 @@ from urllib.parse import quote
 # The CLI runs inside pipeline/, while the web app imports from the repo root.
 if __package__ == "pipeline.export":
     from ..reconstruction.document_layout import plan_page
-    from .note_ir import segment_style, upgrade
+    from .note_ir import arrow_marks, segment_style, upgrade, with_arrow_glyphs
 else:
     from reconstruction.document_layout import plan_page
-    from export.note_ir import segment_style, upgrade
+    from export.note_ir import arrow_marks, segment_style, upgrade, with_arrow_glyphs
 
 
 def uncolored_math(latex):
@@ -78,6 +78,8 @@ def block_markdown(item):
         if paragraph.startswith("• "):
             return "- " + paragraph[2:]
         return paragraph
+    if kind == "margin_note":
+        return "<small>" + inline(item["segments"], item) + "</small>"
     if kind == "math":
         math = "$$\n" + uncolored_math(item["latex"]) + "\n$$"
         style = item.get("style") or {}
@@ -99,7 +101,8 @@ def make_markdown(content):
     content = upgrade(content)
     pages = []
     for page in content["pages"]:
-        items = page["items"]
+        marks = arrow_marks(page)
+        items = [with_arrow_glyphs(item, marks.get(index, ([], []))) for index, item in enumerate(page["items"])]
         if page.get("source_size") and all("layout" in item for item in items):
             plan = plan_page(items, page["source_size"], content.get("column_mode", "stacked"))
             items = [items[entry["index"]] for band in plan for column in band["columns"] for entry in column["entries"]]

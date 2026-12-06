@@ -19,8 +19,10 @@ from PIL import Image, ImageDraw, ImageOps
 from recognition.image_geometry import area, intersection, clip_box
 from recognition.ink_color import InkRegion, annotate_ink
 from recognition.ink_palette import PagePalette
+from recognition.arrow_strokes import page_arrows
+from export.note_ir import upgrade_item
 from export.latex_content import clean_math, math_risk, compile_content
-from reconstruction.document_layout import describe_items, join_source_rows, paired_table_rows, split_source_rows
+from reconstruction.document_layout import describe_items, join_source_rows, merge_margin_notes, paired_table_rows, split_source_rows
 from recognition.marks import detect_rules, flatten
 from recognition.math_geometry import isolated_superscripts,superscript_loop_count
 from runtime.runtime_support import resolve_vlm,find_runtime,configure_environment,model_ready,model_fingerprint
@@ -721,7 +723,11 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
                 elif isinstance(value,list):
                     for child in value:record(child)
             record(parsed)
-        pages.append({'items':join_source_rows(items,page['rectified_size'][0]),'source_size':page['rectified_size']})
+        # Styles in IR v3 form (colour runs as segment styles) before merging side notes.
+        items=merge_margin_notes([upgrade_item(item) for item in join_source_rows(items,page['rectified_size'][0])],page['rectified_size'][0])
+        # WP4.6: annotation arrows between items, from the remaining pen strokes.
+        annotations=page_arrows(items,palette,text_lines,excluded)
+        pages.append({'items':items,'source_size':page['rectified_size'],**({'annotations':annotations} if annotations else {})})
     (out/'formulas.json').write_text(json.dumps(records,ensure_ascii=False,indent=2), encoding='utf-8')
     (out/'recognition_regions.json').write_text(json.dumps(plans,ensure_ascii=False,indent=2), encoding='utf-8')
     (out/'focus_changes.json').write_text(json.dumps(focus_changes,ensure_ascii=False,indent=2), encoding='utf-8')

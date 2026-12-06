@@ -532,7 +532,9 @@ def evaluate_run(run, references):
         reference = references.get(stem)
         if reference is None:
             continue
-        items = content['pages'][index]['items'] if index < len(content['pages']) else []
+        content_page = content['pages'][index] if index < len(content['pages']) else {}
+        # Page-level annotation arrows (IR v3) count as explicit arrow items.
+        items = content_page.get('items', []) + content_page.get('annotations', [])
         md_lines = md_pages[index] if index < len(md_pages) else []
         result = evaluate_page(reference, md_lines, items, pdf, page_map[index])
         result.update(id=reference['id'], set=reference['set'], kind=reference['kind'])

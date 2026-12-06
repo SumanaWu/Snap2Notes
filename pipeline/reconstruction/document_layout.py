@@ -467,3 +467,56 @@ def column_entries(items, indices, left, width):
                     and abs(centre - (left + width / 2)) < width * .055 and box[2] - box[0] < .8 * width)
         entries.append({'index': index, 'indent': round(indent, 4), 'centered': centered})
     return entries
+
+
+def merge_margin_notes(items, page_width):
+    """Join a stack of short same-coloured lines at a page edge into one ``margin_note`` (WP4.7).
+
+    Two or more consecutive one-to-three-word paragraphs in one pen colour that differs from
+    the text around them, starting in the outer 30% of the page, are a side note written
+    beside the main text (Lecture 26: green "Virtual / address").
+    """
+    def colour(item):
+        if item.get('kind') != 'paragraph':
+            return None
+        segments = item.get('segments') or []
+        if not segments or any('text' not in s for s in segments):
+            return None
+        colours = {((s.get('style') or {}).get('color') or (item.get('style') or {}).get('color') or '000000') for s in segments}
+        return colours.pop() if len(colours) == 1 else None
+
+    def short(item):
+        text = ''.join(s.get('text', '') for s in item.get('segments') or []).strip()
+        return 0 < len(text) <= 24 and len(text.split()) <= 3
+
+    def edge(item):
+        box = (item.get('layout') or {}).get('line_bbox') or (item.get('layout') or {}).get('bbox')
+        return bool(box) and (box[0] < .3 * page_width or box[0] > .7 * page_width)
+
+    output = []
+    index = 0
+    while index < len(items):
+        item = items[index]
+        pen = colour(item)
+        end = index
+        if pen and pen != '000000' and short(item) and edge(item):
+            while end + 1 < len(items) and colour(items[end + 1]) == pen and short(items[end + 1]):
+                end += 1
+        before = colour(items[index - 1]) if index else None
+        after = colour(items[end + 1]) if end + 1 < len(items) else None
+        if end > index and before != pen and after != pen:
+            run = items[index:end + 1]
+            text = ' '.join(''.join(s['text'] for s in other['segments']).strip() for other in run)
+            boxes = [(other.get('layout') or {}).get('bbox') for other in run if (other.get('layout') or {}).get('bbox')]
+            layout = dict(run[0].get('layout') or {})
+            first = layout.get('line_bbox')
+            if first:
+                layout['line_bbox'] = first
+            if boxes:
+                layout['bbox'] = [min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)]
+            output.append({'kind': 'margin_note', 'segments': [{'text': text, 'style': {'color': pen}}], 'layout': layout})
+            index = end + 1
+            continue
+        output.append(item)
+        index += 1
+    return output

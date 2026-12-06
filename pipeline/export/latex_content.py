@@ -16,7 +16,7 @@ from reconstruction.document_layout import aligned_parts, item_box, plan_page
 ROOT=Path(__file__).resolve().parents[1]
 MATH_MAP={'≤':r'\leq ','≥':r'\geq ','≠':r'\neq ','∈':r'\in ','∉':r'\notin ',
           '∀':r'\forall ','∃':r'\exists ','¬':r'\neg ','∑':r'\sum ','∫':r'\int ',
-          '→':r'\to ','⇒':r'\Rightarrow ','←':r'\leftarrow ','↑':r'\uparrow ','↓':r'\downarrow ','↔':r'\leftrightarrow ','⇐':r'\Leftarrow ','⇔':r'\Leftrightarrow ','×':r'\times ','÷':r'\div ','Σ':r'\Sigma ',
+          '→':r'\to ','⇒':r'\Rightarrow ','←':r'\leftarrow ','↑':r'\uparrow ','↓':r'\downarrow ','↔':r'\leftrightarrow ','↘':r'\searrow ','↙':r'\swarrow ','↗':r'\nearrow ','↖':r'\nwarrow ','⇐':r'\Leftarrow ','⇔':r'\Leftrightarrow ','×':r'\times ','÷':r'\div ','Σ':r'\Sigma ',
           'Γ':r'\Gamma ','δ':r'\delta ','α':r'\alpha ','β':r'\beta ','θ':r'\theta ',
           '∧':r'\land ','∨':r'\lor ','⊂':r'\subset ','∞':r'\infty '}
 MATH_HOMOGLYPHS=str.maketrans({'А':'A','В':'B','С':'C','Е':'E','Н':'H','К':'K','М':'M','О':'O','Р':'P','Т':'T','Х':'X',
@@ -282,7 +282,7 @@ def source_layout_tex(page, marker, render, column_mode='stacked'):
                     # Each aligned cell has its own TeX group. A declaration
                     # keeps the relation's math spacing and resets at the cell end.
                     tint = ink_command(color)
-                    equations.append(marker(member) + '\n' + tint + latex[:split] + '&' + tint + latex[split:])
+                    equations.append(marker(member, math=True) + '\n' + tint + latex[:split] + '&' + tint + latex[split:])
                 body = r'\begin{adjustbox}{max width=\linewidth}$\displaystyle\begin{aligned}' + (
                     ' \\\\ \n'.join(equations)) + r'\end{aligned}$\end{adjustbox}\par'
             else:
@@ -326,9 +326,48 @@ def source_layout_tex(page, marker, render, column_mode='stacked'):
     return output
 
 
+def arrow_tikz(arrow, names):
+    """TikZ overlay drawing of one annotation arrow between two anchored items."""
+    tail, head = arrow['layout']['tail'], arrow['layout']['head']
+    dx, dy = head[0] - tail[0], head[1] - tail[1]
+    start = names[arrow['from']] + ('e' if arrow.get('from_side') == 'end' else 's')
+    end = names[arrow['to']] + ('e' if arrow.get('to_side') == 'end' else 's')
+    if abs(dy) > abs(dx):
+        # Mostly vertical: typeset lines sit closer than handwriting, so the arrow runs in the
+        # left margin from one line to the other, bulging outwards.
+        down = dy > 0
+        source = f'([xshift=-.4em,yshift=.7ex]{start})'
+        target = f'([xshift=-.4em,yshift=.7ex]{end})'
+        color = ((arrow.get('style') or {}).get('color') or '000000').upper()
+        return (r'\definecolor{snarrow}{HTML}{' + color + r'}\draw[->,line width=.7pt,draw=snarrow] ' + source +
+                f' to[bend {"right" if down else "left"}=60] ' + target + ';')
+    else:
+        right = dx > 0
+        source = f'([xshift={".3em" if arrow.get("from_side") == "end" else "-.3em"},yshift=.7ex]{start})'
+        target = f'([xshift={"-.3em" if right else ".3em"},yshift=.7ex]{end})'
+    bend = arrow.get('bend') or 0
+    curve = ''
+    if arrow.get('shape') == 'curve':
+        angle = int(min(45, max(15, 120 * abs(bend)))) if bend else 25
+        # Image y grows downwards, so a bulge to the image "left" is a TikZ bend right.
+        curve = f'[bend {"right" if bend > 0 else "left"}={angle}]'
+    color = ((arrow.get('style') or {}).get('color') or '000000').upper()
+    return (r'\definecolor{snarrow}{HTML}{' + color + r'}\draw[->,line width=.7pt,draw=snarrow] ' + source + ' to' + curve + ' ' + target + ';')
+
+
 def make_tex(content):
     content=upgrade(content)
-    rows=[PREAMBLE.replace('__NOTES_FONTS__',latex_font_setup())]
+    arrows_present=any(not a.get('inline') for page in content['pages'] for a in page.get('annotations') or [])
+    rows=[PREAMBLE.replace('__NOTES_FONTS__',latex_font_setup()+('\n\\usepackage{tikz}' if arrows_present else ''))]
+    # Items that annotation arrows start or end at get TikZ coordinates at their start and end.
+    anchors={}
+    emitted=set()
+    def coordinate(name):
+        emitted.add(name)
+        return r'\tikz[remember picture,overlay]\coordinate('+name+');'
+    def end_anchor(item):
+        name=anchors.get(id(item))
+        return coordinate(name+'e') if name else ''
     def table_tex(item):
         cells=item['rows'];n=max((len(r) for r in cells),default=1)
         if item.get('header') is False and n==2:
@@ -343,11 +382,19 @@ def make_tex(content):
     def render(item, positioned=False, figure_width=1):
         kind = item['kind']
         if kind == 'heading':
-            return r'{\large\bfseries ' + segments_tex(item['segments'], item) + r'\par}'
+            return r'{\large\bfseries ' + segments_tex(item['segments'], item) + end_anchor(item) + r'\par}'
+        if kind == 'margin_note':
+            # A side note: small type in its pen colour, at its source position.
+            return r'{\footnotesize ' + segments_tex(item['segments'], item) + end_anchor(item) + r'\par}'
         if kind == 'paragraph':
             if item.get('same_row'):
-                return r'\begin{adjustbox}{max width=\linewidth}' + segments_tex(item['segments'], item) + r'\end{adjustbox}\par'
+                return r'\begin{adjustbox}{max width=\linewidth}' + segments_tex(item['segments'], item) + r'\end{adjustbox}' + end_anchor(item) + r'\par'
             body = paragraph_tex(item['segments'], item)
+            anchor = end_anchor(item)
+            if anchor:
+                # The end coordinate stays on the paragraph's last line.
+                body = body[:-len(r'\par')] + anchor + r'\par' if body.rstrip().endswith(r'\par') else body + anchor
+                body = body.rstrip()
             box = (item.get('style') or {}).get('box')
             if box:
                 width = max(.3, min(1, figure_width if positioned else 1))
@@ -355,7 +402,7 @@ def make_tex(content):
             return body + '\n'
         if kind == 'math':
             math = display_math_tex(item)
-            body = r'\begin{adjustbox}{max width=\linewidth}' + math + r'\end{adjustbox}'
+            body = r'\begin{adjustbox}{max width=\linewidth}' + math + r'\end{adjustbox}' + end_anchor(item)
         elif kind == 'figure':
             fraction = round(figure_width if positioned else item['width_fraction'], 4)
             body = r'\includegraphics[width=' + str(fraction) + r'\linewidth,height=.8\textheight,keepaspectratio]{' + item['path'] + '}'
@@ -374,10 +421,26 @@ def make_tex(content):
         if pi:rows.append(r'\clearpage')
         # The web viewer reads this to scroll the PDF to the notes from each photo.
         rows.append(rf'\typeout{{SOURCE_PAGE_{pi}_\thepage}}')
-        def marker(index):
-            return rf'\typeout{{CONTENT_ITEM_{pi}_{index}}}'
+        page_arrows=[a for a in page.get('annotations') or [] if not a.get('inline') and a.get('kind')=='annotation_arrow']
+        names={}
+        for arrow in page_arrows:
+            for index in (arrow['from'],arrow['to']):
+                if 0<=index<len(page['items']):
+                    names[index]=f'snp{pi}i{index}'
+                    anchors[id(page['items'][index])]=names[index]
+        def marker(index, math=False):
+            start=coordinate(names[index]+'s') if index in names and not math else ''
+            return rf'\typeout{{CONTENT_ITEM_{pi}_{index}}}'+start
+        def drawings():
+            # Only arrows whose four anchors were all placed; drawn on top, taking no space.
+            ready=[a for a in page_arrows if a['from'] in names and a['to'] in names and
+                   {names[a['from']]+'s',names[a['from']]+'e',names[a['to']]+'s',names[a['to']]+'e'}<=emitted]
+            if not ready:return []
+            return [r'\nointerlineskip\vbox to 0pt{\hbox{\begin{tikzpicture}[remember picture,overlay]'+
+                    ''.join(arrow_tikz(a,names) for a in ready)+r'\end{tikzpicture}}\vss}']
         if page.get('source_size') and all('layout' in item for item in page['items']):
             rows.extend(source_layout_tex(page, marker, render, content.get('column_mode', 'stacked')))
+            rows.extend(drawings())
             continue
         paired=set()
         for ii,item in enumerate(page['items']):
@@ -388,7 +451,8 @@ def make_tex(content):
                 rows.append(r'\typeout{CONTENT_ITEM_'+str(pi)+'_'+str(ii+1)+'}')
                 rows.append(table_tex(page['items'][ii+1])+r'\end{minipage}\par')
                 paired.add(ii+1);continue
-            rows.append(render(item))
+            rows.append(marker(ii)[len(r'\typeout{CONTENT_ITEM_'+str(pi)+'_'+str(ii)+'}'):]+render(item))
+        rows.extend(drawings())
     rows.append(r'\end{document}')
     return '\n'.join(rows)
 
@@ -436,12 +500,18 @@ def compile_content(content,out):
         plain=re.sub(r'\\(?:begin|end)\{[^{}]*\}(?:\{[lcr| ]+\})?', '',latex)
         plain=plain.replace('&',r'\;').replace(r'\\',r'\quad ')
         return plain if math_risk(plain)<100 and plain not in failed_math else r'\text{'+text_tex(re.sub(r'\\[A-Za-z]+','',latex).replace('{','').replace('}',''))+'}'
-    for attempt in range(20):
+    # TikZ overlay arrows read their anchor positions from the previous run's .aux file.
+    passes=2 if any(not a.get('inline') for page in content['pages'] for a in page.get('annotations') or []) else 1
+    done=0
+    for attempt in range(20+passes):
         tex.write_text(make_tex(content),encoding='utf-8')
         result=subprocess.run([engine,'-no-shell-escape','-interaction=nonstopmode','-halt-on-error',
             '-output-directory='+str(out),str(tex)],cwd=out,capture_output=True,text=True,timeout=90, encoding='utf-8', errors='replace')
         (out/'compile.log').write_text(result.stdout+'\n'+result.stderr, encoding='utf-8')
-        if result.returncode==0:break
+        if result.returncode==0:
+            done+=1
+            if done>=passes:break
+            continue
         markers=re.findall(r'CONTENT_ITEM_(\d+)_(\d+)',result.stdout)
         if not markers:raise RuntimeError('LaTeX environment failed; see '+str(out/'compile.log'))
         pi,ii=map(int,markers[-1]);item=content['pages'][pi]['items'][ii]

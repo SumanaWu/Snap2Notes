@@ -11,6 +11,12 @@ carry an item-level ``style`` (for example a box around a displayed formula).  I
 kinds: heading, paragraph, math, table, figure, diagram, rule, annotation_arrow,
 margin_note.
 
+A page may carry ``annotations``: ``annotation_arrow`` entries ``{"from": i, "to": j,
+"from_side", "to_side", "glyph", "shape", "bend", "style": {"color"}, "layout"}`` linking
+two items by index.  The PDF draws them; Word and Markdown show the arrow glyph after the
+``from`` item and before the ``to`` item.  An arrow inside one paragraph (``inline``) is
+already a glyph segment of that paragraph.
+
 Iteration-2 caches stored colour as ``ink_color``/``ink_runs``/``highlight``.
 ``upgrade`` converts them, so ``--render-only`` and ``--compile-only`` keep working.
 """
@@ -162,3 +168,35 @@ def plain_text(item):
         return ' '.join(''.join(s.get('text', '') or '$' + s.get('latex', '') + '$' for s in cell)
                         for row in item['rows'] for cell in row)
     return ''
+
+
+ARROW_COMMANDS = {'→': r'\rightarrow', '↘': r'\searrow', '↓': r'\downarrow', '↙': r'\swarrow',
+                  '←': r'\leftarrow', '↖': r'\nwarrow', '↑': r'\uparrow', '↗': r'\nearrow'}
+
+
+def arrow_marks(page):
+    """Glyphs to show around items for the page's (non-inline) annotation arrows: index -> (before, after)."""
+    marks = {}
+    for arrow in page.get('annotations') or []:
+        if arrow.get('kind') != 'annotation_arrow' or arrow.get('inline'):
+            continue
+        mark = (arrow.get('glyph', '→'), (arrow.get('style') or {}).get('color'))
+        marks.setdefault(arrow['from'], ([], []))[1].append(mark)
+        marks.setdefault(arrow['to'], ([], []))[0].append(mark)
+    return marks
+
+
+def with_arrow_glyphs(item, marks):
+    """Copy of ``item`` with arrow glyphs before/after it (text items, displayed maths)."""
+    before, after = marks
+    if not before and not after:
+        return item
+    item = copy.deepcopy(item)
+    if item.get('kind') in ('paragraph', 'heading') and item.get('segments') is not None:
+        piece = lambda glyph, color: {'text': glyph, **({'style': {'color': color}} if color and color != '000000' else {})}
+        item['segments'] = ([piece(g, c) for g, c in before] + ([{'text': ' '}] if before else []) + item['segments'] +
+                            ([{'text': ' '}] if after else []) + [piece(g, c) for g, c in after])
+    elif item.get('kind') == 'math':
+        commands = lambda marks: ' '.join(ARROW_COMMANDS.get(g, r'\rightarrow') for g, _ in marks)
+        item['latex'] = ' '.join(filter(None, [commands(before), item['latex'], commands(after)]))
+    return item

@@ -26,10 +26,10 @@ from lxml import etree
 
 if __package__ == "pipeline.export":
     from ..reconstruction.document_layout import plan_page
-    from .note_ir import segment_style, upgrade
+    from .note_ir import arrow_marks, segment_style, upgrade, with_arrow_glyphs
 else:
     from reconstruction.document_layout import plan_page
-    from export.note_ir import segment_style, upgrade
+    from export.note_ir import arrow_marks, segment_style, upgrade, with_arrow_glyphs
 
 M_NS = 'http://schemas.openxmlformats.org/officeDocument/2006/math'
 W_NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
@@ -342,7 +342,7 @@ class Writer:
 
     # ----------------------------------------------------------------------- pages
     def page(self, page, column_mode):
-        items = page['items']
+        items = page_items(page)
         if not (page.get('source_size') and all('layout' in item for item in items)):
             for item in items:
                 self.item(self.document, item)
@@ -384,6 +384,12 @@ class Writer:
         return self.document
 
 
+def page_items(page):
+    """Items with annotation-arrow glyphs (Word shows arrows inline)."""
+    marks = arrow_marks(page)
+    return [with_arrow_glyphs(item, marks.get(index, ([], []))) for index, item in enumerate(page['items'])]
+
+
 def collect_formulas(content):
     """Every formula in the order ``Writer`` will meet it (page plan order)."""
     found = []
@@ -403,7 +409,7 @@ def collect_formulas(content):
                     segments(cell)
 
     for page in content['pages']:
-        items = page['items']
+        items = page_items(page)
         if page.get('source_size') and all('layout' in value for value in items):
             plan = plan_page(items, page['source_size'], content.get('column_mode', 'stacked'))
             for band in plan:
