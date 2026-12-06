@@ -393,6 +393,19 @@ def make_tex(content):
     return '\n'.join(rows)
 
 
+SCRIPT=r'(?:\{[^{}]*\}|\\[A-Za-z]+|[A-Za-z0-9])'
+
+
+def double_scripts(latex):
+    """Group a base and its first script when the VLM writes x_1_2 or x^a^b."""
+    previous=None
+    while previous!=latex:
+        previous=latex
+        latex=re.sub(r'((?:\\[A-Za-z]+|[A-Za-z0-9]|\{[^{}]*\})(?:\s*([_^])\s*'+SCRIPT+r'))(\s*)\2',
+                     lambda m:'{'+m.group(1)+'}'+m.group(3)+m.group(2),latex,count=1)
+    return latex
+
+
 def compile_content(content,out):
     out=Path(out).resolve();tex=out/'content.tex'
     upgraded=upgrade(content)
@@ -417,10 +430,12 @@ def compile_content(content,out):
             if hint:
                 fallback=math_text(hint)
                 if math_risk(fallback)<100 and fallback!=latex:return fallback
+        scripted=double_scripts(latex)
+        if scripted!=latex and scripted not in failed_math:return scripted
         # Automatic syntax repair retains recognized glyphs without falling back to a bitmap.
         plain=re.sub(r'\\(?:begin|end)\{[^{}]*\}(?:\{[lcr| ]+\})?', '',latex)
         plain=plain.replace('&',r'\;').replace(r'\\',r'\quad ')
-        return plain if math_risk(plain)<100 else r'\text{'+text_tex(re.sub(r'\\[A-Za-z]+','',latex).replace('{','').replace('}',''))+'}'
+        return plain if math_risk(plain)<100 and plain not in failed_math else r'\text{'+text_tex(re.sub(r'\\[A-Za-z]+','',latex).replace('{','').replace('}',''))+'}'
     for attempt in range(20):
         tex.write_text(make_tex(content),encoding='utf-8')
         result=subprocess.run([engine,'-no-shell-escape','-interaction=nonstopmode','-halt-on-error',

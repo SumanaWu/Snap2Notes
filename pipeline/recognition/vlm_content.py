@@ -2,6 +2,7 @@
 """Local document VLM transcription; input-derived regions, native math, real figures only."""
 from __future__ import annotations
 import argparse
+import difflib
 import hashlib
 import html
 from html.parser import HTMLParser
@@ -387,24 +388,92 @@ def recognition_regions(page,raw,fine=None,rgb=None):
     return sorted(result,key=lambda v:(v['bbox'][1],v['bbox'][0]))
 
 
+def crop_scale(size,box,ocr_lines,line_height=0):
+    """Resize factor for a recognition crop.
+
+    Both models spend most of their time reading image tokens (prefill), so a crop is
+    sized by its handwriting: the median OCR line becomes ``line_height`` pixels tall,
+    never more than 2x or a 1400 px side.  ``line_height=0`` keeps the Iteration-2 rule
+    (enlarge every crop towards 1400 px).
+    """
+    legacy=min(2,max(1,1400/max(size)))
+    if not line_height:return legacy
+    heights=sorted(l['bbox'][3]-l['bbox'][1] for l in ocr_lines
+                   if box[0]<=(l['bbox'][0]+l['bbox'][2])/2<=box[2] and box[1]<=(l['bbox'][1]+l['bbox'][3])/2<=box[3])
+    if not heights:return legacy
+    measured=heights[len(heights)//2]
+    return max(.5,min(2,1400/max(size),line_height/max(1,measured)))
+
+
+def region_ocr_text(box,ocr_lines):
+    """OCR text of the lines whose larger part lies inside ``box``."""
+    return ' '.join(l['text'] for l in ocr_lines if intersection(l['bbox'],box)>.5*max(1,area(l['bbox'])))
+
+
+def needs_verification(request,draft,ocr_lines,policy='regions'):
+    """Whether the second model re-reads a request.
+
+    ``all``: every region and focus crop (Iteration 2).  ``regions``: every region; focus
+    crops keep the draft model's answer (on the dev set the verifier's focus answers
+    replaced correct drafts, e.g. ``\\log(3)`` -> ``g(3)``).  ``selective``: as ``regions``,
+    but prose the draft model and the OCR lines agree on and that has no mathematics is
+    accepted as drafted.  ``none``: no verifier.
+    """
+    if policy=='none':return False
+    if policy=='all':return True
+    if request['task']=='focus':return False
+    if policy=='regions':return True
+    if request['task']!='text' or request['role'] not in {'body','heading','recovered_text'}:return True
+    if len(re.findall(r'\$|\\[A-Za-z]+',draft))>2:return True
+    normal=lambda s:re.sub(r'[\s$\\{}*#]','',s.casefold())
+    agreement=difflib.SequenceMatcher(None,normal(draft),normal(region_ocr_text(request['source_bbox'],ocr_lines))).ratio()
+    return agreement<.85
+
+
 def vlm_python(requested=None,backend='mlx'):
     return find_runtime(ROOT,backend,requested)
+
+
+def create_backend(*args):
+    from recognition.vlm_backends import create_backend as create
+    return create(*args)
+
+
+def run_worker(runtime,request_path,model_path,cache_path,flags,verify=False):
+    """Run the VLM requests: in this process through a resident server, else in a VLM subprocess."""
+    from recognition import vlm_server
+    if vlm_server.available():
+        options=dict(zip(['backend','device','quantization'],flags[1::2]))
+        worker(json.loads(Path(request_path).read_text(encoding='utf-8')),model_path,cache_path,verify,**options)
+        return
+    subprocess.run([runtime,'-m','recognition.vlm_content','--worker',str(request_path),'--model',str(model_path),'--cache',str(cache_path),
+                    *(['--verify'] if verify else []),*flags],cwd=ROOT,check=True)
+
+
+def token_budget(request,verify=False):
+    """Generation limit for one request: a runaway answer stops near the size of a real one."""
+    if request['task']=='focus':return 768
+    if verify:return min(3072,1024+2*len(request.get('draft','')))
+    return 3072
 
 
 def worker(requests,model_path,cache_path,verify=False,backend='mlx',device='auto',quantization='none'):
     configure_environment()
     os.environ['HF_HUB_OFFLINE']='1';os.environ['HF_HUB_DISABLE_IMPLICIT_TOKEN']='1';os.environ['HF_HUB_DISABLE_TELEMETRY']='1'
-    from recognition.vlm_backends import create_backend
     cache_path=Path(cache_path);cache=json.loads(cache_path.read_text(encoding='utf-8')) if cache_path.exists() else {}
     model=None
     for request in requests:
         key=request['cache_key']
         cached=key in cache
         if key not in cache:
-            if model is None:model=create_backend(backend,model_path,device,quantization)
+            if model is None:
+                from recognition import vlm_server
+                # A resident model server (web app) answers without loading the weights again.
+                model=(vlm_server.RemoteBackend(os.environ[vlm_server.ENVIRONMENT],model_path,backend,device,quantization)
+                       if vlm_server.available() else create_backend(backend,model_path,device,quantization))
             prompt=(FOCUS_PROMPT if request['task']=='focus' else VERIFY_PROMPT+request['draft']) if verify else ('Formula Recognition:' if request['task'] in {'formula','focus'} else 'Text Recognition:')
             start=time.time()
-            result=model.generate(request['image'],prompt,max_tokens=3072)
+            result=model.generate(request['image'],prompt,max_tokens=token_budget(request,verify))
             if not result.strip():raise RuntimeError('VLM returned empty transcription')
             if re.search(r'(.{30,120})\1{4,}',result,re.S):raise RuntimeError('Repetitive VLM transcription')
             cache[key]={'text':result,'seconds':round(time.time()-start,2),'backend':backend,'device':device,'quantization':quantization}
@@ -413,7 +482,7 @@ def worker(requests,model_path,cache_path,verify=False,backend='mlx',device='aut
         print(request['id'],'cached' if cached else str(cache[key]['seconds'])+' seconds',flush=True)
 
 
-def build(source,out,work,model_path=None,python=None,verify_model=None,*,backend='auto',device='auto',quantization='none',paddle_device='cpu',use_verifier=True,timings=None,column_mode='stacked'):
+def build(source,out,work,model_path=None,python=None,verify_model=None,*,backend='auto',device='auto',quantization='none',paddle_device='cpu',use_verifier=True,timings=None,column_mode='stacked',line_height=0,verify_policy='regions',verify_scale=0):
     configure_environment()
     timings=timings if timings is not None else {};stage_start=time.time();layout_seconds=0.0
     runtime_config=resolve_vlm(ROOT,backend,python,model_path,verify_model,device,quantization)
@@ -437,7 +506,8 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
             os.environ.setdefault('PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK','True');os.environ.setdefault('MPLCONFIGDIR',str(work/'mpl'))
             if detector is None:
                 from paddleocr import LayoutDetection
-                detector=LayoutDetection(model_name='PP-DocLayout_plus-L',model_dir=str(model_dir),device=paddle_device,enable_mkldnn=False,cpu_threads=4)
+                from ocr.ocr_backends import cpu_threads
+                detector=LayoutDetection(model_name='PP-DocLayout_plus-L',model_dir=str(model_dir),device=paddle_device,enable_mkldnn=False,cpu_threads=cpu_threads())
             fine=list(detector.predict(str(source/page['rectified_path']),threshold=.25,layout_nms=True))[0].json['res']['boxes']
             fine_path.write_text(json.dumps(fine), encoding='utf-8');layout_seconds+=time.time()-layout_start
         regions=recognition_regions(page,raw,fine,np.array(image));plan=[]
@@ -457,11 +527,18 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
                     fill=tuple(int(v) for v in np.median(np.array(crop).reshape(-1,3),axis=0))
                     draw.rectangle([max(0,f[0]-box[0]-2),max(0,f[1]-box[1]-2),min(crop.width,f[2]-box[0]+2),min(crop.height,f[3]-box[1]+2)],fill=fill)
             # Fixed white padding prevents close crops from erasing integral limits.
-            scale=min(2,max(1,1400/max(crop.size)))
-            if scale>1:crop=crop.resize((round(crop.width*scale),round(crop.height*scale)),Image.Resampling.LANCZOS)
+            source_crop=crop
+            scale=crop_scale(crop.size,source_box,page['ocr_lines'],line_height)
+            if scale!=1:crop=crop.resize((round(crop.width*scale),round(crop.height*scale)),Image.Resampling.LANCZOS)
             crop=ImageOps.expand(crop,border=12,fill='white');path=work/(identifier+'.png');crop.save(path)
             key=hashlib.sha256(crop.tobytes()+str(crop.size).encode()+region['task'].encode()+model_digest.encode()+SCHEMA_VERSION.encode()).hexdigest()
             request={'id':identifier,'bbox':box,'source_bbox':source_box,'task':region['task'],'role':region['role'],'image':str(path),'cache_key':key}
+            if verify_scale and verify_scale<scale:
+                # The verifier reads a smaller copy: its time is mostly image-token prefill.
+                factor=max(verify_scale,min(1,1400/max(source_crop.size)))
+                small=source_crop.resize((round(source_crop.width*factor),round(source_crop.height*factor)),Image.Resampling.LANCZOS) if factor!=1 else source_crop
+                small=ImageOps.expand(small,border=12,fill='white');verify_path=work/(identifier+'_verify.png');small.save(verify_path)
+                request['verify_image']=str(verify_path);request['verify_digest']=hashlib.sha256(small.tobytes()+str(small.size).encode()).hexdigest()
             requests.append(request);plan.append(request)
         power_boxes=isolated_superscripts(np.array(image),page['ocr_lines']) if image.height>image.width*1.1 else []
         power_boxes=[b for b in power_boxes if not any(r['task']=='figure' and intersection(b,r['bbox'])/max(1,area(b))>.2 for r in regions)]
@@ -510,7 +587,7 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
     flags=['--backend',backend,'--device',device,'--quantization',quantization]
     timings['fine_layout']=round(layout_seconds,2);timings['planning']=round(time.time()-stage_start-layout_seconds,2)
     worker_start=time.time()
-    subprocess.run([runtime,'-m','recognition.vlm_content','--worker',str(request_path),'--model',str(model_path),'--cache',str(cache_path),*flags],cwd=ROOT,check=True)
+    run_worker(runtime,request_path,model_path,cache_path,flags)
     cache=json.loads(cache_path.read_text(encoding='utf-8'));verified={}
     def inference_seconds(answers,keys,focus):
         return round(sum(answers[k].get('seconds',0) for k,r in keys if (r['task']=='focus')==focus),2)
@@ -518,16 +595,19 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
                     'focus':inference_seconds(cache,[(r['cache_key'],r) for r in requests],True),'requests':len(requests)}
     if verify_model and model_ready(verify_model):
         verify_model=Path(verify_model).resolve();verify_hash=model_fingerprint(verify_model);verify_requests=[]
+        ocr_by_page={page['id']:page['ocr_lines'] for page in document['pages']}
         for request in requests:
             draft=cache[request['cache_key']]['text']
-            key=hashlib.sha256((request['cache_key']+draft+verify_hash+(FOCUS_PROMPT if request['task']=='focus' else VERIFY_PROMPT)).encode()).hexdigest()
-            verify_requests.append({**request,'draft':draft,'cache_key':key,'original_key':request['cache_key']})
+            if not needs_verification(request,draft,ocr_by_page[request['id'][:4]],verify_policy):continue
+            key=hashlib.sha256((request['cache_key']+draft+verify_hash+(FOCUS_PROMPT if request['task']=='focus' else VERIFY_PROMPT)+request.get('verify_digest','')).encode()).hexdigest()
+            verify_requests.append({**request,'image':request.get('verify_image',request['image']),'draft':draft,'cache_key':key,'original_key':request['cache_key']})
         verify_path=work/'verify_requests.json';verify_path.write_text(json.dumps(verify_requests,ensure_ascii=False,indent=2), encoding='utf-8');verify_cache=work/'verified.json'
         worker_start=time.time()
-        subprocess.run([runtime,'-m','recognition.vlm_content','--worker',str(verify_path),'--model',str(verify_model),'--cache',str(verify_cache),'--verify',*flags],cwd=ROOT,check=True)
+        run_worker(runtime,verify_path,verify_model,verify_cache,flags,verify=True)
         answers=json.loads(verify_cache.read_text(encoding='utf-8'));verified={r['original_key']:answers[r['cache_key']] for r in verify_requests}
         timings['qwen']={'wall':round(time.time()-worker_start,2),'regions':inference_seconds(answers,[(r['cache_key'],r) for r in verify_requests],False),
-                         'focus':inference_seconds(answers,[(r['cache_key'],r) for r in verify_requests],True),'requests':len(verify_requests)}
+                         'focus':inference_seconds(answers,[(r['cache_key'],r) for r in verify_requests],True),'requests':len(verify_requests),
+                         'skipped':len(requests)-len(verify_requests)}
     assemble_start=time.time()
     pages=[];records=[];focus_changes=[]
     for page, plan in zip(document['pages'], plans):

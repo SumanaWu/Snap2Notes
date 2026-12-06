@@ -2,9 +2,11 @@
 
 import io
 import json
+import os
 import re
 import subprocess
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from uuid import UUID
@@ -56,6 +58,51 @@ def readiness():
         return {"ready": False, "missing": ["Recognition runtime. See the setup instructions in README.md."]}
 
 
+SERVER = {"process": None}
+
+
+def vlm_server():
+    """Start (once) the resident VLM process; returns its socket path, or None.
+
+    Keeping GLM-OCR and the verifier loaded saves their start-up on every job.  When the
+    VLM environment is missing, jobs fall back to loading the models themselves.
+    """
+    address = DATA / "vlm.sock"
+    process = SERVER["process"]
+    if process is not None and process.poll() is None and address.exists():
+        return address
+    python = next((PIPELINE / relative for relative in (".venv-vlm/bin/python", ".venv-vlm/Scripts/python.exe")
+                   if (PIPELINE / relative).is_file()), None)
+    if python is None:
+        return None
+    DATA.mkdir(parents=True, exist_ok=True)
+    log = (DATA / "vlm_server.log").open("a", encoding="utf-8")
+    SERVER["process"] = subprocess.Popen([str(python), "-m", "recognition.vlm_server", "--socket", str(address)],
+                                         cwd=PIPELINE, stdout=log, stderr=subprocess.STDOUT)
+    for _ in range(300):
+        if address.exists():
+            return address
+        if SERVER["process"].poll() is not None:
+            return None
+        time.sleep(.1)
+    return None
+
+
+def job_environment():
+    """Environment of a pipeline job.
+
+    The resident VLM server is opt-in (``SNAP2NOTES_RESIDENT_VLM=1``): on a 16 GB Mac
+    keeping both models loaded measured no faster than loading them per job.
+    """
+    environment = dict(os.environ)
+    if os.environ.get("SNAP2NOTES_RESIDENT_VLM") != "1":
+        return environment
+    address = vlm_server()
+    if address:
+        environment["SNAP2NOTES_VLM_SERVER"] = str(address)
+    return environment
+
+
 def run(path):
     meta = path / "job.json"
     job = read_json(meta)
@@ -70,7 +117,7 @@ def run(path):
                 str(runtime()), str(PIPELINE / "pipeline.py"), "--ocr", "paddle",
                 "--input", str(path / "input"), "--output", str(output),
                 "--formula-work", str(path / "work"), "--resume",
-            ], stdout=log, stderr=subprocess.STDOUT, timeout=1800)
+            ], stdout=log, stderr=subprocess.STDOUT, timeout=1800, env=job_environment())
         if result.returncode not in (0, 2) or not (output / "notes.pdf").is_file():
             raise RuntimeError("Recognition did not produce a PDF. Check setup and retry.")
         document = read_json(output / "document.json")

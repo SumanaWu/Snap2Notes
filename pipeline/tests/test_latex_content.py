@@ -2,10 +2,15 @@ import sys
 from pathlib import Path
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from export.latex_content import math_text, math_risk, make_tex, text_tex, clean_math
+from export.latex_content import math_text, math_risk, make_tex, text_tex, clean_math, double_scripts
 
 
 class ContentExportTests(unittest.TestCase):
+    def test_double_scripts_are_grouped(self):
+        self.assertEqual(double_scripts(r'\phi_1_{(i, j)}'),r'{\phi_1}_{(i, j)}')
+        self.assertEqual(double_scripts(r'x^a^b'),r'{x^a}^b')
+        self.assertEqual(double_scripts(r'x_1^2'),r'x_1^2')
+
     def test_fractions_and_exponents_are_real_latex(self):
         value=math_text('1/4 + x^2 = 25%')
         self.assertIn(r'\frac{1}{4}',value)

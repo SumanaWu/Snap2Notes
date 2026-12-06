@@ -65,6 +65,12 @@ def merge_paddle_views(enhanced,color):
     return sorted(output,key=lambda line:(line['bbox'][1],line['bbox'][0]))
 
 
+def cpu_threads():
+    """Paddle CPU threads: the performance cores (up to 8), not a fixed 4."""
+    import os
+    return max(1,min(8,(os.cpu_count() or 4)-2))
+
+
 class PaddleOCRBackend:
     name='paddle'
     def __init__(self,det_dir=None,rec_dir=None,device='cpu'):
@@ -72,10 +78,13 @@ class PaddleOCRBackend:
         rec=Path(rec_dir or ROOT/'models/PP-OCRv5_server_rec_infer')
         if not det.is_dir() or not rec.is_dir():raise RuntimeError('OCR model missing. Run python download_model.py')
         from paddleocr import PaddleOCR
-        self.model=PaddleOCR(text_detection_model_name='PP-OCRv5_server_det',text_detection_model_dir=str(det),
-            text_recognition_model_name='PP-OCRv5_server_rec',text_recognition_model_dir=str(rec),
+        # The model name must match the weights (server or mobile); it is read from the folder name.
+        name=lambda folder,default:next((n for n in ('PP-OCRv5_server_det','PP-OCRv5_mobile_det','PP-OCRv5_server_rec','PP-OCRv5_mobile_rec')
+                                         if folder.name.startswith(n)),default)
+        self.model=PaddleOCR(text_detection_model_name=name(det,'PP-OCRv5_server_det'),text_detection_model_dir=str(det),
+            text_recognition_model_name=name(rec,'PP-OCRv5_server_rec'),text_recognition_model_dir=str(rec),
             use_doc_orientation_classify=False,use_doc_unwarping=False,use_textline_orientation=False,
-            return_word_box=True,device=device,enable_mkldnn=False,cpu_threads=4)
+            return_word_box=True,device=device,enable_mkldnn=False,cpu_threads=cpu_threads())
     def recognize(self,path):
         return normalize_paddle_result(list(self.model.predict(str(path),return_word_box=True))[0].json)
 

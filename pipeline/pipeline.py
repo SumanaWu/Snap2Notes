@@ -373,9 +373,22 @@ def main():
     parser.add_argument("--corrections", type=Path)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--resume", action="store_true", help="Reuse matching cached per-image inference")
+    parser.add_argument("--ocr-passes", type=int, choices=[1, 2], default=2,
+                        help="Paddle OCR on the enhanced view only (1) or also on the colour view (2)")
+    parser.add_argument("--crop-line-height", type=int, default=0,
+                        help="Size VLM crops so a text line is this many pixels tall (0: enlarge to 1400 px as before)")
+    parser.add_argument("--verify-policy", choices=["all", "regions", "selective", "none"], default="regions",
+                        help="Which VLM crops the verifier re-reads: regions and focus crops (all), every region "
+                             "(regions), regions the draft may have wrong (selective), or none")
+    parser.add_argument("--verify-scale", type=float, default=0,
+                        help="Verifier crops are not enlarged beyond this factor (0: same crop as the draft model)")
+    parser.add_argument("--fast", action="store_true",
+                        help="Speed preset: --ocr-passes 1 --verify-scale 1 (about 27%% faster; see PLAN.md M6)")
     parser.add_argument("--column-mode", choices=["stacked", "side-by-side"], default="stacked",
                         help="Whole-page columns (e.g. a two-panel whiteboard): one after another, or next to each other")
     args = parser.parse_args()
+    if args.fast:
+        args.ocr_passes, args.verify_scale = 1, args.verify_scale or 1
     # The OCR and content stages run in two processes on macOS; keep one wall-clock origin.
     started = float(os.environ.setdefault("SNAP2NOTES_T0", repr(time.time())))
     args.model_dir = args.model_dir or ROOT / "models" / (args.layout_model + "_infer")
@@ -428,8 +441,9 @@ def main():
         os.environ.setdefault("MPLCONFIGDIR", str(ROOT / ".cache/matplotlib"))
         load_start = time.time()
         from paddleocr import LayoutDetection
+        from ocr.ocr_backends import cpu_threads
         model = LayoutDetection(model_name=args.layout_model, model_dir=str(args.model_dir),
-                                device=args.paddle_device, enable_mkldnn=False, cpu_threads=4)
+                                device=args.paddle_device, enable_mkldnn=False, cpu_threads=cpu_threads())
         ocr_backend=create_ocr('vision' if args.ocr=='ensemble' else args.ocr,
             args.ocr_det_dir,args.ocr_rec_dir,args.vision_bin,args.paddle_device)
         verifier = None
@@ -454,6 +468,8 @@ def main():
             pid = f"p{index:03d}"
             digest = hashlib.sha256(file.read_bytes()).hexdigest()
             signature = f"{VERSION}|{digest}|{args.ocr}|{args.threshold}|{model_digest}|{verifier_digest}|{detector_digest}"
+            if args.ocr_passes == 1:
+                signature += "|single-pass"
             cache_path = out / "raw" / f"{pid}_page.json"
             if args.resume and cache_path.exists():
                 cached = json.loads(cache_path.read_text(encoding='utf-8'))
@@ -483,7 +499,7 @@ def main():
                 ocr_start = time.time()
                 lines = ocr_backend.recognize(ocr_path)
                 streams = {"vision_enhanced" if verifier else args.ocr: lines}
-                if args.ocr=='paddle':
+                if args.ocr=='paddle' and args.ocr_passes==2:
                     from ocr.ocr_backends import merge_paddle_views
                     color_lines=ocr_backend.recognize(out/path)
                     streams={'paddle_enhanced':lines,'paddle_color':color_lines}
@@ -560,7 +576,7 @@ def main():
         content_timings = {}
         build_vlm(out,out,args.formula_work/'vlm',vlm_options['model'],vlm_options['python'],vlm_options['verifier'],
             backend=vlm_options['backend'],device=vlm_options['device'],quantization=vlm_options['quantization'],paddle_device=args.paddle_device,
-            use_verifier=not args.no_vlm_verifier, timings=content_timings, column_mode=args.column_mode)
+            use_verifier=not args.no_vlm_verifier, timings=content_timings, column_mode=args.column_mode, line_height=args.crop_line_height, verify_policy=args.verify_policy, verify_scale=args.verify_scale)
         document["content_engine"] = "local_document_vlm"
         document['vlm_runtime']={k:str(v) if isinstance(v,Path) else v for k,v in vlm_options.items()}
         document["summary"]["human_action_required"] = False

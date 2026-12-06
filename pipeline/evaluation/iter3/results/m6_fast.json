@@ -1,0 +1,678 @@
+{
+ "label": "m6_fast",
+ "summary": {
+  "dev": {
+   "images": 5,
+   "cer": 0.1062,
+   "wer": 0.0284,
+   "formula_match": 0.7143,
+   "formulas": "70/98",
+   "color_accuracy": 0.9929,
+   "colored_recall": 0.8462,
+   "colored_precision": 1.0,
+   "style_recall": 1.0,
+   "style_by_type": {
+    "box": "3/3",
+    "highlight": "2/2",
+    "rule": "2/2",
+    "underline": "1/1"
+   },
+   "arrow_recall": 0.0,
+   "arrows": "0/4",
+   "figures_vectorised": "0/4",
+   "layout_errors": "1/9",
+   "seconds_per_page": 17.87
+  },
+  "heldout": {
+   "images": 5,
+   "cer": 0.0562,
+   "wer": 0.118,
+   "formula_match": 0.8667,
+   "formulas": "65/75",
+   "color_accuracy": 0.9852,
+   "colored_recall": 0.95,
+   "colored_precision": 0.9828,
+   "style_recall": 0.6667,
+   "style_by_type": {
+    "highlight": "2/2",
+    "underline": "0/1"
+   },
+   "arrow_recall": 0.8333,
+   "arrows": "5/6",
+   "figures_vectorised": "0/0",
+   "layout_errors": "0/0",
+   "seconds_per_page": 41.28
+  }
+ },
+ "runs": [
+  {
+   "run": "../data/iter3_runs/m6/dev_vs1",
+   "pages": 5,
+   "timings": {
+    "ocr_stage": {
+     "model_load": 3.57,
+     "pages": [
+      {
+       "id": "p001",
+       "ocr": 10.75,
+       "layout": 1.87,
+       "total": 12.8
+      },
+      {
+       "id": "p002",
+       "ocr": 9.22,
+       "layout": 1.36,
+       "total": 10.75
+      },
+      {
+       "id": "p003",
+       "ocr": 9.63,
+       "layout": 1.36,
+       "total": 11.17
+      },
+      {
+       "id": "p004",
+       "ocr": 9.39,
+       "layout": 1.6,
+       "total": 11.19
+      },
+      {
+       "id": "p005",
+       "ocr": 12.22,
+       "layout": 1.41,
+       "total": 13.88
+      }
+     ],
+     "total": 63.8
+    },
+    "content_stage": {
+     "fine_layout": 0.0,
+     "planning": 1.73,
+     "glm": {
+      "wall": 0.3,
+      "regions": 48.04,
+      "focus": 17.06,
+      "requests": 65
+     },
+     "qwen": {
+      "wall": 83.66,
+      "regions": 77.25,
+      "focus": 0,
+      "requests": 24,
+      "skipped": 41
+     },
+     "assemble": 1.02,
+     "compile": 2.05,
+     "total": 88.77
+    },
+    "wall_total": 89.34
+   },
+   "seconds_per_page": 17.87,
+   "results": [
+    {
+     "reference_chars": 422,
+     "char_errors": 4,
+     "cer": 0.0095,
+     "reference_words": 88,
+     "word_errors": 2,
+     "wer": 0.0227,
+     "formulas": 4,
+     "formulas_matched": 3,
+     "formulas_missed": [
+      "2^{8}"
+     ],
+     "color_aligned": 99,
+     "color_correct": 99,
+     "colored_reference": 2,
+     "colored_reference_hit": 2,
+     "colored_output": 2,
+     "colored_output_hit": 2,
+     "styles": [
+      {
+       "type": "highlight",
+       "text": "Lecture 26",
+       "hit": true
+      }
+     ],
+     "arrows": [
+      {
+       "from": "1K byte mem",
+       "to": "\\frac{2^{10}}{2^{6}}",
+       "hit": false
+      }
+     ],
+     "figures": 3,
+     "figure_items": 3,
+     "figures_vectorised": 0,
+     "layout": [
+      {
+       "type": "separate_lines",
+       "a": "each page table entry",
+       "b": "How many entries",
+       "b_occurrence": 0,
+       "ok": true
+      },
+      {
+       "type": "not_centered",
+       "text": "How many entries in the page table",
+       "occurrence": 1,
+       "ok": true
+      },
+      {
+       "type": "separate_lines",
+       "a": "complete virtual machine",
+       "b": "OS breaks physical",
+       "ok": true
+      }
+     ],
+     "layout_errors": 0,
+     "id": "1_lecture26",
+     "set": "dev",
+     "kind": "paper_handwritten"
+    },
+    {
+     "reference_chars": 279,
+     "char_errors": 69,
+     "cer": 0.2473,
+     "reference_words": 27,
+     "word_errors": 0,
+     "wer": 0.0,
+     "formulas": 4,
+     "formulas_matched": 2,
+     "formulas_missed": [
+      "\\int_C \\vec{F}\\cdot d\\vec{r} = \\int_C \\vec{F}\\cdot\\vec{T}\\,ds",
+      "\\vec{n} = \\vec{T}\\times\\vec{k} = \\begin{vmatrix} \\vec{i} & \\vec{j} & \\vec{k} \\\\ \\frac{\\partial x}{\\partial s} & \\frac{\\partial y}{\\partial s} & 0 \\\\ 0 & 0 & 1 \\end{vmatrix} = \\frac{\\partial y}{\\partial s}\\vec{i} - \\frac{\\partial x}{\\partial s}\\vec{j}"
+     ],
+     "color_aligned": 61,
+     "color_correct": 61,
+     "colored_reference": 17,
+     "colored_reference_hit": 17,
+     "colored_output": 17,
+     "colored_output_hit": 17,
+     "styles": [
+      {
+       "type": "box",
+       "text": "\\int_C \\vec{F}\\cdot\\vec{n}\\,ds",
+       "hit": true
+      },
+      {
+       "type": "box",
+       "text": "\\oint M\\,dy - N\\,ds",
+       "hit": true
+      }
+     ],
+     "arrows": [
+      {
+       "from": "\\oint M\\,dy - N\\,ds",
+       "to": "this means",
+       "hit": false
+      },
+      {
+       "from": "a closed curve",
+       "to": "starts and ends",
+       "hit": false
+      }
+     ],
+     "figures": 1,
+     "figure_items": 1,
+     "figures_vectorised": 0,
+     "layout": [
+      {
+       "type": "left_aligned",
+       "a": "integration around",
+       "b": "a closed curve",
+       "ok": false
+      },
+      {
+       "type": "left_aligned",
+       "a": "starts and ends",
+       "b": "at the same point",
+       "ok": true
+      }
+     ],
+     "layout_errors": 1,
+     "id": "2_circulation",
+     "set": "dev",
+     "kind": "paper_handwritten"
+    },
+    {
+     "reference_chars": 784,
+     "char_errors": 37,
+     "cer": 0.0472,
+     "reference_words": 88,
+     "word_errors": 1,
+     "wer": 0.0114,
+     "formulas": 30,
+     "formulas_matched": 21,
+     "formulas_missed": [
+      "sr(T) := \\min\\{r : T = \\sum_{j=1}^{r} (\\text{slice})_j\\}",
+      "\\mathbb{F}_3^n \\times \\mathbb{F}_3^n \\times \\mathbb{F}_3^n",
+      "T(x,y,z) = \\prod_{i=1}^{n} (1 - (x_i + y_i + z_i)^2)",
+      "1 - t^2 = \\begin{cases} 1, & t = 0 \\\\ 0, & t = \\pm 1 \\end{cases} \\Rightarrow T(x,y,z) = [x+y+z=0]",
+      "x+y+z=0 \\Leftrightarrow x=y=z=0",
+      "x^\\alpha y^\\beta z^\\gamma",
+      "|\\alpha| + |\\beta| + |\\gamma| \\leq 2n",
+      "sr(T) \\leq 3 \\cdot \\underbrace{\\left|\\{v \\in \\{0,1,2\\}^n : \\sum v_i \\leq \\frac{2}{3}n\\}\\right|}_{N}",
+      "\\leq 3N = O(2.7551^n)"
+     ],
+     "color_aligned": 259,
+     "color_correct": 253,
+     "colored_reference": 20,
+     "colored_reference_hit": 14,
+     "colored_output": 14,
+     "colored_output_hit": 14,
+     "styles": [
+      {
+       "type": "underline",
+       "text": "no",
+       "hit": true
+      },
+      {
+       "type": "box",
+       "text": "x + y + z = 0_n",
+       "hit": true
+      },
+      {
+       "type": "rule",
+       "text": "for some",
+       "hit": true
+      },
+      {
+       "type": "rule",
+       "text": "The slice rank",
+       "hit": true
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [
+      {
+       "type": "left_aligned",
+       "a": "Q (Cap",
+       "b": "Define a tensor",
+       "ok": true
+      },
+      {
+       "type": "below",
+       "a": "then",
+       "b": "Define a tensor",
+       "ok": true
+      },
+      {
+       "type": "not_centered",
+       "text": "Define a tensor",
+       "ok": true
+      },
+      {
+       "type": "left_aligned",
+       "a": "tensor of one",
+       "b": "Grouping monomials",
+       "ok": true
+      }
+     ],
+     "layout_errors": 0,
+     "id": "3_slice_rank",
+     "set": "dev",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 379,
+     "char_errors": 2,
+     "cer": 0.0053,
+     "reference_words": 20,
+     "word_errors": 1,
+     "wer": 0.05,
+     "formulas": 30,
+     "formulas_matched": 29,
+     "formulas_missed": [
+      "\\Theta(n^4)"
+     ],
+     "color_aligned": 121,
+     "color_correct": 121,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "styles": [
+      {
+       "type": "highlight",
+       "text": "(4)",
+       "hit": true
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "4_complexity",
+     "set": "dev",
+     "kind": "paper_handwritten"
+    },
+    {
+     "reference_chars": 1139,
+     "char_errors": 207,
+     "cer": 0.1817,
+     "reference_words": 129,
+     "word_errors": 6,
+     "wer": 0.0465,
+     "formulas": 30,
+     "formulas_matched": 15,
+     "formulas_missed": [
+      "\\phi(x)^T\\phi(x') = c\\,\\phi_1(x)^T\\phi_1(x') = c\\,k_1(x,x')",
+      "\\phi(x) = \\begin{bmatrix}\\phi_1(x)\\\\ \\phi_2(x)\\end{bmatrix} \\in \\mathbb{R}^{d_1+d_2}",
+      "k_2(x,x') = 2",
+      "\\phi(x)_{(i,j)} = \\phi_{1,i}(x)\\,\\phi_{2,j}(x)",
+      "\\phi(x)^T\\phi(x') = \\left(\\sum_{i=1}^{d_1} \\phi_{1,i}(x)\\phi_{1,i}(x')\\right)\\left(\\sum_{j=1}^{d_2}\\phi_{2,j}(x)\\phi_{2,j}(x')\\right)",
+      "\\phi(x)^T\\phi(x') = \\phi_1(f(x))^T\\phi_1(f(x')) = k_1(f(x), f(x'))",
+      "\\alpha_i \\geq 0",
+      "\\alpha_i k(x,x')^i",
+      "k'(x,x') = \\sum_{i=1}^{d} \\alpha_i k(x,x')^i",
+      "w = \\sum_{j=1}^{m} \\alpha_j \\phi(x_j)",
+      "\\min_{\\alpha\\in\\mathbb{R}^m} \\sum_{j=1}^{m}\\sum_{i=1}^{m} \\alpha_j\\alpha_i k(x_j,x_i)",
+      "y_i \\sum_{j=1}^{m} \\alpha_j k(x_j, x_i) \\geq 1",
+      "k(x_j, x_i) = 1",
+      "\\min_{\\alpha\\in\\mathbb{R}^m} \\sum_{i=1}^{m} \\alpha_i^2",
+      "y_i\\alpha_i \\geq 1"
+     ],
+     "color_aligned": 301,
+     "color_correct": 301,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "styles": [],
+     "arrows": [
+      {
+       "from": "\\phi_1(x)^T\\phi_1",
+       "to": "k_1(x,x') + k_2",
+       "hit": false
+      }
+     ],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "5_kernel",
+     "set": "dev",
+     "kind": "paper_handwritten"
+    }
+   ]
+  },
+  {
+   "run": "../data/iter3_runs/m6/ho_fast",
+   "pages": 6,
+   "timings": {
+    "ocr_stage": {
+     "model_load": 2.78,
+     "pages": [
+      {
+       "id": "p001",
+       "ocr": 8.75,
+       "layout": 1.77,
+       "total": 10.71
+      },
+      {
+       "id": "p002",
+       "ocr": 5.59,
+       "layout": 1.44,
+       "total": 7.15
+      },
+      {
+       "id": "p003",
+       "ocr": 10.15,
+       "layout": 1.26,
+       "total": 11.62
+      },
+      {
+       "id": "p004",
+       "ocr": 11.31,
+       "layout": 1.27,
+       "total": 12.75
+      },
+      {
+       "id": "p005",
+       "ocr": 9.97,
+       "layout": 1.27,
+       "total": 11.41
+      },
+      {
+       "id": "p006",
+       "ocr": 6.43,
+       "layout": 1.27,
+       "total": 7.78
+      }
+     ],
+     "total": 64.73
+    },
+    "content_stage": {
+     "fine_layout": 8.04,
+     "planning": 1.24,
+     "glm": {
+      "wall": 58.72,
+      "regions": 44.18,
+      "focus": 9.08,
+      "requests": 83
+     },
+     "qwen": {
+      "wall": 109.72,
+      "regions": 102.51,
+      "focus": 0,
+      "requests": 54,
+      "skipped": 29
+     },
+     "assemble": 0.98,
+     "compile": 3.17,
+     "total": 181.87
+    },
+    "wall_total": 247.69
+   },
+   "seconds_per_page": 41.28,
+   "results": [
+    {
+     "reference_chars": 311,
+     "char_errors": 63,
+     "cer": 0.2026,
+     "reference_words": 29,
+     "word_errors": 8,
+     "wer": 0.2759,
+     "formulas": 9,
+     "formulas_matched": 7,
+     "formulas_missed": [
+      "E[Y_{d+1}] \\leq \\sum_y \\sum_z P(Y_d = y) \\cdot P(Z_d = z \\mid Y_d = y) \\cdot f(z,y)",
+      "= \\sum_y \\sum_z P(Y_d = y) \\cdot \\frac{1}{y} \\cdot f(z,y)"
+     ],
+     "color_aligned": 97,
+     "color_correct": 97,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "styles": [],
+     "arrows": [
+      {
+       "from": "placeholder function",
+       "to": "f(z,y)",
+       "hit": false
+      }
+     ],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "h1",
+     "set": "heldout",
+     "kind": "blackboard"
+    },
+    {
+     "reference_chars": 229,
+     "char_errors": 11,
+     "cer": 0.048,
+     "reference_words": 25,
+     "word_errors": 5,
+     "wer": 0.2,
+     "formulas": 14,
+     "formulas_matched": 12,
+     "formulas_missed": [
+      "\\text{range}(T) \\subseteq W",
+      "T(x+y) = Tx + Ty = u + v \\in W"
+     ],
+     "color_aligned": 69,
+     "color_correct": 69,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "styles": [
+      {
+       "type": "underline",
+       "text": "Proof:",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "h2",
+     "set": "heldout",
+     "kind": "blackboard"
+    },
+    {
+     "reference_chars": 543,
+     "char_errors": 7,
+     "cer": 0.0129,
+     "reference_words": 57,
+     "word_errors": 1,
+     "wer": 0.0175,
+     "formulas": 19,
+     "formulas_matched": 18,
+     "formulas_missed": [
+      "\\frac{1}{3n^2 + n} \\leq \\frac{1}{3n^2}"
+     ],
+     "color_aligned": 138,
+     "color_correct": 138,
+     "colored_reference": 6,
+     "colored_reference_hit": 6,
+     "colored_output": 6,
+     "colored_output_hit": 6,
+     "styles": [
+      {
+       "type": "highlight",
+       "text": "non-negative",
+       "hit": true
+      },
+      {
+       "type": "highlight",
+       "text": "a_n \\leq b_n",
+       "hit": true
+      }
+     ],
+     "arrows": [
+      {
+       "from": "positive terms",
+       "to": "\\frac{\\sin^2(n)}{n^2}",
+       "hit": true
+      },
+      {
+       "from": "positive terms",
+       "to": "\\frac{1}{3n^2 + n}",
+       "hit": true
+      }
+     ],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "h3",
+     "set": "heldout",
+     "kind": "paper_handwritten"
+    },
+    {
+     "reference_chars": 500,
+     "char_errors": 26,
+     "cer": 0.052,
+     "reference_words": 29,
+     "word_errors": 3,
+     "wer": 0.1034,
+     "formulas": 15,
+     "formulas_matched": 10,
+     "formulas_missed": [
+      "\\sum_{m=3}^{\\infty} \\frac{2}{7^m} = \\frac{2}{7^3}\\left(1 + \\frac{1}{7} + \\frac{1}{7^2} + \\cdots\\right) = \\frac{2}{7^3}\\sum_{k=1}^{\\infty}\\left(\\frac{1}{7}\\right)^{k-1} = \\sum_{k=1}^{\\infty}\\frac{2}{7^3}\\left(\\frac{1}{7}\\right)^{k-1}",
+      "r = \\frac{1}{7} < 1",
+      "\\sum_{k=1}^{\\infty}\\frac{2}{7^3}\\left(\\frac{1}{7}\\right)^{k-1} = \\frac{a}{1-r} = \\frac{\\frac{2}{7^3}}{1-\\frac{1}{7}}",
+      "\\Rightarrow S_n = \\frac{a - ar^{n+1}}{1-r}",
+      "|r| \\geq 1"
+     ],
+     "color_aligned": 142,
+     "color_correct": 140,
+     "colored_reference": 24,
+     "colored_reference_hit": 24,
+     "colored_output": 26,
+     "colored_output_hit": 24,
+     "styles": [],
+     "arrows": [
+      {
+       "from": "\\frac{2}{7^3}",
+       "to": "a",
+       "hit": true
+      },
+      {
+       "from": "\\left(\\frac{1}{7}\\right)",
+       "to": "r",
+       "hit": true
+      },
+      {
+       "from": "\\frac{a - ar^{n+1}}{1-r}",
+       "to": "Formula for the",
+       "hit": true
+      }
+     ],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "h4",
+     "set": "heldout",
+     "kind": "paper_handwritten"
+    },
+    {
+     "reference_chars": 357,
+     "char_errors": 2,
+     "cer": 0.0056,
+     "reference_words": 21,
+     "word_errors": 2,
+     "wer": 0.0952,
+     "formulas": 18,
+     "formulas_matched": 18,
+     "formulas_missed": [],
+     "color_aligned": 94,
+     "color_correct": 88,
+     "colored_reference": 90,
+     "colored_reference_hit": 84,
+     "colored_output": 84,
+     "colored_output_hit": 84,
+     "styles": [],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "h5",
+     "set": "heldout",
+     "kind": "tablet_handwritten"
+    }
+   ]
+  }
+ ]
+}

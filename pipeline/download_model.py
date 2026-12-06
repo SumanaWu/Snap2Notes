@@ -8,12 +8,14 @@ from runtime.runtime_support import MODEL_REPOS,apple_silicon,configure_environm
 
 MODELS = {"layout": "PP-DocLayoutV3", "recognizer": "PP-OCRv5_server_rec", "baseline": "PP-DocLayout_plus-L",
           "detector": "PP-OCRv5_server_det"}
+# Optional faster OCR (``pipeline.py --ocr-models mobile``); not part of the default download.
+OPTIONAL = {"mobile-detector": "PP-OCRv5_mobile_det", "mobile-recognizer": "PP-OCRv5_mobile_rec"}
 VLM_MODELS={"document-vlm":"primary","vlm-verifier":"verifier"}
 
 def main():
     configure_environment()
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model",choices=["default",*MODELS,*VLM_MODELS],default="default")
+    parser.add_argument("--model",choices=["default",*MODELS,*OPTIONAL,*VLM_MODELS],default="default")
     parser.add_argument('--profile',choices=['ocr','vlm'],default='ocr',
                         help='Download the OCR and layout weights, with VLM weights for the vlm profile')
     parser.add_argument('--backend',choices=['auto','mlx','transformers'],default='auto')
@@ -31,7 +33,7 @@ def main():
         return
     keys = list(MODELS) if args.model == 'default' else [args.model]
     for key in keys:
-        name=MODELS[key]
+        name={**MODELS,**OPTIONAL}[key]
         target=root/(name+"_infer")
         if (target/"inference.pdiparams").is_file() and (target/"inference.yml").is_file():
             print("Already present:",name);continue
