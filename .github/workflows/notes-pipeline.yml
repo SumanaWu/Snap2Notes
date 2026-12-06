@@ -2,19 +2,33 @@ name: Notes pipeline cross-platform checks
 on:
   push:
     paths:
-      - 'notes_pipeline/**'
+      - 'pipeline/**'
+      - 'web/**'
       - '.github/workflows/notes-pipeline.yml'
   pull_request:
     paths:
-      - 'notes_pipeline/**'
+      - 'pipeline/**'
+      - 'web/**'
       - '.github/workflows/notes-pipeline.yml'
   workflow_dispatch:
 defaults:
   run:
-    working-directory: notes_pipeline
+    working-directory: pipeline
 permissions:
   contents: read
 jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r web/requirements.txt httpx
+      - run: python -m unittest discover -s web/tests -v
   unit:
     strategy:
       fail-fast: false

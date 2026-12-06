@@ -1,0 +1,114 @@
+"""Local storage and the background process for a recognition job."""
+
+import io
+import json
+import subprocess
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from uuid import UUID
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+PIPELINE = ROOT / "pipeline"
+DATA = ROOT / "data"
+JOBS = DATA / "web_runs"
+EXECUTOR = ThreadPoolExecutor(max_workers=1)
+LOCK = threading.Lock()
+ACTIVE = set()
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save(path, value):
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+    temp.replace(path)
+
+
+def directory(job_id):
+    return JOBS / str(UUID(job_id))
+
+
+def runtime():
+    for relative in (".venv/bin/python", ".venv/Scripts/python.exe"):
+        python = PIPELINE / relative
+        if python.is_file():
+            return python
+    raise RuntimeError("Install the recognition environment using pipeline/bootstrap.py.")
+
+
+def readiness():
+    try:
+        result = subprocess.run([str(runtime()), str(PIPELINE / "doctor.py")],
+                                capture_output=True, text=True, timeout=60)
+        report = json.loads(result.stdout)
+        issues = [name for name, ready in report["checks"].items() if not ready]
+        if not report.get("vlm", {}).get("verifier") and report["checks"].get("vlm"):
+            issues.append("Qwen3-VL verifier")
+        return {"ready": report["ready"] and not issues, "missing": issues}
+    except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired):
+        return {"ready": False, "missing": ["Recognition runtime. See the setup instructions in README.md."]}
+
+
+def run(path):
+    meta = path / "job.json"
+    job = read_json(meta)
+    output = path / "result"
+    try:
+        job.update(status="processing", error=None, failed=[])
+        save(meta, job)
+        # A retry can reuse inference, but must not serve a PDF left by a previous attempt.
+        (output / "notes.pdf").unlink(missing_ok=True)
+        with (path / "pipeline.log").open("w", encoding="utf-8") as log:
+            result = subprocess.run([
+                str(runtime()), str(PIPELINE / "pipeline.py"), "--ocr", "paddle",
+                "--input", str(path / "input"), "--output", str(output),
+                "--formula-work", str(path / "work"), "--resume",
+            ], stdout=log, stderr=subprocess.STDOUT, timeout=1800)
+        if result.returncode not in (0, 2) or not (output / "notes.pdf").is_file():
+            raise RuntimeError("Recognition did not produce a PDF. Check setup and retry.")
+        document = read_json(output / "document.json")
+        failed = [job["files"][int(item["source"].split(".")[0])-1]
+                  for item in document.get("failures", [])]
+        job.update(status="partial" if failed else "complete", failed=failed)
+    except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
+        message = str(error) if isinstance(error, RuntimeError) else "Recognition failed. Check the job log and retry."
+        job.update(status="error", error=message)
+    finally:
+        with LOCK:
+            try:
+                save(meta, job)
+            finally:
+                ACTIVE.discard(path.name)
+
+
+def enqueue(path):
+    with LOCK:
+        if path.name in ACTIVE:
+            return False
+        job = read_json(path / "job.json")
+        job.update(status="queued", error=None, failed=[])
+        save(path / "job.json", job)
+        ACTIVE.add(path.name)
+        EXECUTOR.submit(run, path)
+        return True
+
+
+def status(path):
+    with LOCK:
+        job = read_json(path / "job.json")
+        if job["status"] in {"queued", "processing"} and path.name not in ACTIVE:
+            job.update(status="interrupted", error="The server stopped during recognition. Retry to continue.")
+        return job
+
+
+def latex_archive(output):
+    buffer = io.BytesIO()
+    with ZipFile(buffer, "w") as archive:
+        archive.write(output / "content.tex", "content.tex")
+        for image in sorted((output / "figures").glob("*.png")):
+            archive.write(image, f"figures/{image.name}")
+    return buffer.getvalue()

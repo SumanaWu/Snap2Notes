@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snap2Notes</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header><div class="identity"><span class="mark" aria-hidden="true">S</span><span>Snap2Notes</span></div><select id="history" aria-label="Recent runs"><option value="">Recent runs</option></select></header>
+<main>
+<section class="intro"><h1>Turn photos into notes.</h1><p>Upload classroom photos to reconstruct text, equations, and figures as PDF and editable LaTeX.</p></section>
+<form id="upload" class="panel upload">
+<div class="upload-head"><div><h2>Source photos</h2><p>Choose up to 12 images. Set their order before starting.</p></div>
+<label class="pick">Choose photos <input id="files" type="file" accept=".jpg,.jpeg,.png,.heic,.heif,.webp,.tif,.tiff" multiple></label></div>
+<ol id="selection"></ol>
+<button id="start" disabled type="submit">Generate notes</button>
+</form>
+<p id="setup" class="notice" hidden></p>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="result" hidden>
+<div class="result-head"><h2>Results</h2><div class="actions"><button id="retry" hidden>Retry run</button><a id="pdf" hidden>Download PDF</a><a id="tex" hidden>Download LaTeX</a><a id="md" hidden>Download Markdown</a></div></div>
+<div class="workspace">
+<section class="panel"><div class="pane-head"><h3>Original photo</h3><select id="pages" aria-label="Original photo"></select></div><div class="photo"><img id="photo" alt="Uploaded classroom photo"></div></section>
+<section class="panel"><div class="pane-head"><h3>Generated notes</h3><a id="open-pdf" target="_blank" rel="noopener" hidden>Open PDF</a></div><p id="empty" class="empty">The PDF will appear here after recognition.</p><iframe id="preview" title="Generated notes PDF" hidden></iframe><pre id="legacy" hidden></pre></section>
+</div>
+</section>
+</main>
+</body></html>

@@ -1,0 +1,5 @@
+fastapi>=0.115,<1
+uvicorn>=0.23,<1
+python-multipart>=0.0.18,<1
+pillow>=11,<12
+pillow-heif>=0.18,<2

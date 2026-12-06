@@ -1,0 +1,3 @@
+# Shared MLX worker dependencies.
+-r requirements-vlm-transformers.txt
+-r requirements-vlm-mlx.txt
