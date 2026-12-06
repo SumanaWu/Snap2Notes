@@ -91,7 +91,7 @@ def math_risk(s):
 
 PREAMBLE=r'''\documentclass[11pt,a4paper]{article}
 \usepackage[margin=22mm]{geometry}
-\usepackage{fontspec,xeCJK,amsmath,amssymb,graphicx,booktabs,array,adjustbox,enumitem}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,graphicx,booktabs,array,adjustbox,enumitem,tabularx}
 __NOTES_FONTS__
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -207,6 +207,10 @@ def make_tex(content):
     rows=[PREAMBLE.replace('__NOTES_FONTS__',latex_font_setup())]
     def table_tex(item):
         cells=item['rows'];n=max((len(r) for r in cells),default=1)
+        if item.get('header') is False and n==2:
+            return '\n'.join([r'\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}\toprule',
+                              *[' & '.join(segments_tex(c) for c in row)+r' \\' for row in cells],
+                              r'\bottomrule\end{tabularx}'])
         result=[r'\begin{adjustbox}{max width=\linewidth}\begin{tabular}{'+r'@{\hspace{1.5em}}'.join('l' for _ in range(n))+r'}\toprule']
         for ri,row in enumerate(cells):
             result.append(' & '.join(segments_tex(c) for c in row)+r' \\'+(r'\midrule' if ri==0 else ''))
@@ -225,6 +229,8 @@ def make_tex(content):
             body = r'\includegraphics[width=' + str(fraction) + r'\linewidth,height=.8\textheight,keepaspectratio]{' + item['path'] + '}'
         elif kind == 'table':
             body = table_tex(item)
+            if positioned:
+                return r'\par\smallskip\noindent ' + body + r'\par\smallskip'
         else:
             return ''
         return body + r'\par' if positioned else r'\begin{center}' + body + r'\end{center}'

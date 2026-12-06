@@ -4,12 +4,38 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from reconstruction.document_layout import describe_items, layout_bands
+from reconstruction.document_layout import describe_items, layout_bands, paired_table_rows
 from export.latex_content import make_tex
 from recognition.vlm_content import markdown_items, recognition_regions
 
 
 class SourceLayoutTests(unittest.TestCase):
+    def test_table_regions_keep_a_narrow_slide_gutter(self):
+        items = []
+        for name, kind, box in [
+            ('title', 'heading', [120, 30, 840, 80]),
+            ('first', 'paragraph', [130, 120, 485, 240]),
+            ('second', 'paragraph', [130, 295, 450, 390]),
+            ('label', 'heading', [492, 113, 605, 145]),
+            ('grid', 'table', [491, 150, 850, 520]),
+        ]:
+            item = {'kind': kind}
+            describe_items([item], {'id': name, 'source_bbox': box}, [])
+            items.append(item)
+        self.assertEqual([[indices for _, indices in band] for band in layout_bands(items, 1000)],
+                         [[[0]], [[1, 2], [3, 4]]])
+
+    def test_flattened_table_uses_ocr_for_boundaries_and_preserves_transcription(self):
+        items = markdown_items('SOC Code 13-2011\nArea Selected New York County')
+        region = {'source_bbox': [0, 0, 500, 80]}
+        lines = [{'text': text, 'bbox': box} for text, box in [
+            ('SOCCode', [0, 1, 80, 20]), ('13-2011', [420, 2, 490, 20]),
+            ('Area Selected', [0, 30, 100, 50]), ('NewYorkCnty', [350, 33, 490, 53]),
+        ]]
+        self.assertEqual(paired_table_rows(items, region, lines),
+                         [['SOC Code', '13-2011'], ['Area Selected', 'New York County']])
+        self.assertEqual(paired_table_rows(items, region, lines[:-1]), [])
+
     def test_header_columns_indent_and_aligned_native_equations(self):
         items = []
         for name, box, markdown, lines in [

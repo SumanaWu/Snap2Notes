@@ -45,6 +45,20 @@ class DocumentVLMTests(unittest.TestCase):
         self.assertEqual(len(items),1);self.assertEqual(items[0]['kind'],'table')
         self.assertNotIn(r'\includegraphics',make_tex({'pages':[{'items':items}]}))
 
+    def test_markdown_table_preserves_currency_and_native_math(self):
+        items = markdown_items('Wage | Hourly | Expression\n---|---|:---:\nI | $35.13 | $x^2$\n\nNext topic')
+        self.assertEqual([item['kind'] for item in items], ['table', 'paragraph'])
+        self.assertEqual(items[0]['rows'][1], [[{'text': 'I'}], [{'text': '$35.13'}], [{'latex': 'x^2'}]])
+        self.assertIn(r'I & \$35.13 & \(x^2\)', make_tex({'pages': [{'items': items}]}))
+
+    def test_fine_layout_cannot_restore_excluded_figures(self):
+        toolbar, person, diagram = [0, 0, 1000, 100], [820, 595, 1000, 800], [200, 300, 510, 550]
+        page = {'rectified_size': [1000, 800], 'ocr_lines': [{'text': 'History', 'bbox': [40, 20, 120, 45]}],
+                'blocks': [{'type': 'ignore', 'bbox': box} for box in (toolbar, person)]}
+        raw = [{'label': 'text', 'score': .8, 'coordinate': [5, 0, 998, 102]}]
+        fine = [{'label': 'image', 'score': .8, 'coordinate': box} for box in (toolbar, person, diagram)]
+        self.assertEqual(recognition_regions(page, raw, fine), [{'bbox': diagram, 'task': 'figure', 'role': 'figure'}])
+
     def test_two_column_board_is_read_by_columns(self):
         page={'rectified_size':[1000,800],'blocks':[],'ocr_lines':[]}
         raw=[{'label':'text','score':.9,'coordinate':[40,160,540,760]},

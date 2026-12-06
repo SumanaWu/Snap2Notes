@@ -14,10 +14,10 @@ import sys
 import time
 import cv2
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 from recognition.image_geometry import area, intersection, clip_box
 from export.latex_content import clean_math, math_risk, compile_content
-from reconstruction.document_layout import describe_items
+from reconstruction.document_layout import describe_items, paired_table_rows
 from recognition.math_geometry import isolated_superscripts,superscript_loop_count
 from runtime.runtime_support import resolve_vlm,find_runtime,configure_environment,model_ready,model_fingerprint
 
@@ -104,6 +104,16 @@ def inline_segments(text):
     return segments or [{'text':text}]
 
 
+def table_cell(text):
+    # A currency amount in a table cell is literal text.
+    if re.fullmatch(r'\$\s*\d[\d,.]*', text):
+        return [{'text':text}]
+    segments=inline_segments(text)
+    for segment in segments:
+        if 'text' in segment:segment['text']=segment['text'].replace(r'\|','|')
+    return segments
+
+
 class HTMLTable(HTMLParser):
     def __init__(self):super().__init__();self.rows=[];self.cell=None;self.row=None
     def handle_starttag(self,tag,attrs):
@@ -115,7 +125,7 @@ class HTMLTable(HTMLParser):
     def handle_endtag(self,tag):
         if tag in ('td','th') and self.cell is not None:
             if self.row is None:self.row=[]
-            self.row.append(inline_segments(html.unescape(self.cell.strip())));self.cell=None
+            self.row.append(table_cell(html.unescape(self.cell.strip())));self.cell=None
         elif tag=='tr' and self.row is not None:self.rows.append(self.row);self.row=None
 
 
@@ -123,8 +133,32 @@ def markdown_items(markdown):
     markdown=re.sub(r'^```(?:markdown|latex|text)?\s*\n|\n```\s*$','',markdown.strip())
     pattern=re.compile(r'\$\$(.*?)\$\$|\\\[(.*?)\\\]|(<table\b.*?</table>)',re.S|re.I)
     items=[]
+
+    def cells(line):
+        parts=re.split(r'(?<!\\)\|',line.strip())
+        if len(parts)>1 and not parts[0]:parts.pop(0)
+        if len(parts)>1 and not parts[-1]:parts.pop()
+        return [part.strip() for part in parts]
+
     def prose(text):
-        for line in text.splitlines():
+        lines=text.splitlines()
+        index=0
+        while index<len(lines):
+            line=lines[index]
+            index+=1
+            header=cells(line)
+            if len(header)>1 and index<len(lines):
+                separator=cells(lines[index])
+                if len(separator)==len(header) and all(re.fullmatch(r':?-{3,}:?', c) for c in separator):
+                    rows=[header]
+                    index+=1
+                    while index<len(lines):
+                        row=cells(lines[index])
+                        if len(row)!=len(header):break
+                        rows.append(row)
+                        index+=1
+                    items.append({'kind':'table','rows':[[table_cell(c) for c in row] for row in rows]})
+                    continue
             line=line.strip()
             if not line:continue
             line=re.sub(r'\*\*([^*]+)\*\*',r'\1',line)
@@ -133,6 +167,7 @@ def markdown_items(markdown):
             if not line:continue
             heading=re.match(r'^#{1,6}\s+(.+)',line)
             line=heading.group(1) if heading else line
+            if not heading:line=re.sub(r'^(?:[-*+]\s+)', '• ', line)
             segments=inline_segments(line)
             if len(segments)==1 and 'latex' in segments[0]:items.append({'kind':'math','latex':segments[0]['latex']})
             else:items.append({'kind':'heading' if heading else 'paragraph','segments':segments})
@@ -151,10 +186,16 @@ def markdown_items(markdown):
     return items
 
 
+def excluded_region(box, ignored):
+    return any(intersection(box, mask) > .5 * area(box) for mask in ignored)
+
+
 def recognition_regions(page,raw,fine=None,rgb=None):
     """Plan from detector geometry, never filenames, sample answers or correction files."""
     width,height=page['rectified_size'];bounds=[0,0,width,height]
-    text=[v for v in raw if v['label'] in {'text','paragraph_title','doc_title','display_formula','inline_formula','table'} and v['score']>=.28]
+    ignored=[b['bbox'] for b in page['blocks'] if b['type']=='ignore']
+    text=[v for v in raw if v['label'] in {'text','paragraph_title','doc_title','display_formula','inline_formula','table'}
+          and v['score']>=.28 and not excluded_region(v['coordinate'],ignored)]
     large=[v for v in text if v['label']=='text' and v['coordinate'][3]-v['coordinate'][1]>height*.4
            and width*.25<v['coordinate'][2]-v['coordinate'][0]<width*.7]
     columns=None
@@ -181,7 +222,7 @@ def recognition_regions(page,raw,fine=None,rgb=None):
         column_regions = []
     figures=[]
     for block in page['blocks']:
-        if block['type']!='figure':continue
+        if block['type']!='figure' or excluded_region(block['bbox'],ignored):continue
         box=block['bbox'];contained=[l for l in page['ocr_lines'] if intersection(box,l['bbox'])/max(1,area(l['bbox']))>.7]
         if area(box)>width*height*.25 and len(contained)>5:continue
         figures.append({'bbox':box,'task':'figure','role':'figure'})
@@ -189,6 +230,7 @@ def recognition_regions(page,raw,fine=None,rgb=None):
         formulas=[v['coordinate'] for v in fine if v['label']=='formula' and v['score']>=.3]
         for candidate in fine:
             box=candidate['coordinate'];bw,bh=box[2]-box[0],box[3]-box[1]
+            if excluded_region(box,ignored):continue
             if candidate['label']=='image' and candidate['score']>=.25 and bw>width*.15:
                 if any(intersection(box,f)/max(1,area(box))>.4 for f in formulas):continue
                 figures.append({'bbox':box,'task':'figure','role':'figure'})
@@ -223,12 +265,12 @@ def recognition_regions(page,raw,fine=None,rgb=None):
             continue
         prose=[word for line in page['ocr_lines'] if intersection(box,line['bbox'])/max(1,area(line['bbox']))>.5 for word in re.findall(r'\b[A-Za-z]{4,}\b',line['text'])]
         result.append({'bbox':box,'task':'formula' if region['label'] in {'display_formula','inline_formula'} and len(prose)<2 else 'text',
-                       'role':'heading' if region['label'] in {'doc_title','paragraph_title'} or (box[1]<height*.06 and box[2]-box[0]<width*.6) else 'body'})
+                       'role':'table' if region['label']=='table' else
+                       'heading' if region['label'] in {'doc_title','paragraph_title'} or (box[1]<height*.06 and box[2]-box[0]<width*.6) else 'body'})
     result+=figures
     for line in page['ocr_lines']:
         box=line['bbox'];coverage=sum(intersection(box,r['bbox']) for r in result)/max(1,area(box))
-        ignored=any(b['type']=='ignore' and intersection(box,b['bbox'])/max(1,area(box))>.5 for b in page['blocks'])
-        if coverage<.5 and not ignored and len(line['text'].strip())>=3:
+        if coverage<.5 and not excluded_region(box,ignored) and len(line['text'].strip())>=3:
             result.append({'bbox':box,'task':'text','role':'recovered_text'})
     if not result:return [{'bbox':bounds,'task':'text','role':'body'}]
     if column_regions:
@@ -288,6 +330,8 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
             fine=list(detector.predict(str(source/page['rectified_path']),threshold=.25,layout_nms=True))[0].json['res']['boxes']
             fine_path.write_text(json.dumps(fine), encoding='utf-8')
         regions=recognition_regions(page,raw,fine,np.array(image));plan=[]
+        ignored=[b['bbox'] for b in page['blocks'] if b['type']=='ignore']
+        masks=ignored+[r['bbox'] for r in regions if r['task']=='figure']
         for index,region in enumerate(regions):
             source_box=clip_box(region['bbox'],*image.size);box=source_box;pad=5
             box=clip_box([box[0]-pad,box[1]-pad,box[2]+pad,box[3]+pad],*image.size)
@@ -295,12 +339,9 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
             if region['task']=='figure':
                 path='figures/'+identifier+'.png';crop.save(out/path)
                 plan.append({'id':identifier,'source_bbox':source_box,'figure':path,'width_fraction':min(.85,max(.25,crop.width/image.width*1.3))});continue
-            # A figure alongside prose is removed from OCR input, then placed separately.
-            from PIL import ImageDraw
+            # Keep figures and excluded scenery out of neighboring text crops.
             draw=ImageDraw.Draw(crop)
-            for figure in regions:
-                if figure['task']!='figure':continue
-                f=figure['bbox']
+            for f in masks:
                 if intersection(f,box)>0:
                     fill=tuple(int(v) for v in np.median(np.array(crop).reshape(-1,3),axis=0))
                     draw.rectangle([max(0,f[0]-box[0]-2),max(0,f[1]-box[1]-2),min(crop.width,f[2]-box[0]+2),min(crop.height,f[3]-box[1]+2)],fill=fill)
@@ -343,7 +384,7 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
         unique=[]
         for box in focus_boxes:
             if not any(intersection(box,b)/max(1,min(area(box),area(b)))>.85 for b in unique):unique.append(box)
-        for index,box in enumerate(unique[:12]):
+        for index,box in enumerate([b for b in unique if not excluded_region(b,ignored)][:12]):
             hint=focus_hints.get(tuple(box),'')
             power_probe=box in power_boxes
             box=clip_box([box[0]-6,box[1]-6,box[2]+6,box[3]+6],*image.size);crop=image.crop(box)
@@ -382,6 +423,9 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
                 if math_risk(latex)>=100:raise RuntimeError('Formula transcription failed structural validation')
                 parsed=[{'kind':'math','latex':latex}]
             else:parsed=markdown_items(text)
+            if region['role']=='table':
+                rows=paired_table_rows(parsed,region,page['ocr_lines'])
+                if rows:parsed=[{'kind':'table','header':False,'rows':[[table_cell(c) for c in row] for row in rows]}]
             corrections=[]
             for probe in requests:
                 if not probe.get('probe') or probe['id'][:4]!=region['id'][:4] or intersection(probe['bbox'],region['bbox'])/max(1,area(probe['bbox']))<.65:continue
@@ -426,6 +470,9 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
     (out/'focus_changes.json').write_text(json.dumps(focus_changes,ensure_ascii=False,indent=2), encoding='utf-8')
     (out/'transcriptions.json').write_text(json.dumps({r['id']:{'draft':cache[r['cache_key']],'verified':verified.get(r['cache_key'])} for r in requests},ensure_ascii=False,indent=2), encoding='utf-8')
     content={'pages':pages};compile_content(content,out)
+    exported={item['path'] for page in pages for item in page['items'] if item['kind']=='figure'}
+    for path in (out/'figures').glob('p[0-9]*_[0-9]*.png'):
+        if path.relative_to(out).as_posix() not in exported:path.unlink()
     return content
 
 

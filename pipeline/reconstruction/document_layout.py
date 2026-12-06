@@ -16,6 +16,41 @@ def comparable(text):
     return ''.join(char for char in text.casefold() if char.isalnum() or char == '=')
 
 
+def paired_table_rows(items, region, ocr_lines):
+    """Recover two-column tables flattened to one transcription line per row."""
+    if len(items) < 2 or any(item['kind'] != 'paragraph' or len(item['segments']) != 1
+                            or 'text' not in item['segments'][0] for item in items):
+        return []
+    box = region['source_bbox']
+    middle = (box[0] + box[2]) / 2
+    left, right = [], []
+    for line in ocr_lines:
+        x1, y1, x2, y2 = line['bbox']
+        if overlap(box, line['bbox']) < .55 * max(1, (x2 - x1) * (y2 - y1)):
+            continue
+        if x2 < middle:
+            left.append(line)
+        elif (x1 + x2) / 2 > middle:
+            right.append(line)
+    if len(left) != len(items) or len(right) != len(items):
+        return []
+    left.sort(key=lambda line: line['bbox'][1])
+    right.sort(key=lambda line: line['bbox'][1])
+    rows = []
+    for item, label, value in zip(items, left, right):
+        a, b = label['bbox'], value['bbox']
+        if min(a[3], b[3]) <= max(a[1], b[1]):
+            return []
+        text = item['segments'][0]['text']
+        splits = [match.end() for match in re.finditer(r'\S+(?=\s)', text)
+                  if comparable(text[:match.end()]) == comparable(label['text'])]
+        if len(splits) != 1:
+            return []
+        split = splits[0]
+        rows.append([text[:split].strip(), text[split:].strip()])
+    return rows
+
+
 def describe_items(items, region, ocr_lines):
     """Use OCR as a placement hint while keeping the VLM transcription intact."""
     box = region['source_bbox']
@@ -86,8 +121,9 @@ def layout_bands(items: Sequence, page_width):
                               for i in indices]
 
     def columns(groups):
-        splits = [split for split in whitespace_splits(groups, 0, page_width * .035)
-                  if share_height(split[1], split[2])]
+        splits = [(gap, left, right) for gap, left, right in whitespace_splits(groups, 0, page_width * .005)
+                  if share_height(left, right) and (gap >= page_width * .035 or any(
+                      items[i]['kind'] == 'table' for _, indices in left + right for i in indices))]
         if not splits:
             return [column(groups)]
         _, left, right = max(splits, key=lambda split: split[0])
