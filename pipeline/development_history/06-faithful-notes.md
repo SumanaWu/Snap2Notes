@@ -79,7 +79,7 @@ Failure analysis on the non-frozen photos led to four general fixes (commits `75
 - a large layout "image" box with many text lines (a whole board photographed from afar) is read as text;
 - an empty VLM answer for one crop no longer stops the run.
 
-All numbers below come from re-rendering the same OCR/VLM caches with the code before (`6ade729`) and after the fixes, using the 4B default.
+All numbers below come from re-rendering the same OCR/VLM caches with the code before (`2a248ba`) and after the fixes, using the 4B default.
 
 | Set (images) | CER before → after | WER before → after | Formula match before → after | Coloured recall before → after |
 | --- | --- | --- | --- | --- |
