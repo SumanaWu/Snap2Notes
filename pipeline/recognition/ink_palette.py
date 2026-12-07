@@ -30,7 +30,7 @@ HIGHLIGHTER = {'yellow': 'FFF176', 'orange': 'FFCC80', 'red': 'F8BBD0', 'pink': 
                'cyan': '80DEEA', 'blue': '90CAF9', 'purple': 'E1BEE7'}
 # Hue (HSV degrees of the measured pen colour) → pen identity.  A colour this desaturated or dark is
 # not trusted as a pen: it stays black (better uncoloured than wrongly coloured).
-HUES = [(15, 'red'), (45, 'orange'), (70, 'yellow'), (165, 'green'), (200, 'cyan'), (255, 'blue'), (330, 'purple'), (361, 'red')]
+HUES = [(15, 'red'), (45, 'orange'), (70, 'yellow'), (165, 'green'), (200, 'cyan'), (247, 'blue'), (330, 'purple'), (361, 'red')]
 
 
 def color_mode():
