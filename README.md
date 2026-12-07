@@ -57,6 +57,6 @@ Use `--resume` with the same output directory to reuse matching inference result
 
 `pipeline/evaluation/iter3/` holds the iteration-3 evaluation set: 5 development images, 5 held-out images, 2 unused local photos and 11 openly licensed real photos from Wikimedia Commons (4 of them a frozen set scored once). `evaluate_iter3.py` reports CER, WER, formula match, colour, styles, arrows, redrawn figures and PDF layout checks per set; see the [evaluation README](pipeline/evaluation/iter3/README.md).
 
-Real photos remain much harder than lecture screenshots (CER about 0.06 on the held-out screenshots, 0.37 on the external photos). Known weak spots: chalk on blackboards, cluttered whiteboards split into fragments, blue ballpoint on lined paper read as black, pen colours rendered from photo pixels (whiteboard red can look brownish), and small superscripts, decimal points and Greek letters. PLAN.md section 9 lists the next iteration's work.
+Real photos remain much harder than lecture screenshots (CER about 0.06 on the held-out screenshots, 0.37 on the external photos). Known weak spots: chalk on blackboards, cluttered whiteboards split into fragments, blue ballpoint on lined paper read as black, pen colours rendered from photo pixels (whiteboard red can look brownish), and small superscripts, decimal points and Greek letters. The Iteration 4 part of PLAN.md lists the next iteration's work.
 
 The [earlier interactive baseline](https://github.com/SumanaWu/Snap2Notes/tree/5f2f8c1) remains available in Git for reproducing the report's web benchmarks.
