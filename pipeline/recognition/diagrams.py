@@ -445,6 +445,7 @@ def axes_scene(ink, labels, colors, ocr_words, line_height):
                     drawn = np.zeros(ink.shape, np.uint8)
                     cv2.polylines(drawn, [np.int32(curve['points'])], True, 1, int(.45 * line_height))
                     rest &= ~drawn.astype(bool)
+    join_tails(elements, line_height)
     drawn = draw_scene({'elements': elements}, ink.shape, 1)
     to_drawn = cv2.distanceTransform(np.uint8(~drawn) * 255, cv2.DIST_L2, 3)
     for box in ink_patches(rest, line_height):
@@ -461,6 +462,35 @@ def axes_scene(ink, labels, colors, ocr_words, line_height):
                 element['color'] = colors[pen - 1]
         elements.append(element)
     return {'type': 'axes_plot', 'elements': elements}
+
+
+def join_tails(elements, line_height):
+    """Vectors drawn from one point (n, k and T at a point of C) start at exactly one point,
+    and that point lies on the curve when the curve passes next to it."""
+    vectors = [e for e in elements if e['type'] == 'arrow' and not e['axis']]
+    curve = next((e for e in elements if e['type'] == 'closed_curve'), None)
+    dense = None
+    if curve:
+        ring = np.array(curve['points'] + curve['points'][:1], float)
+        dense = np.concatenate([np.linspace(a, b, 8, endpoint=False) for a, b in zip(ring[:-1], ring[1:])])
+    groups = []
+    for vector in vectors:
+        tail = np.array(vector['from'])
+        group = next((g for g in groups if min(np.hypot(*(tail - np.array(o['from']))) for o in g) <= .9 * line_height), None)
+        if group is None:
+            groups.append([vector])
+        else:
+            group.append(vector)
+    for group in groups:
+        point = np.mean([v['from'] for v in group], axis=0)
+        if dense is not None:
+            distances = np.hypot(*(dense - point).T)
+            if distances.min() <= .9 * line_height:
+                point = dense[int(np.argmin(distances))]
+        if len(group) < 2 and (dense is None or np.hypot(*(np.array(group[0]['from']) - point)) == 0):
+            continue
+        for vector in group:
+            vector['from'] = [round(float(v), 1) for v in point]
 
 
 def extend(ink, tail, head, gap):
