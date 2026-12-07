@@ -11,9 +11,14 @@ Reference answers for the third iteration (PLAN.md, milestone M0). Inference nev
 | dev | `3_slice_rank.jpg` | Slice Rank whiteboard: two columns, red/blue marker, box, underline, separator lines | `data/5.jpg` |
 | dev | `4_complexity.png` | Handwritten complexity proof with a yellow highlight | `examples/handwritten-complexity` |
 | dev | `5_kernel.jpg` | Dense pencil homework (CIS 520 HW3) | `examples/kernel-derivation`, `data/6.jpg` |
-| heldout | `h1.png` … `h5.png` | Two blackboards, three coloured note pages | the `test*` uploads of an earlier web run |
+| heldout | `h1.png` … `h5.png` | Two blackboards, three coloured note pages | the `test*` uploads of an earlier web run (`data/test1.jpg` = h2, `test2.png` = h5, `test3.png` = h3) |
+| local | `images/local/l1_binomial_slide.jpg`, `l2_arbitrage_whiteboard.jpg` | Projected slide (binomial theorem); dim navy-marker whiteboard | `data/1.jpg`, `data/4.jpg` (not used in iteration 3, but earlier examples) |
+| external | `external/images/e01…e11` (7 images) | Blackboards, whiteboards, homework and a 1973 notebook photographed by others | Wikimedia Commons, openly licensed (CC0 / CC BY / CC BY-SA); see [`external/SOURCES.md`](external/SOURCES.md) |
+| frozen | 4 of the 11 external images (`e05`, `e07`, `e09`, `e10`) | Physics whiteboard, Swedish list, laser-rate blackboard, calculus homework | Chosen in advance by sha256 of the file name; outputs were never looked at while fixing and were scored once |
 
 The dev images are used while tuning iteration 3. The held-out images are **not used for any iteration-3 tuning decision**: their outputs are only looked at when a milestone's numbers are recorded. They were uploaded once to the web app during iteration 2, so they are not a fully independent test set. For the report a few new photos that were never processed by any version would be better (see PLAN.md).
+
+The real-photo sets (local, external, frozen) were added after the milestones to test the pipeline on photos it was never tuned on; the 18 scored non-dev images are reported together as `heldout_all`. External downloads are evaluation data only (renamed, otherwise unmodified).
 
 `h6.png` (a very low-resolution homework crop) is kept with the held-out images but has no reference answer; it only contributes to the latency figure.
 
@@ -39,6 +44,7 @@ pipeline/.venv/bin/python pipeline/evaluation/iter3/evaluate_iter3.py <run-dir> 
 * **Style recall** – highlight / box / underline / rule found on matching text. **Arrows** – recall of annotation arrows (an `annotation_arrow` item or an arrow glyph on the text at either end).
 * **Figures vectorised** – reference drawings exported as a `diagram` item with the right type (a raster crop does not count).
 * **Layout errors** – failed checks on PDF text positions (separate lines, not centred, left-aligned, below).
+* **Groups** – the summary is printed per set (`dev`, `heldout`, `local`, `external`, `frozen`) and for `heldout_all` (every non-dev image). Images are matched to references by file stem, so a run over `external/images/` is scored against `references/e*.json`.
 * **s/page** – `document.json` `timings.wall_total` divided by the number of photos in the run (cold run, empty transcription cache).
 
 `results/*.json` holds the full per-image output of every recorded run.

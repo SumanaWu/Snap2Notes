@@ -66,6 +66,44 @@ The held-out photos went through the web app once during iteration 2. They are t
 
 The 8B model is better on the dense dev homework but worse on held-out. It remains an option (`--vlm-verifier`), not the default.
 
+## Real-photo validation and model choice
+
+After M8, the held-out set was widened with photos the pipeline was never tuned on:
+- the 5 held-out images above;
+- 2 local photos that iteration 3 had not used (`data/1.jpg`, `data/4.jpg`);
+- 11 openly licensed photos from Wikimedia Commons, with sources in `pipeline/evaluation/iter3/external/SOURCES.md`. Four of them were fixed in advance as a frozen set, never looked at during fixes and scored once.
+
+Failure analysis on the non-frozen photos led to four general fixes (commits `756c7d9`, `d02e41d`):
+- a dim navy marker is reported as blue instead of black;
+- OCR-only figure labels are checked against the page's VLM words ("Vintual" → "Virtual");
+- a large layout "image" box with many text lines (a whole board photographed from afar) is read as text;
+- an empty VLM answer for one crop no longer stops the run.
+
+All numbers below come from re-rendering the same OCR/VLM caches with the code before (`6ade729`) and after the fixes, using the 4B default.
+
+| Set (images) | CER before → after | WER before → after | Formula match before → after | Coloured recall before → after |
+| --- | --- | --- | --- | --- |
+| dev (5) | 0.1076 → 0.1076 | 0.0994 → 0.0994 | 73/98 → 73/98 | 0.8718 → 0.8718 |
+| held-out (5) | 0.0588 → 0.0588 | 0.118 → 0.118 | 66/75 → 66/75 | 0.9431 → 0.9431 |
+| local (2) | 0.0789 → 0.0789 | 0.2989 → 0.2989 | 9/14 → 9/14 | 0.0 → 0.9362 |
+| external (7) | 0.4441 → 0.373 | 0.537 → 0.5222 | 54/84 → 56/84 | 0.7258 → 0.7258 |
+| frozen (4, scored once) | 0.738 → 0.5251 | 0.6635 → 0.5962 | 0/25 → 16/25 | 0/0 → 0/75 |
+| all non-dev (18) | 0.3287 → 0.2664 | 0.4164 → 0.3987 | 129/198 → 147/198 | 0.694 → 0.6678 |
+
+On the frozen homework photo, the page went from a single screenshot to text (CER 1.0 → 0.06). Its blue ballpoint is still read as black. This is why the combined coloured recall dips; it was not tuned on.
+
+**4B vs 8B verifier** (after the fixes, same caches):
+
+| Set (images) | CER 4B / 8B | WER 4B / 8B | Formulas 4B / 8B | Coloured recall 4B / 8B |
+| --- | --- | --- | --- | --- |
+| held-out (5) | 0.0588 / 0.0691 | 0.118 / 0.1429 | 66 / 65 of 75 | 0.9431 / 0.9421 |
+| local (2) | 0.0789 / 0.0648 | 0.2989 / 0.2759 | 9 / 9 of 14 | 0.9362 / 0.9362 |
+| external (7) | 0.373 / 0.3695 | 0.5222 / 0.5222 | 56 / 58 of 84 | 0.7258 / 0.7089 |
+| frozen (4) | 0.5251 / 0.545 | 0.5962 / 1.2692 | 16 / 16 of 25 | 0 / 0 |
+| all non-dev (18) | 0.2664 / 0.27 | 0.3987 / 0.5145 | 147 / 148 of 198 | 0.6678 / 0.6625 |
+
+The two verifiers tie on aggregate. The 4B model is better on CER and WER and on the held-out and frozen sets. The 8B model produced a long repeated output on one frozen photo and is about 18 s slower per page (M7 timing: about 28 vs 46 s/page). The 4B model stays the default. This round's wall-clock times are not comparable, because runs overlapped and shared draft caches.
+
 ## Limits
 
 - **Speed:** the speed target (≤ 90 s cold, ≤ 45 s with resident models) was not reached. On 16 GB, keeping both models loaded gave no gain.
@@ -77,3 +115,9 @@ The 8B model is better on the dense dev homework but worse on held-out. It remai
   - General shapes, Word tables for bit fields, and the direction marks on curves are future work.
 - **Arrows:** detection was tuned on dev. The whiteboard was the riskiest scene: its border, magnets and an underbrace were all detected as arrows during tuning, until rules were added to exclude them.
 - **Word output:** equations in `notes.docx` were checked with pandoc, not opened in Microsoft Word.
+- **Real photos:** they remain much harder than lecture screenshots (external CER 0.37, frozen 0.53). The main problems are:
+  - chalk on blackboards;
+  - cluttered whiteboards split into fragments, with their order lost;
+  - text kept inside a Venn-diagram crop;
+  - blue ballpoint on lined paper read as black.
+  The external and frozen sets are small: 7 + 4 photos with one reference each.
