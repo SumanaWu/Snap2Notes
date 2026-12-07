@@ -1,0 +1,63 @@
+{
+ "image": "images/frozen2/f05_triangle_chalk.jpg",
+ "set": "frozen2",
+ "kind": "blackboard",
+ "lines": [
+  {
+   "text": "le dessin n'est pas",
+   "color": "red"
+  },
+  {
+   "text": "en vraie grandeur",
+   "color": "red"
+  },
+  {
+   "text": "$AB = 4{,}5$ cm"
+  },
+  {
+   "text": "B"
+  },
+  {
+   "text": "$BC = 4{,}5$ cm"
+  },
+  {
+   "text": "$AC = 9$ cm"
+  },
+  {
+   "text": "C"
+  },
+  {
+   "text": "A"
+  },
+  {
+   "text": "I"
+  },
+  {
+   "text": "1) Déterminez la longueur BI",
+   "runs": [
+    {
+     "text": "1)",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "2) Quel est le plus court chemin pour",
+   "runs": [
+    {
+     "text": "2)",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "aller de A à C ?"
+  }
+ ],
+ "styles": [],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "f05_triangle_chalk",
+ "sha256": "5c8eb1ccbacf1d842dfdfb9d84842e371db35f43d45131f3f71e74d6ff0bb292"
+}

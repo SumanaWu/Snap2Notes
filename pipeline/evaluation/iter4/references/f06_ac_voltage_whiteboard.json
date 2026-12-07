@@ -1,0 +1,60 @@
+{
+ "image": "images/frozen2/f06_ac_voltage_whiteboard.jpg",
+ "set": "frozen2",
+ "kind": "whiteboard",
+ "lines": [
+  {
+   "text": "Växelspänning.",
+   "color": "blue"
+  },
+  {
+   "text": "Spänningen alternerar polaritet",
+   "color": "blue"
+  },
+  {
+   "text": "enligt ett periodiskt mönster.",
+   "color": "blue"
+  },
+  {
+   "text": "$\\sin(0) = 0$"
+  },
+  {
+   "text": "U [V]"
+  },
+  {
+   "text": "toppvärde/",
+   "color": "cyan"
+  },
+  {
+   "text": "amplitud",
+   "color": "cyan"
+  },
+  {
+   "text": "t [s]"
+  },
+  {
+   "text": "period",
+   "color": "cyan"
+  }
+ ],
+ "styles": [
+  {
+   "type": "underline",
+   "text": "Växelspänning",
+   "color": "blue"
+  }
+ ],
+ "arrows": [],
+ "figures": [
+  {
+   "type": "axes_plot",
+   "labels": [
+    "U [V]",
+    "t [s]"
+   ]
+  }
+ ],
+ "layout_checks": [],
+ "id": "f06_ac_voltage_whiteboard",
+ "sha256": "84baddb26e71c91874d0151d9bd65e40a1c5d41c346cd315c0d3453c7da23f70"
+}

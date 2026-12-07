@@ -419,6 +419,43 @@ def pdf_pages_for_source(run, count):
 # --------------------------------------------------------------------------- evaluation
 
 
+GREEK = set('αβγδεθλμπσφψωΓΔΘΣΩΦΛη')
+
+
+def ref_canon_case(lines):
+    return ''.join(canonical_line(line, lower=False) for line in lines)
+
+
+def error_types(ref, out):
+    """Classify the character edits between the reference and the output (case kept) into error types."""
+    counts = {}
+
+    def add(kind, n=1):
+        counts[kind] = counts.get(kind, 0) + n
+    for op, i1, i2, j1, j2 in SequenceMatcher(None, ref, out, autojunk=False).get_opcodes():
+        if op == 'equal':
+            continue
+        a, b = ref[i1:i2], out[j1:j2]
+        both = a + b
+        if '^' in both:
+            kind = 'superscript'
+        elif '_' in both:
+            kind = 'subscript'
+        elif any(c in GREEK for c in both):
+            kind = 'greek'
+        elif ('.' in both or ',' in both) and any(c.isdigit() for c in ref[max(0, i1 - 1):i2 + 1] + out[max(0, j1 - 1):j2 + 1]):
+            kind = 'decimal_point'
+        elif any(c.isdigit() for c in both):
+            kind = 'digit'
+        elif any(c.isalpha() for c in both):
+            kind = 'letter'
+        else:
+            kind = 'symbol'
+        tag = {'replace': 'wrong', 'delete': 'missing', 'insert': 'extra'}[op]
+        add(f'{kind}:{tag}', max(len(a), len(b)))
+    return counts
+
+
 def evaluate_page(reference, md_lines, items, pdf, pdf_pages):
     ref_lines = [line['text'] for line in reference['lines']]
     ref_canon = ''.join(canonical_line(line) for line in ref_lines)
@@ -436,11 +473,18 @@ def evaluate_page(reference, md_lines, items, pdf, pdf_pages):
     out_tokens = [t for item in items for text, style in item_runs(item) for t in tokens(text, style)]
     matcher = SequenceMatcher(None, [t[0] for t in ref_tokens], [t[0] for t in out_tokens], autojunk=False)
     aligned = correct = ref_colored = ref_colored_hit = out_colored = out_colored_hit = 0
+    black_aligned = miscolored = 0
+    confusion = {}
     for block in matcher.get_matching_blocks():
         for k in range(block.size):
             expected, got = ref_tokens[block.a + k][1], out_tokens[block.b + k][1]
             aligned += 1
             correct += expected == got
+            if expected != got:
+                confusion[f'{expected}>{got}'] = confusion.get(f'{expected}>{got}', 0) + 1
+            if expected == 'black':
+                black_aligned += 1
+                miscolored += got != 'black'
             if expected != 'black':
                 ref_colored += 1
                 ref_colored_hit += expected == got
@@ -512,6 +556,8 @@ def evaluate_page(reference, md_lines, items, pdf, pdf_pages):
         'color_aligned': aligned, 'color_correct': correct,
         'colored_reference': ref_colored, 'colored_reference_hit': ref_colored_hit,
         'colored_output': out_colored, 'colored_output_hit': out_colored_hit,
+        'black_aligned': black_aligned, 'miscolored': miscolored, 'color_confusion': confusion,
+        'error_types': error_types(ref_canon_case(ref_lines), out_case),
         'styles': style_results, 'arrows': arrow_results,
         'figures': len(figures), 'figure_items': raster + len(diagrams), 'figures_vectorised': vectorised,
         'layout': layout_results, 'layout_errors': sum(not r['ok'] for r in layout_results),
@@ -545,6 +591,14 @@ def evaluate_run(run, references):
             'results': results}
 
 
+def merged(results, key):
+    out = {}
+    for r in results:
+        for k, v in (r.get(key) or {}).items():
+            out[k] = out.get(k, 0) + v
+    return out
+
+
 def aggregate(results):
     def total(key):
         return sum(r[key] for r in results)
@@ -563,6 +617,9 @@ def aggregate(results):
         'formula_match': round(total('formulas_matched') / max(1, total('formulas')), 4),
         'formulas': f"{total('formulas_matched')}/{total('formulas')}",
         'color_accuracy': round(total('color_correct') / max(1, total('color_aligned')), 4),
+        'miscolor_rate': round(total('miscolored') / max(1, total('black_aligned')), 4),
+        'color_confusion': merged(results, 'color_confusion'),
+        'error_types': dict(sorted(merged(results, 'error_types').items(), key=lambda kv: -kv[1])),
         'colored_recall': round(total('colored_reference_hit') / max(1, total('colored_reference')), 4),
         'colored_precision': round(total('colored_output_hit') / max(1, total('colored_output')), 4),
         'style_recall': round(sum(s['hit'] for s in styles) / max(1, len(styles)), 4),
@@ -574,16 +631,16 @@ def aggregate(results):
     }
 
 
-def load_references(directory=HERE / 'references'):
+def load_references(directories=(HERE / 'references', HERE.parent / 'iter4' / 'references')):
     references = {}
-    for path in sorted(Path(directory).glob('*.json')):
+    for path in sorted(p for directory in directories for p in Path(directory).glob('*.json')):
         reference = json.loads(path.read_text(encoding='utf-8'))
         references[Path(reference['image']).stem] = reference
     return references
 
 
 def table(summary):
-    keys = ['images', 'cer', 'wer', 'formulas', 'formula_match', 'color_accuracy', 'colored_recall', 'colored_precision',
+    keys = ['images', 'cer', 'wer', 'formulas', 'formula_match', 'color_accuracy', 'miscolor_rate', 'colored_recall', 'colored_precision',
             'style_recall', 'arrows', 'figures_vectorised', 'layout_errors', 'seconds_per_page']
     rows = ['| set | ' + ' | '.join(keys) + ' |', '|' + '---|' * (len(keys) + 1)]
     for name, values in summary.items():
@@ -605,7 +662,10 @@ def main():
     # openly licensed web photos looked at during fixes (external) and web photos never looked at
     # during fixes (frozen).  heldout_all is all four together.
     groups = {'dev': ('dev',), 'heldout': ('heldout',), 'local': ('local',), 'external': ('external',),
-              'frozen': ('frozen',), 'heldout_all': ('heldout', 'local', 'external', 'frozen')}
+              'frozen': ('frozen',), 'heldout_all': ('heldout', 'local', 'external', 'frozen'),
+              # iteration 4: new openly licensed web photos (held out) and a new frozen set scored once
+              'web': ('web',), 'frozen2': ('frozen2',),
+              'nondev_all': ('heldout', 'local', 'external', 'frozen', 'web')}
     for name, sets in groups.items():
         subset = [r for r in results if r['set'] in sets]
         if subset:

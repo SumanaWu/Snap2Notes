@@ -1,0 +1,118 @@
+{
+ "image": "images/frozen2/f02_multicolor_whiteboard.jpg",
+ "set": "frozen2",
+ "kind": "whiteboard",
+ "lines": [
+  {
+   "text": "Def. (5019 1.0) vid",
+   "color": "green"
+  },
+  {
+   "text": "5021.1.0",
+   "color": "green"
+  },
+  {
+   "text": "Cooler"
+  },
+  {
+   "text": "Code :"
+  },
+  {
+   "text": "Se \"PowerPlan\" utskrift",
+   "color": "green"
+  },
+  {
+   "text": "AOS heater"
+  },
+  {
+   "text": "Ecl.",
+   "color": "blue"
+  },
+  {
+   "text": "NiCd1"
+  },
+  {
+   "text": "OS 119"
+  },
+  {
+   "text": "3"
+  },
+  {
+   "text": "heat :"
+  },
+  {
+   "text": "NiCd2"
+  },
+  {
+   "text": "TSS;"
+  },
+  {
+   "text": "1 2"
+  },
+  {
+   "text": "Always OFF",
+   "color": "red"
+  },
+  {
+   "text": "since 5/5 #1196",
+   "color": "red"
+  },
+  {
+   "text": "Ubat1",
+   "color": "blue"
+  },
+  {
+   "text": "ALWAYS ON",
+   "color": "red"
+  },
+  {
+   "text": "heat :"
+  },
+  {
+   "text": "Start chs when",
+   "color": "green"
+  },
+  {
+   "text": "& 2 :"
+  },
+  {
+   "text": "NiCd1 K-faktor : 1.0579",
+   "runs": [
+    {
+     "text": "1.0579",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "text": "23.85",
+   "color": "green"
+  },
+  {
+   "text": "K-faktor : 1.0711",
+   "runs": [
+    {
+     "text": "1.0711",
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "styles": [
+  {
+   "type": "box",
+   "text": "1 2",
+   "color": "red"
+  },
+  {
+   "type": "box",
+   "text": "NiCd1",
+   "color": "blue"
+  }
+ ],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "f02_multicolor_whiteboard",
+ "sha256": "e5c62eae6a87e3ae7c105a61c04fd624463a8b1355c068c039c634c687cc2de9"
+}

@@ -1,0 +1,47 @@
+{
+ "image": "images/frozen2/f07_absolute_value_digital.jpg",
+ "set": "frozen2",
+ "kind": "slide",
+ "lines": [
+  {
+   "text": "Resolver $|2(2x-6)| = 20$"
+  },
+  {
+   "text": "Solución:"
+  },
+  {
+   "text": "Primero separamos la multiplicación"
+  },
+  {
+   "text": "$|2(2x-6)| = |2|\\,|(2x-6)| = 2|2x-6| = 20$, entonces $|2x-6| = 10$"
+  },
+  {
+   "text": "Usando que si $|y| = a$, entonces $y = a$ ó $y = -a$, obtenemos:",
+   "runs": [
+    {
+     "text": "si $|y| = a$, entonces $y = a$ ó $y = -a$",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "text": "$2x - 6 = 10$ ó $2x - 6 = -10$",
+   "color": "yellow"
+  },
+  {
+   "text": "$2x = 16$ $2x = -4$"
+  },
+  {
+   "text": "$x = 8$ $x = -2$"
+  },
+  {
+   "text": "Por lo tanto $x = 8$ ó $x = -2$"
+  }
+ ],
+ "styles": [],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "f07_absolute_value_digital",
+ "sha256": "ab1337ffde3f8c580fe17bd4b9041ae53b4a1dd8ce072e51c19453195200c70a"
+}

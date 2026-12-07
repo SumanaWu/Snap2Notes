@@ -1,12 +1,6 @@
 """OCR adapters sharing UTF-8 text, pixel boxes and real word-level coordinates."""
 from __future__ import annotations
-import csv
-import io
-import json
 from pathlib import Path
-import shutil
-import subprocess
-import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -87,50 +81,3 @@ class PaddleOCRBackend:
             return_word_box=True,device=device,enable_mkldnn=False,cpu_threads=cpu_threads())
     def recognize(self,path):
         return normalize_paddle_result(list(self.model.predict(str(path),return_word_box=True))[0].json)
-
-
-class VisionOCRBackend:
-    name='vision'
-    def __init__(self,binary=None):
-        self.binary=Path(binary or ROOT/'bin/vision_ocr')
-        if sys.platform!='darwin':raise RuntimeError('Apple Vision is available only on macOS. Use --ocr paddle on Windows/Linux.')
-        if not self.binary.is_file():raise RuntimeError('Build the optional macOS adapter with sh build_native.sh, or use --ocr paddle.')
-    def recognize(self,path):
-        result=subprocess.run([str(self.binary),str(path)],capture_output=True,text=True,encoding='utf-8',check=True,timeout=120)
-        return json.loads(result.stdout)
-
-
-class TesseractOCRBackend:
-    name='tesseract'
-    def __init__(self,language='eng'):
-        self.binary=shutil.which('tesseract');self.language=language
-        if not self.binary:raise RuntimeError('Tesseract not found. Install it or use --ocr paddle.')
-    def recognize(self,path):
-        result=subprocess.run([self.binary,str(path),'stdout','--psm','11','-l',self.language,'tsv'],
-            capture_output=True,text=True,encoding='utf-8',check=True,timeout=120)
-        groups={}
-        for row in csv.DictReader(io.StringIO(result.stdout),delimiter='\t'):
-            if row['level']!='5' or not row['text'].strip() or float(row['conf'])<0:continue
-            x,y,w,h=(int(row[k]) for k in ['left','top','width','height'])
-            key=tuple(row[k] for k in ['block_num','par_num','line_num'])
-            groups.setdefault(key,[]).append({'text':row['text'],'bbox':[x,y,x+w,y+h],'confidence':float(row['conf'])/100})
-        return [{'text':' '.join(w['text'] for w in group),'words':group,
-                 'bbox':[min(w['bbox'][0] for w in group),min(w['bbox'][1] for w in group),
-                         max(w['bbox'][2] for w in group),max(w['bbox'][3] for w in group)],
-                 'confidence':sum(w['confidence'] for w in group)/len(group),'ocr_backend':'tesseract'} for group in groups.values()]
-
-
-def select_ocr_engine(engine='auto',det_dir=None,vision_bin=None):
-    if engine=='auto':
-        det=Path(det_dir or ROOT/'models/PP-OCRv5_server_det_infer')
-        native=Path(vision_bin or ROOT/'bin/vision_ocr')
-        engine='paddle' if det.is_dir() else ('vision' if sys.platform=='darwin' and native.is_file() else 'tesseract')
-    return engine
-
-
-def create_ocr(engine='auto',det_dir=None,rec_dir=None,vision_bin=None,device='cpu'):
-    engine=select_ocr_engine(engine,det_dir,vision_bin)
-    if engine=='paddle':return PaddleOCRBackend(det_dir,rec_dir,device)
-    if engine=='vision':return VisionOCRBackend(vision_bin)
-    if engine=='tesseract':return TesseractOCRBackend()
-    raise ValueError('Unsupported OCR engine: '+engine)

@@ -1,5 +1,6 @@
-# Development regression set
+# Evaluation
 
-`labels.json` contains manually inspected regions and text from the supplied images. It is a development set consulted during improvements, not a held-out benchmark. Inference never loads this file.
+* [`iter3/`](iter3/README.md) – reference answers and the scoring script (`iter3/evaluate_iter3.py`) used since iteration 3: dev, held-out, local, external and frozen photos.
+* [`iter4/`](iter4/README.md) – iteration 4 additions: new openly licensed web photos (`web`, held out) and a second frozen set (`frozen2`, scored once), with sources and licences in `iter4/SOURCES.md`. The same script scores them.
 
-Run `evaluate.py` for same-type visual ink coverage and background false capture; run `evaluate_text.py` for normalized text edit errors. Exact definitions and per-example outputs are included in the resulting JSON files. `change_manifest.json` records the configuration and confirms that no model weights were fine-tuned.
+Inference never reads any reference file. The iteration-1/2 regression files (`labels.json`, `evaluate.py`, `evaluate_text.py`) were removed in iteration 4; they are in the git history.

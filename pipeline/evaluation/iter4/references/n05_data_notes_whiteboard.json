@@ -1,0 +1,84 @@
+{
+ "image": "images/web/n05_data_notes_whiteboard.jpg",
+ "set": "web",
+ "kind": "whiteboard",
+ "lines": [
+  {
+   "text": "Huggle Short 1:2",
+   "color": "blue"
+  },
+  {
+   "text": "two test templates",
+   "color": "red"
+  },
+  {
+   "text": "very short control",
+   "color": "red"
+  },
+  {
+   "text": "personalized.",
+   "color": "red"
+  },
+  {
+   "text": "edits before $1 - \\inf$",
+   "color": "green"
+  },
+  {
+   "text": "edits 0-3 days after",
+   "color": "green"
+  },
+  {
+   "text": "all cases lumped together.",
+   "color": "green"
+  },
+  {
+   "text": "non reg.",
+   "color": "blue"
+  },
+  {
+   "text": "test 73.5%",
+   "color": "blue"
+  },
+  {
+   "text": "control 76.66%",
+   "color": "blue"
+  },
+  {
+   "text": "reg.",
+   "color": "blue"
+  },
+  {
+   "text": "test 20.27",
+   "color": "blue"
+  },
+  {
+   "text": "control 25.32",
+   "color": "blue"
+  },
+  {
+   "text": "test helped!",
+   "color": "red"
+  },
+  {
+   "text": "pretty confident but not totally.",
+   "color": "blue"
+  }
+ ],
+ "styles": [
+  {
+   "type": "box",
+   "text": "test 73.5%",
+   "color": "blue"
+  },
+  {
+   "type": "box",
+   "text": "test 20.27",
+   "color": "blue"
+  }
+ ],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "n05_data_notes_whiteboard",
+ "sha256": "8c507a48be0207a652562c0864e4b04a516b9f29b84a9ba793b28f4558992865"
+}

@@ -9,16 +9,14 @@ import os
 from pathlib import Path
 import re
 import shutil
-import subprocess
 import sys
 import time
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 
 from recognition.image_geometry import area, clip_box, detect_document, enhance_for_ocr, intersection
-from recognition.ink_color import annotate_ink
 
 ROOT = Path(__file__).resolve().parent
 VERSION = "0.5.0"
@@ -259,9 +257,8 @@ def reading_order(blocks, width):
     return sorted(blocks, key=lambda b: (b["bbox"][1], b["bbox"][0]))
 
 
-def save_assets(page, out, diagnostic=False):
+def save_assets(page, out):
     image = Image.open(out / page["rectified_path"]).convert("RGB")
-    rgb = np.asarray(image) if diagnostic else None
     w, h = image.size
     inverse = np.linalg.inv(np.array(page["original_to_rectified"]))
     overlay = image.copy()
@@ -269,11 +266,6 @@ def save_assets(page, out, diagnostic=False):
     active = set()
     for b in page["blocks"]:
         b["bbox"] = clip_box(b["bbox"], w, h)
-        if diagnostic and b["type"] == "text" and b.get("text") and not b.get("needs_review"):
-            b.pop("ink_color", None)
-            b.pop("ink_runs", None)
-            item = {"kind": "paragraph", "layout": {}, "segments": [b]}
-            annotate_ink([item], rgb, b["bbox"], page["ocr_lines"])
         x1, y1, x2, y2 = b["bbox"]
         pad = max(8, int(min(w, h) * 0.01))
         crop = [max(0, x1 - pad), max(0, y1 - pad), min(w, x2 + pad), min(h, y2 + pad)]
@@ -301,53 +293,13 @@ def save_assets(page, out, diagnostic=False):
                 stale.unlink()
 
 
-def apply_corrections(document, corrections):
-    pages = {p["id"]: p for p in document["pages"]}
-    seen = set()
-    for edited in corrections["pages"]:
-        if edited["id"] in seen or edited["id"] not in pages:
-            raise ValueError("Unknown or duplicate correction page id")
-        seen.add(edited["id"])
-        p = pages[edited["id"]]
-        block_ids = set()
-        new = []
-        for i, b in enumerate(edited["blocks"], 1):
-            if b["type"] not in {*COLORS, "ignore"}:
-                raise ValueError("Unknown block type")
-            if not re.fullmatch(r"[A-Za-z0-9_-]+", b["id"]) or b["id"] in block_ids:
-                raise ValueError("Invalid or duplicate block id")
-            block_ids.add(b["id"])
-            new.append({**b, "bbox": clip_box(b["bbox"], *p["rectified_size"]),
-                        "reading_order": i, "human_edited": True})
-        p["blocks"] = new
-
-
-def build_review(document, out):
-    data = json.dumps(document, ensure_ascii=False).replace("</", "<\\/")
-    template = (ROOT / "review_template.html").read_text(encoding="utf-8")
-    (out / "review.html").write_text(template.replace("__DOCUMENT_JSON__", data), encoding="utf-8")
-
-
-def find_pdf_python(requested):
-    candidates = [requested or sys.executable]
-    if not requested:
-        candidates.extend(str(p) for p in (Path.home() / ".cache/codex-runtimes").glob("*/dependencies/python/bin/python3"))
-    for candidate in candidates:
-        result = subprocess.run([candidate, "-c", "import reportlab, PIL"], capture_output=True)
-        if result.returncode == 0:
-            return candidate
-    raise RuntimeError("PDF dependencies missing. Install reportlab and Pillow, or use --pdf-python /path/to/python")
-
-
 def main():
     from runtime.runtime_support import configure_environment,resolve_vlm
-    from ocr.ocr_backends import create_ocr,select_ocr_engine
+    from ocr.ocr_backends import PaddleOCRBackend, merge_paddle_views
     configure_environment()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, help="Image file or directory (recursive)")
     parser.add_argument("--output", type=Path, default=ROOT / "runs/latest")
-    parser.add_argument("--pdf-mode", choices=["content", "diagnostic"], default="content",
-                        help="Content-only native LaTeX output (default), or legacy diagnostic export")
     parser.add_argument("--formula-work", type=Path, default=ROOT / ".cache/formulas")
     parser.add_argument("--vlm-python", help="Isolated Python interpreter with the selected VLM backend")
     parser.add_argument("--vlm-backend", choices=["auto","mlx","transformers"],default="auto")
@@ -363,14 +315,10 @@ def main():
     parser.add_argument("--layout-model", default="PP-DocLayoutV3", choices=["PP-DocLayoutV3", "PP-DocLayout_plus-L"])
     parser.add_argument("--model-dir", type=Path, help="Defaults to models/<layout-model>_infer")
     parser.add_argument("--threshold", type=float, default=0.35)
-    parser.add_argument("--ocr", choices=["auto", "paddle", "tesseract", "vision", "ensemble"], default="auto")
     parser.add_argument("--ocr-det-dir",type=Path,default=ROOT/"models/PP-OCRv5_server_det_infer")
     parser.add_argument("--ocr-rec-dir", type=Path, default=ROOT / "models/PP-OCRv5_server_rec_infer")
-    parser.add_argument("--vision-bin", type=Path, default=ROOT / "bin/vision_ocr")
-    parser.add_argument("--pdf-python", help="Python interpreter with reportlab; automatically discovered when omitted")
     parser.add_argument("--render-only", action="store_true", help="Reuse document.json; skip inference")
     parser.add_argument("--rebuild-blocks", action="store_true", help="With --render-only, rebuild grouping from cached raw layout/OCR")
-    parser.add_argument("--corrections", type=Path)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--resume", action="store_true", help="Reuse matching cached per-image inference")
     parser.add_argument("--ocr-passes", type=int, choices=[1, 2], default=2,
@@ -394,25 +342,21 @@ def main():
     # The OCR and content stages run in two processes on macOS; keep one wall-clock origin.
     started = float(os.environ.setdefault("SNAP2NOTES_T0", repr(time.time())))
     args.model_dir = args.model_dir or ROOT / "models" / (args.layout_model + "_infer")
-    args.ocr=select_ocr_engine(args.ocr,args.ocr_det_dir,args.vision_bin)
+    args.ocr = "paddle"
     for name,value in [("NOTES_TEXT_FONT",args.text_font),("NOTES_CJK_FONT",args.cjk_font),("NOTES_TEX_ENGINE",args.tex_engine)]:
         if value:os.environ[name]=value
-    if args.pdf_mode=='content':
-        from export.tex_support import check_tex_environment
-        try:os.environ['NOTES_TEX_ENGINE']=check_tex_environment(args.tex_engine)
-        except RuntimeError as error:parser.error(str(error))
-    if args.pdf_mode == "content":
-        try:
-            vlm_options = resolve_vlm(ROOT, args.vlm_backend, args.vlm_python, args.vlm_model,
-                                      args.vlm_verifier, args.vlm_device, args.vlm_quantization)
-        except RuntimeError as error:
-            parser.error(str(error))
-        if args.no_vlm_verifier:
-            vlm_options['verifier'] = None
-        fine_model = ROOT / "models/PP-DocLayout_plus-L_infer/inference.pdiparams"
-        if not fine_model.is_file() and not args.render_only:
-            parser.error("Fine layout model missing. Run python download_model.py --model baseline")
-    pdf_python = find_pdf_python(args.pdf_python) if args.pdf_mode == "diagnostic" else None
+    from export.tex_support import check_tex_environment
+    try:
+        os.environ['NOTES_TEX_ENGINE'] = check_tex_environment(args.tex_engine)
+        vlm_options = resolve_vlm(ROOT, args.vlm_backend, args.vlm_python, args.vlm_model,
+                                  args.vlm_verifier, args.vlm_device, args.vlm_quantization)
+    except RuntimeError as error:
+        parser.error(str(error))
+    if args.no_vlm_verifier:
+        vlm_options['verifier'] = None
+    fine_model = ROOT / "models/PP-DocLayout_plus-L_infer/inference.pdiparams"
+    if not fine_model.is_file() and not args.render_only:
+        parser.error("Fine layout model missing. Run python download_model.py --model baseline")
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     for name in ["pages", "assets", "originals", "raw"]:
@@ -446,16 +390,11 @@ def main():
         from ocr.ocr_backends import cpu_threads
         model = LayoutDetection(model_name=args.layout_model, model_dir=str(args.model_dir),
                                 device=args.paddle_device, enable_mkldnn=False, cpu_threads=cpu_threads())
-        ocr_backend=create_ocr('vision' if args.ocr=='ensemble' else args.ocr,
-            args.ocr_det_dir,args.ocr_rec_dir,args.vision_bin,args.paddle_device)
-        verifier = None
-        if args.ocr == "ensemble":
-            from ocr.ocr_ensemble import PaddleLineVerifier, fuse
-            verifier = PaddleLineVerifier(args.ocr_rec_dir)
+        ocr_backend = PaddleOCRBackend(args.ocr_det_dir, args.ocr_rec_dir, args.paddle_device)
         ocr_timings = {"model_load": round(time.time() - load_start, 2), "pages": []}
         model_digest = hashlib.sha256((args.model_dir / "inference.pdiparams").read_bytes()).hexdigest()
-        verifier_digest = hashlib.sha256((args.ocr_rec_dir / "inference.pdiparams").read_bytes()).hexdigest() if verifier or args.ocr=='paddle' else ""
-        detector_digest=hashlib.sha256((args.ocr_det_dir/'inference.pdiparams').read_bytes()).hexdigest() if args.ocr=='paddle' else ''
+        verifier_digest = hashlib.sha256((args.ocr_rec_dir / "inference.pdiparams").read_bytes()).hexdigest()
+        detector_digest = hashlib.sha256((args.ocr_det_dir / "inference.pdiparams").read_bytes()).hexdigest()
         document = {"version": VERSION, "coordinate_system": "rectified image pixels; top-left origin; xyxy",
                     "ocr_engine": args.ocr, "layout_model": args.layout_model, "layout_weights_sha256": model_digest,
                     "verifier_weights_sha256": verifier_digest, "pages": [],
@@ -500,17 +439,11 @@ def main():
                 Image.fromarray(enhanced).save(ocr_path)
                 ocr_start = time.time()
                 lines = ocr_backend.recognize(ocr_path)
-                streams = {"vision_enhanced" if verifier else args.ocr: lines}
-                if args.ocr=='paddle' and args.ocr_passes==2:
-                    from ocr.ocr_backends import merge_paddle_views
-                    color_lines=ocr_backend.recognize(out/path)
-                    streams={'paddle_enhanced':lines,'paddle_color':color_lines}
-                    lines=merge_paddle_views(lines,color_lines)
-                if verifier:
+                streams = {"paddle": lines}
+                if args.ocr_passes == 2:
                     color_lines = ocr_backend.recognize(out / path)
-                    paddle_lines = verifier.recognize(enhanced, lines)
-                    streams = {"vision_enhanced": lines, "vision_color": color_lines, "paddle_rec": paddle_lines}
-                    lines = fuse(lines, color_lines, paddle_lines)
+                    streams = {"paddle_enhanced": lines, "paddle_color": color_lines}
+                    lines = merge_paddle_views(lines, color_lines)
                 ocr_seconds = time.time() - ocr_start
                 layout_start = time.time()
                 # Below .30, low-score enclosing proposals can suppress valid inner layout regions.
@@ -550,42 +483,38 @@ def main():
         if not document["pages"]:
             write_json(out / "failures.json", failures)
             raise RuntimeError("All images failed; see failures.json")
-        if sys.platform == "darwin" and args.pdf_mode == "content":
+        if sys.platform == "darwin":
             # Replace the OCR process so Paddle's native destructors do not run
             # alongside the next inference stage.
             write_json(out / "document.json", document)
             print("OCR saved; starting content export in a fresh process.", flush=True)
             os.execv(sys.executable, [*sys.orig_argv, "--render-only"])
-    if args.corrections:
-        apply_corrections(document, json.loads(args.corrections.read_text(encoding="utf-8")))
     for page in document["pages"]:
-        save_assets(page, out, diagnostic=args.pdf_mode == "diagnostic")
+        save_assets(page, out)
     document["summary"] = {"images_processed": len(document["pages"]),
         "blocks": {kind: sum(b["type"] == kind for p in document["pages"] for b in p["blocks"]) for kind in COLORS},
         "blocks_flagged_for_review": sum(bool(b.get("needs_review")) for p in document["pages"] for b in p["blocks"])}
     document["summary"]["ignored_regions"] = sum(b["type"] == "ignore" for p in document["pages"] for b in p["blocks"])
     write_json(out / "document.json", document)
-    if args.pdf_mode == "diagnostic":
-        build_review(document, out)
-        subprocess.run([pdf_python, "-m", "export.pdf_export", str(out)], cwd=ROOT, check=True)
-    else:
-        from recognition.vlm_content import build as build_vlm
-        # Release large Paddle inference objects before the isolated Metal worker.
-        if not args.render_only:
-            del model, verifier,ocr_backend
-            import gc
-            gc.collect()
-        content_timings = {}
-        build_vlm(out,out,args.formula_work/'vlm',vlm_options['model'],vlm_options['python'],vlm_options['verifier'],
-            backend=vlm_options['backend'],device=vlm_options['device'],quantization=vlm_options['quantization'],paddle_device=args.paddle_device,
-            use_verifier=not args.no_vlm_verifier, timings=content_timings, column_mode=args.column_mode, line_height=args.crop_line_height, verify_policy=args.verify_policy, verify_scale=args.verify_scale, second_verifier=args.second_verifier)
-        document["content_engine"] = "local_document_vlm"
-        document['vlm_runtime']={k:str(v) if isinstance(v,Path) else v for k,v in vlm_options.items()}
-        document["summary"]["human_action_required"] = False
-        document.setdefault("timings", {})["content_stage"] = content_timings
-        document["timings"]["wall_total"] = round(time.time() - started, 2)
-        write_json(out / "document.json", document)
-    summary = {k:v for k,v in document["summary"].items() if args.pdf_mode == "diagnostic" or k != "blocks_flagged_for_review"}
+    from recognition.vlm_content import build as build_vlm
+    # Release large Paddle inference objects before the isolated Metal worker.
+    if not args.render_only:
+        del model, ocr_backend
+        import gc
+        gc.collect()
+    content_timings = {}
+    build_vlm(out, out, args.formula_work / 'vlm', vlm_options['model'], vlm_options['python'], vlm_options['verifier'],
+              backend=vlm_options['backend'], device=vlm_options['device'], quantization=vlm_options['quantization'],
+              paddle_device=args.paddle_device, use_verifier=not args.no_vlm_verifier, timings=content_timings,
+              column_mode=args.column_mode, line_height=args.crop_line_height, verify_policy=args.verify_policy,
+              verify_scale=args.verify_scale, second_verifier=args.second_verifier)
+    document["content_engine"] = "local_document_vlm"
+    document['vlm_runtime'] = {k: str(v) if isinstance(v, Path) else v for k, v in vlm_options.items()}
+    document["summary"]["human_action_required"] = False
+    document.setdefault("timings", {})["content_stage"] = content_timings
+    document["timings"]["wall_total"] = round(time.time() - started, 2)
+    write_json(out / "document.json", document)
+    summary = {k: v for k, v in document["summary"].items() if k != "blocks_flagged_for_review"}
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     print("Output:", out)
     if document.get("failures"):

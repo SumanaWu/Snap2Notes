@@ -1,0 +1,46 @@
+{
+ "image": "images/web/n07_lattice_chalk.jpg",
+ "set": "web",
+ "kind": "blackboard",
+ "lines": [
+  {
+   "text": "(1,3)"
+  },
+  {
+   "text": "(0,3)"
+  },
+  {
+   "text": "(0,2)"
+  },
+  {
+   "text": "(3,2)"
+  },
+  {
+   "text": "(0,1)"
+  },
+  {
+   "text": "(1,1)"
+  },
+  {
+   "text": "(0,0) (1,0) (2,0) (3,0)"
+  },
+  {
+   "text": "$\\mathbb{N} \\times \\mathbb{N}$"
+  }
+ ],
+ "styles": [],
+ "arrows": [],
+ "figures": [
+  {
+   "type": "axes_plot",
+   "labels": [
+    "(0,0)",
+    "(1,0)",
+    "(0,1)"
+   ]
+  }
+ ],
+ "layout_checks": [],
+ "id": "n07_lattice_chalk",
+ "sha256": "549f89a07935e7f9eb10e5129fddf945e5aeb0c550ca03dfc5572f453a317406"
+}

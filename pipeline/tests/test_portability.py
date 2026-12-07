@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import runtime.runtime_support as runtime
 from bootstrap import env_python
 from export.font_support import latex_font_setup, font_command
-from ocr.ocr_backends import normalize_paddle_result, merge_paddle_views, TesseractOCRBackend, VisionOCRBackend, select_ocr_engine
+from ocr.ocr_backends import normalize_paddle_result, merge_paddle_views
 from recognition.vlm_backends import TransformersBackend, torch_device
 
 
@@ -49,23 +49,6 @@ class PortableOCRTests(unittest.TestCase):
     def test_bad_word_alignment_fails_instead_of_using_wrong_coordinates(self):
         with self.assertRaises(ValueError):normalize_paddle_result({'rec_texts':['x'], 'rec_scores':[1],
             'rec_boxes':[[0,0,10,10]], 'text_word':[['x']], 'text_word_boxes':[[]]})
-
-    def test_tesseract_decodes_unicode_and_groups_actual_words(self):
-        header='level\tblock_num\tpar_num\tline_num\tleft\ttop\twidth\theight\tconf\ttext\n'
-        tsv=header+'5\t1\t1\t1\t10\t20\t20\t10\t90\t中文\n5\t1\t1\t1\t35\t20\t20\t10\t80\tNotes\n'
-        with patch('ocr.ocr_backends.shutil.which',return_value='tesseract'),patch('ocr.ocr_backends.subprocess.run',return_value=subprocess.CompletedProcess([],0,tsv,'')) as run:
-            line=TesseractOCRBackend().recognize(Path('中文 照片.png'))[0]
-        self.assertEqual(line['text'],'中文 Notes');self.assertEqual(line['bbox'],[10,20,55,30])
-        self.assertEqual(line['words'][1]['bbox'],[35,20,55,30])
-        self.assertEqual(run.call_args.kwargs['encoding'],'utf-8')
-
-    def test_windows_rejects_apple_vision(self):
-        with patch('ocr.ocr_backends.sys.platform','win32'),self.assertRaisesRegex(RuntimeError,'paddle'):
-            VisionOCRBackend()
-
-    def test_windows_auto_prefers_local_paddle(self):
-        with tempfile.TemporaryDirectory() as directory,patch('ocr.ocr_backends.sys.platform','win32'):
-            self.assertEqual(select_ocr_engine('auto',Path(directory)), 'paddle')
 
 
 class PortableRuntimeTests(unittest.TestCase):

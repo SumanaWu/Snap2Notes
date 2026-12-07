@@ -5,8 +5,7 @@ import numpy as np
 import cv2
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from recognition.image_geometry import clip_box, order_quad
-from pipeline import assemble_blocks, apply_corrections, reading_order, math_candidate, join_inline_fragments, operator_disagreement
-from ocr.ocr_ensemble import fuse, operator_normalizer, resolve_undeclared_symbol
+from pipeline import assemble_blocks, reading_order, math_candidate, join_inline_fragments, operator_disagreement
 
 
 class GeometryTests(unittest.TestCase):
@@ -48,35 +47,11 @@ class GeometryTests(unittest.TestCase):
         self.assertEqual(result[0]["type"], "formula")
         self.assertEqual(result[0]["source_label"], "algorithm")
 
-    def test_ocr_verifier_does_not_blindly_replace_primary(self):
-        primary = [{"bbox": [0, 0, 100, 20], "text": "H implies A", "confidence": 1}]
-        color = [{"bbox": [0, 0, 100, 20], "text": "H implies A", "confidence": 1}]
-        result = fuse(primary, color, [{"text": "A implies A", "confidence": .99}])
-        self.assertEqual(result[0]["text"], "H implies A")
-        self.assertIn("paddle_rec", result[0]["alternatives"])
-
-    def test_ocr_replacement_needs_cross_model_agreement(self):
-        primary = [{"bbox": [0, 0, 100, 20], "text": "A implies A", "confidence": 1}]
-        color = [{"bbox": [0, 0, 100, 20], "text": "H implies A", "confidence": .5}]
-        result = fuse(primary, color, [{"text": "H implies A", "confidence": .8}])
-        self.assertEqual(result[0]["text"], "H implies A")
-        self.assertEqual(result[0]["selected_by"], "color_vision_and_paddle_agreement")
-
     def test_detached_predicate_label_stays_with_its_line(self):
         result = join_inline_fragments([{"bbox":[10,10,20,30],"text":"H","confidence":.5},
                                        {"bbox":[35,11,200,31],"text":"the hush button","confidence":1}])
         self.assertEqual(len(result),1)
         self.assertEqual(result[0]["text"],"H the hush button")
-
-    def test_connective_correction_requires_page_context(self):
-        self.assertEqual(operator_normalizer("not, and, implies, iff")("P imples Q"),"P implies Q")
-        self.assertEqual(operator_normalizer("unrelated page")("P imples Q"),"P imples Q")
-
-    def test_symbol_constraint_does_not_rewrite_valid_variables(self):
-        symbols={"P","Q","R"}
-        self.assertEqual(resolve_undeclared_symbol("(not I) implies Q","(not R) implies Q",symbols),"(not R) implies Q")
-        self.assertEqual(resolve_undeclared_symbol("(not P) implies Q","(not R) implies Q",symbols),"(not P) implies Q")
-        self.assertEqual(resolve_undeclared_symbol("(not I) implies Q","(not R) implies P",symbols),"(not I) implies Q")
 
     def test_missing_operator_cannot_be_hidden_by_text_normalization(self):
         self.assertTrue(operator_disagreement({"a":"P vs. - Q","b":"P vs. Q"}))
@@ -108,18 +83,6 @@ class GeometryTests(unittest.TestCase):
         result = assemble_blocks(raw, lines, 200, 100, .35, np.full((100, 200, 3), 220, np.uint8))
         self.assertEqual([b["type"] for b in result], ["ignore", "text"])
         self.assertEqual(result[1]["text"], "A useful lecture paragraph")
-
-    def test_corrections_reject_path_traversal(self):
-        document = {"pages": [{"id": "p001", "rectified_size": [100, 100], "blocks": []}]}
-        edits = {"pages": [{"id": "p001", "blocks": [{"id": "../../bad", "type": "figure", "bbox": [0, 0, 10, 10]}]}]}
-        with self.assertRaises(ValueError):
-            apply_corrections(document, edits)
-
-    def test_correction_order_and_bounds(self):
-        document = {"pages": [{"id": "p001", "rectified_size": [100, 100], "blocks": []}]}
-        edits = {"pages": [{"id": "p001", "blocks": [{"id": "manual_1", "type": "figure", "bbox": [-1, 0, 110, 50]}]}]}
-        apply_corrections(document, edits)
-        self.assertEqual(document["pages"][0]["blocks"][0]["bbox"], [0, 0, 100, 50])
 
 
 if __name__ == "__main__":

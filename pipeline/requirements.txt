@@ -3,7 +3,6 @@ Pillow>=10,<13
 opencv-python>=4.8,<5
 paddlepaddle==3.3.0
 paddleocr==3.7.0
-reportlab>=4.2,<5
 pypdf>=5,<7
 python-docx>=1.1,<2
 pypandoc_binary>=1.13,<2

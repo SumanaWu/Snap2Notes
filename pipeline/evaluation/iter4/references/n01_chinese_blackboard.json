@@ -1,0 +1,28 @@
+{
+ "image": "images/web/n01_chinese_blackboard.jpg",
+ "set": "web",
+ "kind": "blackboard",
+ "lines": [
+  {
+   "text": "維基百科教育專案："
+  },
+  {
+   "text": "如何運用維基百科在教室"
+  },
+  {
+   "text": "進行課程"
+  }
+ ],
+ "styles": [
+  {
+   "type": "underline",
+   "text": "維基百科教育專案",
+   "color": "blue"
+  }
+ ],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "n01_chinese_blackboard",
+ "sha256": "7ed92f7b1ca6095592d2df7d833e789d1e1c2564de912ef1b7a0190dd39f3170"
+}

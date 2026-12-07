@@ -1,0 +1,58 @@
+{
+ "image": "images/frozen2/f04_map_triangle_chalk.jpg",
+ "set": "frozen2",
+ "kind": "blackboard",
+ "lines": [
+  {
+   "text": "O"
+  },
+  {
+   "text": "$OM = 8{,}2$ km"
+  },
+  {
+   "text": "$MP = 14{,}9$ km"
+  },
+  {
+   "text": "M"
+  },
+  {
+   "text": "$PO = 6{,}5$ km"
+  },
+  {
+   "text": "Dessin d'après",
+   "color": "red"
+  },
+  {
+   "text": "une carte d'état major",
+   "color": "red"
+  },
+  {
+   "text": "(carte géographique)",
+   "color": "red"
+  },
+  {
+   "text": "1) Quel est le plus",
+   "runs": [
+    {
+     "text": "1)",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "P"
+  },
+  {
+   "text": "court chemin pour aller"
+  },
+  {
+   "text": "de M à P ?"
+  }
+ ],
+ "styles": [],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "f04_map_triangle_chalk",
+ "sha256": "30bd5966c9621bb1dd0b4ebc7953de26b625e15d7622e2e84e31639dad680a70"
+}

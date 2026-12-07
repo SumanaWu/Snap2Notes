@@ -1,0 +1,68 @@
+{
+ "image": "images/web/n06_transformer_whiteboard.jpg",
+ "set": "web",
+ "kind": "whiteboard",
+ "lines": [
+  {
+   "text": "Transformatorn",
+   "color": "blue"
+  },
+  {
+   "text": "Används för att omvandla elektrisk",
+   "color": "blue"
+  },
+  {
+   "text": "energi via magnetisk energi.",
+   "color": "blue"
+  },
+  {
+   "text": "$P = U_p \\cdot I_p$",
+   "color": "cyan"
+  },
+  {
+   "text": "kärna av järn"
+  },
+  {
+   "text": "$P = U_s \\cdot I_s$",
+   "color": "cyan"
+  },
+  {
+   "text": "$U_p$",
+   "color": "blue"
+  },
+  {
+   "text": "$U_s$",
+   "color": "blue"
+  },
+  {
+   "text": "primär-spole"
+  },
+  {
+   "text": "sekundär spole"
+  },
+  {
+   "text": "$n_p$",
+   "color": "blue"
+  },
+  {
+   "text": "$n_s$",
+   "color": "blue"
+  },
+  {
+   "text": "$\\frac{U_p}{U_s} = \\frac{n_p}{n_s}$",
+   "color": "blue"
+  }
+ ],
+ "styles": [
+  {
+   "type": "underline",
+   "text": "Transformatorn",
+   "color": "blue"
+  }
+ ],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "n06_transformer_whiteboard",
+ "sha256": "3907a97bab26dfbb406139d3b861b9f9b52e7c42b62d093338323de6a7fe814e"
+}

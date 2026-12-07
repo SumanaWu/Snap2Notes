@@ -1,0 +1,70 @@
+{
+ "image": "images/frozen2/f01_motor_whiteboard.jpg",
+ "set": "frozen2",
+ "kind": "whiteboard",
+ "lines": [
+  {
+   "text": "Elmotor / generator",
+   "color": "blue"
+  },
+  {
+   "text": "Elmotorn omvandlar elektrisk energi",
+   "color": "blue"
+  },
+  {
+   "text": "till rörelseenergi, värmeenergi och ljudenergi.",
+   "color": "blue"
+  },
+  {
+   "text": "spole"
+  },
+  {
+   "text": "Elektrisk energi →"
+  },
+  {
+   "text": "magnetisk energi"
+  },
+  {
+   "text": "i spolen."
+  },
+  {
+   "text": "magnet"
+  },
+  {
+   "text": "Magnetfältet ställer"
+  },
+  {
+   "text": "in sig efter permanent-"
+  },
+  {
+   "text": "magnetens magnetfält"
+  },
+  {
+   "text": "Batteri"
+  },
+  {
+   "text": "→ rörelse"
+  },
+  {
+   "text": "Generatorn roterar spolen"
+  },
+  {
+   "text": "i ett magnetfält och då"
+  },
+  {
+   "text": "alstras elektricitet."
+  }
+ ],
+ "styles": [
+  {
+   "type": "underline",
+   "text": "Elmotor / generator",
+   "color": "blue"
+  }
+ ],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "f01_motor_whiteboard",
+ "sha256": "133f571896f902a3d611336ebe887b77bd3e16a39519834659a5069cd8fb700e"
+}

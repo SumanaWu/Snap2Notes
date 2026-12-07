@@ -36,11 +36,3 @@ def glyph_font(size):
         try:return ImageFont.truetype(path,size)
         except OSError:continue
     return None
-
-
-def reportlab_font_candidates():
-    windir=Path(os.environ.get('WINDIR','C:/Windows'))
-    return [os.environ.get('NOTES_PDF_FONT',''),*[str(windir/'Fonts'/name) for name in ['arialuni.ttf','msyh.ttc','simsun.ttc','simhei.ttf']],
-            '/System/Library/Fonts/Supplemental/Arial Unicode.ttf',
-            '/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc',
-            '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf']

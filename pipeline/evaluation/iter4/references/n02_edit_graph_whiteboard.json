@@ -1,0 +1,38 @@
+{
+ "image": "images/web/n02_edit_graph_whiteboard.jpg",
+ "set": "web",
+ "kind": "whiteboard",
+ "lines": [
+  {
+   "text": "% del.",
+   "color": "red"
+  },
+  {
+   "text": "test",
+   "color": "red"
+  },
+  {
+   "text": "edit group",
+   "color": "red"
+  },
+  {
+   "text": "min # of edits before.",
+   "color": "red"
+  }
+ ],
+ "styles": [],
+ "arrows": [],
+ "figures": [
+  {
+   "type": "axes_plot",
+   "labels": [
+    "% del.",
+    "test",
+    "1"
+   ]
+  }
+ ],
+ "layout_checks": [],
+ "id": "n02_edit_graph_whiteboard",
+ "sha256": "c6b6350625613ac874a6b16c476745b1fc035f62c31c6ca433e540597e21b9f1"
+}

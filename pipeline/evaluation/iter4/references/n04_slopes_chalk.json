@@ -1,0 +1,56 @@
+{
+ "image": "images/web/n04_slopes_chalk.jpg",
+ "set": "web",
+ "kind": "blackboard",
+ "lines": [
+  {
+   "text": "(2,4)",
+   "color": "yellow"
+  },
+  {
+   "text": "(1,3)",
+   "color": "green"
+  },
+  {
+   "text": "(0,3)"
+  },
+  {
+   "text": "(3,3)"
+  },
+  {
+   "text": "(1,2)",
+   "color": "yellow"
+  },
+  {
+   "text": "(4,2)"
+  },
+  {
+   "text": "(0,2)"
+  },
+  {
+   "text": "G"
+  },
+  {
+   "text": "(0,1)"
+  },
+  {
+   "text": "(-1,0) (0,0) (1,0) (2,0) (3,0) (4,0)"
+  }
+ ],
+ "styles": [],
+ "arrows": [],
+ "figures": [
+  {
+   "type": "axes_plot",
+   "labels": [
+    "(0,0)",
+    "(1,0)",
+    "(2,4)",
+    "(4,2)"
+   ]
+  }
+ ],
+ "layout_checks": [],
+ "id": "n04_slopes_chalk",
+ "sha256": "ad38baacf93961575dfffde875dd6f7ff3fdd72b7ef13e2568ba38b5b60ae772"
+}
