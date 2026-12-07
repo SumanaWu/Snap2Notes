@@ -563,7 +563,8 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
     model_digest=hashlib.sha256((model_fingerprint(model_path)+backend+device+quantization).encode('utf-8')).hexdigest()
     detector=None
     for page in document['pages']:
-        image=Image.open(source/page['rectified_path']).convert('RGB')
+        # A blackboard is read and cropped as dark writing on a light page (see paper_view).
+        image=Image.fromarray(paper_view(np.array(Image.open(source/page['rectified_path']).convert('RGB'))))
         raw=json.loads((source/'raw'/(page['id']+'_layout.json')).read_text(encoding='utf-8'))
         digest=hashlib.sha256((source/page['rectified_path']).read_bytes()).hexdigest();fine_path=work/('fine_'+digest+'.json')
         if fine_path.exists():fine=json.loads(fine_path.read_text(encoding='utf-8'))
