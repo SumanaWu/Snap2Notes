@@ -282,6 +282,24 @@ def region_transcription(region, draft, verified):
         return parse_draft(draft, region['task'], allow_literal_math=True), False
 
 
+def figure_labels(draft, verified, box, ocr_lines):
+    """Text written inside a raster figure, as one caption line, or None.
+
+    The reading is kept only when it is short label text (not a description, table or
+    formula block) and, when OCR found words in the figure, it shares letters with them."""
+    text = verified if (verified or '').strip() else (draft or '')
+    lines = [re.sub(r'^[#>*\-\s]+|\*\*', '', line).strip() for line in text.splitlines()]
+    lines = [line for line in lines if line and re.search(r'\w', line) and not line.startswith(('|', '![', '<', '```'))]
+    if not lines or len(lines) > 12 or sum(map(len, lines)) > 160 or r'\begin' in text:
+        return None
+    caption = ' · '.join(lines)
+    inside = ''.join(l['text'] for l in ocr_lines if intersection(l['bbox'], box) > .5 * max(1, area(l['bbox'])))
+    letters = lambda value: set(re.sub(r'[^a-z]', '', value.casefold()))
+    if inside and len(letters(caption) & letters(inside)) < .5 * max(1, len(letters(inside))):
+        return None
+    return caption
+
+
 def insert_rules(items, region, rules):
     """Place separator rules between the measured source lines above and below them."""
     for rule in rules:
@@ -552,7 +570,16 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
             crop=image.crop(box);identifier=page['id']+f'_{index:03d}'
             if region['task']=='figure':
                 path='figures/'+identifier+'.png';crop.save(out/path)
-                plan.append({'id':identifier,'source_bbox':source_box,'figure':path,'width_fraction':min(.85,max(.25,crop.width/image.width*1.3))});continue
+                entry={'id':identifier,'source_bbox':source_box,'figure':path,'width_fraction':min(.85,max(.25,crop.width/image.width*1.3))}
+                # Words written inside a drawing (Venn labels, axis names) are part of the notes:
+                # the figure crop is read as text too, and the reading is checked at assembly.
+                labels=ImageOps.expand(crop.resize((round(crop.width*crop_scale(crop.size,source_box,page['ocr_lines'],line_height)),
+                                                    round(crop.height*crop_scale(crop.size,source_box,page['ocr_lines'],line_height))),Image.Resampling.LANCZOS),border=12,fill='white')
+                label_path=work/(identifier+'_labels.png');labels.save(label_path)
+                label_key=hashlib.sha256(labels.tobytes()+str(labels.size).encode()+b'text'+model_digest.encode()+SCHEMA_VERSION.encode()).hexdigest()
+                request={'id':identifier+'_labels','bbox':box,'source_bbox':source_box,'task':'text','role':'figure_labels','image':str(label_path),'cache_key':label_key}
+                requests.append(request);entry['labels_key']=label_key
+                plan.append(entry);continue
             # Keep figures and excluded scenery out of neighboring text crops.
             draw=ImageDraw.Draw(crop)
             for f in masks:
@@ -688,6 +715,14 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
                 figure=figure_item(region,source_rgb,palette,page['ocr_lines'],out,ruled,line_height_of(text_lines or page['ocr_lines']),vocabulary)
                 describe_items([figure],region,[])
                 items.append(figure)
+                if figure['kind']=='figure' and region.get('labels_key') in cache:
+                    key=region['labels_key']
+                    labels=figure_labels(cache[key]['text'],verified.get(key,{}).get('text'),region['source_bbox'],page['ocr_lines'])
+                    if labels:
+                        caption={'kind':'paragraph','segments':inline_segments(labels,allow_literal_math=True)}
+                        describe_items([caption],{**region,'role':'figure_labels'},[])
+                        annotate_ink([caption],source_rgb,region['source_bbox'],page['ocr_lines'],palette)
+                        items.append(caption)
                 continue
             key=region['cache_key']
             parsed, used_verifier=region_transcription(region,cache[key]['text'],verified.get(key,{}).get('text'))

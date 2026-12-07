@@ -169,3 +169,17 @@ class RuleTests(unittest.TestCase):
         rules = detect_rules(page, [20, 30, 560, 300], text)
         self.assertEqual(len(rules), 1)
         self.assertAlmostEqual(rules[0]['y'], 155, delta=4)
+
+
+class FigureLabelTests(unittest.TestCase):
+    def test_short_label_text_becomes_one_caption_line(self):
+        from recognition.vlm_content import figure_labels
+        ocr = [{'text': 'ABalrog', 'bbox': [10, 10, 60, 30]}, {'text': 'whobespace', 'bbox': [10, 40, 80, 60]}]
+        self.assertEqual(figure_labels('A Balrog\n\nwhole space', None, [0, 0, 100, 100], ocr), 'A Balrog · whole space')
+
+    def test_descriptions_tables_and_unrelated_readings_are_rejected(self):
+        from recognition.vlm_content import figure_labels
+        ocr = [{'text': 'river', 'bbox': [10, 10, 60, 30]}]
+        self.assertIsNone(figure_labels('| a | b |\n|---|---|', None, [0, 0, 100, 100], []))
+        self.assertIsNone(figure_labels('x' * 200, None, [0, 0, 100, 100], []))
+        self.assertIsNone(figure_labels('Qq Zz', None, [0, 0, 100, 100], ocr))
