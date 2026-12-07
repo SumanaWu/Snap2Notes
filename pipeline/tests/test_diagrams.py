@@ -10,7 +10,7 @@ import numpy as np
 from export.latex_content import make_tex
 from export.markdown_content import make_markdown
 from export.scene_export import scene_png, scene_svg, scene_tikz
-from recognition.diagrams import dividers, page_lines, rectangles, vectorize
+from recognition.diagrams import correct_words, dividers, page_lines, rectangles, vectorize
 
 LINE = 30
 
@@ -66,6 +66,13 @@ def axes_image():
 
 
 class DiagramTest(unittest.TestCase):
+    def test_figure_labels_are_checked_against_the_page_words(self):
+        words = [{'text': 'Vintual', 'bbox': [0, 0, 1, 1]}, {'text': 'Offset', 'bbox': [0, 0, 1, 1]},
+                 {'text': 'PAGES', 'bbox': [0, 0, 1, 1]}, {'text': 'frame', 'bbox': [0, 0, 1, 1]}]
+        fixed = correct_words(words, {'virtual', 'offset', 'pages', 'frames', 'framed'})
+        self.assertEqual([w['text'] for w in fixed], ['Virtual', 'Offset', 'PAGES', 'frame'])
+        self.assertEqual(fixed[0]['ocr_text'], 'Vintual')      # two candidates: "frame" is left alone
+
     def test_bitfield_boxes_are_regularised(self):
         ink, words = bitfield_image()
         boxes = rectangles(ink, LINE)

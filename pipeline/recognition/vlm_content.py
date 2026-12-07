@@ -670,9 +670,11 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
         palette.find_marks(excluded)
         ruled=page_lines(palette.raw_ink) if any('figure' in r for r in plan) else None
         items=[]
+        # Words the vision model read on this page: figure labels (OCR only) are checked against them.
+        vocabulary={w for r in plan if 'cache_key' in r for w in re.findall(r'[A-Za-z]{5,}',verified.get(r['cache_key'],cache.get(r['cache_key'],{})).get('text',''))}
         for region in plan:
             if 'figure' in region:
-                figure=figure_item(region,source_rgb,palette,page['ocr_lines'],out,ruled,line_height_of(text_lines or page['ocr_lines']))
+                figure=figure_item(region,source_rgb,palette,page['ocr_lines'],out,ruled,line_height_of(text_lines or page['ocr_lines']),vocabulary)
                 describe_items([figure],region,[])
                 items.append(figure)
                 continue

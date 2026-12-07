@@ -20,6 +20,8 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
+import re
+
 import cv2
 import numpy as np
 
@@ -49,6 +51,42 @@ def words_in(box, ocr_lines):
             if x1 <= cx <= x2 and y1 <= cy <= y2 and word['text'].strip():
                 found.append({'text': word['text'].strip(), 'bbox': [bx[0] - x1, bx[1] - y1, bx[2] - x1, bx[3] - y1]})
     return found
+
+
+def one_edit(a, b):
+    """True when ``a`` and ``b`` differ by exactly one substitution, insertion or deletion."""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) == 1
+    short, long = (a, b) if len(a) < len(b) else (b, a)
+    return any(long[:i] + long[i + 1:] == short for i in range(len(long)))
+
+
+def correct_words(words, vocabulary):
+    """Fix single-character OCR misreads in figure labels against the page's transcription.
+
+    Text inside a figure is read by OCR only; the rest of the page was read by the vision
+    model, whose words are more reliable.  A label of five or more letters that is not one of
+    those words but is one edit away from exactly one of them takes it, keeping its case.
+    """
+    known = {word.lower() for word in vocabulary if len(word) >= 5}
+    fixed = []
+    for word in words:
+        text = word['text']
+        match = re.fullmatch(r'([^A-Za-z]*)([A-Za-z]{5,})([^A-Za-z]*)', text)
+        if match and match.group(2).lower() not in known:
+            core = match.group(2)
+            candidates = [k for k in known if one_edit(core.lower(), k)]
+            if len(candidates) == 1:
+                new = candidates[0]
+                if core.isupper():
+                    new = new.upper()
+                elif core[0].isupper():
+                    new = new[0].upper() + new[1:]
+                word = {**word, 'text': match.group(1) + new + match.group(3), 'ocr_text': text}
+        fixed.append(word)
+    return fixed
 
 
 # ----------------------------------------------------------------------------- bitfield
@@ -523,7 +561,7 @@ def line_height_of(ocr_lines, default=40):
     return heights[len(heights) // 2] if heights else default
 
 
-def figure_item(region, source_rgb, palette, ocr_lines, out, ruled=None, line_height=None):
+def figure_item(region, source_rgb, palette, ocr_lines, out, ruled=None, line_height=None, vocabulary=()):
     """The page item for a figure region: a redrawn ``diagram`` when its scene passes the
     self-check, else the raster ``figure``.  Writes the scene's PNG, SVG and ink patches
     next to the crop; the diagnosis goes into ``item['vector_check']``."""
@@ -537,7 +575,7 @@ def figure_item(region, source_rgb, palette, ocr_lines, out, ruled=None, line_he
     labels = np.full(ink.shape, -1, np.int16)
     if ink.any():
         labels[ink] = palette.classify_many(palette.a[y1:y2, x1:x2][ink], palette.b[y1:y2, x1:x2][ink]) if palette.points else 0
-    words = words_in([x1, y1, x2, y2], ocr_lines)
+    words = correct_words(words_in([x1, y1, x2, y2], ocr_lines), vocabulary)
     line_height = line_height or line_height_of(ocr_lines)
     try:
         scene, reason = vectorize(source_rgb[y1:y2, x1:x2], ink, labels, palette.colors, words, line_height)

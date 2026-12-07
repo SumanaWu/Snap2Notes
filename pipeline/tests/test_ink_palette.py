@@ -78,6 +78,30 @@ class PaletteTests(unittest.TestCase):
         self.assertEqual(palette.color(page.lines[1]['words'][1]['bbox']), '000000')
         self.assertNotEqual(palette.color(page.lines[2]['words'][0]['bbox']), '000000')
 
+    def test_washed_out_navy_marker_is_reported_blue(self):
+        # A dim photo of a navy whiteboard marker: grey stroke edges dominate, only the stroke
+        # cores keep the dye.  The page's main ink is the blue pen, not black.
+        def board(core):
+            page = Page(paper=(170, 170, 166))
+            for number, text in enumerate(['effective spot rate', 'pay K at time T', 'borrow at time zero',
+                                           'arbitrage free', 'for sure possible']):
+                words, x = [], 20
+                for word in text.split():
+                    words.append(page.write(word, x, 50 + 60 * number, '5A5A5A', thickness=7))
+                    page.write(word, x, 50 + 60 * number, core, thickness=2)
+                    x = words[-1]['bbox'][2] + 18
+                page.line(*words)
+            return page
+        page = board('141A50')
+        palette = page.palette()
+        colors = {palette.color(word['bbox']) for line in page.lines for word in line['words']}
+        self.assertEqual(len(colors), 1)
+        r, g, b = bytes.fromhex(colors.pop())
+        self.assertGreater(b, r + 40)
+        page = board('161616')                               # the same with a black marker
+        palette = page.palette()
+        self.assertEqual({palette.color(word['bbox']) for line in page.lines for word in line['words']}, {'000000'})
+
     def test_any_colour_highlighter_and_black_writing_on_it(self):
         page = Page()
         page.rgb[20:70, 15:300] = (125, 240, 230)            # cyan marker

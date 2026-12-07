@@ -86,6 +86,7 @@ class PagePalette:
         self.colors = []        # palette centre per pen, hex
         self.centres = []       # hue centre per pen, degrees
         self.black = (0.0, 0.0)
+        self.base = BLACK       # colour reported for the page's most common ink (see ``_base_ink``)
         self.labels = np.zeros(self.ink.shape, np.int16)   # 0 = black, k = pen k, -1 = not ink
         self.labels[~self.ink] = -1
         # The palette is fitted on writing only (OCR text boxes), not on the board frame,
@@ -185,6 +186,8 @@ class PagePalette:
         a0, b0 = (a_edges[i] + a_edges[i + 1]) / 2, (b_edges[j] + b_edges[j + 1]) / 2
         if np.hypot(a0, b0) > 25:
             a0, b0 = 0.0, 0.0       # the most common ink is itself a strong colour: measure from neutral
+        else:
+            self.base = self._base_ink(values, writing)
         self.black = (float(a0), float(b0))
         da, db = a - a0, b - b0
         distance = np.hypot(da, db)
@@ -213,9 +216,47 @@ class PagePalette:
             self.points.append((float(np.median(a[members][strong])), float(np.median(b[members][strong]))))
             self.centres.append(centre)
             self.colors.append(hex_rgb(np.median(core, axis=0)))
+        if self.base != BLACK:
+            # A pen of the base ink's own hue (its darkest strokes) is the same pen.
+            self.colors = [self.base if abs((centre - self.base_hue + 180) % 360 - 180) <= self.HUE_WINDOW else color
+                           for centre, color in zip(self.centres, self.colors)]
         if not self.centres:
             return
         self.labels[self.ink] = self.classify_many(a, b)
+
+    BASE_HUES = (200.0, 330.0)
+
+    def _base_ink(self, values, writing):
+        """Colour of the page's main ink when it is a dark blue or violet pen, else black.
+
+        A navy marker or blue ballpoint photographed dimly washes out to grey at its edges, so
+        the mode of all ink pixels is near neutral and the pen would be reported as black.  Its
+        stroke cores (the darkest tenth and quarter of the writing) keep the dye's hue.  Only blue to
+        violet hues are trusted: warm or green casts come from paper, board or lighting.
+        """
+        lightness = self.lightness[self.ink][writing]
+        if lightness.size < 200:
+            return BLACK
+        cores = []
+        for share in (10, 25):
+            dark = lightness <= np.percentile(lightness, share)
+            a = float(np.median(values[..., 1][self.ink][writing][dark]))
+            b = float(np.median(values[..., 2][self.ink][writing][dark]))
+            cores.append((a, b, np.hypot(a, b), (np.degrees(np.arctan2(b, a)) + 360) % 360))
+        # Both the darkest tenth and quarter must carry the hue: one pen, not a few dark words.
+        if not all(c >= self.CHROMA and self.BASE_HUES[0] <= h <= self.BASE_HUES[1] for _, _, c, h in cores):
+            return BLACK
+        # A bluish board or bluish light tints black ink the same way: then trust nothing.
+        paper = lab(self.rgb[~self.raw_ink][::7].astype(np.float32)[None] / 255)[0]
+        pa, pb = float(np.median(paper[:, 1])), float(np.median(paper[:, 2]))
+        if np.hypot(pa, pb) >= 4 and self.BASE_HUES[0] <= (np.degrees(np.arctan2(pb, pa)) + 360) % 360 <= self.BASE_HUES[1]:
+            return BLACK
+        a, b, chroma, hue = cores[1]
+        self.base_hue = float(hue)
+        # Report a readable pen colour of that hue (the photographed core is near black).
+        scale = max(chroma, 45.0) / chroma
+        rgb = cv2.cvtColor(np.float32([[[35.0, a * scale, b * scale]]]), cv2.COLOR_LAB2RGB)[0, 0]
+        return hex_rgb(np.clip(rgb, 0, 1) * 255)
 
     def classify_many(self, a, b):
         """Vectorised ``classify``: 0 for black, k for pen k."""
@@ -263,14 +304,14 @@ class PagePalette:
         if ink.sum() < minimum:
             return None
         if not self.points:
-            return BLACK
+            return self.base
         a, b = float(np.median(self.a[window][ink])), float(np.median(self.b[window][ink]))
         color = self.classify(a, b)
-        if color != BLACK and self.tinted[window][ink].mean() > .3:
+        if color in self.colors and color != self.base and self.tinted[window][ink].mean() > .3:
             # Writing over a highlight carries its tint: a pen of the highlight's hue is black ink.
             tint = self.highlight_hue(box)
             if tint is not None and abs((self.centres[self.colors.index(color)] - tint + 180) % 360 - 180) < 45:
-                return BLACK
+                return self.base
         return color
 
     def classify(self, a, b):
@@ -286,7 +327,7 @@ class PagePalette:
             across = abs((a - a0) * db - (b - b0) * da) / np.sqrt(length)
             if projection > score and across <= .6 * np.sqrt(length):
                 best, score = index, projection
-        return self.colors[best - 1] if best else BLACK
+        return self.colors[best - 1] if best else self.base
 
     # ------------------------------------------------------------------ highlighter
     def _highlights(self):
