@@ -756,7 +756,7 @@ dev 保真度：样式 8/8、版面错误 0/9、矢量图 4/4 保持；箭头仍
 
 # Iteration 5　第五轮计划：用更强的模型和分歧定向复读提高识别率（颜色、文字、公式）
 
-> 状态：**仅计划，待 Sumana 审阅批准后执行**。12/7 依据 Sumana 的要求制定：两条路线（换更强的识别模型；在结果不一致的地方定向复读）都要做，目标是提高颜色、文字、公式的识别率，并完成 Iteration 4 未完成的优化。
+> 状态：**12/7 已由 Sumana 批准（决定见 5.13），由同学负责实现**（交接说明见 5.14）。本计划由 Sumana 推送到 GitHub。12/7 依据 Sumana 的要求制定：两条路线（换更强的识别模型；在结果不一致的地方定向复读）都要做，目标是提高颜色、文字、公式的识别率，并完成 Iteration 4 未完成的优化。
 > 依据：Iteration 4 最终评测（`pipeline/evaluation/iter4/results/`、4.7 节、`pipeline/development_history/07-accuracy.md`），以及 12/7 的模型调研（5.3 节，来源链接附在表中，未经本地实测的数字一律标为“待 P0/P1 实测”）。
 
 ## 5.1 现状与问题分析（Iteration 4 最终数字）
@@ -816,7 +816,6 @@ dev 保真度：样式 8/8、版面错误 0/9、矢量图 4/4 保持；箭头仍
 | Chandra OCR 2 | ~5B / MLX 8bit | ~6 GB | 慢 | 修改版 OpenRAIL-M（个人与研究可用，商业受限） | 手写、手写公式、表格（自报 olmOCR-Bench ~85.8） | [GitHub](https://github.com/datalab-to/chandra)、[MLX 8bit](https://huggingface.co/jwindle47/chandra-ocr-2-8bit-mlx) |
 | LightOnOCR | 1B | ~2 GB | 快 | 待核实 | 端到端多语言 OCR | [论文](https://arxiv.org/pdf/2601.14251) |
 | Uni-MuMER | Qwen2.5-VL-3B 全量微调 / 可转 4bit | ~2–3 GB | 中 | 代码与模型开源（许可待核实） | 手写公式专用（CROHME 平均 ExpRate 79.74%） | [论文](https://arxiv.org/abs/2505.23566) |
-| Qwen3-VL-4B + LoRA（HMER） | 4B 4bit + rank-16 LoRA | ~3 GB | ≈ 4B | 论文；适配器为社区仓库，未核实 | 手写公式（CROHME 2019 完全匹配 43.7%），可作为自训 LoRA 的参考 | [论文](https://arxiv.org/pdf/2611.27208) |
 
 参考：手写理解基准 [WildHandBench](https://arxiv.org/pdf/2608.22959)；按渲染图像打分的公式识别奖励 [From Pixel to Precision（CVPR 2026）](https://openaccess.thecvf.com/content/CVPR2026/papers/Liu_From_Pixel_to_Precision_Enhancing_Handwritten_Mathematical_Expression_Recognition_with_CVPR_2026_paper.pdf)（5.5 渲染比对的思路来源）。
 
@@ -824,7 +823,7 @@ dev 保真度：样式 8/8、版面错误 0/9、矢量图 4/4 保持；箭头仍
 - 通用读者首选 Qwen3.5-9B / Qwen3.5-4B（同族升级，MLX 支持好）。
 - 文档 OCR 首选 PaddleOCR-VL-1.6（小、快、有 MLX，可作为第三读者）。
 - 公式专家首选 Uni-MuMER（专门训练手写公式）。
-- Chandra OCR 2 手写最强但许可受限，需 Sumana 决定（5.13）。
+- Chandra OCR 2 手写可能最强：纳入擂台赛；若胜出，允许进入默认流程（12/7 已批准）。许可为修改版 OpenRAIL-M（个人与研究可用，商业受限），须在 README 和模型说明中注明。
 - olmOCR 2、dots.mocr、MinerU2.5-Pro 视 MLX 可用性和 P1 的时间预算决定是否进入擂台。
 
 ## 5.4 模型擂台赛协议（路线 A）
@@ -964,7 +963,7 @@ dev 保真度：样式 8/8、版面错误 0/9、矢量图 4/4 保持；箭头仍
 
 | 阶段 | 内容 | 交付 | 验收 | 预计时间 |
 |---|---|---|---|---|
-| P0 | 准备：核实各候选的许可和 MLX 可用性并下载；擂台赛脚本（候选缓存、替换、打分）；frozen3 选图和参考答案；基线（= Iteration 4 最终） | 候选模型清单（含实测内存）、`data/iter5_runs/` 基线、frozen3 参考答案 | 基线数字与 Iteration 4 完全一致 | 0.5–1 天 |
+| P0 | 准备：核实各候选的许可和 MLX 可用性并下载（约 25–35 GB，已批准）；擂台赛脚本（候选缓存、替换、打分）；frozen3 选图和参考答案；基线（= Iteration 4 最终） | 候选模型清单（含实测内存）、`data/iter5_runs/` 基线、frozen3 参考答案 | 基线数字与 Iteration 4 完全一致 | 0.5–1 天 |
 | P1 | 模型擂台赛（路线 A），四种角色分别评测 | 每个候选的 CER、公式、错误类型、耗时、内存表，记入执行记录 | 选出各角色的模型；达到 P1 中间目标，或说明原因 | 1.5–2 天（主要是计算） |
 | P2 | 分歧检测、定向复读、渲染比对选择器（路线 B） | 新模块（候选对齐、高风险类别检测、渲染比对、选择器）及单测 | 达到 P2 中间目标；每页增加时间 ≤ 120 s | 2 天 |
 | P3 | 公式专项：公式专家接入、上下标、小数点、张量指标核对 | 公式区域的专家候选、符号级复读 | 达到 P3 中间目标 | 1.5 天 |
@@ -978,20 +977,95 @@ dev 保真度：样式 8/8、版面错误 0/9、矢量图 4/4 保持；箭头仍
 ## 5.12 风险与内存、速度预算
 
 - **内存**：16 GB 统一内存。任一时刻只加载一个 VLM（按阶段顺序加载卸载，沿用现有的子进程方式）。9B 4bit 约 6.6 GB，加上 Paddle 约 1.5 GB 和系统占用，可以运行，但不能与其他模型同时驻留。8bit 的 5–7B 模型接近上限，P0 先实测峰值内存，超过 11 GB 的配置不采用。
-- **速度**：Iteration 4 冷启动约每页 241 s。本轮默认模式的预算为每页 ≤ 480 s（≤ 2 倍）；`--fast` 关闭定向复读和第三读者，保持 ≤ 241 s。超出预算的模型即使更准，也只作为可选项（需 Sumana 决定）。
-- **许可**：Chandra OCR 2 是修改版 OpenRAIL-M，限制商业使用；其他候选为 MIT 或 Apache-2.0（部分待核实）。许可不清的模型不进入默认流程。
+- **速度**：Iteration 4 冷启动约每页 241 s。本轮默认模式的预算为每页 ≤ 480 s（≤ 2 倍）；`--fast` 关闭定向复读和第三读者，保持 ≤ 241 s。预算已于 12/7 确认。超出预算的模型即使更准，也只作为可选项，不进入默认流程。
+- **许可**：Chandra OCR 2 是修改版 OpenRAIL-M，限制商业使用。经 12/7 批准，它若胜出可以进入默认流程，但须在 README 中注明许可限制。其他候选为 MIT 或 Apache-2.0（部分待核实）。许可不清的模型不进入默认流程。
+- **不做微调**：12/7 决定本轮不做 LoRA 或其他微调，只使用现成的模型权重。
 - **过拟合**：所有规则和阈值只在 dev、外部照片和合成数据上调；frozen、frozen2 只看汇总，frozen3 只测一次。
 - **评测噪声**：每张照片只有一份参考答案，新集合各 6–10 张。小于 0.005 的 CER 变化不算改进。
 - **模型的“过度纠正”**：大模型倾向于把手写内容“改对”，而不是照抄（有 2026 年的论文讨论这一点）。选择器以图像证据（渲染比对）为准，不只听模型的文本。
 - **磁盘**：候选权重合计约 25–35 GB，放在 `pipeline/models/`（不进 Git）。
 
-## 5.13 需要 Sumana 决定的事项
+## 5.13 已确认的决定（12/7，Sumana）
 
-1. **速度预算**：默认模式是否接受每页最多约 2 倍时间（≈ 8 分钟一张照片），以换取准确率？
-2. **Chandra OCR 2**：许可限制商业使用（个人和研究可用），手写能力可能最强。是否允许把它纳入评测和默认流程？
-3. **微调**：如果现成模型在手写公式上仍不够，是否允许用 MLX 在本机做 LoRA 微调（例如在 Qwen3.5-4B 上用 CROHME、MathWriting 等公开数据，需要约 1 天的计算）？
-4. **下载**：是否同意下载约 25–35 GB 的候选模型权重？
-5. **frozen3**：照片数量（建议 8–10 张）和需要侧重的场景。
-6. **旧冻结集**：frozen 和 frozen2 已经测过。是否同意本轮把它们作为“只看汇总”的回归集（建议），而不是逐页分析？
+1. **速度预算**：默认模式每页最多约 2 倍时间（约 8 分钟一张照片），以换取准确率。`--fast` 保持 Iteration 4 的速度。
+2. **Chandra OCR 2**：纳入擂台赛；若胜出，允许进入默认流程。许可为修改版 OpenRAIL-M（个人与研究可用，商业受限），须在 README 和模型说明中注明。
+3. **不做微调**：本轮不做 LoRA 或其他微调，只使用现成的模型权重。
+4. **下载**：同意下载约 25–35 GB 的候选模型权重。
+5. **frozen3**：8–10 张照片，侧重：
+   - 彩色粉笔黑板；
+   - 深蓝和黑色混用；
+   - 含张量、上下标、小数的公式；
+   - 彩色背景的数字截图；
+   - 杂乱多块白板；
+   - 横线纸上的蓝、黑、红笔。
+6. **旧冻结集**：frozen 和 frozen2 本轮只作为“只看汇总”的回归集，不逐页分析，不据此调参。
 
-（执行记录：批准后按里程碑在此追加。）
+## 5.14 给实现者的交接说明
+
+**1. 环境**（Apple Silicon，Python 3.12，需要 XeLaTeX：TeX Live、TinyTeX 或 MacTeX）。从仓库根目录运行：
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r web/requirements.txt
+.venv/bin/python pipeline/bootstrap.py --backend mlx
+pipeline/.venv/bin/python pipeline/doctor.py --vlm-backend mlx
+pipeline/.venv/bin/python -m unittest discover -s pipeline/tests
+```
+
+- bootstrap 会下载 Paddle OCR、版面模型和 GLM-OCR、Qwen3-VL-4B 的权重，放在 `pipeline/models/`（不进 Git）。
+- 新的候选模型也放在这里，并在 `pipeline/models/SOURCE.json` 中记录来源和许可。
+- 单测应全部通过（Iteration 4 结束时为 134 个）。
+
+**2. 代码和评测脚本的位置**：
+- 识别：`pipeline/recognition/`，其中：
+  - `vlm_content.py`：区域规划、GLM 草稿、Qwen 校验、组装；
+  - `vlm_backends.py`、`vlm_server.py`：模型加载；
+  - `ink_palette.py`、`ink_color.py`、`marks.py`：颜色和标记；
+  - `page_consistency.py`：页内一致性规则。
+- 版面：`pipeline/reconstruction/document_layout.py`。
+- 导出：`pipeline/export/`。
+- 评测：`pipeline/evaluation/iter3/evaluate_iter3.py`。它同时读取 `iter3/references/` 和 `iter4/references/`，按参考答案里的 `set` 字段分组。
+- 评测图片在 `pipeline/evaluation/iter3/images/{dev,heldout,local}`、`iter3/external/images`（含 frozen 的 4 张）和 `iter4/images/{web,frozen2}`。
+- Iteration 4 前后的分数在 `pipeline/evaluation/iter4/results/`。
+
+**3. 缓存**：
+- Sumana 机器上 `data/` 下的运行缓存（`data/iter4_runs/` 等）不在 Git 里，实现者需要自己重新生成。
+- 每个运行目录（`--output`）保存 OCR、版面、区域和 `document.json`，`--formula-work` 目录保存 VLM 请求缓存（按裁剪内容的哈希）。
+- `--render-only` 加上同样的 `--output` 和 `--formula-work`，可以不重跑 OCR，只重新组装；新的 VLM 请求才会真正运行。擂台赛和改动后的回归都用这种方式。
+
+**4. 复现 Iteration 4 基线**（P0 的第一步，代码为 `d237229`，之后的提交只改了 PLAN.md）：
+
+```sh
+cd pipeline
+for s in dev:evaluation/iter3/images/dev ho:evaluation/iter3/images/heldout local:evaluation/iter3/images/local \
+         ext:evaluation/iter3/external/images web:evaluation/iter4/images/web frz2:evaluation/iter4/images/frozen2; do
+  name=${s%%:*}; dir=${s#*:}
+  .venv/bin/python pipeline.py --input $dir --output ../data/iter5_runs/base/$name --formula-work ../data/iter5_runs/base/${name}_work
+done
+.venv/bin/python evaluation/iter3/evaluate_iter3.py ../data/iter5_runs/base/{dev,ho,local,ext,web,frz2} --label base --out ../data/iter5_runs/base/eval.json
+```
+
+- 在 M1 Pro 16 GB 上，冷启动约每张 4 分钟，36 张约 2.5 小时。
+- 分数应与 `pipeline/evaluation/iter4/results/after_*.json` 一致或非常接近。Iteration 4 的 dev、留出、外部集数字是在 Iteration 3 的 OCR 缓存上重新渲染得到的；web 的冷启动结果与缓存重渲染完全一致。
+- 如果全新运行与记录有差异，以全新运行作为本轮基线，并在执行记录中写明。
+- 之后的每次改动用 `--render-only` 在这些运行上重新组装和打分。
+
+**5. 数据使用规则**：
+- dev 可以逐页分析和调参。
+- h1–h5、local、web 只看汇总。
+- 外部照片允许逐页做失败分析。
+- frozen、frozen2 只看汇总，不调参。
+- frozen3 在 P0 选定并写好参考答案后就不再查看，只在 P7 测一次，测完不做任何改动。
+- 任何规则都要通用，不能针对某一张照片的内容。
+- 每项改动都要在评测集上量化，没有提升或有退步的不合入，被否决的尝试也要记录。
+
+**6. 提交规则**：
+- 每个里程碑完成后，测试全过，在 main 上本地提交；全部完成后一次性推送。
+- 提交信息和 PR 中不加任何署名行（例如 Co-Authored-By）。
+- 不提交 `.DS_Store`，不用 `git commit -a`。
+- 不提交 `data/` 和模型权重。
+- 每个里程碑完成后，在下方执行记录中写交付说明和前后数字。
+
+## 5.15 执行记录
+
+（按里程碑在此追加。）
