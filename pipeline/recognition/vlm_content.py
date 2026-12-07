@@ -24,7 +24,7 @@ from recognition.diagrams import figure_item, line_height_of, page_lines
 from export.note_ir import upgrade_item
 from export.latex_content import clean_math, math_risk, compile_content
 from reconstruction.document_layout import describe_items, join_source_rows, merge_margin_notes, paired_table_rows, split_source_rows
-from recognition.marks import detect_rules, flatten
+from recognition.marks import detect_rules, flatten, paper_view
 from recognition.page_consistency import harmonise
 from recognition.math_geometry import isolated_superscripts,superscript_loop_count
 from runtime.runtime_support import resolve_vlm,find_runtime,configure_environment,model_ready,model_fingerprint
@@ -692,7 +692,7 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
     pages=[];records=[];focus_changes=[]
     for page, plan in zip(document['pages'], plans):
         with Image.open(source / page['rectified_path']) as image:
-            rgb = np.array(image.convert('RGB'))
+            rgb = paper_view(np.array(image.convert('RGB')))
         # Sample only the content visible to the transcription model.
         excluded = [b['bbox'] for b in page['blocks'] if b['type'] == 'ignore']
         excluded.extend(r['source_bbox'] for r in plan if 'figure' in r)

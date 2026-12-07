@@ -24,6 +24,24 @@ def flatten(rgb, sigma=None):
     return np.clip(rgb / background, 0, 1)
 
 
+def paper_view(rgb):
+    """A blackboard photographed as if it were paper: lightness inverted, hue kept.
+
+    Chalk is light writing on a dark board.  Every mark detector here assumes dark pen on a
+    light page, so a dark board is mapped with L' = 100 - L in Lab (a, b unchanged): white
+    chalk becomes black ink, red chalk stays red, yellow chalk a dark yellow, and the board
+    a light, slightly tinted page that ``flatten`` evens out.  Light pages are returned as is.
+    """
+    lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB)
+    lightness = lab[..., 0]
+    # Most of a board is bare board: a dark median with a light tail of writing.
+    if np.median(lightness) >= 255 * .4 or np.percentile(lightness, 99) < np.median(lightness) + 50:
+        return rgb
+    lab = lab.copy()
+    lab[..., 0] = 255 - lightness
+    return cv2.cvtColor(lab, cv2.COLOR_LAB2RGB)
+
+
 def ink_mask(rgb, flat=None):
     """Pen strokes (any colour) on light paper or a whiteboard."""
     flat = flatten(rgb) if flat is None else flat
