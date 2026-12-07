@@ -1,0 +1,1040 @@
+{
+ "label": "8b_fix",
+ "summary": {
+  "heldout": {
+   "images": 5,
+   "cer": 0.0691,
+   "wer": 0.1429,
+   "formula_match": 0.8667,
+   "formulas": "65/75",
+   "color_accuracy": 0.9833,
+   "colored_recall": 0.9421,
+   "colored_precision": 0.9828,
+   "style_recall": 0.6667,
+   "style_by_type": {
+    "highlight": "2/2",
+    "underline": "0/1"
+   },
+   "arrow_recall": 0.8333,
+   "arrows": "5/6",
+   "figures_vectorised": "0/0",
+   "layout_errors": "0/0",
+   "seconds_per_page": 0.64
+  },
+  "local": {
+   "images": 2,
+   "cer": 0.0648,
+   "wer": 0.2759,
+   "formula_match": 0.6429,
+   "formulas": "9/14",
+   "color_accuracy": 0.9767,
+   "colored_recall": 0.9362,
+   "colored_precision": 1.0,
+   "style_recall": 0.0,
+   "style_by_type": {},
+   "arrow_recall": null,
+   "arrows": "0/0",
+   "figures_vectorised": "0/0",
+   "layout_errors": "0/0",
+   "seconds_per_page": 1.12
+  },
+  "external": {
+   "images": 7,
+   "cer": 0.3695,
+   "wer": 0.5222,
+   "formula_match": 0.6905,
+   "formulas": "58/84",
+   "color_accuracy": 0.9396,
+   "colored_recall": 0.7089,
+   "colored_precision": 0.9333,
+   "style_recall": 0.0,
+   "style_by_type": {
+    "box": "0/3",
+    "underline": "0/8"
+   },
+   "arrow_recall": null,
+   "arrows": "0/0",
+   "figures_vectorised": "0/5",
+   "layout_errors": "0/0",
+   "seconds_per_page": 8.43
+  },
+  "frozen": {
+   "images": 4,
+   "cer": 0.545,
+   "wer": 1.2692,
+   "formula_match": 0.64,
+   "formulas": "16/25",
+   "color_accuracy": 0.4154,
+   "colored_recall": 0.0,
+   "colored_precision": 0.0,
+   "style_recall": 0.0,
+   "style_by_type": {
+    "box": "0/2",
+    "underline": "0/1"
+   },
+   "arrow_recall": null,
+   "arrows": "0/0",
+   "figures_vectorised": "0/4",
+   "layout_errors": "0/0",
+   "seconds_per_page": 1.54
+  },
+  "heldout_all": {
+   "images": 18,
+   "cer": 0.27,
+   "wer": 0.5145,
+   "formula_match": 0.7475,
+   "formulas": "148/198",
+   "color_accuracy": 0.9067,
+   "colored_recall": 0.6625,
+   "colored_precision": 0.903,
+   "style_recall": 0.1176,
+   "style_by_type": {
+    "box": "0/5",
+    "highlight": "2/2",
+    "underline": "0/10"
+   },
+   "arrow_recall": 0.8333,
+   "arrows": "5/6",
+   "figures_vectorised": "0/9",
+   "layout_errors": "0/0",
+   "seconds_per_page": 2.93
+  }
+ },
+ "runs": [
+  {
+   "run": "../data/iter3_runs/rw/r_ho_8b_fix",
+   "pages": 6,
+   "timings": {
+    "ocr_stage": {
+     "model_load": 2.9,
+     "pages": [
+      {
+       "id": "p001",
+       "ocr": 16.92,
+       "layout": 1.86,
+       "total": 18.99
+      },
+      {
+       "id": "p002",
+       "ocr": 11.19,
+       "layout": 1.8,
+       "total": 13.12
+      },
+      {
+       "id": "p003",
+       "ocr": 22.5,
+       "layout": 1.35,
+       "total": 24.13
+      },
+      {
+       "id": "p004",
+       "ocr": 27.15,
+       "layout": 1.65,
+       "total": 29.01
+      },
+      {
+       "id": "p005",
+       "ocr": 35.09,
+       "layout": 2.51,
+       "total": 37.83
+      },
+      {
+       "id": "p006",
+       "ocr": 923.87,
+       "layout": 1.25,
+       "total": 925.3
+      }
+     ],
+     "total": 1051.91
+    },
+    "content_stage": {
+     "fine_layout": 0.0,
+     "planning": 1.12,
+     "glm": {
+      "wall": 0.18,
+      "regions": 45.3,
+      "focus": 10.1,
+      "requests": 84
+     },
+     "qwen": {
+      "wall": 0.18,
+      "regions": 830.47,
+      "focus": 0,
+      "requests": 54,
+      "skipped": 30
+     },
+     "assemble": 0.95,
+     "compile": 0.93,
+     "total": 3.36
+    },
+    "wall_total": 3.82
+   },
+   "seconds_per_page": 0.64,
+   "results": [
+    {
+     "reference_chars": 311,
+     "char_errors": 63,
+     "cer": 0.2026,
+     "reference_words": 29,
+     "word_errors": 8,
+     "wer": 0.2759,
+     "formulas": 9,
+     "formulas_matched": 7,
+     "formulas_missed": [
+      "E[Y_{d+1}] \\leq \\sum_y \\sum_z P(Y_d = y) \\cdot P(Z_d = z \\mid Y_d = y) \\cdot f(z,y)",
+      "= \\sum_y \\sum_z P(Y_d = y) \\cdot \\frac{1}{y} \\cdot f(z,y)"
+     ],
+     "color_aligned": 97,
+     "color_correct": 97,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "styles": [],
+     "arrows": [
+      {
+       "from": "placeholder function",
+       "to": "f(z,y)",
+       "hit": false
+      }
+     ],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "h1",
+     "set": "heldout",
+     "kind": "blackboard"
+    },
+    {
+     "reference_chars": 229,
+     "char_errors": 11,
+     "cer": 0.048,
+     "reference_words": 25,
+     "word_errors": 5,
+     "wer": 0.2,
+     "formulas": 14,
+     "formulas_matched": 13,
+     "formulas_missed": [
+      "T(x+y) = Tx + Ty = u + v \\in W"
+     ],
+     "color_aligned": 69,
+     "color_correct": 69,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "styles": [
+      {
+       "type": "underline",
+       "text": "Proof:",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "h2",
+     "set": "heldout",
+     "kind": "blackboard"
+    },
+    {
+     "reference_chars": 543,
+     "char_errors": 27,
+     "cer": 0.0497,
+     "reference_words": 57,
+     "word_errors": 3,
+     "wer": 0.0526,
+     "formulas": 19,
+     "formulas_matched": 18,
+     "formulas_missed": [
+      "\\frac{1}{3n^2 + n} \\leq \\frac{1}{3n^2}"
+     ],
+     "color_aligned": 140,
+     "color_correct": 140,
+     "colored_reference": 6,
+     "colored_reference_hit": 6,
+     "colored_output": 6,
+     "colored_output_hit": 6,
+     "styles": [
+      {
+       "type": "highlight",
+       "text": "non-negative",
+       "hit": true
+      },
+      {
+       "type": "highlight",
+       "text": "a_n \\leq b_n",
+       "hit": true
+      }
+     ],
+     "arrows": [
+      {
+       "from": "positive terms",
+       "to": "\\frac{\\sin^2(n)}{n^2}",
+       "hit": true
+      },
+      {
+       "from": "positive terms",
+       "to": "\\frac{1}{3n^2 + n}",
+       "hit": true
+      }
+     ],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "h3",
+     "set": "heldout",
+     "kind": "paper_handwritten"
+    },
+    {
+     "reference_chars": 500,
+     "char_errors": 30,
+     "cer": 0.06,
+     "reference_words": 29,
+     "word_errors": 5,
+     "wer": 0.1724,
+     "formulas": 15,
+     "formulas_matched": 10,
+     "formulas_missed": [
+      "\\sum_{m=3}^{\\infty} \\frac{2}{7^m} = \\frac{2}{7^3}\\left(1 + \\frac{1}{7} + \\frac{1}{7^2} + \\cdots\\right) = \\frac{2}{7^3}\\sum_{k=1}^{\\infty}\\left(\\frac{1}{7}\\right)^{k-1} = \\sum_{k=1}^{\\infty}\\frac{2}{7^3}\\left(\\frac{1}{7}\\right)^{k-1}",
+      "r = \\frac{1}{7} < 1",
+      "\\sum_{k=1}^{\\infty}\\frac{2}{7^3}\\left(\\frac{1}{7}\\right)^{k-1} = \\frac{a}{1-r} = \\frac{\\frac{2}{7^3}}{1-\\frac{1}{7}}",
+      "\\Rightarrow S_n = \\frac{a - ar^{n+1}}{1-r}",
+      "|r| \\geq 1"
+     ],
+     "color_aligned": 137,
+     "color_correct": 135,
+     "colored_reference": 24,
+     "colored_reference_hit": 24,
+     "colored_output": 26,
+     "colored_output_hit": 24,
+     "styles": [],
+     "arrows": [
+      {
+       "from": "\\frac{2}{7^3}",
+       "to": "a",
+       "hit": true
+      },
+      {
+       "from": "\\left(\\frac{1}{7}\\right)",
+       "to": "r",
+       "hit": true
+      },
+      {
+       "from": "\\frac{a - ar^{n+1}}{1-r}",
+       "to": "Formula for the",
+       "hit": true
+      }
+     ],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "h4",
+     "set": "heldout",
+     "kind": "paper_handwritten"
+    },
+    {
+     "reference_chars": 357,
+     "char_errors": 3,
+     "cer": 0.0084,
+     "reference_words": 21,
+     "word_errors": 2,
+     "wer": 0.0952,
+     "formulas": 18,
+     "formulas_matched": 17,
+     "formulas_missed": [
+      "f(x) = \\sum_{n=0}^{\\infty} c_n (x-a)^n"
+     ],
+     "color_aligned": 95,
+     "color_correct": 88,
+     "colored_reference": 91,
+     "colored_reference_hit": 84,
+     "colored_output": 84,
+     "colored_output_hit": 84,
+     "styles": [],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "h5",
+     "set": "heldout",
+     "kind": "tablet_handwritten"
+    }
+   ]
+  },
+  {
+   "run": "../data/iter3_runs/rw/r_local_8b_fix",
+   "pages": 2,
+   "timings": {
+    "ocr_stage": {
+     "model_load": 3.09,
+     "pages": [
+      {
+       "id": "p001",
+       "ocr": 67.63,
+       "layout": 2.1,
+       "total": 70.11
+      },
+      {
+       "id": "p002",
+       "ocr": 16.59,
+       "layout": 1.47,
+       "total": 18.3
+      }
+     ],
+     "total": 92.0
+    },
+    "content_stage": {
+     "fine_layout": 0.0,
+     "planning": 0.27,
+     "glm": {
+      "wall": 0.18,
+      "regions": 10.25,
+      "focus": 2.66,
+      "requests": 22
+     },
+     "qwen": {
+      "wall": 0.18,
+      "regions": 56.85,
+      "focus": 0,
+      "requests": 14,
+      "skipped": 8
+     },
+     "assemble": 0.44,
+     "compile": 0.86,
+     "total": 1.92
+    },
+    "wall_total": 2.25
+   },
+   "seconds_per_page": 1.12,
+   "results": [
+    {
+     "reference_chars": 326,
+     "char_errors": 20,
+     "cer": 0.0613,
+     "reference_words": 68,
+     "word_errors": 24,
+     "wer": 0.3529,
+     "formulas": 5,
+     "formulas_matched": 5,
+     "formulas_missed": [],
+     "color_aligned": 82,
+     "color_correct": 82,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "styles": [],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "l1_binomial_slide",
+     "set": "local",
+     "kind": "projected_slide"
+    },
+    {
+     "reference_chars": 168,
+     "char_errors": 12,
+     "cer": 0.0714,
+     "reference_words": 19,
+     "word_errors": 0,
+     "wer": 0.0,
+     "formulas": 9,
+     "formulas_matched": 4,
+     "formulas_missed": [
+      "R_*(T)",
+      "\\frac{K}{(1+R_*(T))^T}",
+      "X_T \\geq 0",
+      "X_1 \\geq (1+r)X_0",
+      "> (1+r)X_0"
+     ],
+     "color_aligned": 47,
+     "color_correct": 44,
+     "colored_reference": 47,
+     "colored_reference_hit": 44,
+     "colored_output": 44,
+     "colored_output_hit": 44,
+     "styles": [],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "l2_arbitrage_whiteboard",
+     "set": "local",
+     "kind": "whiteboard"
+    }
+   ]
+  },
+  {
+   "run": "../data/iter3_runs/rw/r_ext_8b_fix",
+   "pages": 7,
+   "timings": {
+    "ocr_stage": {
+     "model_load": 2.88,
+     "pages": [
+      {
+       "id": "p001",
+       "ocr": 130.45,
+       "layout": 1.91,
+       "total": 132.62
+      },
+      {
+       "id": "p002",
+       "ocr": 241.05,
+       "layout": 1.69,
+       "total": 243.21
+      },
+      {
+       "id": "p003",
+       "ocr": 260.66,
+       "layout": 1.58,
+       "total": 263.06
+      },
+      {
+       "id": "p004",
+       "ocr": 176.69,
+       "layout": 1.54,
+       "total": 178.76
+      },
+      {
+       "id": "p005",
+       "ocr": 281.33,
+       "layout": 1.53,
+       "total": 283.69
+      },
+      {
+       "id": "p006",
+       "ocr": 589.08,
+       "layout": 1.77,
+       "total": 592.18
+      },
+      {
+       "id": "p007",
+       "ocr": 308.24,
+       "layout": 1.61,
+       "total": 310.55
+      }
+     ],
+     "total": 2008.43
+    },
+    "content_stage": {
+     "fine_layout": 0.0,
+     "planning": 1.9,
+     "glm": {
+      "wall": 0.2,
+      "regions": 57.41,
+      "focus": 7.55,
+      "requests": 71
+     },
+     "qwen": {
+      "wall": 46.83,
+      "regions": 298.82,
+      "focus": 0,
+      "requests": 59,
+      "skipped": 12
+     },
+     "assemble": 3.91,
+     "compile": 5.04,
+     "total": 57.89
+    },
+    "wall_total": 59.0
+   },
+   "seconds_per_page": 8.43,
+   "results": [
+    {
+     "reference_chars": 72,
+     "char_errors": 15,
+     "cer": 0.2083,
+     "reference_words": 0,
+     "word_errors": 0,
+     "wer": 0.0,
+     "formulas": 5,
+     "formulas_matched": 3,
+     "formulas_missed": [
+      "G_{m+1}(s) = \\mathbb{E}\\left[s^{Z_{m+1}}\\right] = \\mathbb{E}\\left[\\mathbb{E}\\left[\\prod_{i=1}^{Z_m} s^{X_i} \\mid \\mathcal{F}_m\\right]\\right]",
+      "\\Rightarrow G_m(s) = G \\circ \\cdots \\circ"
+     ],
+     "color_aligned": 28,
+     "color_correct": 28,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "styles": [
+      {
+       "type": "box",
+       "text": "\\mathbb{P}(\\text{ext}",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 1,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e01_branching_chalkboard",
+     "set": "external",
+     "kind": "blackboard"
+    },
+    {
+     "reference_chars": 490,
+     "char_errors": 180,
+     "cer": 0.3673,
+     "reference_words": 4,
+     "word_errors": 2,
+     "wer": 0.5,
+     "formulas": 14,
+     "formulas_matched": 2,
+     "formulas_missed": [
+      "T\\,[{}^1_2]",
+      "T^\\rho{}_{\\mu\\nu} = T(\\partial_\\mu, \\partial_\\nu, dx^\\rho)",
+      "T^\\rho{}_{\\mu\\nu}\\,\\partial_\\rho = T(\\partial_\\mu, \\partial_\\nu)",
+      "= \\Gamma^\\rho_{\\mu\\nu}\\,\\partial_\\rho - \\Gamma^\\rho_{\\nu\\mu}\\,\\partial_\\rho - 0",
+      "= (\\Gamma^\\rho_{\\mu\\nu} - \\Gamma^\\rho_{\\nu\\mu})\\,\\partial_\\rho \\Rightarrow T^\\rho{}_{\\mu\\nu} = \\Gamma^\\rho_{\\mu\\nu} - \\Gamma^\\rho_{\\nu\\mu}",
+      "= \\nabla_{J^{-1\\alpha}{}_\\mu \\partial_\\alpha}(J^{-1\\beta}{}_\\nu\\,\\partial_\\beta) = J^{-1\\alpha}{}_\\mu\\,\\nabla_{\\partial_\\alpha}(J^{-1\\beta}{}_\\nu\\,\\partial_\\beta)",
+      "= J^{-1\\alpha}{}_\\mu J^{-1\\beta}{}_\\nu \\nabla_{\\partial_\\alpha}\\partial_\\beta + J^{-1\\alpha}{}_\\mu (\\nabla_{\\partial_\\alpha} J^{-1\\beta}{}_\\nu)\\,\\partial_\\beta",
+      "= \\left[J^{-1\\alpha}{}_\\mu J^{-1\\beta}{}_\\nu \\Gamma^\\gamma_{\\alpha\\beta} + J^{-1\\alpha}{}_\\mu (\\partial_\\alpha J^{-1\\gamma}{}_\\nu)\\right]\\partial_\\gamma",
+      "= J^\\rho{}_\\gamma J^{-1\\alpha}{}_\\mu J^{-1\\beta}{}_\\nu \\Gamma^\\gamma_{\\alpha\\beta} + J^\\rho{}_\\gamma J^{-1\\alpha}{}_\\mu \\partial_\\alpha J^{-1\\gamma}{}_\\nu",
+      "J^\\rho{}_\\gamma\\,\\partial_\\alpha J^{-1\\gamma}{}_\\nu",
+      "= -J^{-1\\gamma}{}_\\nu\\,\\partial_\\alpha J^\\rho{}_\\gamma",
+      "- J^{-1\\gamma}{}_\\nu J^{-1\\alpha}{}_\\mu\\,\\partial_\\alpha J^\\rho{}_\\gamma"
+     ],
+     "color_aligned": 44,
+     "color_correct": 44,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "styles": [
+      {
+       "type": "underline",
+       "text": "Composantes de",
+       "hit": false
+      },
+      {
+       "type": "underline",
+       "text": "base naturelle",
+       "hit": false
+      },
+      {
+       "type": "box",
+       "text": "T^\\rho{}_{\\mu\\nu} = \\Gamma^\\rho_{\\mu\\nu} - \\Gamma^\\rho_{\\nu\\mu}",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e02_torsion_chalkboard",
+     "set": "external",
+     "kind": "blackboard"
+    },
+    {
+     "reference_chars": 195,
+     "char_errors": 108,
+     "cer": 0.5538,
+     "reference_words": 29,
+     "word_errors": 18,
+     "wer": 0.6207,
+     "formulas": 16,
+     "formulas_matched": 16,
+     "formulas_missed": [],
+     "color_aligned": 23,
+     "color_correct": 19,
+     "colored_reference": 23,
+     "colored_reference_hit": 19,
+     "colored_output": 21,
+     "colored_output_hit": 19,
+     "styles": [
+      {
+       "type": "box",
+       "text": "Compléter",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e03_equations_whiteboard",
+     "set": "external",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 48,
+     "char_errors": 13,
+     "cer": 0.2708,
+     "reference_words": 1,
+     "word_errors": 0,
+     "wer": 0.0,
+     "formulas": 3,
+     "formulas_matched": 2,
+     "formulas_missed": [
+      "\\frac{\\sin\\alpha}{a} = \\frac{\\sin\\beta}{b}"
+     ],
+     "color_aligned": 5,
+     "color_correct": 5,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "styles": [],
+     "arrows": [],
+     "figures": 2,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e04_mathematics_whiteboard",
+     "set": "external",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 87,
+     "char_errors": 20,
+     "cer": 0.2299,
+     "reference_words": 18,
+     "word_errors": 3,
+     "wer": 0.1667,
+     "formulas": 0,
+     "formulas_matched": 0,
+     "formulas_missed": [],
+     "color_aligned": 15,
+     "color_correct": 11,
+     "colored_reference": 15,
+     "colored_reference_hit": 11,
+     "colored_output": 11,
+     "colored_output_hit": 11,
+     "styles": [],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 1,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e06_wikipedia_whiteboard",
+     "set": "external",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 68,
+     "char_errors": 50,
+     "cer": 0.7353,
+     "reference_words": 15,
+     "word_errors": 12,
+     "wer": 0.8,
+     "formulas": 1,
+     "formulas_matched": 0,
+     "formulas_missed": [
+      "A \\cap B = \\emptyset"
+     ],
+     "color_aligned": 3,
+     "color_correct": 3,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "styles": [],
+     "arrows": [],
+     "figures": 1,
+     "figure_items": 1,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e08_venn_whiteboard",
+     "set": "external",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 1614,
+     "char_errors": 565,
+     "cer": 0.3501,
+     "reference_words": 203,
+     "word_errors": 106,
+     "wer": 0.5222,
+     "formulas": 45,
+     "formulas_matched": 35,
+     "formulas_missed": [
+      "a_0 = \\frac{f \\cdot 1}{1 \\cdot 1} 1",
+      "a_m = \\frac{f \\cdot \\cos mx}{\\cos mx \\cdot \\cos mx}",
+      "b_m = \\frac{f \\cdot \\sin mx}{\\sin mx \\cdot \\sin mx}",
+      "b_k = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x) \\sin kx\\,dx",
+      "f \\in \\mathcal{C}[-\\pi, \\pi]",
+      "a_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} x \\cos nx\\,dx = 0",
+      "b_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} x \\sin nx\\,dx = \\frac{1}{\\pi}\\left[x\\left(-\\frac{\\cos nx}{n}\\right)\\right]_{-\\pi}^{\\pi} - \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} -\\frac{\\cos nx}{n}\\,dx",
+      "= \\frac{x}{\\pi}\\left(-\\frac{\\cos nx}{n}\\right)\\Big|_{-\\pi}^{\\pi} - 0",
+      "= -\\frac{1}{n}\\cos n\\pi - (-1)\\left(-\\frac{1}{n}\\right)\\cos(-n\\pi)",
+      "v_1, \\dots, v_n"
+     ],
+     "color_aligned": 296,
+     "color_correct": 279,
+     "colored_reference": 41,
+     "colored_reference_hit": 26,
+     "colored_output": 28,
+     "colored_output_hit": 26,
+     "styles": [
+      {
+       "type": "underline",
+       "text": "Theorem",
+       "hit": false
+      },
+      {
+       "type": "underline",
+       "text": "Fourier",
+       "hit": false
+      },
+      {
+       "type": "underline",
+       "text": "linearly",
+       "hit": false
+      },
+      {
+       "type": "underline",
+       "text": "independent",
+       "hit": false
+      },
+      {
+       "type": "underline",
+       "text": "span",
+       "hit": false
+      },
+      {
+       "type": "underline",
+       "text": "basis",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 1,
+     "figure_items": 1,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e11_fourier_notebook",
+     "set": "external",
+     "kind": "paper_handwritten"
+    }
+   ]
+  },
+  {
+   "run": "../data/iter3_runs/rw/r_frz_8b_fix",
+   "pages": 4,
+   "timings": {
+    "ocr_stage": {
+     "model_load": 3.28,
+     "pages": [
+      {
+       "id": "p001",
+       "ocr": 250.69,
+       "layout": 2.36,
+       "total": 253.52
+      },
+      {
+       "id": "p002",
+       "ocr": 21.71,
+       "layout": 1.46,
+       "total": 23.58
+      },
+      {
+       "id": "p003",
+       "ocr": 257.78,
+       "layout": 1.72,
+       "total": 260.18
+      },
+      {
+       "id": "p004",
+       "ocr": 464.71,
+       "layout": 1.56,
+       "total": 467.63
+      }
+     ],
+     "total": 1009.01
+    },
+    "content_stage": {
+     "fine_layout": 0.0,
+     "planning": 0.87,
+     "glm": {
+      "wall": 0.22,
+      "regions": 35.84,
+      "focus": 0.13,
+      "requests": 25
+     },
+     "qwen": {
+      "wall": 0.17,
+      "regions": 112.82,
+      "focus": 0,
+      "requests": 24,
+      "skipped": 1
+     },
+     "assemble": 2.61,
+     "compile": 1.51,
+     "total": 5.39
+    },
+    "wall_total": 6.18
+   },
+   "seconds_per_page": 1.54,
+   "results": [
+    {
+     "reference_chars": 13,
+     "char_errors": 2,
+     "cer": 0.1538,
+     "reference_words": 1,
+     "word_errors": 2,
+     "wer": 2.0,
+     "formulas": 1,
+     "formulas_matched": 0,
+     "formulas_missed": [
+      "E = mc^2"
+     ],
+     "color_aligned": 2,
+     "color_correct": 2,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "styles": [],
+     "arrows": [],
+     "figures": 4,
+     "figure_items": 1,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e05_physics_whiteboard",
+     "set": "frozen",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 482,
+     "char_errors": 273,
+     "cer": 0.5664,
+     "reference_words": 95,
+     "word_errors": 51,
+     "wer": 0.5368,
+     "formulas": 0,
+     "formulas_matched": 0,
+     "formulas_missed": [],
+     "color_aligned": 48,
+     "color_correct": 48,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "styles": [
+      {
+       "type": "box",
+       "text": "#läger26",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 1,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e07_swedish_list_whiteboard",
+     "set": "frozen",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 166,
+     "char_errors": 162,
+     "cer": 0.9759,
+     "reference_words": 0,
+     "word_errors": 2,
+     "wer": 2.0,
+     "formulas": 6,
+     "formulas_matched": 0,
+     "formulas_missed": [
+      "\\frac{dN}{dt} = \\frac{I}{qV_{act}} - g_0(N - N_0)(1 - \\varepsilon S)S + \\frac{N_e}{\\tau_n} - \\frac{N}{\\tau_p}",
+      "\\frac{dS}{dt} = \\Gamma_0 g_0 (N - N_0)(1 - \\varepsilon S)S + \\frac{\\beta_{sp} N}{\\tau_n} - \\frac{S}{\\tau_p}",
+      "\\frac{S}{P_f} = \\frac{\\Gamma \\tau_p \\lambda_0}{V_{act}\\,\\eta h c} = \\Theta",
+      "S \\leq \\frac{1}{\\varepsilon}",
+      "N - N",
+      "P_f = (m"
+     ],
+     "color_aligned": 2,
+     "color_correct": 2,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "styles": [
+      {
+       "type": "box",
+       "text": "S \\leq \\frac{1}{\\varepsilon}",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 1,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e09_laser_chalkboard",
+     "set": "frozen",
+     "kind": "blackboard"
+    },
+    {
+     "reference_chars": 194,
+     "char_errors": 29,
+     "cer": 0.1495,
+     "reference_words": 8,
+     "word_errors": 77,
+     "wer": 9.625,
+     "formulas": 18,
+     "formulas_matched": 16,
+     "formulas_missed": [
+      "f(x) = \\frac{x^2}{x^2 + 3}",
+      "f(x) = \\cos\\left(\\frac{\\pi x}{2}\\right)"
+     ],
+     "color_aligned": 78,
+     "color_correct": 2,
+     "colored_reference": 76,
+     "colored_reference_hit": 0,
+     "colored_output": 17,
+     "colored_output_hit": 0,
+     "styles": [
+      {
+       "type": "underline",
+       "text": "f(x) = \\cos",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e10_calculus_homework",
+     "set": "frozen",
+     "kind": "paper_handwritten"
+    }
+   ]
+  }
+ ]
+}

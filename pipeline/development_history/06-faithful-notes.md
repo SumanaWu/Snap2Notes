@@ -24,14 +24,14 @@ The held-out photos went through the web app once during iteration 2. They are t
 
 | Milestone | Change | Commit |
 | --- | --- | --- |
-| M0 | Per-stage timings, evaluation set, metrics script | `f9c73fb` |
-| M1 | No joins across columns, source line breaks kept, stacked page columns, separator rules | `c54a38c` |
-| M2 | Note IR v3 (styles, annotations, diagrams, legacy upgrade); Word export with editable OMML equations | `31ed7cf` |
-| M3 | Page ink palette, highlights of any colour, positional colouring, boxes, underlines, verified bold | `9e591ee` |
-| M6 | Verifier skips focus crops, `--fast` preset, token budgets, optional resident VLM server, double-subscript repair | `2ea34e6` |
-| M7 | Line-preserving verifier prompt; Qwen3-VL-8B download and evaluation; optional second-verifier vote | `89dd9b7` |
-| M4 | Annotation arrows from pen strokes (TikZ overlays in the PDF, glyphs in Word and Markdown), margin notes | `4ea2712` |
-| M5 | Bit-field boxes and axes plots redrawn as TikZ/SVG/PNG, with a self-check and fallback to the crop | `a4180f0` |
+| M0 | Per-stage timings, evaluation set, metrics script | `ac1750e` |
+| M1 | No joins across columns, source line breaks kept, stacked page columns, separator rules | `48c1b6c` |
+| M2 | Note IR v3 (styles, annotations, diagrams, legacy upgrade); Word export with editable OMML equations | `28ef2d9` |
+| M3 | Page ink palette, highlights of any colour, positional colouring, boxes, underlines, verified bold | `45674be` |
+| M6 | Verifier skips focus crops, `--fast` preset, token budgets, optional resident VLM server, double-subscript repair | `45d3e26` |
+| M7 | Line-preserving verifier prompt; Qwen3-VL-8B download and evaluation; optional second-verifier vote | `9ace8df` |
+| M4 | Annotation arrows from pen strokes (TikZ overlays in the PDF, glyphs in Word and Markdown), margin notes | `f34a16a` |
+| M5 | Bit-field boxes and axes plots redrawn as TikZ/SVG/PNG, with a self-check and fallback to the crop | `432dbe8` |
 
 ## Before and after (report section 5.3)
 
