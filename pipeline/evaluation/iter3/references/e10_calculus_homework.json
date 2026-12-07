@@ -1,0 +1,85 @@
+{
+ "image": "external/images/e10_calculus_homework.jpg",
+ "set": "frozen",
+ "kind": "paper_handwritten",
+ "lines": [
+  {
+   "text": "$g(x)$"
+  },
+  {
+   "text": "Rel max, when $g$ go",
+   "color": "blue"
+  },
+  {
+   "text": "$g'(x) = 0$ when",
+   "color": "blue"
+  },
+  {
+   "text": "$4x^3 - 5x^4 = 0$",
+   "color": "blue"
+  },
+  {
+   "text": "$x^3(-5x + 4) = 0$",
+   "color": "blue"
+  },
+  {
+   "text": "$x^3 = 0$ $x = 4/5$",
+   "color": "blue"
+  },
+  {
+   "text": "rel max at $x = 4/5$",
+   "color": "blue"
+  },
+  {
+   "text": "$g(x) = x^6 - 3x^5$",
+   "color": "blue"
+  },
+  {
+   "text": "$6x^5 - 15x^4 = 0$",
+   "color": "blue"
+  },
+  {
+   "text": "$x^4(6x - 15)$",
+   "color": "blue"
+  },
+  {
+   "text": "$x = 0$ $x = 15/6 = 5/2$",
+   "color": "blue"
+  },
+  {
+   "text": "$(-1)^6 - 3(-1)^5$",
+   "color": "blue"
+  },
+  {
+   "text": "$x^4(6x - 15)$",
+   "color": "blue"
+  },
+  {
+   "text": "$3x^4(2x - 5)$",
+   "color": "blue"
+  },
+  {
+   "text": "$x = 0$",
+   "color": "blue"
+  },
+  {
+   "text": "$f(x) = \\frac{x^2}{x^2 + 3}$",
+   "color": "blue"
+  },
+  {
+   "text": "$f(x) = \\cos\\left(\\frac{\\pi x}{2}\\right)$",
+   "color": "blue"
+  }
+ ],
+ "styles": [
+  {
+   "type": "underline",
+   "text": "f(x) = \\cos"
+  }
+ ],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "e10_calculus_homework",
+ "sha256": "6e6ad11ce0c454bb33558cd68001cb5a81dc5d1c834ff934aa0a3926a252fc9c"
+}

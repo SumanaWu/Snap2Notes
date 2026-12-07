@@ -1,0 +1,42 @@
+{
+ "image": "external/images/e05_physics_whiteboard.jpg",
+ "set": "frozen",
+ "kind": "whiteboard",
+ "lines": [
+  {
+   "text": "PHYSICS"
+  },
+  {
+   "text": "$E = mc^2$"
+  }
+ ],
+ "styles": [],
+ "arrows": [],
+ "figures": [
+  {
+   "type": "shapes",
+   "labels": []
+  },
+  {
+   "type": "shapes",
+   "labels": []
+  },
+  {
+   "type": "shapes",
+   "labels": [
+    "+",
+    "-"
+   ]
+  },
+  {
+   "type": "axes_plot",
+   "labels": [
+    "y",
+    "0"
+   ]
+  }
+ ],
+ "layout_checks": [],
+ "id": "e05_physics_whiteboard",
+ "sha256": "5bb7032f4826aa849c6f7481eec90068ccd9bee50d52bc60b7a2ea48b8472318"
+}

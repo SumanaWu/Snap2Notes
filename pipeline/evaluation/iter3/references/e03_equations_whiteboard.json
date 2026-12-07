@@ -1,0 +1,154 @@
+{
+ "image": "external/images/e03_equations_whiteboard.jpg",
+ "set": "external",
+ "kind": "whiteboard",
+ "lines": [
+  {
+   "text": "Compléter"
+  },
+  {
+   "text": "(d'après les propositions de Julie, Alexandra, Sarah)",
+   "color": "red"
+  },
+  {
+   "text": "G"
+  },
+  {
+   "text": "1) $5x + 10 = 20$",
+   "color": "blue",
+   "runs": [
+    {
+     "text": "1)",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "équivaut à",
+   "color": "green"
+  },
+  {
+   "text": "$5x =$",
+   "color": "blue"
+  },
+  {
+   "text": "2) $2x + 10 = 7 + 5x$",
+   "color": "blue",
+   "runs": [
+    {
+     "text": "2)",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "$x + 10 = \\dots$",
+   "color": "blue"
+  },
+  {
+   "text": "3) $x - 5 = 1$",
+   "color": "blue",
+   "runs": [
+    {
+     "text": "3)",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "$2x - 5 = \\dots$",
+   "color": "blue"
+  },
+  {
+   "text": "4) $2x + 5 = 7$",
+   "color": "blue",
+   "runs": [
+    {
+     "text": "4)",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "$2x =$",
+   "color": "blue"
+  },
+  {
+   "text": "D"
+  },
+  {
+   "text": "1) $2x + 7 = 14$",
+   "color": "blue",
+   "runs": [
+    {
+     "text": "1)",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "idem",
+   "color": "green"
+  },
+  {
+   "text": "$2x =$",
+   "color": "blue"
+  },
+  {
+   "text": "2) $3x + 8 = 10$",
+   "color": "blue",
+   "runs": [
+    {
+     "text": "2)",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "$= 10 - 8$",
+   "color": "blue"
+  },
+  {
+   "text": "3) $4x + 3 = 7$",
+   "color": "blue",
+   "runs": [
+    {
+     "text": "3)",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "$x + 3 = \\dots$",
+   "color": "blue"
+  },
+  {
+   "text": "4) $3x - 3 = 11$",
+   "color": "blue",
+   "runs": [
+    {
+     "text": "4)",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "$3x =$",
+   "color": "blue"
+  },
+  {
+   "text": "ne pas effacer S.V.P."
+  }
+ ],
+ "styles": [
+  {
+   "type": "box",
+   "text": "Compléter"
+  }
+ ],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "e03_equations_whiteboard",
+ "sha256": "256f5a896a941d02905af300de94eaef8f9894b7fee192a2a7ef6cce0120b945"
+}

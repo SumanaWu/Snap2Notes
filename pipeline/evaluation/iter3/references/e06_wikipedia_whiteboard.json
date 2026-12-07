@@ -1,0 +1,41 @@
+{
+ "image": "external/images/e06_wikipedia_whiteboard.jpg",
+ "set": "external",
+ "kind": "whiteboard",
+ "lines": [
+  {
+   "text": "WHAT do you tell your",
+   "color": "blue"
+  },
+  {
+   "text": "Students about",
+   "color": "blue"
+  },
+  {
+   "text": "WIKIPEDIA?",
+   "color": "blue"
+  },
+  {
+   "text": "Don't use it!",
+   "color": "green"
+  },
+  {
+   "text": "Good Starting point",
+   "color": "blue"
+  },
+  {
+   "text": "RESEARCH",
+   "color": "green"
+  },
+  {
+   "text": "not research",
+   "color": "green"
+  }
+ ],
+ "styles": [],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "e06_wikipedia_whiteboard",
+ "sha256": "1a4fee89b48909ce69220d0c7302b8205fdac105a093fda2405d2ac78bc36ed4"
+}

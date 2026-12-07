@@ -1,0 +1,41 @@
+{
+ "image": "external/images/e04_mathematics_whiteboard.jpg",
+ "set": "external",
+ "kind": "whiteboard",
+ "lines": [
+  {
+   "text": "MATHEMATICS"
+  },
+  {
+   "text": "$\\frac{\\sin\\alpha}{a} = \\frac{\\sin\\beta}{b}$"
+  },
+  {
+   "text": "$x = -\\frac{b}{2a}$"
+  },
+  {
+   "text": "$y = ax^2 + bx + c$"
+  }
+ ],
+ "styles": [],
+ "arrows": [],
+ "figures": [
+  {
+   "type": "shapes",
+   "labels": [
+    "c",
+    "a",
+    "b",
+    "\\alpha",
+    "\\beta",
+    "\\gamma"
+   ]
+  },
+  {
+   "type": "axes_plot",
+   "labels": []
+  }
+ ],
+ "layout_checks": [],
+ "id": "e04_mathematics_whiteboard",
+ "sha256": "336a4510a67031d7aa9e46deb808041ca49a947e320f567b44d701ca83e9d37a"
+}

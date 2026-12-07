@@ -1,0 +1,46 @@
+{
+ "image": "images/local/l1_binomial_slide.jpg",
+ "set": "local",
+ "kind": "projected_slide",
+ "lines": [
+  {
+   "text": "Theorem [The Binomial Theorem] $(x+y)^n = \\sum_{k=0}^{n} \\binom{n}{k} x^k y^{n-k}$"
+  },
+  {
+   "text": "Proof: Observe that $(x+y)^n$ is a sum of monomials constructed"
+  },
+  {
+   "text": "example. let's look at the case of $n = 3$"
+  },
+  {
+   "text": "(x+y)^3 ="
+  },
+  {
+   "text": "(x+y)(x+y)*(x+y) ="
+  },
+  {
+   "text": "xxx + xxy + xyx + xyy +"
+  },
+  {
+   "text": "yxx + yxy + yyx + yyy"
+  },
+  {
+   "text": "= x^3 + 3x^2y + 3xy^2 + y^3"
+  },
+  {
+   "text": "The number of terms corresponding to $x^k y^{n-k}$ is precisely the"
+  },
+  {
+   "text": "picking y for the other $n - k$ factors"
+  },
+  {
+   "text": "Here are some examples of its use:"
+  }
+ ],
+ "styles": [],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "l1_binomial_slide",
+ "sha256": "119d71fd0a15958538863b6a1cb1d6bceb1c2c5989054976d3db8448f4a5114e"
+}

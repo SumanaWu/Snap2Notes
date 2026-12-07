@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Iteration-3 evaluation of finished runs against hand-written reference answers.
 
-Metrics per image and per set (dev / heldout):
+Metrics per image and per set (dev / heldout / local / external / frozen, and heldout_all):
   * CER (whitespace-free, prose lower-cased, LaTeX canonicalised) and prose WER, from notes.md;
   * formula exact match: share of reference formulas found verbatim (after canonicalisation);
   * ink colour: accuracy over aligned tokens, and recall/precision of non-black tokens, from content.json;
@@ -601,11 +601,16 @@ def main():
     runs = [evaluate_run(run, references) for run in args.runs]
     results = [r for run in runs for r in run['results']]
     summary = {}
-    for name in ('dev', 'heldout'):
-        subset = [r for r in results if r['set'] == name]
+    # Held-out groups: the iteration-2 uploads (heldout), the earlier-iteration local photos (local),
+    # openly licensed web photos looked at during fixes (external) and web photos never looked at
+    # during fixes (frozen).  heldout_all is all four together.
+    groups = {'dev': ('dev',), 'heldout': ('heldout',), 'local': ('local',), 'external': ('external',),
+              'frozen': ('frozen',), 'heldout_all': ('heldout', 'local', 'external', 'frozen')}
+    for name, sets in groups.items():
+        subset = [r for r in results if r['set'] in sets]
         if subset:
             summary[name] = aggregate(subset)
-            pages = [run for run in runs if any(r['set'] == name for r in run['results'])]
+            pages = [run for run in runs if any(r['set'] in sets for r in run['results'])]
             seconds = [run['seconds_per_page'] for run in pages if run['seconds_per_page']]
             summary[name]['seconds_per_page'] = round(sum(seconds) / len(seconds), 2) if seconds else None
     report = {'label': args.label, 'summary': summary, 'runs': runs}

@@ -1,0 +1,48 @@
+{
+ "image": "external/images/e08_venn_whiteboard.jpg",
+ "set": "external",
+ "kind": "whiteboard",
+ "lines": [
+  {
+   "text": "Gandolf Venn"
+  },
+  {
+   "text": "Diagram"
+  },
+  {
+   "text": "A",
+   "color": "red"
+  },
+  {
+   "text": "A Balrog of morgoth"
+  },
+  {
+   "text": "B",
+   "color": "red"
+  },
+  {
+   "text": "things that can pass"
+  },
+  {
+   "text": "whole space"
+  },
+  {
+   "text": "$A \\cap B = \\emptyset$",
+   "color": "red"
+  }
+ ],
+ "styles": [],
+ "arrows": [],
+ "figures": [
+  {
+   "type": "shapes",
+   "labels": [
+    "A",
+    "B"
+   ]
+  }
+ ],
+ "layout_checks": [],
+ "id": "e08_venn_whiteboard",
+ "sha256": "307780a4507cdc11ada83b872873685848f5ac43ce52d541bee337662c505ede"
+}

@@ -1,0 +1,75 @@
+{
+ "image": "external/images/e07_swedish_list_whiteboard.jpg",
+ "set": "frozen",
+ "kind": "whiteboard",
+ "lines": [
+  {
+   "text": "#läger26"
+  },
+  {
+   "text": "– Hur hittar man på denna gigantiska plattform?"
+  },
+  {
+   "text": "– Få reda på vad man kan göra"
+  },
+  {
+   "text": "– Förstå mer om den redaktionella processen (redigeringskrig?)"
+  },
+  {
+   "text": "– Få veta mer om de olika projekten"
+  },
+  {
+   "text": "– Spela in ljud (\"skotska städer\")"
+  },
+  {
+   "text": "– Småspel"
+  },
+  {
+   "text": "– Genomgång av Wikisource"
+  },
+  {
+   "text": "– Genomgång av Wikimedia Commons (hitta)"
+  },
+  {
+   "text": "– Översätta artiklar"
+  },
+  {
+   "text": "(– Mallar)"
+  },
+  {
+   "text": "– Oskrivna lager – hur kommunicerar man?"
+  },
+  {
+   "text": "– När är ett begrepp relevant för en egen artikel?"
+  },
+  {
+   "text": "– Källor (vad är en betrodd källa?)"
+  },
+  {
+   "text": "– Wikispeech"
+  },
+  {
+   "text": "– Jäv – neutral synvinkel"
+  },
+  {
+   "text": "– Utmärkt/bra artiklar"
+  },
+  {
+   "text": "– Användarinställningar + Kategorier"
+  },
+  {
+   "text": "– Nya artiklar, relevanskriterier, guider"
+  }
+ ],
+ "styles": [
+  {
+   "type": "box",
+   "text": "#läger26"
+  }
+ ],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "e07_swedish_list_whiteboard",
+ "sha256": "b9f9011dbe492fffcbe117706df657194052de4cba462afbade1c4eb4ff1ddf9"
+}

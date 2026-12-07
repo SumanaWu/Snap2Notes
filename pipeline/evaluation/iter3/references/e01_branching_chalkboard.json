@@ -1,0 +1,36 @@
+{
+ "image": "external/images/e01_branching_chalkboard.jpg",
+ "set": "external",
+ "kind": "blackboard",
+ "lines": [
+  {
+   "text": "$G_{m+1}(s) = \\mathbb{E}\\left[s^{Z_{m+1}}\\right] = \\mathbb{E}\\left[\\mathbb{E}\\left[\\prod_{i=1}^{Z_m} s^{X_i} \\mid \\mathcal{F}_m\\right]\\right]$"
+  },
+  {
+   "text": "$\\Rightarrow G_m(s) = G \\circ \\cdots \\circ$ $= G(s)^{Z_m}$"
+  },
+  {
+   "text": "$\\mathbb{P}(\\text{ext}$ $\\leq 1$"
+  }
+ ],
+ "styles": [
+  {
+   "type": "box",
+   "text": "\\mathbb{P}(\\text{ext}"
+  }
+ ],
+ "arrows": [],
+ "figures": [
+  {
+   "type": "axes_plot",
+   "labels": [
+    "1",
+    "0",
+    "1"
+   ]
+  }
+ ],
+ "layout_checks": [],
+ "id": "e01_branching_chalkboard",
+ "sha256": "04b98cb548ccaf496558a13a59da3d5df8425ef5f2acbdb08c00f3c5b2607332"
+}

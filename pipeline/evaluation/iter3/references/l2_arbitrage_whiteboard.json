@@ -1,0 +1,41 @@
+{
+ "image": "images/local/l2_arbitrage_whiteboard.jpg",
+ "set": "local",
+ "kind": "whiteboard",
+ "lines": [
+  {
+   "text": "effective spot rate: $R_*(T)$",
+   "color": "blue"
+  },
+  {
+   "text": "pay $K$ at $t = T$.",
+   "color": "blue"
+  },
+  {
+   "text": "$\\equiv$ at $t = 0$, borrow $\\frac{K}{(1+R_*(T))^T}$",
+   "color": "blue"
+  },
+  {
+   "text": "\"type A\" $\\Leftrightarrow$ arbitrage: $X_0 \\leq 0$, $X_T \\geq 0$ sure, $> 0$ possible",
+   "color": "blue"
+  },
+  {
+   "text": "\"type Ar\" $\\Leftrightarrow$ arbitrage-free:",
+   "color": "blue"
+  },
+  {
+   "text": "$X_1 \\geq (1+r)X_0$ for sure",
+   "color": "blue"
+  },
+  {
+   "text": "$> (1+r)X_0$ possible.",
+   "color": "blue"
+  }
+ ],
+ "styles": [],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "l2_arbitrage_whiteboard",
+ "sha256": "d68f8947dc4836e7570e389545820feccc31f5a52c1bf80d61aa0ec082229f63"
+}

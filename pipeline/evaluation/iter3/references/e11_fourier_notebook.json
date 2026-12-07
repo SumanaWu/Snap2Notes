@@ -1,0 +1,229 @@
+{
+ "image": "external/images/e11_fourier_notebook.jpg",
+ "set": "external",
+ "kind": "paper_handwritten",
+ "lines": [
+  {
+   "text": "$1 \\cdot 1 = 2\\pi$"
+  },
+  {
+   "text": "$\\|\\cos mx\\|^2 = \\pi$"
+  },
+  {
+   "text": "$\\|\\sin mx\\|^2 = \\pi$"
+  },
+  {
+   "text": "Ex. $\\int_{-\\pi}^{\\pi} (\\cos x)^2 dx = \\int_{-\\pi}^{\\pi} (\\sin x)^2 dx$ [change of variable]"
+  },
+  {
+   "text": "and these two things add up to $2\\pi$"
+  },
+  {
+   "text": "We know that the best approximation to a function $f \\in \\mathcal{C}[0,1]$"
+  },
+  {
+   "text": "by a linear combination of these sin's and cos's is"
+  },
+  {
+   "text": "$a_0 1 + a_1 \\cos x + b_1 \\sin x + a_2 \\cos 2x + b_2 \\sin 2x + \\dots + a_m \\cos mx + b_m \\sin mx$."
+  },
+  {
+   "text": "where $a_0 = \\frac{f \\cdot 1}{1 \\cdot 1} 1$ Fourier expansion of $f$"
+  },
+  {
+   "text": "$a_1 = \\frac{f \\cdot \\cos x}{\\cos x \\cdot \\cos x}$"
+  },
+  {
+   "text": "$b_1 = \\frac{f \\cdot \\sin x}{\\sin x \\cdot \\sin x}$"
+  },
+  {
+   "text": "$a_m = \\frac{f \\cdot \\cos mx}{\\cos mx \\cdot \\cos mx}$"
+  },
+  {
+   "text": "$b_m = \\frac{f \\cdot \\sin mx}{\\sin mx \\cdot \\sin mx}$"
+  },
+  {
+   "text": "2/20/73"
+  },
+  {
+   "text": "Best approximation to $f$ is"
+  },
+  {
+   "text": "$c + a_1 \\cos x + b_1 \\sin x + \\dots + a_n \\cos nx + b_n \\sin nx$"
+  },
+  {
+   "text": "$c = \\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi} f(x)\\,dx$ $a_k = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x) \\cos kx\\,dx$"
+  },
+  {
+   "text": "$b_k = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x) \\sin kx\\,dx$"
+  },
+  {
+   "text": "Theorem Let $f \\in \\mathcal{C}[-\\pi, \\pi]$"
+  },
+  {
+   "text": "with terms"
+  },
+  {
+   "text": "Then"
+  },
+  {
+   "text": "$f(x)$ is given by the infinite series $c + \\sum_{k=1}^{\\infty} (a_k \\cos kx + b_k \\sin kx)$"
+  },
+  {
+   "text": "This series is called the Fourier series of $f$."
+  },
+  {
+   "text": "Take any oscillation period $2\\pi$ then it can be written"
+  },
+  {
+   "text": "as an (infinite) linear combination of $1, \\sin nx$,"
+  },
+  {
+   "text": "$\\cos nx$, for all $n$."
+  },
+  {
+   "text": "Frequencies: if basic oscillation has frequency 1, the others"
+  },
+  {
+   "text": "have just integer multiples of that frequency. 1, 2, 3, 4, 5, 6, ..."
+  },
+  {
+   "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16"
+  },
+  {
+   "text": "C C G C E G C D E F G A B C"
+  },
+  {
+   "text": "ugh. almost almost"
+  },
+  {
+   "text": "true $F = 4/3$ of C true $A = 5/3$ of C"
+  },
+  {
+   "text": "2/21/73"
+  },
+  {
+   "text": "Fourier series for $f(x) = x$ on $[-\\pi, \\pi]$ is"
+  },
+  {
+   "text": "$c + a_1 \\cos x + b_1 \\sin x + \\dots + a_n \\cos nx + b_n \\sin nx + \\dots$"
+  },
+  {
+   "text": "$c = \\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi} f(x)\\,dx$ $a_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x) \\cos nx\\,dx$"
+  },
+  {
+   "text": "$b_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x) \\sin nx\\,dx$"
+  },
+  {
+   "text": "$c = \\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi} x\\,dx = 0$ $a_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} x \\cos nx\\,dx = 0$ since $x \\cos nx$ reverses"
+  },
+  {
+   "text": "sign when replace $x$ by $-x$."
+  },
+  {
+   "text": "$b_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} x \\sin nx\\,dx = \\frac{1}{\\pi}\\left[x\\left(-\\frac{\\cos nx}{n}\\right)\\right]_{-\\pi}^{\\pi} - \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} -\\frac{\\cos nx}{n}\\,dx$"
+  },
+  {
+   "text": "$= \\frac{x}{\\pi}\\left(-\\frac{\\cos nx}{n}\\right)\\Big|_{-\\pi}^{\\pi} - 0$"
+  },
+  {
+   "text": "$= -\\frac{1}{n}\\cos n\\pi - (-1)\\left(-\\frac{1}{n}\\right)\\cos(-n\\pi)$"
+  },
+  {
+   "text": "$= -\\frac{2}{n}\\cos n\\pi$"
+  },
+  {
+   "text": "$= \\left(-\\frac{2}{n}\\right)(-1)^n$"
+  },
+  {
+   "text": "So the series for $f(x) = x$ is $2\\sin x - \\frac{2\\sin 2x}{2} + \\frac{2\\sin 3x}{3} - \\frac{2\\sin 4x}{4} + \\dots$"
+  },
+  {
+   "text": "This representation of $x$ only for $-\\pi \\leq x \\leq \\pi$."
+  },
+  {
+   "text": "(periodic)"
+  },
+  {
+   "text": "Final Exam",
+   "color": "purple"
+  },
+  {
+   "text": "May 17, 1973",
+   "color": "purple"
+  },
+  {
+   "text": "Math 221",
+   "color": "purple"
+  },
+  {
+   "text": "Waterhouse",
+   "color": "purple"
+  },
+  {
+   "text": "1. (10 min.) Let $v_1, v_2, \\dots, v_n$ be vectors in a vector",
+   "color": "purple"
+  },
+  {
+   "text": "space V.",
+   "color": "purple"
+  },
+  {
+   "text": "a) Define what each of the following means:",
+   "color": "purple"
+  },
+  {
+   "text": "i) $v_1, v_2, \\dots, v_n$ are linearly independent.",
+   "color": "purple"
+  },
+  {
+   "text": "$v_1, \\dots, v_n$ span V.",
+   "color": "purple"
+  },
+  {
+   "text": "are a basis for V.",
+   "color": "purple"
+  }
+ ],
+ "styles": [
+  {
+   "type": "underline",
+   "text": "Theorem"
+  },
+  {
+   "type": "underline",
+   "text": "Fourier"
+  },
+  {
+   "type": "underline",
+   "text": "linearly"
+  },
+  {
+   "type": "underline",
+   "text": "independent"
+  },
+  {
+   "type": "underline",
+   "text": "span"
+  },
+  {
+   "type": "underline",
+   "text": "basis"
+  }
+ ],
+ "arrows": [],
+ "figures": [
+  {
+   "type": "axes_plot",
+   "labels": [
+    "-2\\pi",
+    "-\\pi",
+    "\\pi",
+    "2\\pi"
+   ]
+  }
+ ],
+ "layout_checks": [],
+ "id": "e11_fourier_notebook",
+ "sha256": "3d41ade1287038cfc179fcf6abf9912ff4fb961581e5df4a285a8d74cf6f1dde"
+}

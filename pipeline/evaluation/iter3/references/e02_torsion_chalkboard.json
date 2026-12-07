@@ -1,0 +1,68 @@
+{
+ "image": "external/images/e02_torsion_chalkboard.jpg",
+ "set": "external",
+ "kind": "blackboard",
+ "lines": [
+  {
+   "text": "Composantes de $T\\,[{}^1_2]$ $T^\\rho{}_{\\mu\\nu} = T(\\partial_\\mu, \\partial_\\nu, dx^\\rho)$"
+  },
+  {
+   "text": "$T^\\rho{}_{\\mu\\nu}\\,\\partial_\\rho = T(\\partial_\\mu, \\partial_\\nu)$"
+  },
+  {
+   "text": "$T(\\partial_\\mu, \\partial_\\nu) = \\nabla_{\\partial_\\mu}\\partial_\\nu - \\nabla_{\\partial_\\nu}\\partial_\\mu - [\\partial_\\mu, \\partial_\\nu]$"
+  },
+  {
+   "text": "$\\partial_\\mu$"
+  },
+  {
+   "text": "base naturelle"
+  },
+  {
+   "text": "$= \\Gamma^\\rho_{\\mu\\nu}\\,\\partial_\\rho - \\Gamma^\\rho_{\\nu\\mu}\\,\\partial_\\rho - 0$"
+  },
+  {
+   "text": "$= (\\Gamma^\\rho_{\\mu\\nu} - \\Gamma^\\rho_{\\nu\\mu})\\,\\partial_\\rho \\Rightarrow T^\\rho{}_{\\mu\\nu} = \\Gamma^\\rho_{\\mu\\nu} - \\Gamma^\\rho_{\\nu\\mu}$"
+  },
+  {
+   "text": "$= \\nabla_{J^{-1\\alpha}{}_\\mu \\partial_\\alpha}(J^{-1\\beta}{}_\\nu\\,\\partial_\\beta) = J^{-1\\alpha}{}_\\mu\\,\\nabla_{\\partial_\\alpha}(J^{-1\\beta}{}_\\nu\\,\\partial_\\beta)$"
+  },
+  {
+   "text": "$= J^{-1\\alpha}{}_\\mu J^{-1\\beta}{}_\\nu \\nabla_{\\partial_\\alpha}\\partial_\\beta + J^{-1\\alpha}{}_\\mu (\\nabla_{\\partial_\\alpha} J^{-1\\beta}{}_\\nu)\\,\\partial_\\beta$"
+  },
+  {
+   "text": "$= \\left[J^{-1\\alpha}{}_\\mu J^{-1\\beta}{}_\\nu \\Gamma^\\gamma_{\\alpha\\beta} + J^{-1\\alpha}{}_\\mu (\\partial_\\alpha J^{-1\\gamma}{}_\\nu)\\right]\\partial_\\gamma$"
+  },
+  {
+   "text": "$= J^\\rho{}_\\gamma J^{-1\\alpha}{}_\\mu J^{-1\\beta}{}_\\nu \\Gamma^\\gamma_{\\alpha\\beta} + J^\\rho{}_\\gamma J^{-1\\alpha}{}_\\mu \\partial_\\alpha J^{-1\\gamma}{}_\\nu$"
+  },
+  {
+   "text": "$J^\\rho{}_\\gamma\\,\\partial_\\alpha J^{-1\\gamma}{}_\\nu$"
+  },
+  {
+   "text": "$= -J^{-1\\gamma}{}_\\nu\\,\\partial_\\alpha J^\\rho{}_\\gamma$"
+  },
+  {
+   "text": "$- J^{-1\\gamma}{}_\\nu J^{-1\\alpha}{}_\\mu\\,\\partial_\\alpha J^\\rho{}_\\gamma$"
+  }
+ ],
+ "styles": [
+  {
+   "type": "underline",
+   "text": "Composantes de"
+  },
+  {
+   "type": "underline",
+   "text": "base naturelle"
+  },
+  {
+   "type": "box",
+   "text": "T^\\rho{}_{\\mu\\nu} = \\Gamma^\\rho_{\\mu\\nu} - \\Gamma^\\rho_{\\nu\\mu}"
+  }
+ ],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "e02_torsion_chalkboard",
+ "sha256": "e2cccda6919dde33518f6e7f0e69712e2fb0a9767f84d72fb79f36baf61772d6"
+}

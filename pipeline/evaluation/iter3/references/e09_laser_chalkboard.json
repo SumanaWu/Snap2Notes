@@ -1,0 +1,36 @@
+{
+ "image": "external/images/e09_laser_chalkboard.jpg",
+ "set": "frozen",
+ "kind": "blackboard",
+ "lines": [
+  {
+   "text": "$\\frac{dN}{dt} = \\frac{I}{qV_{act}} - g_0(N - N_0)(1 - \\varepsilon S)S + \\frac{N_e}{\\tau_n} - \\frac{N}{\\tau_p}$"
+  },
+  {
+   "text": "$\\frac{dS}{dt} = \\Gamma_0 g_0 (N - N_0)(1 - \\varepsilon S)S + \\frac{\\beta_{sp} N}{\\tau_n} - \\frac{S}{\\tau_p}$"
+  },
+  {
+   "text": "$\\frac{S}{P_f} = \\frac{\\Gamma \\tau_p \\lambda_0}{V_{act}\\,\\eta h c} = \\Theta$"
+  },
+  {
+   "text": "$S \\leq \\frac{1}{\\varepsilon}$"
+  },
+  {
+   "text": "$N - N$"
+  },
+  {
+   "text": "$P_f = (m$"
+  }
+ ],
+ "styles": [
+  {
+   "type": "box",
+   "text": "S \\leq \\frac{1}{\\varepsilon}"
+  }
+ ],
+ "arrows": [],
+ "figures": [],
+ "layout_checks": [],
+ "id": "e09_laser_chalkboard",
+ "sha256": "00d3e3a9a4b7d2b8ffb1e5c0c7f659711e0d001a63564825d1f7fa602c6a42b5"
+}
