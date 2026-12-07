@@ -1,6 +1,6 @@
 # Snap2Notes
 
-Snap2Notes turns local classroom photos into a readable PDF, editable LaTeX, and Markdown. The web app runs the same recognition pipeline as the command-line tool. Select and order photos, generate notes, compare the PDF with the original images, then download your preferred format. Markdown downloads as `notes.md` or, for notes with figures, a ZIP containing the Markdown and its images.
+Snap2Notes turns local classroom photos into a readable PDF, editable LaTeX, a Word document with editable equations, and Markdown. The web app runs the same recognition pipeline as the command-line tool. Select and order photos, generate notes, compare the PDF with the original images, then download your preferred format. Markdown downloads as `notes.md` or, for notes with figures, a ZIP containing the Markdown and its images.
 
 ## Start on Apple Silicon
 
@@ -24,10 +24,10 @@ For Windows or Linux, use the `transformers` backend in bootstrap, and use each 
 
 1. Validate and normalize uploaded photos, preserving their selected order.
 2. Estimate the board or page boundary and rectify the image when evidence supports it. Paddle OCR provides line and word positions. PP-DocLayoutV3 and a second layout detector propose reading regions.
-3. GLM-OCR drafts region content. Qwen3-VL reads the image and draft together, with focused crops for small mathematical symbols. Original figures are retained.
-4. Reconstruct headings, indentation, columns and equation alignment from source geometry. Sample pen colors from the rectified photo for editable LaTeX and the compiled PDF. Markdown uses the reader's default text color. Inspect the result against the photos, especially small handwritten symbols.
+3. GLM-OCR drafts region content. Qwen3-VL reads the image and draft together; focused crops for small mathematical symbols keep the GLM-OCR reading. Hand-drawn bit-field boxes and coordinate-axes plots are redrawn as vector graphics (TikZ in the PDF, SVG and high-resolution PNG beside them); a drawing that fails the redraw self-check stays as the original crop.
+4. Reconstruct headings, indentation, columns, source line breaks and equation alignment from source geometry. A page ink palette keeps pen colours, highlights of any colour, boxes, underlines, separator rules and bold writing; pen-drawn annotation arrows become arrows in the PDF and arrow symbols in Word and Markdown, and short side notes become margin notes. The PDF, Word document and Markdown are all written from one structured note (`content.json`). Inspect the result against the photos, especially small handwritten symbols.
 
-The web app queues one recognition process at a time. Run data and logs are stored under `data/web_runs/`. `result/content.json` stores structured notes, `result/content.tex` contains editable LaTeX, `result/notes.pdf` is the compiled document, and `result/notes.md` contains the Markdown. A retry can reuse the job's cached recognition. Earlier saved Markdown notes remain available from Recent runs.
+The web app queues one recognition process at a time. Run data and logs are stored under `data/web_runs/`. `result/content.json` stores structured notes, `result/content.tex` contains editable LaTeX, `result/notes.pdf` is the compiled document, `result/notes.docx` the Word document, and `result/notes.md` contains the Markdown. A retry can reuse the job's cached recognition. Earlier saved Markdown notes remain available from Recent runs.
 
 ## Project layout
 
@@ -37,7 +37,7 @@ The web app queues one recognition process at a time. Run data and logs are stor
 | `pipeline/` | CLI and environment setup, with OCR, recognition, reconstruction, export and runtime modules |
 | `pipeline/tests/` and `pipeline/evaluation/` | Software tests and annotated development comparisons |
 | `pipeline/examples/` | Recorded kernel-derivation and handwritten-complexity examples |
-| `pipeline/development_history/` | Chronological records of the V1–V5 iterations |
+| `pipeline/development_history/` | Chronological records of the V1–V6 iterations |
 | `data/` | Local test photos, uploads and web jobs; excluded from Git |
 
 ## Run and test the pipeline directly
@@ -51,6 +51,6 @@ pipeline/.venv/bin/python -m unittest discover -s pipeline/tests -v
 .venv/bin/python -m unittest discover -s web/tests -v
 ```
 
-Use `--resume` with the same output directory to reuse matching inference results. Add `--no-vlm-verifier` for an explicit GLM-only CLI comparison. To recompile saved content without recognition, run `.venv/bin/python -m export.latex_content --output ../data/validation/whiteboard --compile-only` from inside `pipeline/`. See the [pipeline guide](pipeline/README.md) and [evaluation notes](pipeline/evaluation/README.md) for details.
+Use `--resume` with the same output directory to reuse matching inference results. `--fast` trades a little accuracy for speed (one OCR pass, unenlarged verifier crops; about a third faster). The larger Qwen3-VL-8B verifier can be downloaded with `pipeline/.venv/bin/python pipeline/download_model.py --model vlm-verifier-8b` and selected with `--vlm-verifier pipeline/models/Qwen3-VL-8B-Instruct-4bit`; it is not the default (see the [V6 record](pipeline/development_history/06-faithful-notes.md)). Add `--no-vlm-verifier` for an explicit GLM-only CLI comparison. To recompile saved content without recognition, run `.venv/bin/python -m export.latex_content --output ../data/validation/whiteboard --compile-only` from inside `pipeline/`. See the [pipeline guide](pipeline/README.md) and [evaluation notes](pipeline/evaluation/README.md) for details.
 
 The [earlier interactive baseline](https://github.com/SumanaWu/Snap2Notes/tree/5f2f8c1) remains available in Git for reproducing the report's web benchmarks.
