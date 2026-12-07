@@ -297,7 +297,25 @@ def figure_labels(draft, verified, box, ocr_lines):
     letters = lambda value: set(re.sub(r'[^a-z]', '', value.casefold()))
     if inside and len(letters(caption) & letters(inside)) < .5 * max(1, len(letters(inside))):
         return None
-    return caption
+    return lines
+
+
+def caption_segments(labels, box, ocr_lines, palette):
+    """Caption segments for figure labels, each in the ink colour of the OCR line it matches."""
+    inside = [l for l in ocr_lines if intersection(l['bbox'], box) > .5 * max(1, area(l['bbox']))]
+    key = lambda value: re.sub(r'[^0-9a-z]', '', value.casefold())
+    segments = []
+    for index, label in enumerate(labels):
+        if index:
+            segments.append({'text': ' · '})
+        scored = [(difflib.SequenceMatcher(None, key(label), key(l['text'])).ratio(), l) for l in inside if key(l['text'])]
+        best = max(scored, key=lambda pair: pair[0], default=(0, None))
+        color = palette.color(best[1]['bbox']) if best[0] >= .5 else None
+        for segment in inline_segments(label, allow_literal_math=True):
+            if color:
+                segment['ink_color'] = color
+            segments.append(segment)
+    return segments
 
 
 def insert_rules(items, region, rules):
@@ -704,7 +722,7 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
         text_lines = [line for line in page['ocr_lines'] if not any(
             intersection(line['bbox'], box) > .5 * area(line['bbox']) for box in excluded)]
         flat = flatten(source_rgb)
-        palette = PagePalette(source_rgb, flat, [line['bbox'] for line in text_lines])
+        palette = PagePalette(source_rgb, flat, [line['bbox'] for line in page['ocr_lines']])
         palette.find_marks(excluded)
         ruled=page_lines(palette.raw_ink) if any('figure' in r for r in plan) else None
         items=[]
@@ -719,9 +737,8 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
                     key=region['labels_key']
                     labels=figure_labels(cache[key]['text'],verified.get(key,{}).get('text'),region['source_bbox'],page['ocr_lines'])
                     if labels:
-                        caption={'kind':'paragraph','segments':inline_segments(labels,allow_literal_math=True)}
+                        caption={'kind':'paragraph','segments':caption_segments(labels,region['source_bbox'],page['ocr_lines'],palette)}
                         describe_items([caption],{**region,'role':'figure_labels'},[])
-                        annotate_ink([caption],source_rgb,region['source_bbox'],page['ocr_lines'],palette)
                         items.append(caption)
                 continue
             key=region['cache_key']
