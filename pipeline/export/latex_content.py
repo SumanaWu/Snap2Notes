@@ -52,6 +52,21 @@ def math_text(s):
     return s
 
 
+def fit_array_columns(s):
+    """Widen an array's column spec to the cells actually written (a 12-column spec with 16
+    entries per row is a model miscount, and LaTeX rejects the extra alignment tabs)."""
+    def widen(match):
+        spec, body = match.group(1), match.group(2)
+        if r'\begin' in body:
+            return match.group(0)
+        columns = re.findall(r'[lcr]', spec)
+        needed = max(row.count('&') for row in re.split(r'\\\\', body)) + 1
+        if not columns or needed <= len(columns):
+            return match.group(0)
+        return r'\begin{array}{' + spec + columns[-1] * (needed - len(columns)) + '}' + body + r'\end{array}'
+    return re.sub(r'\\begin\{array\}\{([^{}]*)\}(.*?)\\end\{array\}', widen, s, flags=re.S)
+
+
 def clean_math(s):
     s=s.strip().strip('$').strip().translate(MATH_HOMOGLYPHS)
     for char,command in MATH_MAP.items():s=s.replace(char,command)
@@ -68,6 +83,7 @@ def clean_math(s):
         if depth<0:balanced=False
     if depth or not balanced:s=re.sub(r'\\(?:left|right|middle)(?![A-Za-z])\s*', '',s)
     if not re.search(r'\\begin\{(?:aligned|array|cases|[pbvBV]?matrix)',s):s=s.replace('&',r'\;')
+    s=fit_array_columns(s)
     s=s.replace(r'\degree',r'^{\circ}')
     s=re.sub(r'\\(Gamma|Sigma|Delta|Theta|Omega|alpha|beta|gamma|delta)(?:arrow|rightarrow)',lambda m:'\\'+m.group(1)+r'\to ',s)
     s=re.sub(r'\\textcircled\{([^{}]*)\}',lambda m:r'\text{\textcircled{'+m.group(1)+'}}',s)

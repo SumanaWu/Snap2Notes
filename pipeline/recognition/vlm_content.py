@@ -25,6 +25,7 @@ from export.note_ir import upgrade_item
 from export.latex_content import clean_math, math_risk, compile_content
 from reconstruction.document_layout import describe_items, join_source_rows, merge_margin_notes, paired_table_rows, split_source_rows
 from recognition.marks import detect_rules, flatten
+from recognition.page_consistency import harmonise
 from recognition.math_geometry import isolated_superscripts,superscript_loop_count
 from runtime.runtime_support import resolve_vlm,find_runtime,configure_environment,model_ready,model_fingerprint
 
@@ -741,6 +742,7 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
                     for child in value:record(child)
             record(parsed)
         # Styles in IR v3 form (colour runs as segment styles) before merging side notes.
+        focus_changes.extend({**change,'reason':'page_consistency'} for change in harmonise(items))
         items=merge_margin_notes([upgrade_item(item) for item in join_source_rows(items,page['rectified_size'][0])],page['rectified_size'][0])
         # WP4.6: annotation arrows between items, from the remaining pen strokes.
         annotations=page_arrows(items,palette,text_lines,excluded)
