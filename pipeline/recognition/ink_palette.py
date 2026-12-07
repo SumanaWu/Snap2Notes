@@ -17,7 +17,51 @@ import numpy as np
 
 from recognition.marks import flatten, ink_mask
 
+import colorsys
+import os
+
 BLACK = '000000'
+
+# Pen identities and the clear standard colour each is rendered in (``--color-mode standard``, the default).
+# ``--color-mode source`` keeps the colour measured from the photo instead.
+STANDARD = {'red': 'C62828', 'orange': 'E65100', 'yellow': '9E7C00', 'green': '2E7D32', 'cyan': '00838F',
+            'blue': '1E5BC6', 'purple': '7B1FA2', 'pink': 'C2185B'}
+HIGHLIGHTER = {'yellow': 'FFF176', 'orange': 'FFCC80', 'red': 'F8BBD0', 'pink': 'F8BBD0', 'green': 'C5E1A5',
+               'cyan': '80DEEA', 'blue': '90CAF9', 'purple': 'E1BEE7'}
+# Hue (HSV degrees of the measured pen colour) → pen identity.  A colour this desaturated or dark is
+# not trusted as a pen: it stays black (better uncoloured than wrongly coloured).
+HUES = [(15, 'red'), (45, 'orange'), (70, 'yellow'), (165, 'green'), (200, 'cyan'), (255, 'blue'), (330, 'purple'), (361, 'red')]
+
+
+def color_mode():
+    return os.environ.get('SNAP2NOTES_COLOR_MODE', 'standard')
+
+
+def identity(source_hex):
+    """Pen identity ('black', 'red', 'blue', …) of a colour measured from the photo."""
+    r, g, b = (int(source_hex[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    h, s, v = colorsys.rgb_to_hsv(r, g, b)
+    if v < .22 or s < .28:
+        return 'black'
+    degrees = h * 360
+    return next(name for limit, name in HUES if degrees < limit)
+
+
+def pen_color(source_hex):
+    """Rendered colour of a pen: the standard colour of its identity, or the photographed one in source mode."""
+    if color_mode() == 'source':
+        return source_hex
+    name = identity(source_hex)
+    return BLACK if name == 'black' else STANDARD[name]
+
+
+def marker_color(source_hex):
+    """Highlighter colour: a standard light marker colour of its hue (any saturation counts: it is light)."""
+    if color_mode() == 'source':
+        return source_hex
+    r, g, b = (int(source_hex[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    degrees = colorsys.rgb_to_hsv(r, g, b)[0] * 360
+    return HIGHLIGHTER[next(name for limit, name in HUES if degrees < limit)]
 
 
 def lab(rgb01):
@@ -83,7 +127,9 @@ class PagePalette:
         self.tinted = cv2.dilate(swath, np.ones((2 * line + 1, 2 * line + 1), np.uint8)).astype(bool)
         self.a, self.b = values[..., 1], values[..., 2]
         self.points = []        # Lab (a, b) centre per pen
-        self.colors = []        # palette centre per pen, hex
+        self.colors = []        # rendered colour per pen, hex (standard colour of its identity)
+        self.identities = []    # pen identity per pen: 'red', 'blue', …
+        self.balanced = []      # white-balanced core colour per pen, hex
         self.centres = []       # hue centre per pen, degrees
         self.black = (0.0, 0.0)
         self.base = BLACK       # colour reported for the page's most common ink (see ``_base_ink``)
@@ -131,7 +177,8 @@ class PagePalette:
         if color == BLACK and np.hypot(a - self.black[0], b - self.black[1]) >= 2 * self.CHROMA:
             pixels = self.rgb[mask].astype(np.float32)
             darkness = pixels.max(axis=1) - pixels.min(axis=1)
-            color = hex_rgb(np.median(pixels[darkness >= np.percentile(darkness, 60)], axis=0))
+            source = hex_rgb(np.median(pixels[darkness >= np.percentile(darkness, 60)], axis=0))
+            color = pen_color(source)
         return color
 
     def box_color(self, span, coverage=.5):
@@ -213,9 +260,17 @@ class PagePalette:
             core = ink_rgb[members][strong].astype(np.float32)
             if np.median(self.lightness[self.ink][members][strong]) > 80:
                 continue        # too light for a pen: highlighter residue or paper texture
-            self.points.append((float(np.median(a[members][strong])), float(np.median(b[members][strong]))))
+            pa, pb = float(np.median(a[members][strong])), float(np.median(b[members][strong]))
+            self.points.append((pa, pb))
             self.centres.append(centre)
-            self.colors.append(hex_rgb(np.median(core, axis=0)))
+            source = hex_rgb(np.median(core, axis=0))
+            # Identity from the illumination- and white-balance-corrected strokes: a whiteboard's blue
+            # cast or warm paper does not change which pen it is.
+            balanced = hex_rgb(np.median(self.flat[self.ink][members][strong], axis=0) * 255)
+            self.balanced.append(balanced)
+            self.identities.append(identity(balanced))
+            self.colors.append(source if color_mode() == 'source' else
+                               (BLACK if self.identities[-1] == 'black' else STANDARD[self.identities[-1]]))
         if self.base != BLACK:
             # A pen of the base ink's own hue (its darkest strokes) is the same pen.
             self.colors = [self.base if abs((centre - self.base_hue + 180) % 360 - 180) <= self.HUE_WINDOW else color
@@ -256,7 +311,7 @@ class PagePalette:
         # Report a readable pen colour of that hue (the photographed core is near black).
         scale = max(chroma, 45.0) / chroma
         rgb = cv2.cvtColor(np.float32([[[35.0, a * scale, b * scale]]]), cv2.COLOR_LAB2RGB)[0, 0]
-        return hex_rgb(np.clip(rgb, 0, 1) * 255)
+        return pen_color(hex_rgb(np.clip(rgb, 0, 1) * 255))
 
     def classify_many(self, a, b):
         """Vectorised ``classify``: 0 for black, k for pen k."""
@@ -370,7 +425,7 @@ class PagePalette:
             if consistency < .8:
                 continue
             labels[mask] = len(colors)
-            colors.append(hex_rgb(np.median(pixels, axis=0)))
+            colors.append(marker_color(hex_rgb(np.median(pixels, axis=0))))
             hue_list.append(float((np.degrees(np.angle(np.mean(np.exp(1j * np.radians(hues))))) + 360) % 360))
         # One highlighter gives one colour: swaths of similar hue share the first one's code.
         for index in range(1, len(colors)):

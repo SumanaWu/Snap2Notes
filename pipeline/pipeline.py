@@ -334,9 +334,12 @@ def main():
                         help="Speed preset: --ocr-passes 1 --verify-scale 1 (about 27%% faster; see PLAN.md M6)")
     parser.add_argument("--second-verifier", type=Path,
                         help="Optional second verifier (e.g. models/Qwen3-VL-8B-Instruct-4bit); differing lines are voted with the draft")
+    parser.add_argument("--color-mode", choices=["standard", "source"], default="standard",
+                        help="Render each pen in a clear standard colour of its identity (red, blue, …), or in the colour measured from the photo")
     parser.add_argument("--column-mode", choices=["stacked", "side-by-side"], default="stacked",
                         help="Whole-page columns (e.g. a two-panel whiteboard): one after another, or next to each other")
     args = parser.parse_args()
+    os.environ["SNAP2NOTES_COLOR_MODE"] = args.color_mode
     if args.fast:
         args.ocr_passes, args.verify_scale = 1, args.verify_scale or 1
     # The OCR and content stages run in two processes on macOS; keep one wall-clock origin.

@@ -116,10 +116,12 @@
    "text": "$sr(T) \\leq 3 \\cdot \\underbrace{\\left|\\{v \\in \\{0,1,2\\}^n : \\sum v_i \\leq \\frac{2}{3}n\\}\\right|}_{N}$"
   },
   {
-   "text": "$|A| = sr(T|_{A^3}) \\leq sr(T)$"
+   "text": "$|A| = sr(T|_{A^3}) \\leq sr(T)$",
+   "color": "red"
   },
   {
-   "text": "$\\leq 3N = O(2.7551^n)$"
+   "text": "$\\leq 3N = O(2.7551^n)$",
+   "color": "red"
   }
  ],
  "styles": [

@@ -1,6 +1,8 @@
 """Page palette, highlighter, boxes, underlines and bold (Iteration 3, M3)."""
+import os
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import cv2
@@ -10,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from export.note_ir import upgrade
 from recognition.ink_color import annotate_ink, positional_ink
-from recognition.ink_palette import PagePalette
+from recognition.ink_palette import STANDARD, PagePalette, identity
 from recognition.vlm_content import markdown_items
 from reconstruction.document_layout import describe_items
 
@@ -68,6 +70,17 @@ class PaletteTests(unittest.TestCase):
         self.assertGreater(r, b)
         r, g, b = bytes.fromhex(blue)
         self.assertGreater(b, r)
+
+    def test_pens_render_in_standard_colours_of_their_identity(self):
+        palette = page_with_pens(cast=(-10, 0, 25)).palette()     # bluish whiteboard light
+        self.assertEqual(sorted(palette.identities), ['blue', 'red'])
+        self.assertEqual(sorted(palette.colors), sorted([STANDARD['blue'], STANDARD['red']]))
+        self.assertEqual(identity('864F50'), 'red')                 # brownish photographed red marker
+        self.assertEqual(identity('404250'), 'black')               # too grey to trust as a pen
+        self.assertEqual(identity('3B7DDB'), 'blue')
+        with patch.dict(os.environ, {'SNAP2NOTES_COLOR_MODE': 'source'}):
+            source = page_with_pens().palette()
+        self.assertFalse(set(source.colors) & set(STANDARD.values()))   # measured colours kept
 
     def test_colour_cast_and_ruling_do_not_make_black_ink_coloured(self):
         page = page_with_pens(cast=(-10, 0, 25))           # bluish whiteboard light
