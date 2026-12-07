@@ -51,7 +51,8 @@ class RemoteBackend:
 
 def available(address=None):
     address = address or os.environ.get(ENVIRONMENT)
-    if not address or not Path(address).exists():
+    # The resident server uses a Unix socket; without one (Windows) the pipeline loads the model itself.
+    if not hasattr(socket, 'AF_UNIX') or not address or not Path(address).exists():
         return False
     try:
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:

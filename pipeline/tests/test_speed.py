@@ -97,6 +97,7 @@ class FakeModel:
         pass
 
 
+@unittest.skipUnless(hasattr(__import__('socket'), 'AF_UNIX'), 'resident server needs Unix sockets')
 class ServerTests(unittest.TestCase):
     def test_server_keeps_one_model_for_many_requests(self):
         folder = tempfile.mkdtemp(prefix='s2n')
