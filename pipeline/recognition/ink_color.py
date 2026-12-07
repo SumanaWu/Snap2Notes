@@ -8,7 +8,7 @@ import numpy as np
 
 from recognition.image_geometry import clip_box
 from recognition.annotation_arrows import recover_leading_arrows
-from reconstruction.document_layout import aligned_parts, comparable, overlap
+from reconstruction.document_layout import aligned_parts, comparable, overlap, source_rows
 
 BLACK = '000000'
 
@@ -323,6 +323,10 @@ def annotate_ink(items, rgb, box, ocr_lines, palette=None):
     if row_count > 1 and len(bands) < row_count:
         # Ignore thin descenders bridging two otherwise separate handwriting rows.
         bands = region.line_boxes(max(2, round(region.ink.shape[1] * .012)))
+    if len(bands) != row_count and row_count > 1:
+        # The OCR rows of the region, when they count the same lines as the transcription.
+        rows = [row['bbox'] for row in source_rows(box, ocr_lines)]
+        bands = rows if len(rows) == row_count else []
     if len(bands) != row_count:
         bands = []
     # An OCR word or line can localize a table cell, inline math or annotation

@@ -156,6 +156,12 @@ class PagePalette:
         # Frames are long straight strokes, which ``ink`` drops with the ruling: label all ink.
         labels = np.full(self.raw_ink.shape, -1, np.int16)
         labels[self.raw_ink] = self.classify_many(self.a[self.raw_ink], self.b[self.raw_ink]) if self.points else 0
+        # Pens rendered in one colour (two shades of chalk white) draw one frame between them.
+        first = {}
+        for index, color in enumerate(self.colors, 1):
+            target = 0 if color == BLACK else first.setdefault(color, index)
+            if target != index:
+                labels[labels == index] = target
         self.excluded = [list(box) for box in excluded]
         self.boxes = detect_boxes(self.raw_ink, labels, self.text_boxes, excluded)
         for box in self.boxes:
