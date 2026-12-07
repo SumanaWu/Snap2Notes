@@ -1,69 +1,69 @@
-# Snap2Notes 迭代计划
+# Snap2Notes iteration plan
 
-本文件按迭代分为并列的三部分：**Iteration 3**（第三轮，3.x 节）、**Iteration 4**（第四轮，4.x 节）和 **Iteration 5**（第五轮，5.x 节）。
-
----
-
-# Iteration 3　第三轮迭代计划
-
-> 状态：第三轮（Iteration 3）已完成，已合并到 main，各里程碑的交付说明见 3.8 节。第四轮见下方 Iteration 4 部分。
-> 依据：期末报告（两轮迭代）、仓库最新提交 `c56d89a`、本地最近一次 web 运行（3 张图：Lecture 26 手写笔记、Circulation/flux 手写笔记、Slice Rank 白板），以及三张对比截图。
+This file is divided by iteration into three parallel parts: **Iteration 3** (the third round, sections 3.x), **Iteration 4** (the fourth round, sections 4.x) and **Iteration 5** (the fifth round, sections 5.x).
 
 ---
 
-## 3.0 一句话目标
+# Iteration 3 Third-round iteration plan
 
-在保持"全本地、全自动"的前提下，把输出从"文字和公式大致正确"提升到"**忠实还原笔记**"：颜色、高亮、框、下划线、箭头、加粗都保留；图形变成真正的矢量图（规整的方框、平滑曲线）；排版对齐合理；新增 Word 导出；整体更快更准。
+> Status: the third round (Iteration 3) is complete and merged into main; the delivery notes for each milestone are in section 3.8. For the fourth round see the Iteration 4 part below.
+> Basis: the final report (two iterations), the repository's latest commit `c56d89a`, the most recent local web run (3 images: Lecture 26 handwritten notes, Circulation/flux handwritten notes, the Slice Rank whiteboard), and three comparison screenshots.
 
 ---
 
-## 3.1 现状诊断（从代码和这次运行结果中找到的根因）
+## 3.0 One-sentence goal
 
-我把最近一次运行的 `content.json` 和代码逐项对照，问题基本都能定位到具体原因：
+While keeping everything "fully local and fully automatic", raise the output from "text and formulas roughly correct" to "**faithfully reproducing the notes**": colours, highlights, boxes, underlines, arrows and bold are all kept; figures become real vector graphics (neat boxes, smooth curves); typesetting and alignment are sensible; Word export is added; and the whole is faster and more accurate.
 
-### 3.1.1 颜色丢失
-| 现象 | 根因 |
+---
+
+## 3.1 Diagnosis of the current state (root causes found in the code and in this run's results)
+
+I compared the latest run's `content.json` against the code item by item; nearly every problem can be traced to a specific cause:
+
+### 3.1.1 Lost colours
+| Symptom | Root cause |
 |---|---|
-| 白板图所有红色内容（标题、Q、Def、Diagonal Lemma、右栏红字）全部变黑 | `ink_color.InkRegion` 按**每个识别区域**估计纸色（85 分位）并要求区域内 ≥82% 的墨迹落在同一色相窗内；白板一栏里红黑混写，且光照不均、反光、红马克笔饱和度低，于是 `color()` 返回 `None`。另外按词上色依赖"VLM 文本 ↔ OCR 词"的字符串匹配，白板上 OCR 词和 VLM 文本差别大，匹配不上 |
-| Lecture 26 中绿色 "Virtual address" 变黑 | 同上，加上这段被拆成 "Virtual"/"address"/"VA" 三个独立段落，单个词太短（<6 字符）不做模糊匹配 |
-| 标题 "# Lecture 26" 的青色高亮丢失 | `InkRegion.highlight()` **只识别黄色**（H 20–39），青色/粉色/绿色荧光笔全部漏掉 |
-| Circulation 图里的手写蓝/红字其实已保留 | 说明蓝红在纸上、单色成段时可用，问题集中在"混色区域"和"白板" |
+| All red content on the whiteboard image (the title, Q, Def, Diagonal Lemma, the red writing in the right column) turns black | `ink_color.InkRegion` estimates the paper colour **per recognition region** (85th percentile) and requires ≥82% of the ink in the region to fall into one hue window; in a whiteboard column red and black are written together, with uneven lighting, glare, and a low-saturation red marker, so `color()` returns `None`. In addition, per-word colouring relies on string matching "VLM text ↔ OCR words"; on the whiteboard the OCR words and the VLM text differ a lot, so they do not match |
+| The green "Virtual address" in Lecture 26 turns black | Same as above, plus this passage is split into three separate paragraphs "Virtual"/"address"/"VA", and single words are too short (<6 characters) for fuzzy matching |
+| The cyan highlight on the title "# Lecture 26" is lost | `InkRegion.highlight()` **recognises only yellow** (H 20–39); cyan/pink/green highlighters are all missed |
+| The handwritten blue/red writing in the Circulation image is in fact kept | This shows blue and red work on paper when a passage is a single colour; the problems are concentrated in "mixed-colour regions" and "whiteboards" |
 
-### 3.1.2 加粗、框、下划线、箭头丢失
-- `markdown_items()` 里有一行 `re.sub(r'\*\*([^*]+)\*\*', r'\1', line)`，**主动删掉了 VLM 输出的加粗**。
-- IR 里没有"框（boxed）""下划线""删除线"字段，红框公式 `∫_C F·n ds`、`∮ M dy − N ds`、白板上的 `x+y+z=0_n` 框、`no distinct` 下划线都无处安放。
-- 箭头只有 `annotation_arrows.py` 一种：**文字左侧紧邻、同色、水平**的箭头。"this means ↙ 指向公式"的斜箭头、"↓"竖箭头、"VA → 2^10/2^6" 的长曲线箭头都不在识别范围内。
+### 3.1.2 Lost bold, boxes, underlines and arrows
+- `markdown_items()` contains the line `re.sub(r'\*\*([^*]+)\*\*', r'\1', line)`, which **actively deletes the bold that the VLM outputs**.
+- The IR has no "boxed", "underline" or "strikethrough" fields, so the red-boxed formulas `∫_C F·n ds` and `∮ M dy − N ds`, the `x+y+z=0_n` box on the whiteboard, and the `no distinct` underline have nowhere to go.
+- There is only one kind of arrow, in `annotation_arrows.py`: a **horizontal arrow of the same colour immediately to the left of the text**. The slanted arrow of "this means ↙ pointing to a formula", the vertical "↓" arrow and the long curved arrow "VA → 2^10/2^6" are all outside what it recognises.
 
-### 3.1.3 图形是截图
-- `recognition_regions()` 把 `figure` 区域直接 `crop.save()` 成 PNG 插入。没有任何矢量化步骤。
-- Lecture 26 的 `[VF# | Page]`、`[7 | 6]`、`[8 | 9]` 其实是"位域方框"，Circulation 是三维坐标轴 + 闭合曲线 + 彩色向量。
+### 3.1.3 Figures are screenshots
+- `recognition_regions()` saves `figure` regions directly with `crop.save()` as PNG and inserts them. There is no vectorisation step at all.
+- Lecture 26's `[VF# | Page]`, `[7 | 6]` and `[8 | 9]` are in fact "bit-field boxes"; Circulation is 3-D coordinate axes + a closed curve + coloured vectors.
 
-### 3.1.4 排版问题（白板图第二大部分右移）
-已定位到两个 bug 叠加：
-1. `join_source_rows()` 在两个**不同区域**的行基线接近时会合并它们。左栏最后一行 "then sr(T)=|A|." 和右栏首行被合并成一个 bbox 横跨两栏（`[52,227,1194,886]`）的段落。
-2. 这个横跨全宽的 bbox 让 `layout_bands()` 找不到栏间空白，双栏被当成单栏；随后 `column_tex()` 按**整页左边界**算缩进，右栏内容得到约 0.45 的缩进，于是整体右移。
+### 3.1.4 Layout problems (the second large part of the whiteboard image shifted right)
+Two overlapping bugs have been located:
+1. `join_source_rows()` merges lines of two **different regions** when their baselines are close. The last line of the left column, "then sr(T)=|A|.", and the first line of the right column are merged into one paragraph whose bbox spans both columns (`[52,227,1194,886]`).
+2. This full-width bbox prevents `layout_bands()` from finding the gap between columns, so the two columns are treated as one; `column_tex()` then computes indentation from the **left edge of the whole page**, the right column's content gets an indent of about 0.45, and the whole thing shifts right.
 
-此外：
-- Lecture 26 中 "How wide…⇒4" 和 "How many…⇒2^7" 两行被合并成一段；"How many entries in the page table?" 被错误居中；`2^8` 识别成 `2`。
-- 页边批注（绿色 "Virtual address"）被当成正文拆散。
-- 白板上分隔各小节的手绘横线没有体现。
+In addition:
+- In Lecture 26 the two lines "How wide…⇒4" and "How many…⇒2^7" are merged into one paragraph; "How many entries in the page table?" is wrongly centred; `2^8` is recognised as `2`.
+- The margin annotation (the green "Virtual address") is treated as body text and broken up.
+- The hand-drawn horizontal lines separating the sections on the whiteboard are not reproduced.
 
-### 3.1.5 准确率
-白板图上的典型错字：`O(2.7551^n)` → `O(27751^n)`，`x^α y^β z^γ` → `x^n y^n z^n`，`|α|` → `|a|`，以及 Lecture 26 的 `2^8` → `2`。共同特征：**小数点、希腊字母、上标**，都是 GLM 草稿和 Qwen 复读都容易错、且目前没有"分歧检测"去触发重读的地方。
+### 3.1.5 Accuracy
+Typical misreadings on the whiteboard image: `O(2.7551^n)` → `O(27751^n)`, `x^α y^β z^γ` → `x^n y^n z^n`, `|α|` → `|a|`, plus Lecture 26's `2^8` → `2`. What they have in common: **decimal points, Greek letters, superscripts**, all places where both the GLM draft and the Qwen re-read are error-prone, and where there is currently no "disagreement detection" to trigger a re-read.
 
-### 3.1.6 速度（3 张图约 3.5 分钟）
-从 `pipeline.log` 看：
-- **OCR 阶段 ≈ 69 s**（26 s + 21 s + 22 s），因为 PP-OCRv5 *server* 检测+识别对每张图跑了**两遍**（增强图 + 彩色图，`merge_paddle_views`），再加 PP-DocLayoutV3。
-- 之后 `os.execv` 开新进程，重新加载：PP-DocLayout_plus-L（第二个版面模型）→ GLM-OCR → Qwen3-VL，**每个任务都冷启动加载 4 套模型**。
-- GLM 推理合计约 25 s，Qwen 复读约 60 s；Qwen 对**每个**区域和**每个** focus crop（每页最多 12 个）都重读一遍，不管 GLM 是否已经可靠。白板两栏各一个大区域（7.5 s / 14 s）是最慢的单项。
-- 最后 XeLaTeX 编译。
-- 所有阶段串行，没有分阶段计时写进结果。
+### 3.1.6 Speed (about 3.5 minutes for 3 images)
+From `pipeline.log`:
+- **The OCR stage ≈ 69 s** (26 s + 21 s + 22 s), because PP-OCRv5 *server* detection + recognition runs **twice** per image (the enhanced image + the colour image, `merge_paddle_views`), plus PP-DocLayoutV3.
+- After that `os.execv` starts a new process and reloads: PP-DocLayout_plus-L (the second layout model) → GLM-OCR → Qwen3-VL, so **every job cold-loads 4 sets of models**.
+- GLM inference totals about 25 s and the Qwen re-read about 60 s; Qwen re-reads **every** region and **every** focus crop (up to 12 per page), regardless of whether GLM is already reliable. The two large whiteboard regions, one per column (7.5 s / 14 s), are the slowest single items.
+- Finally the XeLaTeX compile.
+- All stages are serial, and no per-stage timings are written into the results.
 
 ---
 
-## 3.2 新的核心设计：Note IR v3（统一中间表示）
+## 3.2 New core design: Note IR v3 (a unified intermediate representation)
 
-所有改动的基础是把 `content.json` 升级成能表达"样式 + 注释 + 矢量图"的 IR，然后 **PDF/LaTeX、Word、Markdown 三个导出器都从同一份 IR 生成**，保证三种格式一致。
+The basis of all changes is to upgrade `content.json` into an IR that can express "styles + annotations + vector graphics", and then **generate the PDF/LaTeX, Word and Markdown exporters all from the same IR**, guaranteeing that the three formats agree.
 
 ```jsonc
 {
@@ -71,7 +71,7 @@
   "pages": [{
     "source_size": [w, h],
     "palette": {"ink": ["000000", "C0392B", "2E6FD0", "2E8B57"], "paper": "FBF8EF"},
-    "sections": [                       // 新增：按版面分节（白板的两大部分、横线分隔）
+    "sections": [                       // new: sections by layout (the whiteboard's two large parts, separated by rules)
       {"id": "s1", "column": 0, "items": [...]}
     ],
     "items": [
@@ -82,927 +82,927 @@
       {"kind": "math", "latex": "...", "style": {"box": {"color": "C0392B"}}},
       {"kind": "annotation_arrow", "from": "item:12", "to": "item:9", "color": "2E6FD0", "shape": "curve"},
       {"kind": "diagram", "diagram_type": "bitfield|axes_plot|shapes", "scene": {...}, "fallback_png": "figures/p001_002.png"},
-      {"kind": "rule"}                  // 白板上的分隔横线
+      {"kind": "rule"}                  // a separator line on the whiteboard
     ]
   }]
 }
 ```
 
-- `style` 统一包含：`color`、`highlight`（任意颜色）、`bold`、`underline`、`strike`、`box`（边框颜色）。
-- 保留旧字段的读取兼容（`ink_color`、`ink_runs`、`highlight`），旧缓存可以 `--render-only` 直接重渲染。
-- `diagram.scene` 是与导出格式无关的矢量场景（节点、矩形、线段、样条、箭头、文字标签），由各导出器分别翻译成 TikZ / SVG / Word 表格。
+- `style` uniformly contains: `color`, `highlight` (any colour), `bold`, `underline`, `strike`, `box` (border colour).
+- Reading compatibility with the old fields (`ink_color`, `ink_runs`, `highlight`) is kept, so old caches can be re-rendered directly with `--render-only`.
+- `diagram.scene` is an export-format-independent vector scene (nodes, rectangles, line segments, splines, arrows, text labels), which each exporter translates into TikZ / SVG / a Word table respectively.
 
 ---
 
-## 3.3 工作分解
+## 3.3 Work breakdown
 
-### WP1　Word（.docx）导出 ✅ 已完成
-**方案：用 python-docx 从 IR 直接生成，公式通过 pandoc 批量转成可编辑的 OMML。**
+### WP1 Word (.docx) export ✅ Done
+**Approach: generate directly from the IR with python-docx; formulas are batch-converted by pandoc into editable OMML.**
 
-不用"pandoc 直接把 .tex/.md 转 docx"，因为那样颜色、高亮、框、缩进、双栏都会丢。
+Not "pandoc converting .tex/.md straight to docx", because that loses colours, highlights, boxes, indentation and two-column layout.
 
-1. 新建 `pipeline/export/docx_content.py`：
-   - 段落/标题 → Word 段落，标题用 Heading 样式；
-   - `style.color` → `w:color`；`highlight` → `w:shd`（底纹，支持任意颜色，不受 Word 16 种高亮色限制）；`bold/underline/strike` → 对应 run 属性；
-   - `box` → 段落边框（`w:pBdr`，颜色同原框），行内框用单格表格；
-   - 缩进 → 段落左缩进；双栏 → 按 WP5 的策略，默认"分节纵向堆叠"，可选 Word 分栏；
-   - `rule` → 段落下边框横线；
-   - 图形：位域方框 → **真正的 Word 表格**（可编辑）；坐标图 → 由同一 scene 渲染的高分辨率 PNG（同时打包 SVG）。
-2. 公式：把一页所有 LaTeX 公式写进一个临时 Markdown，用 **一次** pandoc 调用转 docx，从生成的 `document.xml` 依序取出每个 `m:oMath`/`m:oMathPara` 插回 python-docx 文档；并给 OMML 的 `m:r` 补上颜色，让彩色公式在 Word 里也是彩色。pandoc 不可用时降级为 `latex2mathml` + MathML→OMML。
-3. 箭头：Word 中先降级为行内箭头符号（`→ ↓ ↙`）+ 同色；**不做**浮动绘图对象（见3.6 节开放问题 2）。
-4. 接入：`compile_content()` 末尾生成 `notes.docx`；`web/app.py` 的 `export/{kind}` 增加 `docx`；`web/static` 增加 "Word" 按钮；`bootstrap.py`/`requirements.txt` 加 `python-docx`，`doctor.py` 检查 pandoc。
-5. 测试：`tests/test_docx_content.py` 检查 OMML 数量与公式数一致、颜色/底纹/边框属性存在、表格数量、图片数量；Word 和 LibreOffice 各打开一次人工核对。
+1. Create `pipeline/export/docx_content.py`:
+   - paragraphs/headings → Word paragraphs, headings use the Heading styles;
+   - `style.color` → `w:color`; `highlight` → `w:shd` (shading, supports any colour, not limited to Word's 16 highlight colours); `bold/underline/strike` → the corresponding run properties;
+   - `box` → paragraph border (`w:pBdr`, same colour as the original box), an inline box uses a single-cell table;
+   - indentation → paragraph left indent; two columns → per the WP5 strategy, by default "sections stacked vertically", optionally Word columns;
+   - `rule` → a bottom-border line on the paragraph;
+   - figures: bit-field boxes → **real Word tables** (editable); coordinate plots → a high-resolution PNG rendered from the same scene (with the SVG bundled as well).
+2. Formulas: write all LaTeX formulas of a page into one temporary Markdown file, convert it to docx with **one** pandoc call, take each `m:oMath`/`m:oMathPara` in order from the generated `document.xml` and insert them back into the python-docx document; also add colour to the OMML `m:r` so coloured formulas are coloured in Word too. When pandoc is unavailable, fall back to `latex2mathml` + MathML→OMML.
+3. Arrows: in Word, first fall back to inline arrow symbols (`→ ↓ ↙`) in the same colour; **no** floating drawing objects (see open question 2 in section 3.6).
+4. Integration: generate `notes.docx` at the end of `compile_content()`; add `docx` to `export/{kind}` in `web/app.py`; add a "Word" button in `web/static`; add `python-docx` to `bootstrap.py`/`requirements.txt`, and have `doctor.py` check for pandoc.
+5. Tests: `tests/test_docx_content.py` checks that the number of OMML objects equals the number of formulas, that colour/shading/border properties are present, and the number of tables and images; open once each in Word and LibreOffice for a manual check.
 
-**验收**：三张样例图都能导出 .docx；所有公式在 Word 中可编辑；颜色、高亮、框与 PDF 一致。
+**Acceptance**: all three sample images export to .docx; every formula is editable in Word; colours, highlights and boxes match the PDF.
 
-### WP2　速度 ✅ 已完成（90 s 目标未达到）
-目标：**同样 3 张图，冷启动 ≤ 90 s，模型已常驻时 ≤ 45 s**（先测再定，见 3.2）。
+### WP2 Speed ✅ Done (90 s target not reached)
+Target: **the same 3 images, cold start ≤ 90 s, ≤ 45 s with models resident** (measure first, then decide; see 3.2).
 
-1. **分阶段计时**：在 `document.json` 写入 `timings`（加载、OCR、版面、GLM、Qwen、focus、编译），web 端显示。先拿到基线，再逐项优化，每项优化都记录前后对比（报告需要）。
-2. **OCR 只跑一遍**：彩色图 + 增强图两遍改为一遍（或只对低置信度行在第二视图上重识别）；评估 PP-OCRv5 *mobile* det/rec 替换 server 版——现在 OCR 只用来定位和辅助，不再决定最终文字，mobile 版精度足够。预计 OCR 阶段从约 69 s 降到 15–25 s。
-3. **版面模型只留一个**：PP-DocLayoutV3 + PP-DocLayout_plus-L 两遍改为默认只跑 V3，plus-L 只在 V3 没有找到 figure/formula 时补跑。
-4. **常驻模型服务**：web 端启动一个长期存活的 worker 进程（MLX GLM + Qwen + Paddle），任务通过队列发给它，避免每个任务重新加载 4 套模型；CLI 保留现有一次性模式。
-5. **选择性复读（最大收益）**：Qwen 不再无条件复读所有区域。只在以下情况复读：GLM 输出触发 `math_risk`、含希腊字母/小数/上标、与 OCR 文本分歧大、区域是白板/彩色混写、或 GLM 输出不能解析。focus crop 同样只在分歧处生成。预计 Qwen 调用减少 50–70%。
-6. **大区域切分**：白板一栏一个大区域（14 s）改为按行带切成若干中等块并行排队，降低单次生成长度，也能提升准确率。
-7. **按 crop 大小设置 `max_tokens`**，避免小 crop 用 3072 上限；
-8. **流水线重叠**：页 N 的 VLM 推理与页 N+1 的 OCR 并行（Paddle 在 CPU、MLX 在 GPU，互不抢资源）。
-9. XeLaTeX：只在需要时编译一次；Word/Markdown 生成不依赖编译完成。
+1. **Per-stage timing**: write `timings` (loading, OCR, layout, GLM, Qwen, focus, compile) into `document.json` and show them in the web app. Get a baseline first, then optimise item by item, recording before/after for each optimisation (needed for the report).
+2. **Run OCR only once**: change the two passes (colour image + enhanced image) to one (or re-recognise only low-confidence lines on the second view); evaluate replacing the server version with PP-OCRv5 *mobile* det/rec: OCR is now only used for location and assistance and no longer decides the final text, so the mobile version is accurate enough. The OCR stage is expected to drop from about 69 s to 15–25 s.
+3. **Keep only one layout model**: change the two passes of PP-DocLayoutV3 + PP-DocLayout_plus-L to run only V3 by default, with plus-L run additionally only when V3 finds no figure/formula.
+4. **Resident model service**: the web app starts a long-lived worker process (MLX GLM + Qwen + Paddle) and jobs are sent to it through a queue, avoiding reloading 4 sets of models for every job; the CLI keeps the existing one-shot mode.
+5. **Selective re-reading (largest gain)**: Qwen no longer unconditionally re-reads all regions. It re-reads only when: the GLM output triggers `math_risk`, contains Greek letters/decimals/superscripts, disagrees strongly with the OCR text, the region is a whiteboard/mixed-colour writing, or the GLM output cannot be parsed. Focus crops are likewise generated only where there is disagreement. Qwen calls are expected to drop by 50–70%.
+6. **Splitting large regions**: the one-big-region-per-column on the whiteboard (14 s) is cut by line bands into several medium blocks queued in parallel, which reduces the length of each generation and can also improve accuracy.
+7. **Set `max_tokens` by crop size**, to avoid small crops using the 3072 limit;
+8. **Pipeline overlap**: page N's VLM inference runs in parallel with page N+1's OCR (Paddle on the CPU, MLX on the GPU, not competing for resources).
+9. XeLaTeX: compile once, only when needed; generating Word/Markdown does not depend on the compile finishing.
 
-### WP3　准确率 ✅ 部分完成
-1. **评测集先行**：给这 3 张图 + 已有两个 examples 写参考答案（文字、公式、每个词的颜色、样式、图形类型、版面分节），放到 `pipeline/evaluation/iter3/`。指标：CER/WER、公式规范化后完全匹配率、颜色准确率、样式召回（框/高亮/下划线/箭头）、版面错误数、单页耗时。另外准备 3–5 张**未参与调参**的新照片作为独立测试集（报告第 5.3 节需要这个）。
-2. **GLM↔Qwen 分歧检测**：按 token 对齐两份结果，分歧集中在数字/小数点/希腊字母/上下标时，自动生成高倍 focus crop 再读一次，三方投票（GLM、Qwen、focus）。直接对应 `2.7551`、`α/β/γ`、`2^8` 这类错误。
-3. **提示词改进**：要求"一行源文本对应一行输出"、保留 `**加粗**`、明确提示"可能出现希腊字母和小数"、禁止补全。
-4. **白板预处理**：光照拉平（大核形态学背景估计后相除）、去反光，再送 VLM；白板照片目前没有透视校正成功的情况下，先做白板四边形检测（已有逻辑）+ 失败时用内容外接框裁剪。
-5. 评估 Qwen3-VL-8B 4bit 作为复读模型（已确认）：先只在评测集上与 4B 对比 CER、公式匹配率、颜色/样式准确率和耗时，比较期间不改默认模型；以准确率为准（耗时久一点可以接受），8B 更好就改用 8B。
+### WP3 Accuracy ✅ Partly done
+1. **Evaluation set first**: write reference answers for these 3 images + the two existing examples (text, formulas, the colour of every word, styles, figure types, layout sections) and put them in `pipeline/evaluation/iter3/`. Metrics: CER/WER, exact-match rate of normalised formulas, colour accuracy, style recall (boxes/highlights/underlines/arrows), number of layout errors, time per page. In addition, prepare 3–5 new photos **not used for tuning** as an independent test set (section 5.3 of the report needs this).
+2. **GLM↔Qwen disagreement detection**: align the two results by token; when the disagreement concentrates on digits/decimal points/Greek letters/super- and subscripts, automatically generate a high-magnification focus crop and read it once more, with a three-way vote (GLM, Qwen, focus). This directly targets errors like `2.7551`, `α/β/γ`, `2^8`.
+3. **Prompt improvements**: require "one line of source text corresponds to one line of output", keep `**bold**`, state explicitly "Greek letters and decimals may appear", forbid completion.
+4. **Whiteboard preprocessing**: flatten the lighting (divide by a background estimated with large-kernel morphology) and remove glare before sending to the VLM; for whiteboard photos where perspective correction currently does not succeed, first do whiteboard quadrilateral detection (existing logic) + on failure crop by the content's bounding box.
+5. Evaluate Qwen3-VL-8B 4bit as the re-reading model (confirmed): first compare it with 4B only on the evaluation set for CER, formula match rate, colour/style accuracy and time, without changing the default model during the comparison; accuracy decides (taking somewhat longer is acceptable), and if 8B is better, switch to 8B.
 
-### WP4　忠实转录：颜色、高亮、框、下划线、加粗、箭头 ✅ 已完成
-总体思路：**像素检测负责"有没有、在哪、什么颜色"，VLM 负责"是什么内容"**，两边对齐后写入 IR。不单纯依赖 VLM 描述样式（4B 模型容易编造）。
+### WP4 Faithful transcription: colours, highlights, boxes, underlines, bold, arrows ✅ Done
+Overall idea: **pixel detection handles "whether there is one, where, and what colour", the VLM handles "what the content is"**; the two are aligned and then written into the IR. Do not rely purely on the VLM describing styles (the 4B model tends to make things up).
 
-1. **整页墨迹颜色图（替代按区域估计）** `recognition/ink_palette.py`
-   - 先做整页背景拉平（白板尤其需要），再在 Lab 色彩空间对墨迹像素做聚类，得到这一页的调色板（黑、红、蓝、绿……）；每个像素得到一个颜色标签。
-   - 每个 OCR 词/行按像素多数投票得到颜色；VLM 文本按"行带 + 字符位置比例"映射回 OCR 行，不再要求字符串近似匹配。
-   - 输出颜色"吸附"到调色板中心色，避免同一支笔出现十几个略不同的色号。
-2. **任意颜色的高亮**：检测"文字下方大面积、低墨迹密度、与纸色不同"的色块（形态学开运算去掉笔画），支持青/黄/粉/绿。标题 "Lecture 26" 的青色高亮会被识别。
-3. **框**：在颜色分离后的墨迹图上找闭合轮廓，`approxPolyDP` 近似为四边形，且内部包含文字/公式 → `style.box = {color}`。输出：LaTeX `\fcolorbox`/`tcolorbox`，Word 段落边框，Markdown 用 HTML `<span style="border">`。
-4. **下划线**：词基线下方、长度与词相近的水平笔画 → `underline`。（白板 "no distinct"、"cap set"、各小节下的横线。）
-5. **加粗**：保留 VLM 的 `**…**`；同时用笔画宽度（距离变换）对比本页中位数，明显更粗的行标记为 bold，两者一致才采用。
-6. **箭头（通用化）** `recognition/annotation_arrows.py` 重写：
-   - 去掉已识别文字/公式/框后剩余的笔画连通域 → 骨架化 → 找到两端点，在端点处检测"V"形箭头头部；
-   - 箭头尾/头分别吸附到最近的内容项（段落、公式、框），生成 `annotation_arrow{from,to,color,shape}`；
-   - 渲染：PDF 用 TikZ `tikzmark`/`remember picture` 在两个内容之间画同色曲线箭头（"this means ↙ 公式"、"VA ⟶ 2^10/2^6"）；简单的紧邻箭头仍内联成 `→ ↓`；Word/Markdown 降级为内联符号。
-7. **页边批注**：位于正文左右空白处、颜色不同的小字（绿色 "Virtual address"）合并为一个批注块，渲染为同色的侧注（LaTeX `\marginpar` 或与对应行并排的小号文字）。
+1. **Whole-page ink colour map (replacing per-region estimation)** `recognition/ink_palette.py`
+   - First flatten the whole page's background (whiteboards especially need this), then cluster the ink pixels in Lab colour space to get this page's palette (black, red, blue, green, …); every pixel gets a colour label.
+   - Each OCR word/line gets its colour by a pixel majority vote; VLM text is mapped back to OCR lines by "line band + character position ratio", no longer requiring approximate string matching.
+   - Output colours "snap" to the palette's centre colours, avoiding a dozen slightly different colour codes for the same pen.
+2. **Highlights of any colour**: detect patches that are "large, of low ink density, under the text, and different from the paper colour" (morphological opening removes the strokes), supporting cyan/yellow/pink/green. The cyan highlight of the title "Lecture 26" will be recognised.
+3. **Boxes**: find closed contours on the colour-separated ink map, approximate them as quadrilaterals with `approxPolyDP`, and if the inside contains text/formulas → `style.box = {color}`. Output: LaTeX `\fcolorbox`/`tcolorbox`, a Word paragraph border, Markdown with an HTML `<span style="border">`.
+4. **Underlines**: a horizontal stroke below a word's baseline with a length close to the word's → `underline`. (The whiteboard's "no distinct", "cap set", and the lines under each section.)
+5. **Bold**: keep the VLM's `**…**`; at the same time compare the stroke width (distance transform) with the page median, mark clearly thicker lines as bold, and adopt it only when the two agree.
+6. **Arrows (generalised)**: rewrite `recognition/annotation_arrows.py`:
+   - the stroke components left after removing recognised text/formulas/boxes → skeletonise → find the two endpoints, and detect a "V"-shaped arrowhead at an endpoint;
+   - the arrow's tail/head snap to the nearest content item (paragraph, formula, box) respectively, producing `annotation_arrow{from,to,color,shape}`;
+   - rendering: the PDF uses TikZ `tikzmark`/`remember picture` to draw a curved arrow of the same colour between the two pieces of content ("this means ↙ formula", "VA ⟶ 2^10/2^6"); simple adjacent arrows are still inlined as `→ ↓`; Word/Markdown fall back to inline symbols.
+7. **Margin annotations**: small writing in a different colour in the blank space to the left or right of the body text (the green "Virtual address") is merged into one annotation block, rendered as a side note in the same colour (LaTeX `\marginpar` or small text beside the corresponding line).
 
-### WP5　图形矢量化（不再截图） ✅ 已完成（仅 bitfield 与 axes_plot）
-`recognition/diagrams/` 新模块，先分类再处理，**每种都保留原图截图作为低置信度时的回退**。
+### WP5 Figure vectorisation (no more screenshots) ✅ Done (bitfield and axes_plot only)
+New module `recognition/diagrams/`: classify first, then process; **every type keeps the original-image screenshot as a fallback for low confidence**.
 
-1. **图形分类**：基于直线比例、矩形数量、长轴线 + 箭头头部等几何特征判定 `bitfield`（方框/位域）、`axes_plot`（坐标图）、`shapes`（一般几何图形）、`sketch`（无法解析，回退截图）。
-2. **方框/四边形规整化（bitfield/shapes）**
-   - 轮廓 → 四边形近似 → 角度吸附到 0°/90°、同一行的方框高度统一、边对齐到网格、内部竖分隔线检测；
-   - 格内文字由 OCR/VLM 读取（`VF#`、`Page`、`7`、`6`、`VA=17`、`14`）；
-   - 方框之间的 `⇓` 箭头和标注作为 scene 元素；
-   - 输出：LaTeX 用 TikZ 节点（或 `tabular` 带边框，更稳定），Word 用真实表格，Markdown 用 HTML 表格。手写不规整的四边形会变成规整矩形。
-3. **坐标图（axes_plot）平滑重绘**
-   - Hough/LSD 找长直线作为坐标轴，端点箭头确定方向；OCR 读轴标签（x、y、z）并放在对应端点；
-   - 彩色向量（红色 k、蓝色 T、黑色 n）按颜色图分离，作为直线箭头，标签带向量符号；
-   - 剩余曲线笔画：骨架 → 有序点列 → 平滑样条拟合（闭合曲线用周期样条/傅里叶描述子，去掉手抖），输出 12–20 个控制点；曲线上的小方向箭头保留为 `decorations.markings`；
-   - 输出：TikZ `\draw plot[smooth cycle]`；同一 scene 用 matplotlib 渲染 SVG + 300 dpi PNG 给 Word/Markdown。
-4. **场景导出器**：`export/scene_tikz.py`、`export/scene_svg.py`，一个 scene 三处复用。
-5. **自检**：把矢量结果栅格化后与原图墨迹做 Chamfer 距离/IoU，低于阈值自动回退截图，并在 diagnostics 中记录。
+1. **Figure classification**: decide between `bitfield` (boxes/bit fields), `axes_plot` (coordinate plots), `shapes` (general geometric figures) and `sketch` (cannot be parsed, fall back to the screenshot) from geometric features such as the proportion of straight lines, the number of rectangles, long axis lines + arrowheads.
+2. **Regularising boxes/quadrilaterals (bitfield/shapes)**
+   - contour → quadrilateral approximation → angles snapped to 0°/90°, box heights unified within a row, edges aligned to a grid, detection of internal vertical dividers;
+   - the text inside the cells is read by OCR/VLM (`VF#`, `Page`, `7`, `6`, `VA=17`, `14`);
+   - the `⇓` arrows and labels between boxes become scene elements;
+   - output: LaTeX uses TikZ nodes (or a bordered `tabular`, which is more stable), Word uses a real table, Markdown an HTML table. Irregular hand-drawn quadrilaterals become neat rectangles.
+3. **Smooth redrawing of coordinate plots (axes_plot)**
+   - Hough/LSD find long straight lines as the axes, and the endpoint arrows determine the direction; OCR reads the axis labels (x, y, z) and places them at the corresponding endpoints;
+   - the coloured vectors (red k, blue T, black n) are separated by the colour map and become straight arrows, with labels carrying the vector symbol;
+   - the remaining curved strokes: skeleton → ordered point list → smooth spline fit (periodic spline/Fourier descriptors for closed curves, removing hand tremor), outputting 12–20 control points; the small direction arrows on the curve are kept as `decorations.markings`;
+   - output: TikZ `\draw plot[smooth cycle]`; the same scene is rendered by matplotlib to SVG + a 300 dpi PNG for Word/Markdown.
+4. **Scene exporters**: `export/scene_tikz.py`, `export/scene_svg.py`, one scene reused in three places.
+5. **Self-check**: rasterise the vector result and compute the Chamfer distance/IoU against the original ink; below a threshold, automatically fall back to the screenshot and record it in the diagnostics.
 
-### WP6　更聪明的排版 ✅ 已完成
-1. **修 bug**：`join_source_rows()` 禁止跨栏/跨区域合并（需要两项属于同一栏且 x 间距合理）；`column_tex()` 的缩进相对**所在栏**左边界计算，而不是整页。
-2. **分节模型**：先识别"大部分"（白板左右两大块、手绘分隔横线、标题下划线），每节内部再排行。默认把双栏白板**纵向堆叠**输出，第二大部分与第一大部分左对齐（正是你提出的效果）；保留 `--column-mode side-by-side` 选项。
-3. **保留源换行**：VLM 输出按行对应 OCR 行带，同一源行内才合并，"How wide…⇒4" 与 "How many…⇒2^7" 恢复为两行。
-4. **收紧居中规则**：只有标题或明显独立居中的公式才居中，避免 "How many entries in the page table?" 被居中。
-5. **问答对齐**：问题与右侧答案（如 "How wide is the page table? 5"）同行保持，答案中的公式按 `⇒`/`=` 对齐。
-6. **分隔线**：白板上的手绘横线 → `rule` 项，PDF/Word 中画细横线。
+### WP6 Smarter typesetting ✅ Done
+1. **Fix the bugs**: `join_source_rows()` forbids merging across columns/regions (the two items must belong to the same column and have a reasonable x gap); `column_tex()` computes indentation relative to the left edge **of the column it is in**, not of the whole page.
+2. **Section model**: first recognise the "large parts" (the whiteboard's two large left and right blocks, hand-drawn separator lines, title underlines), then arrange the lines within each section. By default a two-column whiteboard is output **stacked vertically**, with the second large part left-aligned with the first (exactly the effect you asked for); the `--column-mode side-by-side` option is kept.
+3. **Keep source line breaks**: VLM output is matched line by line to OCR line bands and merged only within the same source line, so "How wide…⇒4" and "How many…⇒2^7" are restored to two lines.
+4. **Tighten the centring rule**: only headings or clearly stand-alone centred formulas are centred, preventing "How many entries in the page table?" from being centred.
+5. **Question–answer alignment**: a question and the answer on its right (e.g. "How wide is the page table? 5") stay on the same line, and formulas in the answer are aligned on `⇒`/`=`.
+6. **Separator lines**: the hand-drawn horizontal lines on the whiteboard → `rule` items, drawn as thin horizontal lines in the PDF/Word.
 
 ---
 
-## 3.4 涉及文件
-| 模块 | 改动 |
+## 3.4 Files involved
+| Module | Change |
 |---|---|
-| `recognition/vlm_content.py` | 选择性复读、分歧检测、提示词、保留加粗、大区域切分、IR v3 组装 |
-| `recognition/ink_color.py` → `ink_palette.py` | 整页调色板、任意颜色高亮、颜色吸附 |
-| `recognition/annotation_arrows.py` | 通用箭头检测与锚定 |
-| `recognition/marks.py`（新） | 框、下划线、加粗、分隔线检测 |
-| `recognition/diagrams/`（新） | 图形分类、方框规整化、坐标图重绘、自检 |
-| `reconstruction/document_layout.py` | 跨栏合并修复、分节模型、栏内缩进、换行保留 |
-| `export/latex_content.py` | 样式渲染（框/下划线/高亮任意色）、TikZ 图、箭头叠加、分节 |
-| `export/docx_content.py`（新） | Word 导出 |
-| `export/markdown_content.py` | 样式（HTML span）、SVG 图 |
-| `export/scene_tikz.py`、`scene_svg.py`（新） | 矢量场景导出 |
-| `pipeline.py`、`ocr/ocr_backends.py` | 单遍 OCR、mobile 模型选项、计时、流水线重叠 |
-| `web/jobs.py`、`web/app.py`、`web/static/*` | 常驻 worker、Word 导出按钮、耗时展示 |
-| `tests/`、`evaluation/iter3/` | 新单测 + 评测集与脚本 |
+| `recognition/vlm_content.py` | Selective re-reading, disagreement detection, prompts, keeping bold, splitting large regions, IR v3 assembly |
+| `recognition/ink_color.py` → `ink_palette.py` | Whole-page palette, highlights of any colour, colour snapping |
+| `recognition/annotation_arrows.py` | General arrow detection and anchoring |
+| `recognition/marks.py` (new) | Detection of boxes, underlines, bold, separator lines |
+| `recognition/diagrams/` (new) | Figure classification, box regularisation, coordinate-plot redrawing, self-check |
+| `reconstruction/document_layout.py` | Cross-column merge fix, section model, in-column indentation, keeping line breaks |
+| `export/latex_content.py` | Style rendering (boxes/underlines/highlights of any colour), TikZ figures, arrow overlays, sections |
+| `export/docx_content.py` (new) | Word export |
+| `export/markdown_content.py` | Styles (HTML span), SVG figures |
+| `export/scene_tikz.py`, `scene_svg.py` (new) | Vector scene export |
+| `pipeline.py`, `ocr/ocr_backends.py` | Single-pass OCR, mobile model option, timing, pipeline overlap |
+| `web/jobs.py`, `web/app.py`, `web/static/*` | Resident worker, Word export button, timing display |
+| `tests/`, `evaluation/iter3/` | New unit tests + evaluation set and scripts |
 
 ---
 
-## 3.5 实施顺序与里程碑
-按"先打基础、再见效、最后打磨"排序，每一步都可以单独 review：
+## 3.5 Implementation order and milestones
+Ordered as "lay the foundation first, then get visible results, finally polish"; each step can be reviewed on its own:
 
-| 阶段 | 内容 | 产出/验收 | 状态 |
+| Stage | Content | Output/acceptance | Status |
 |---|---|---|---|
-| M0 基线 | 分阶段计时 + 评测集参考答案 + 评测脚本 | 当前版本的准确率/颜色/版面/耗时基线表 | ✅ 已完成 |
-| M1 排版修复 | WP6.1–6.4（两个 bug + 换行 + 居中） | 白板第二部分与第一部分左对齐；Lecture 26 两行不再合并 | ✅ 已完成 |
-| M2 IR v3 + Word | IR 升级、旧缓存兼容、WP1 Word 导出 | 三张图都能导出可编辑 .docx | ✅ 已完成 |
-| M3 颜色与样式 | WP4.1–4.5（调色板、高亮、框、下划线、加粗） | 白板红字、绿色批注、青色高亮、红框公式正确还原 | ✅ 已完成 |
-| M4 箭头 | WP4.6–4.7 | "this means ↙"、"↓"、"VA ⟶" 等箭头保留 | ✅ 已完成 |
-| M5 矢量图 | WP5 | Lecture 26 方框变规整表格/TikZ；Circulation 坐标图平滑重绘 | ✅ 已完成（bitfield + axes_plot，其余类型见3.8 节） |
-| M6 速度 | WP2 | 达到或接近 ≤90 s 冷启动 / ≤45 s 常驻 | ✅ 已完成（未达 90 s，见3.8 节） |
-| M7 准确率 | WP3.2–3.5 | 2.7551、α/β/γ、2^8 类错误被修正；独立测试集结果 | ✅ 已完成（部分，见3.8 节） |
-| M8 收尾 | 全量测试、README、development_history/06、报告第 5.3 节素材 | 前后对比表、每项改动对应 commit | ✅ 已完成 |
+| M0 Baseline | Per-stage timing + evaluation-set reference answers + evaluation script | Baseline table of the current version's accuracy/colour/layout/time | ✅ Done |
+| M1 Layout fixes | WP6.1–6.4 (two bugs + line breaks + centring) | The whiteboard's second part is left-aligned with the first; the two Lecture 26 lines are no longer merged | ✅ Done |
+| M2 IR v3 + Word | IR upgrade, old-cache compatibility, WP1 Word export | All three images export to an editable .docx | ✅ Done |
+| M3 Colours and styles | WP4.1–4.5 (palette, highlights, boxes, underlines, bold) | The whiteboard's red writing, the green annotation, the cyan highlight and the red-boxed formulas are reproduced correctly | ✅ Done |
+| M4 Arrows | WP4.6–4.7 | Arrows such as "this means ↙", "↓", "VA ⟶" are kept | ✅ Done |
+| M5 Vector figures | WP5 | Lecture 26's boxes become neat tables/TikZ; the Circulation coordinate plot is smoothly redrawn | ✅ Done (bitfield + axes_plot; for the other types see section 3.8) |
+| M6 Speed | WP2 | Reach or approach ≤90 s cold start / ≤45 s resident | ✅ Done (90 s not reached, see section 3.8) |
+| M7 Accuracy | WP3.2–3.5 | Errors of the 2.7551, α/β/γ, 2^8 kind are fixed; results on the independent test set | ✅ Done (partly, see section 3.8) |
+| M8 Wrap-up | Full tests, README, development_history/06, material for section 5.3 of the report | Before/after comparison table, a commit for each change | ✅ Done |
 
-本轮作为报告中完整的 Iteration 3（12 月 10 日截止）。执行优先级：**M0 → M1 → M2 → M3 → M6 → M7（含 8B 评估）→ M4 → M5 → M8**。时间不够时，M4/M5 先做"方框规整化"和"坐标图"两类，其余写入报告的 Future Work。
-
----
-
-## 3.6 需要你确认的开放问题
-
-**已确认（12/6）**：
-1. 双栏白板默认**上下堆叠、左对齐**（保留 `--column-mode side-by-side` 选项）。
-2. Word 中箭头降级为**行内符号**，坐标图以**高清图片**插入（同时打包 SVG）。
-3. **评估更大的 Qwen3-VL-8B（4bit）**：默认先**只用评测数据**和 4B 比较效果和耗时，比较期间**暂不设为默认模型**。判断**主要看准确率**（CER/WER、公式匹配、颜色/样式等），**时间不是最重要**，耗时久一点也没关系；如果 8B 效果更好，就改用更好的 8B 作为复读模型。
-4. 提速目标按这台 **Apple Silicon Mac** 来定（已确认：可以）。
-5. 这一轮**要写进 12 月 10 日的报告**，这就是完整的 Iteration 3。所以评测集、基线和前后对比排在最前面做（M0），每个阶段都记录 commit 和前后数据。
-
-原始问题（均已在上面回答，保留作记录）：
-
-1. **双栏白板默认输出**：纵向堆叠并左对齐（我的推荐，符合你描述的效果），还是保持左右并排？
-2. **Word 中的箭头和坐标图**：箭头降级为内联符号、坐标图以高清图片插入（推荐，稳定）；还是要做 Word 原生可编辑绘图对象（工作量大、兼容性差）？
-3. **是否允许更大的模型**：如果评测显示 Qwen3-VL-8B（4bit，约 5–6 GB）在分歧区域能明显提升准确率，是否可以作为可选/默认？这会增加首次下载和单次耗时。
-4. **速度测量环境**：你说的"约 3.5 分钟 CPU"是在这台 Apple Silicon Mac 上的 web 运行吗（日志显示 VLM 走 MLX/GPU，Paddle 走 CPU）？目标时间按这台机器定可以吗？
-5. **报告范围**：这一轮是否要写进 12 月 10 日的报告作为 Iteration 3？如果是，我会把评测和前后对比放在前面做，确保有可报告的数据。
+This round is the complete Iteration 3 in the report (deadline 10 December). Execution priority: **M0 → M1 → M2 → M3 → M6 → M7 (including the 8B evaluation) → M4 → M5 → M8**. If time runs short, M4/M5 first do the two types "box regularisation" and "coordinate plots", and the rest goes into the report's Future Work.
 
 ---
 
-## 3.7 风险
-- 箭头与图形的自动解析在复杂草图上会误判 → 每一类都设置置信度阈值和截图回退，宁缺毋错。
-- 颜色聚类在照片偏色/弱光下可能把深蓝判成黑 → 调色板吸附 + 低置信度时保持黑色。
-- 常驻 worker 增加内存占用（GLM + Qwen 4bit 约 6 GB）→ 空闲超时自动释放。
-- 选择性复读可能漏掉 GLM 自信但错误的地方 → 用评测集调触发条件，并保留 `--always-verify` 选项。
+## 3.6 Open questions for you to confirm
+
+**Confirmed (12/6)**:
+1. Two-column whiteboards are by default **stacked top to bottom, left-aligned** (the `--column-mode side-by-side` option is kept).
+2. In Word, arrows fall back to **inline symbols**, and coordinate plots are inserted as **high-resolution images** (with the SVG bundled as well).
+3. **Evaluate the larger Qwen3-VL-8B (4bit)**: by default first compare its effect and time with 4B **using only the evaluation data**, and **do not make it the default model for now** during the comparison. The judgement **rests mainly on accuracy** (CER/WER, formula match, colour/style, etc.); **time is not the most important thing**, and taking somewhat longer is fine; if 8B works better, switch to the better 8B as the re-reading model.
+4. The speed-up target is set for this **Apple Silicon Mac** (confirmed: OK).
+5. This round **goes into the 10 December report**; this is the complete Iteration 3. So the evaluation set, baseline and before/after comparison are done first (M0), and every stage records its commit and before/after data.
+
+The original questions (all answered above, kept for the record):
+
+1. **Default output for two-column whiteboards**: stacked vertically and left-aligned (my recommendation, matching the effect you described), or kept side by side?
+2. **Arrows and coordinate plots in Word**: arrows fall back to inline symbols and coordinate plots are inserted as high-resolution images (recommended, stable); or build native, editable Word drawing objects (a lot of work, poor compatibility)?
+3. **Whether a larger model is allowed**: if the evaluation shows that Qwen3-VL-8B (4bit, about 5–6 GB) clearly improves accuracy in the disagreement regions, can it be optional/the default? This increases the first download and the time per run.
+4. **Speed measurement environment**: is the "about 3.5 minutes CPU" you mentioned a web run on this Apple Silicon Mac (the log shows the VLM going through MLX/GPU and Paddle through the CPU)? Is it OK to set the target times for this machine?
+5. **Report scope**: should this round go into the 10 December report as Iteration 3? If so, I will do the evaluation and the before/after comparison first, to make sure there is reportable data.
 
 ---
 
-## 3.8 进度记录（每个里程碑的交付说明）
+## 3.7 Risks
+- Automatic parsing of arrows and figures will misjudge complex sketches → each type gets a confidence threshold and a screenshot fallback; better to leave something out than to get it wrong.
+- Colour clustering may judge dark blue as black under colour casts/low light → palette snapping + keep black at low confidence.
+- A resident worker increases memory use (GLM + Qwen 4bit about 6 GB) → released automatically after an idle timeout.
+- Selective re-reading may miss places where GLM is confident but wrong → tune the trigger conditions on the evaluation set, and keep an `--always-verify` option.
 
-所有数字都来自实际运行（这台 M1 Pro 16 GB Mac，冷启动 = 新进程 + 空的转写缓存），评测脚本为 `pipeline/evaluation/iter3/evaluate_iter3.py`，完整结果保存在 `pipeline/evaluation/iter3/results/`。
+---
 
-### M0 基线 ✅
-- **改动**：`document.json` 新增 `timings`（OCR 阶段：模型加载、每页 OCR/版面；内容阶段：fine 版面、GLM、Qwen（区域/focus 分开）、组装、编译；`wall_total`）。新建 `pipeline/evaluation/iter3/`：10 张图的手写参考答案（`make_references.py` → `references/*.json`，含逐行文字与公式、每行/每段墨迹颜色、高亮/框/下划线/分隔线、箭头、图形类型、版面检查）和评测脚本（CER/WER、公式规范化完全匹配、颜色准确率与彩色召回/精确率、样式召回、箭头召回、矢量化图形、基于 PDF 文字坐标的版面错误数、每页耗时）。
-- **评测集**：dev = 这次的 3 张图 + 2 个 examples；held-out = 5 张 `test*` 上传图（2 张黑板、3 张彩色笔记），**本轮调参不看它们**。说明：这 5 张在第二轮时曾在 web 端跑过一次，并非完全独立；`data/` 中没有从未处理过的照片，**报告第 5.3 节最好由你再提供 3–5 张全新照片**作为真正的独立测试集。
-- **基线（当前代码，`c56d89a` + 计时）**：
+## 3.8 Progress record (delivery notes for each milestone)
 
-| 集合 | CER | WER | 公式完全匹配 | 颜色准确率 | 彩色词召回 | 样式召回 | 箭头 | 矢量图 | 版面错误 | 秒/页 |
+All numbers come from actual runs (this M1 Pro 16 GB Mac; cold start = new process + empty transcription cache); the evaluation script is `pipeline/evaluation/iter3/evaluate_iter3.py`, and the full results are saved in `pipeline/evaluation/iter3/results/`.
+
+### M0 Baseline ✅
+- **Changes**: `document.json` gains `timings` (OCR stage: model loading, per-page OCR/layout; content stage: fine layout, GLM, Qwen (regions/focus separately), assembly, compile; `wall_total`). New `pipeline/evaluation/iter3/`: hand-written reference answers for 10 images (`make_references.py` → `references/*.json`, with line-by-line text and formulas, the ink colour of each line/passage, highlights/boxes/underlines/separator lines, arrows, figure types, layout checks) and an evaluation script (CER/WER, exact match of normalised formulas, colour accuracy and coloured recall/precision, style recall, arrow recall, vectorised figures, the number of layout errors based on the PDF text coordinates, time per page).
+- **Evaluation set**: dev = the 3 images of this run + 2 examples; held-out = the 5 `test*` uploaded images (2 blackboards, 3 coloured note pages), **not looked at for tuning in this round**. Note: these 5 were run once in the web app during the second round, so they are not fully independent; `data/` contains no never-processed photos, so **for section 5.3 of the report it would be best if you provided another 3–5 brand-new photos** as a truly independent test set.
+- **Baseline (current code, `c56d89a` + timing)**:
+
+| Set | CER | WER | Formula exact match | Colour accuracy | Coloured-word recall | Style recall | Arrows | Vector figures | Layout errors | s/page |
 |---|---|---|---|---|---|---|---|---|---|---|
-| dev（5 张） | 0.111 | 0.099 | 66/98 (0.67) | 0.974 | 0.41 | 0/8 | 0/4 | 0/4 | 8/9 | 73.0 |
-| held-out（5 张） | 0.059 | 0.118 | 66/75 (0.88) | 0.985 | 0.95 | 2/3 | 5/6 | – | 0/0 | 62.9 |
+| dev (5 images) | 0.111 | 0.099 | 66/98 (0.67) | 0.974 | 0.41 | 0/8 | 0/4 | 0/4 | 8/9 | 73.0 |
+| held-out (5 images) | 0.059 | 0.118 | 66/75 (0.88) | 0.985 | 0.95 | 2/3 | 5/6 | – | 0/0 | 62.9 |
 
-- 耗时拆分（dev 5 张，共 365 s）：OCR 阶段 112 s（每页 OCR 两遍约 18–22 s）、fine 版面 7 s、GLM 69 s（65 个请求）、Qwen 172 s（65 个请求，其中 focus 49 s）、编译 1.6 s。
-- 基线即暴露的问题与诊断一致：白板红/蓝字 0/20 着色、右栏整体右移、Lecture 26 两问合并且被居中、`2^8`→`2`、`O(2.7551^n)`→`O(27751^n)`、complexity 页 `\log(3)` 被截成 `g(3)`。
-- 提交：`ac1750e`。另外在 `M0` worktree 上单独冷启动跑了 PLAN 里说的同样 3 张图：**216.8 s**（OCR 阶段 71.6 s，GLM 41.2 s，Qwen 95.6 s），作为 M6 的速度基线。
-- 注：M1 时把一条版面检查的锚点从 “Trivially” 改为 “Q (Cap”（源图中 Trivially 本身有缩进，原检查不合理），`results/m0_baseline.json` 已按新参考答案重算，基线仍为 8/9。
+- Time breakdown (dev, 5 images, 365 s in total): OCR stage 112 s (two OCR passes per page, about 18–22 s), fine layout 7 s, GLM 69 s (65 requests), Qwen 172 s (65 requests, of which focus 49 s), compile 1.6 s.
+- The problems exposed by the baseline match the diagnosis: the whiteboard's red/blue writing coloured 0/20, the right column shifted right as a whole, the two Lecture 26 questions merged and centred, `2^8`→`2`, `O(2.7551^n)`→`O(27751^n)`, `\log(3)` cut to `g(3)` on the complexity page.
+- Commit: `ac1750e`. In addition, the same 3 images named in the PLAN were run separately from a cold start on the `M0` worktree: **216.8 s** (OCR stage 71.6 s, GLM 41.2 s, Qwen 95.6 s), as the speed baseline for M6.
+- Note: during M1 the anchor of one layout check was changed from "Trivially" to "Q (Cap" (in the source image Trivially itself is indented, so the original check was unreasonable); `results/m0_baseline.json` was recomputed with the new reference answers, and the baseline is still 8/9.
 
-### M1 排版修复 ✅
-- **改动**（`reconstruction/document_layout.py`、`recognition/marks.py`（新）、`export/latex_content.py`、`export/markdown_content.py`、`recognition/vlm_content.py`、`pipeline.py`）：
-  1. `join_source_rows()`：只合并“真正的单行”（有 OCR 行框或一行高的区域），整栏区域（role=column）永不合并 → 白板 “then sr(T)=|A|.” 不再和右栏首行粘在一起。
-  2. 新的 `split_source_rows()`：用 OCR 行（按行中心分组，矮碎片并入最近行）与 VLM 文本做序列对齐，在源换行处拆段（只在空格或公式之前拆，且下一行必须“回到左边”），每段得到自己的 `line_bbox` → “How wide…⇒4 / How many…⇒2^7”、“…virtual machine. / OS breaks…”恢复为独立行。
-  3. 新的共享版面计划 `plan_page()`（LaTeX/Markdown，之后 Word 也用）：整页分栏（白板两大块）默认 **上下堆叠、各自相对本栏左边界计算缩进**，`--column-mode side-by-side` 保留并排；缩进时扣除同一行左侧的图/批注（“障碍物”），居中只给标题/公式且左侧无障碍物。
-  4. 栏内顺序：区域保持连续；只有单项区域（图、单行公式）落在另一区域的两行之间且水平重叠时插入其中 → Lecture 26 的 [8|9] 方框排在 “17 bit VA…” 之后。
-  5. `marks.detect_rules()`：白板手绘分隔线（细、长 ≥45% 栏宽、从左边距开始、上下都有文字、不穿过文字核心、不是横贯整页的笔记本印刷横线、不是荧光笔宽带）→ `rule` 项，PDF 画细线，Markdown 输出 `***`。
-- **结果**（转写缓存相同，仅重排版；`results/m1_layout.json`）：
+### M1 Layout fixes ✅
+- **Changes** (`reconstruction/document_layout.py`, `recognition/marks.py` (new), `export/latex_content.py`, `export/markdown_content.py`, `recognition/vlm_content.py`, `pipeline.py`):
+  1. `join_source_rows()`: merge only "real single lines" (with an OCR line box, or a region one line high); whole-column regions (role=column) are never merged → the whiteboard's "then sr(T)=|A|." is no longer stuck to the first line of the right column.
+  2. New `split_source_rows()`: sequence-align the OCR lines (grouped by line centre, short fragments merged into the nearest line) with the VLM text and split paragraphs at source line breaks (split only before a space or a formula, and the next line must "come back to the left"); each piece gets its own `line_bbox` → "How wide…⇒4 / How many…⇒2^7" and "…virtual machine. / OS breaks…" are restored as separate lines.
+  3. A new shared layout plan `plan_page()` (LaTeX/Markdown, later Word too): whole-page columns (the whiteboard's two large blocks) are by default **stacked top to bottom, each with indentation computed relative to its own column's left edge**, and `--column-mode side-by-side` keeps them side by side; indentation subtracts the figures/annotations to the left on the same line ("obstacles"), and centring is given only to headings/formulas with no obstacle on the left.
+  4. Order within a column: regions stay contiguous; only a single-item region (a figure, a one-line formula) that falls between two lines of another region and overlaps it horizontally is inserted there → Lecture 26's [8|9] box is placed after "17 bit VA…".
+  5. `marks.detect_rules()`: hand-drawn separator lines on the whiteboard (thin, long ≥45% of the column width, starting from the left margin, with text above and below, not crossing the core of the text, not a notebook's printed rule running across the whole page, not a wide highlighter band) → `rule` items; the PDF draws a thin line, Markdown outputs `***`.
+- **Results** (same transcription cache, re-laid out only; `results/m1_layout.json`):
 
-| 集合 | CER | 版面错误 | 样式召回 | 彩色词召回 |
+| Set | CER | Layout errors | Style recall | Coloured-word recall |
 |---|---|---|---|---|
-| dev 基线 → M1 | 0.111 → 0.111 | **8/9 → 0/9** | 0/8 → 2/8（2 条分隔线） | 0.41 → 0.41 |
-| held-out 基线 → M1 | 0.059 → 0.059 | 0/0 → 0/0 | 2/3 → 2/3 | 0.95 → 0.94 |
+| dev baseline → M1 | 0.111 → 0.111 | **8/9 → 0/9** | 0/8 → 2/8 (2 separator lines) | 0.41 → 0.41 |
+| held-out baseline → M1 | 0.059 → 0.059 | 0/0 → 0/0 | 2/3 → 2/3 | 0.95 → 0.94 |
 
-- **偏差/说明**：M1 中途 held-out 的 CER 一度升到 0.10，我查看了 h1/h5 的输出差异来定位原因（属于通用逻辑错误：单项插入把右侧批注当成“流内”内容、一行高的小区域不再合并），修正的是通用规则而非针对这两张图调参；最终 held-out 与基线持平。问答同行对齐（WP6.5）没有单独实现，现有逐行输出已能保持 “How wide is the page table? 5” 同行。
-- 提交：见下一条 M2 记录中的哈希（M1 提交）。
+- **Deviations/notes**: midway through M1 the held-out CER once rose to 0.10; I looked at the output differences of h1/h5 to locate the cause (general logic errors: single-item insertion treated an annotation on the right as "in-flow" content, and small one-line-high regions were no longer merged); what was fixed were general rules, not tuning for these two images; in the end held-out equals the baseline. Question–answer same-line alignment (WP6.5) was not implemented separately; the existing line-by-line output already keeps "How wide is the page table? 5" on one line.
+- Commit: see the hash in the next record, M2 (the M1 commit).
 
-### M2 IR v3 + Word 导出 ✅
-- M1 的提交哈希：`48c1b6c`。
-- **改动**：
-  1. `export/note_ir.py`（新）：IR v3（`schema: note-ir-3`）。段落片段统一为 `{text|latex, style}`，`style` = `color / highlight（任意颜色）/ bold / underline / strike / box{color}`；片段原样拼接（已核对现有 241 处片段边界都自带空格）。`upgrade()` 把旧缓存的 `ink_color / ink_runs / highlight / ink_row_colors` 转成 v3（按墨迹区间拆片段），`--render-only`、`--compile-only` 和网页旧任务都能直接用。`compile_content()` 开头升级并以 v3 写回 `content.json`。
-  2. LaTeX：按 `style` 输出 `\textbf`、`\uline`/`\sout`（加 `ulem`）、`\color`、任意颜色 `\colorbox`（多词高亮按词拆盒子，长句可以换行）、`\fcolorbox` 框；整段/整式框；对齐公式的逐行颜色读 `row_colors`。
-  3. Markdown：加粗用 `**`，颜色/高亮/下划线/删除线/框用 `<span style>`，彩色公式用 `<div style>` 包住（PLAN 3.4 节的设计；原先的 3 个“Markdown 不带颜色”单测随之更新）。
-  4. `export/docx_content.py`（新）：python-docx 直接从 IR 生成 `notes.docx`，与 PDF 共用 `plan_page()`（缩进、居中、整页分栏默认上下堆叠，`side-by-side` 时用无边框表格并排）。全部公式**一次** pandoc 调用转 OMML（每条公式一段 `F{n}Z $…$`，再按编号取回 `m:oMath`），插入为可编辑的 Word 公式；公式 run 写入 `w:color` / `w:shd`，对齐公式（`m:eqArr`）按行着色；行内框 `m:borderBox`，整式/整段框用单格彩色边框表格；文字颜色 `w:color`、任意颜色高亮 `w:shd`、框 `w:bdr`、加粗/下划线/删除线；分隔线 = 段落下边框；表格 = Word 表格；图 = 嵌入图片。pandoc 解析不了的公式退回斜体 LaTeX 原文并计数。位域方框转真表格、坐标图高清图、箭头行内符号分别在 M5/M4 中接入（IR 的 `diagram` 已按 `fallback_png` 插图）。
-  5. 接入：`compile_content()` 在 PDF 之后生成 `notes.docx`，统计写进 `automatic_diagnostics.json`（Word 出错不影响 PDF）；`requirements.txt` 加 `python-docx`、`pypandoc_binary`；`doctor.py` 检查 `docx` 模块和 pandoc；网页 `export/docx` 路由（旧任务没有 `notes.docx` 时用流水线环境现场生成）+ “Download Word” 按钮。
-  6. 测试：`tests/test_docx_content.py`（IR 升级、LaTeX 各样式并实际 XeLaTeX 编译、Markdown 样式、Word 中 OMML 数 = 公式数、颜色/底纹/边框/删除线/下划线/分隔线属性、表格/图片数、pandoc 失败回退、分栏堆叠/并排、真实运行导出），`web/tests` 新增 Word 下载与旧任务现场生成两个用例。pipeline 110 个、web 9 个单测全部通过。
-- **结果**（M1 转写缓存 `--render-only` 重渲染到 `data/iter3_runs/m2/`；`results/m2_ir3_word.json`）：
+### M2 IR v3 + Word export ✅
+- M1's commit hash: `48c1b6c`.
+- **Changes**:
+  1. `export/note_ir.py` (new): IR v3 (`schema: note-ir-3`). Paragraph segments are unified as `{text|latex, style}`, with `style` = `color / highlight (any colour) / bold / underline / strike / box{color}`; segments are concatenated as is (checked: all 241 existing segment boundaries carry their own spaces). `upgrade()` converts the old cache's `ink_color / ink_runs / highlight / ink_row_colors` into v3 (splitting segments by ink span), so `--render-only`, `--compile-only` and old web jobs can all use it directly. `compile_content()` upgrades at the start and writes `content.json` back as v3.
+  2. LaTeX: output `\textbf`, `\uline`/`\sout` (adding `ulem`), `\color`, a `\colorbox` of any colour (multi-word highlights are split into one box per word, so long sentences can wrap), and `\fcolorbox` boxes according to `style`; boxes around a whole passage/whole formula; per-row colours of aligned formulas read from `row_colors`.
+  3. Markdown: bold uses `**`, colour/highlight/underline/strikethrough/box use `<span style>`, coloured formulas are wrapped in `<div style>` (the design in PLAN section 3.4; the 3 original "Markdown has no colour" unit tests were updated accordingly).
+  4. `export/docx_content.py` (new): python-docx generates `notes.docx` directly from the IR, sharing `plan_page()` with the PDF (indentation, centring, whole-page columns stacked top to bottom by default, side by side in a borderless table for `side-by-side`). All formulas are converted to OMML with **one** pandoc call (one paragraph `F{n}Z $…$` per formula, then the `m:oMath` taken back by number) and inserted as editable Word equations; formula runs get `w:color` / `w:shd`, aligned formulas (`m:eqArr`) are coloured per row; inline boxes `m:borderBox`, boxes around a whole formula/whole passage use a single-cell table with a coloured border; text colour `w:color`, highlights of any colour `w:shd`, boxes `w:bdr`, bold/underline/strikethrough; separator line = paragraph bottom border; tables = Word tables; figures = embedded images. Formulas that pandoc cannot parse fall back to italic LaTeX source and are counted. Bit-field boxes as real tables, coordinate plots as high-resolution images and arrows as inline symbols are wired in during M5/M4 respectively (the IR's `diagram` already inserts its image from `fallback_png`).
+  5. Integration: `compile_content()` generates `notes.docx` after the PDF, with statistics written into `automatic_diagnostics.json` (a Word error does not affect the PDF); `requirements.txt` adds `python-docx` and `pypandoc_binary`; `doctor.py` checks the `docx` module and pandoc; a web `export/docx` route (for old jobs without `notes.docx`, generated on the spot with the pipeline environment) + a "Download Word" button.
+  6. Tests: `tests/test_docx_content.py` (IR upgrade, each LaTeX style with an actual XeLaTeX compile, Markdown styles, number of OMML in Word = number of formulas, colour/shading/border/strikethrough/underline/separator-line properties, numbers of tables/images, pandoc failure fallback, stacked/side-by-side columns, export of a real run); `web/tests` adds two cases: Word download and on-the-spot generation for an old job. All 110 pipeline and 9 web unit tests pass.
+- **Results** (the M1 transcription cache re-rendered with `--render-only` into `data/iter3_runs/m2/`; `results/m2_ir3_word.json`):
 
-| 集合 | CER | 公式匹配 | 颜色准确率 | 彩色词召回 | 版面错误 | Word：公式→OMML |
+| Set | CER | Formula match | Colour accuracy | Coloured-word recall | Layout errors | Word: formulas→OMML |
 |---|---|---|---|---|---|---|
-| dev（5 张） | 0.111（M1 0.111） | 66/98 | 0.974 | 0.41 | 0/9 | **100/100**，回退 0，图 4 |
-| held-out（6 张） | 0.059（M1 0.059） | 66/75 | 0.983 | 0.94 | 0/0 | **89/89**，回退 0 |
+| dev (5 images) | 0.111 (M1 0.111) | 66/98 | 0.974 | 0.41 | 0/9 | **100/100**, 0 fallbacks, 4 figures |
+| held-out (6 images) | 0.059 (M1 0.059) | 66/75 | 0.983 | 0.94 | 0/0 | **89/89**, 0 fallbacks |
 
-  Word 生成（含一次 pandoc）：dev 5 页约 0.45 s。IR/导出改动不改变识别结果，指标与 M1 一致（评测脚本同时支持 v3 的 `row_colors` 和 Markdown 中的 `**`/HTML 标签）。
-- **偏差/说明**：本机没有 LibreOffice，也没有自动驱动 Word（不想在无人值守时打开用户的 Word）。我用 pandoc 回读 docx 核对了内容与顺序、用 macOS 快速查看检查了版式（快速查看不渲染公式）；**需要 Sumana 在 Word 里打开一次 `data/iter3_runs/m2/dev/notes.docx` 人工核对公式显示**。Markdown 现在带 HTML 样式，GitHub 等渲染器会显示颜色，纯文本查看器会看到标签。
+  Word generation (including one pandoc call): about 0.45 s for the 5 dev pages. The IR/export changes do not change the recognition results, and the metrics equal M1's (the evaluation script supports both v3's `row_colors` and the `**`/HTML tags in Markdown).
+- **Deviations/notes**: this machine has no LibreOffice, and I did not drive Word automatically (I did not want to open the user's Word while unattended). I read the docx back with pandoc to check content and order, and checked the layout with macOS Quick Look (Quick Look does not render formulas); **Sumana needs to open `data/iter3_runs/m2/dev/notes.docx` in Word once to check the formula display manually**. Markdown now carries HTML styles; renderers such as GitHub show the colours, while plain-text viewers will see the tags.
 
-### M3 颜色与样式 ✅
-- **改动**：
-  1. `recognition/ink_palette.py`（新）`PagePalette`：整页背景拉平后找墨迹，**以本页最常见的笔（众数）为“黑”**（白板上的黑笔偏蓝灰、黄纸上偏暖），在 Lab 的 a/b 平面按相对“黑”的色相聚类得到本页调色板；只在 OCR 文本框内拟合（排除白板边框、磁铁、窗外）；去掉横贯的印刷横线/页边线；颜色输出吸附到调色板中心色（同一支笔全页一个色号）。词颜色 = 该框内墨迹 a/b 中位数沿“黑→笔”方向的投影（≥0.42 且偏离小），对白板上浅淡的红笔也稳定。
-  2. 荧光笔（任意颜色）：相对大尺度纸色（半页中位数）明显偏色、且不变暗的大块区域，开运算去掉笔画；同色相的色块合并为同一色号；高亮上的黑字按高亮色相判为黑。高亮区域及其浅色边缘不算墨迹。
-  3. 位置映射（WP4.1）`positional_ink()`：转写文本的字符与该行 OCR 字符序列对齐，每个 OCR 字符在词框内按比例得到位置 → 每个转写词/行内公式都有页面坐标（OCR 拼错也能定位）；无法定位的词继承左右相同的样式。取代原来按字符串近似匹配的上色。
-  4. 框（WP4.3）`marks.detect_boxes()`：按调色板分色后找连通域，像素集中在外接矩形四边、四边都画到（一边被其他颜色的字压住也可）、细线、内含文字；输出框颜色取框线本身。词/行内公式在框内 → `style.box`；整行公式被框住 → 公式项 `style.box`；只框住 “lhs = rhs” 一侧 → 写成 `\boxed{lhs} = rhs` 并标 `box.part`（PDF 为彩色 `\fcolorbox`，Word 为 OMML `borderBox`，Markdown 为 `\boxed`）。
-  5. 下划线（WP4.4）`marks.underlined()`：词底线附近、覆盖词宽 ≥60%、不向两侧延伸（排除横线/分隔线/印刷横格）、不在图内、不是框的上下边、不属于其他词。
-  6. 加粗（WP4.5）：`markdown_items()` 不再删除 `**…**`，转写的加粗成为 `style.bold`；只有当笔画宽度（距离变换）≥ 本页中位数 1.25 倍时才保留（两者一致才采用）。
-  7. 评测脚本修正：参考样式文本若是不带 `$` 的公式，按公式规范化后再比较（之前两个框永远判不中；对基线无影响，基线没有框）。
-  8. 测试：`tests/test_ink_palette.py`（调色板与吸附、色偏+印刷横线、任意颜色荧光笔、框/下划线/长横线、加粗、OCR 拼错时的位置上色、加粗需笔画一致、公式一侧加框）。pipeline 118 个、web 9 个单测通过。
-- **结果**（M2 的转写缓存 `--render-only`，识别文本不变；`results/m3_styles.json`）：
+### M3 Colours and styles ✅
+- **Changes**:
+  1. `recognition/ink_palette.py` (new) `PagePalette`: find the ink after flattening the whole page's background, **taking the page's most common pen (the mode) as "black"** (a black pen on a whiteboard leans blue-grey, on yellow paper it leans warm), and cluster by hue relative to "black" in Lab's a/b plane to get the page's palette; fit only inside OCR text boxes (excluding whiteboard frames, magnets, the view out of the window); remove printed rules/margin lines running across; colour output snaps to the palette's centre colours (one colour code per pen for the whole page). Word colour = the projection of the median a/b of the ink in that box along the "black→pen" direction (≥0.42 and with a small deviation), stable even for faint red pens on whiteboards.
+  2. Highlighters (any colour): large areas that are clearly off-colour relative to the large-scale paper colour (half-page median) and not darker, with opening removing the strokes; patches of the same hue are merged into one colour code; black writing on a highlight is judged black by the highlight's hue. Highlighted areas and their light edges do not count as ink.
+  3. Positional mapping (WP4.1) `positional_ink()`: the characters of the transcribed text are aligned with the line's OCR character sequence, and each OCR character gets a position proportionally within its word box → every transcribed word/inline formula has page coordinates (it can be located even when OCR misspells); words that cannot be located inherit the style shared by their left and right neighbours. This replaces the old colouring by approximate string matching.
+  4. Boxes (WP4.3) `marks.detect_boxes()`: after splitting colours by the palette, find connected components whose pixels concentrate on the four sides of the bounding rectangle, with all four sides drawn (one side may be covered by writing in another colour), thin lines, and text inside; the output box colour is taken from the box line itself. A word/inline formula inside a box → `style.box`; a whole-line formula enclosed by a box → the formula item's `style.box`; only one side of "lhs = rhs" boxed → written as `\boxed{lhs} = rhs` and marked `box.part` (a coloured `\fcolorbox` in the PDF, an OMML `borderBox` in Word, `\boxed` in Markdown).
+  5. Underlines (WP4.4) `marks.underlined()`: near the word's bottom line, covering ≥60% of the word's width, not extending to either side (excluding horizontal lines/separator lines/printed ruling), not inside a figure, not the top or bottom side of a box, not belonging to another word.
+  6. Bold (WP4.5): `markdown_items()` no longer deletes `**…**`; the transcription's bold becomes `style.bold`; it is kept only when the stroke width (distance transform) is ≥ 1.25 times the page median (adopted only when both agree).
+  7. Evaluation script fix: when a reference style text is a formula without `$`, it is compared after formula normalisation (before, two boxes could never match; no effect on the baseline, which has no boxes).
+  8. Tests: `tests/test_ink_palette.py` (palette and snapping, colour cast + printed rules, highlighters of any colour, boxes/underlines/long horizontal lines, bold, positional colouring when OCR misspells, bold requiring consistent strokes, a box around one side of a formula). 118 pipeline and 9 web unit tests pass.
+- **Results** (M2's transcription cache with `--render-only`, recognised text unchanged; `results/m3_styles.json`):
 
-| 集合 | 颜色准确率 | 彩色词召回 | 彩色词精度 | 样式召回 | CER |
+| Set | Colour accuracy | Coloured-word recall | Coloured-word precision | Style recall | CER |
 |---|---|---|---|---|---|
 | dev M2 → M3 | 0.974 → **0.994** | 0.41 → **0.86** | 1.00 → 1.00 | 2/8 → **8/8** | 0.111 → 0.111 |
 | held-out M2 → M3 | 0.983 → 0.983 | 0.94 → 0.94 | 0.98 → 0.98 | 2/3 → 2/3 | 0.059 → 0.059 |
 
-  dev 逐图：Lecture 26 青色高亮 + 绿色 “Virtual address”；Circulation 两个红框（左边只框 `∫_C F·n ds`）；白板 Slice Rank 红/蓝字 15/20、黑框 `x+y+z=0_n`、“no” 下划线。
-- **偏差/说明**：调参只看 dev；held-out 只用于确认不退步（中途一次 held-out 彩色召回降到 0.92，原因是“无法定位的词丢颜色”这一通用缺陷，补上“继承相邻词样式”后恢复，没有针对 held-out 图片调参）。held-out h3 有 1 处 “If” 下划线可能是误检（没有参考标注无法确认），h2 的 “Proof:” 下划线未检出。白板上黑笔局部偏蓝时仍会把少量黑字判成蓝色（如 `a∈A`），只靠颜色无法区分。Word 里公式框（`borderBox`）只能是黑色。整页调色板约 0.1–0.2 s/页。
+  dev per image: Lecture 26's cyan highlight + the green "Virtual address"; Circulation's two red boxes (the left one boxes only `∫_C F·n ds`); the Slice Rank whiteboard's red/blue writing 15/20, the black box `x+y+z=0_n`, the "no" underline.
+- **Deviations/notes**: tuning looked only at dev; held-out was used only to confirm no regression (once midway the held-out coloured recall dropped to 0.92, caused by the general defect "words that cannot be located lose their colour"; after adding "inherit the neighbouring words' style" it recovered, with no tuning for the held-out images). Held-out h3 has 1 "If" underline that may be a false detection (it cannot be confirmed without a reference annotation), and h2's "Proof:" underline is not detected. When a black pen on a whiteboard locally leans blue, a few black words are still judged blue (e.g. `a∈A`), which colour alone cannot distinguish. In Word a formula box (`borderBox`) can only be black. The whole-page palette takes about 0.1–0.2 s/page.
 
 
-### M6 速度 ✅（目标未完全达到）
-- **改动**：
-  1. **Qwen 不再复读 focus 小图**（`--verify-policy`，默认 `regions`）：区域仍全部由 Qwen 复读，focus 小图只用 GLM 的结果。dev 上 Qwen 的 focus 答案常把正确的草稿改坏（如 `\log(3)`→`g(3)`），去掉后准确率反而提高。另有 `selective`（GLM 与 OCR 一致且无公式的正文不复读）：dev 无变化，但 held-out WER 0.118→0.180（OCR 看不到下标，漏掉 `Z_d` 这类内容），所以**不设为默认**。`all` = 第二轮行为。
-  2. `--ocr-passes 1`：只在增强图上跑一遍 OCR（OCR 阶段约减半）。
-  3. `--verify-scale 1`：给 Qwen 的 crop 不再放大（GLM 仍放大到 1400 px）。Qwen 的耗时主要花在图像 token 的预填充上（1354² 的 crop 约 1800 个 token）。
-  4. `--fast` = `--ocr-passes 1 --verify-scale 1`。
-  5. 按请求设定 `max_tokens`（focus 768；复读 = 1024 + 2×草稿长度，上限 3072），防止失控生成；按缓存实测，真实输出最多只用到上限的 31%。
-  6. Paddle CPU 线程数 4 → `min(8, 核数−2)`；`download_model.py` 可选下载 PP-OCRv5 mobile det/rec。
-  7. 常驻 VLM 服务 `recognition/vlm_server.py`（Unix socket，模型只加载一次），web 端可用 `SNAP2NOTES_RESIDENT_VLM=1` 打开。
-  8. LaTeX 自动修复：支持 VLM 写出的双下标 `\phi_1_{(i,j)}`（改为 `{\phi_1}_{(i,j)}`）。之前遇到这种情况会因修复次数耗尽而失败。
-  9. 测试：`tests/test_speed.py`（crop 缩放、复读策略、token 上限、常驻服务只加载一次模型）、双下标修复。pipeline 128 个、web 9 个单测通过。
-- **结果**：
-  - 速度，PLAN 的同样 3 张图，冷启动，空转写缓存，总墙钟：
+### M6 Speed ✅ (target not fully reached)
+- **Changes**:
+  1. **Qwen no longer re-reads the focus crops** (`--verify-policy`, default `regions`): regions are still all re-read by Qwen, and focus crops use only GLM's result. On dev, Qwen's focus answers often spoiled a correct draft (e.g. `\log(3)`→`g(3)`); after removing them accuracy actually improved. There is also `selective` (body text where GLM and OCR agree and that has no formula is not re-read): no change on dev, but held-out WER 0.118→0.180 (OCR cannot see subscripts and misses content such as `Z_d`), so it is **not made the default**. `all` = the second round's behaviour.
+  2. `--ocr-passes 1`: run OCR only once, on the enhanced image (the OCR stage roughly halves).
+  3. `--verify-scale 1`: crops given to Qwen are no longer enlarged (GLM still enlarges to 1400 px). Qwen's time goes mainly into prefilling the image tokens (a 1354² crop is about 1800 tokens).
+  4. `--fast` = `--ocr-passes 1 --verify-scale 1`.
+  5. `max_tokens` set per request (focus 768; re-read = 1024 + 2×draft length, capped at 3072) to prevent runaway generation; measured on the cache, real output uses at most 31% of the cap.
+  6. Paddle CPU threads 4 → `min(8, cores−2)`; `download_model.py` can optionally download PP-OCRv5 mobile det/rec.
+  7. A resident VLM service `recognition/vlm_server.py` (Unix socket, models loaded only once), which the web app can turn on with `SNAP2NOTES_RESIDENT_VLM=1`.
+  8. LaTeX automatic repair: supports the double subscript `\phi_1_{(i,j)}` written by the VLM (changed to `{\phi_1}_{(i,j)}`). Previously this case failed because the repair attempts ran out.
+  9. Tests: `tests/test_speed.py` (crop scaling, re-read policy, token caps, the resident service loading the models only once), the double-subscript repair. 128 pipeline and 9 web unit tests pass.
+- **Results**:
+  - Speed, the same 3 images from the PLAN, cold start, empty transcription cache, total wall clock:
 
-| 配置 | 总计 | OCR 阶段 | fine 版面 | GLM | Qwen | 编译 |
+| Configuration | Total | OCR stage | fine layout | GLM | Qwen | Compile |
 |---|---|---|---|---|---|---|
-| M0 基线 | 216.8 s | 71.6 | – | 41.2 | 95.6 | – |
-| M6 默认 | **189.3 s**（−13%） | 68.3 | 5.5 | 41.2 | 69.0 | 3.1 |
-| M6 `--fast` | **138.0 s**（−36%） | 38.4 | 5.6 | 40.9 | 47.6 | 3.1 |
-| `--fast` + 常驻服务（第二次） | 139.1 s | 38.8 | 5.4 | 48.8 | 39.9 | 3.7 |
-| 默认 + 常驻服务 | 196.5 s | 70.7 | 5.8 | 51.6 | 61.8 | 4.0 |
+| M0 baseline | 216.8 s | 71.6 | – | 41.2 | 95.6 | – |
+| M6 default | **189.3 s** (−13%) | 68.3 | 5.5 | 41.2 | 69.0 | 3.1 |
+| M6 `--fast` | **138.0 s** (−36%) | 38.4 | 5.6 | 40.9 | 47.6 | 3.1 |
+| `--fast` + resident service (second time) | 139.1 s | 38.8 | 5.4 | 48.8 | 39.9 | 3.7 |
+| default + resident service | 196.5 s | 70.7 | 5.8 | 51.6 | 61.8 | 4.0 |
 
-  - 准确率（`results/m6_default.json`、`results/m6_fast.json`）：
+  - Accuracy (`results/m6_default.json`, `results/m6_fast.json`):
 
-| 集合 / 配置 | CER | WER | 公式匹配 | 颜色准确率 | 彩色召回 | 版面错误 |
+| Set / configuration | CER | WER | Formula match | Colour accuracy | Coloured recall | Layout errors |
 |---|---|---|---|---|---|---|
 | dev M0 | 0.111 | 0.099 | 66/98 | 0.974 | 0.41 | 8/9 |
 | dev M3 | 0.111 | 0.099 | 66/98 | 0.994 | 0.86 | 0/9 |
-| dev M6 默认 | **0.106** | 0.099 | **73/98** | 0.994 | 0.87 | 0/9 |
+| dev M6 default | **0.106** | 0.099 | **73/98** | 0.994 | 0.87 | 0/9 |
 | dev M6 `--fast` | 0.106 | 0.028 | 70/98 | 0.993 | 0.85 | 1/9 |
 | held-out M3 | 0.059 | 0.118 | 66/75 | 0.983 | 0.94 | 0/0 |
-| held-out M6 默认 | 0.059 | 0.118 | 66/75 | 0.983 | 0.94 | 0/0 |
+| held-out M6 default | 0.059 | 0.118 | 66/75 | 0.983 | 0.94 | 0/0 |
 | held-out M6 `--fast` | 0.056 | 0.118 | 65/75 | 0.985 | 0.95 | 0/0 |
 
-- **偏差/说明**：
-  - **≤90 s 冷启动、≤45 s 常驻没有达到**。默认配置以准确率为先，只做了不降低准确率的提速（−13%）；`--fast` 达到 138 s（−36%），准确率与 M0 相比没有退步，但比 M6 默认少 3 个 dev 公式，并多出 1 个版面错误。原因是单遍 OCR 漏行，Circulation 有两行被合并成一行。
-  - 常驻服务在 16 GB 机器上没有收益：同时常驻 GLM + Qwen 后 GLM 反而变慢，可能是内存压力；单次加载模型只占约 3–8 s。所以 web 端默认不开，作为可选项。
-  - 试过但没有采用的：
-    - 按手写行高缩小 crop（`--crop-line-height 56/72`）：GLM/Qwen 区域时间约 −30–55%，但 dev 公式 66→63/69、CER 上升。
-    - mobile OCR 检测器：约 2.5 s/页，但会漏行。
-    - 实测 server 检测本身每页约 4 s，识别约 5 s。
-  - 没有做的（留作后续）：
-    - OCR 与 VLM 流水线重叠（WP2.8，需要重构 OCR→内容两阶段的进程切分）。
-    - 大区域切块（WP2.6）。
-    - 版面模型只跑一个（WP2.3，fine 版面每页约 1.5 s，收益小）。
-  - 提交：`45d3e26`。
-  - 这里的 dev 默认结果用 M3 的 OCR 与转写缓存重新渲染（OCR 两遍与 M3 完全相同，VLM 输出确定）；`--fast` 的 held-out 为完整冷启动运行。
+- **Deviations/notes**:
+  - **≤90 s cold start and ≤45 s resident were not reached**. The default configuration puts accuracy first and only received speed-ups that do not lower accuracy (−13%); `--fast` reaches 138 s (−36%), with no accuracy regression compared with M0, but 3 fewer dev formulas than the M6 default and 1 extra layout error. The cause is that single-pass OCR misses lines, and two lines of Circulation are merged into one.
+  - The resident service gives no gain on a 16 GB machine: with GLM + Qwen both resident, GLM actually got slower, probably from memory pressure; loading the models once takes only about 3–8 s. So the web app does not turn it on by default; it is an option.
+  - Tried but not adopted:
+    - Shrinking crops by handwriting line height (`--crop-line-height 56/72`): GLM/Qwen region time about −30–55%, but dev formulas 66→63/69 and CER up.
+    - The mobile OCR detector: about 2.5 s/page, but it misses lines.
+    - Measured, server detection itself takes about 4 s per page and recognition about 5 s.
+  - Not done (left for later):
+    - Overlapping the OCR and VLM pipelines (WP2.8, requires restructuring the process split between the OCR→content stages).
+    - Cutting large regions into blocks (WP2.6).
+    - Running only one layout model (WP2.3; fine layout is about 1.5 s per page, so the gain is small).
+  - Commit: `45d3e26`.
+  - The dev default results here were re-rendered with M3's OCR and transcription caches (the two OCR passes are identical to M3's, and the VLM output is deterministic); the `--fast` held-out is a full cold-start run.
 
-### M7 准确率与 Qwen3-VL-8B 评估 ✅（部分完成）
-- **改动**：
-  1. 复读提示词（WP3.3）：要求保持源文本的换行（一行手写对应一行输出，不同问题不要合并），并提醒手写希腊字母和小数点容易认错。dev CER 0.1062 → 0.1059，held-out 不变（中性，保留）。
-  2. **Qwen3-VL-8B 4bit**：`python download_model.py --model vlm-verifier-8b`（5.4 GB，`mlx-community/Qwen3-VL-8B-Instruct-4bit`）；用法 `pipeline.py --vlm-verifier models/Qwen3-VL-8B-Instruct-4bit`。下载时发现它自带 2 个分片，但仓库里留着一个列出 4 个分片的旧索引，导致 `model_ready` 判为未就绪，并且之前会**静默不复读**。现在按本地分片判断；另外，明确指定的复读模型不完整时会直接报错。
-  3. GLM↔复读分歧投票（WP3.2 的简化版）`--second-verifier`：两个复读模型（4B、8B）逐行比较，不同的行取与 GLM 草稿更一致的一方。
-  4. 公式记录中的引擎名改为实际使用的复读模型。
-  5. 测试：投票、旧分片索引。pipeline 全部单测通过。
-- **结果**（与 M6 默认相同的 OCR 与 GLM 缓存，只换复读模型；`results/m7_4b_prompt.json`、`m7_8b.json`、`m7_vote.json`）：
+### M7 Accuracy and the Qwen3-VL-8B evaluation ✅ (partly done)
+- **Changes**:
+  1. Re-read prompt (WP3.3): require keeping the source text's line breaks (one handwritten line corresponds to one output line; do not merge different questions), and warn that handwritten Greek letters and decimal points are easy to misread. dev CER 0.1062 → 0.1059, held-out unchanged (neutral, kept).
+  2. **Qwen3-VL-8B 4bit**: `python download_model.py --model vlm-verifier-8b` (5.4 GB, `mlx-community/Qwen3-VL-8B-Instruct-4bit`); usage `pipeline.py --vlm-verifier models/Qwen3-VL-8B-Instruct-4bit`. During the download I found that it comes with 2 shards, but the repository keeps an old index listing 4 shards, which made `model_ready` judge it not ready, and before that it **silently did not re-read**. It is now judged by the local shards; in addition, an explicitly specified re-read model that is incomplete now raises an error directly.
+  3. GLM↔re-read disagreement vote (a simplified version of WP3.2) `--second-verifier`: the two re-read models (4B, 8B) are compared line by line, and for lines that differ the side more consistent with the GLM draft is taken.
+  4. The engine name in the formula records is changed to the re-read model actually used.
+  5. Tests: the vote, the old shard index. All pipeline unit tests pass.
+- **Results** (the same OCR and GLM caches as the M6 default, only the re-read model changed; `results/m7_4b_prompt.json`, `m7_8b.json`, `m7_vote.json`):
 
-| 集合 / 复读模型 | CER | WER | 公式匹配 | 颜色准确率 | 箭头 | Qwen 复读耗时 |
+| Set / re-read model | CER | WER | Formula match | Colour accuracy | Arrows | Qwen re-read time |
 |---|---|---|---|---|---|---|
-| dev 4B（M7 默认） | 0.106 | 0.099 | 73/98 | 0.994 | 0/4 | 120 s（24 个区域） |
-| dev **8B** | **0.095** | **0.031** | 73/98 | 0.994 | 1/4 | 212 s（×1.8） |
-| dev 4B+8B 投票 | 0.111 | 0.102 | 73/98 | 0.994 | 0/4 | 120 + 212 s |
-| held-out 4B | **0.059** | **0.118** | **66/75** | 0.983 | 5/6 | 152 s（54 个区域） |
-| held-out 8B | 0.069 | 0.143 | 65/75 | 0.983 | 5/6 | 260 s（×1.7） |
-| held-out 投票 | 0.069 | 0.143 | 64/75 | 0.983 | 5/6 | – |
+| dev 4B (M7 default) | 0.106 | 0.099 | 73/98 | 0.994 | 0/4 | 120 s (24 regions) |
+| dev **8B** | **0.095** | **0.031** | 73/98 | 0.994 | 1/4 | 212 s (×1.8) |
+| dev 4B+8B vote | 0.111 | 0.102 | 73/98 | 0.994 | 0/4 | 120 + 212 s |
+| held-out 4B | **0.059** | **0.118** | **66/75** | 0.983 | 5/6 | 152 s (54 regions) |
+| held-out 8B | 0.069 | 0.143 | 65/75 | 0.983 | 5/6 | 260 s (×1.7) |
+| held-out vote | 0.069 | 0.143 | 64/75 | 0.983 | 5/6 | – |
 
-  - 8B 在 dev 上更好：kernel 页的求和、下标，`\phi_{1,i}`、`\sum_{i=1}^{d_1}` 都读对了，WER 明显下降。但它也有新错误，例如把 `\alpha_i` 读成 `x_i`，`\vec i` 读成 `\vec v`，把 `F_3` 加上竖线。held-out 上更差：把 ①② 写成 `\textcircled`，丢掉项目符号，多出空格，h3/h4 的 CER 上升。
-  - **结论**：8B 不是一致地更好，所以按约定**暂不设为默认复读模型**，保留为可选（`--vlm-verifier`）。是否改用由 Sumana 决定：若更看重像 kernel 这种公式密集的作业页，8B 明显更好。
-  - 逐行投票：dev 上反而更差（只改了 2 处，2 处都改坏了），不采用。原因是两个模型的换行常常不同，按行对齐太粗。
-- **偏差/说明**：
-  - 目标错误 `O(2.7551^n)`→`O(27751^n)`、白板 `x^\alpha y^\beta z^\gamma`→`x^n y^n z^n`、`2^8` 在 4B 和 8B 下都**仍未修正**；`\log(3)`→`g(3)` 已在 M6 修正（复读不再覆盖 focus）。
-  - 三方 focus 投票（按 token 对齐的完整版）和白板光照预处理（WP3.4）没有做，留作后续。
-  - 提交：`9ace8df`。
-  - 不把 8B 设为默认时，参考了 held-out 的退步：held-out 只用来判断“是否退步”，没有拿它调任何参数。逐行投票是否采用只看了 dev。
+  - 8B is better on dev: the kernel page's sums and subscripts, `\phi_{1,i}`, `\sum_{i=1}^{d_1}` are all read correctly, and WER drops clearly. But it also has new errors, e.g. reading `\alpha_i` as `x_i`, `\vec i` as `\vec v`, and adding vertical bars to `F_3`. It is worse on held-out: it writes ①② as `\textcircled`, drops bullet points, adds extra spaces, and the CER of h3/h4 rises.
+  - **Conclusion**: 8B is not consistently better, so as agreed it is **not made the default re-read model for now** and is kept as an option (`--vlm-verifier`). Whether to switch is for Sumana to decide: if dense formula homework pages like kernel matter more, 8B is clearly better.
+  - The line-by-line vote: actually worse on dev (it changed only 2 places, and both were changed for the worse), not adopted. The reason is that the two models often break lines differently, so line-level alignment is too coarse.
+- **Deviations/notes**:
+  - The target errors `O(2.7551^n)`→`O(27751^n)`, the whiteboard's `x^\alpha y^\beta z^\gamma`→`x^n y^n z^n`, and `2^8` are **still not fixed** with both 4B and 8B; `\log(3)`→`g(3)` was fixed in M6 (the re-read no longer overrides focus).
+  - The three-way focus vote (the full version aligned by token) and whiteboard lighting preprocessing (WP3.4) were not done; left for later.
+  - Commit: `9ace8df`.
+  - In not making 8B the default, the held-out regression was taken into account: held-out was used only to judge "whether there is a regression", and no parameter was tuned with it. Whether to adopt the line-by-line vote was decided by looking at dev only.
 
-### M4 箭头与页边批注 ✅
-- **改动**：
-  1. `recognition/arrow_strokes.py`（新，WP4.6）：从像素找箭头。
-     - 取去掉印刷横线后的墨迹，再去掉图形区域和框的边线。
-     - 连通域只要大部分落在 OCR 单词框里（3 个字符以上的词）就算文字，排除；OCR 常把 ↓ 读成 “V”，所以 1–2 个字符的“词”不算文字。
-     - 剩下的笔画做骨架，取最远的两个端点。垂直于箭杆方向更宽、并带有 V 形两臂端点的一端是箭头。
-     - 箭头和箭杆分开画的（Lecture 26 的弯曲长箭头）：在弯曲箭杆的一端找一个小 “>” 形连通域作为箭头。
-     - 排除：书写区域以外的笔画（白板边框、磁铁），以及大部分压在文字行上的笔画（下括号等）。
-     - 两端吸附到最近的内容项：先看源行框；多行区域里没有行框的项，先找端点旁的 OCR 行，再找包含这行文字的项。
-     - 输出到页面级 `annotations`：`annotation_arrow{from,to,from_side,to_side,glyph,shape,bend,color}`。
-     - 两端落在同一段落的两部分之间（“this means ↙ ∮…”）时，直接在段落中插入同色箭头符号。
-  2. PDF：
-     - 被连接的项在开头和结尾各放一个 TikZ 坐标（`remember picture`）。
-     - 页末用零高度 overlay 画同色箭头：直线或按源笔画弯曲方向的曲线；上下相邻两行之间的箭头画在左侧页边。
-     - 有箭头时 XeLaTeX 多编译一遍，用来读取位置。
-     - Word / Markdown 退化为行内符号：`from` 项之后、`to` 项之前各加一个方向箭头（↘ ↙ ↓ …）；行间公式用 `\searrow` 等命令。
-  3. 页边批注（WP4.7）`merge_margin_notes()`：页面外侧 30% 处、连续两行以上、每行不超过 3 个词、同一种非黑色、且与上下文颜色不同的短行，合并为一个 `margin_note`。PDF 用小号同色字，Markdown 用 `<small>`，Word 用 9pt；例如 Lecture 26 的绿色 “Virtual address”。
-  4. 评测脚本：页面级 `annotations` 也算显式箭头项。
-  5. 测试：`tests/test_arrow_strokes.py`（方向符号、合成图上的箭头/无箭头直线、吸附、TikZ 锚点与绘制、Markdown/Word 符号、页边批注合并与不合并）。pipeline 137 个、web 9 个单测通过。
-- **结果**（M7 默认的转写缓存 `--render-only`；`results/m4_arrows.json`）：
+### M4 Arrows and margin annotations ✅
+- **Changes**:
+  1. `recognition/arrow_strokes.py` (new, WP4.6): find arrows from pixels.
+     - Take the ink after removing printed rules, then remove the figure regions and the box outlines.
+     - A connected component counts as text, and is excluded, if most of it falls inside OCR word boxes (words of 3 characters or more); OCR often reads ↓ as "V", so "words" of 1–2 characters do not count as text.
+     - The remaining strokes are skeletonised and the two farthest endpoints taken. The end that is wider perpendicular to the shaft and has the endpoints of two V-shaped arms is the arrowhead.
+     - Where the arrowhead and the shaft are drawn separately (Lecture 26's long curved arrow): find a small ">"-shaped connected component at one end of the curved shaft as the arrowhead.
+     - Excluded: strokes outside the writing area (whiteboard frames, magnets), and strokes that mostly lie on text lines (underbraces, etc.).
+     - Both ends snap to the nearest content item: look at the source line boxes first; for items without a line box in multi-line regions, first find the OCR line beside the endpoint, then the item that contains that line's text.
+     - Output to the page-level `annotations`: `annotation_arrow{from,to,from_side,to_side,glyph,shape,bend,color}`.
+     - When both ends fall between two parts of the same paragraph ("this means ↙ ∮…"), an arrow symbol of the same colour is inserted directly into the paragraph.
+  2. PDF:
+     - The connected items each get a TikZ coordinate (`remember picture`) at their start and end.
+     - At the end of the page a zero-height overlay draws an arrow of the same colour: straight, or curved following the bend direction of the source stroke; an arrow between two vertically adjacent lines is drawn in the left margin.
+     - When there are arrows, XeLaTeX compiles one extra time to read the positions.
+     - Word / Markdown fall back to inline symbols: a direction arrow (↘ ↙ ↓ …) is added after the `from` item and before the `to` item; display formulas use commands such as `\searrow`.
+  3. Margin annotations (WP4.7) `merge_margin_notes()`: short lines in the outer 30% of the page, two or more consecutive lines, at most 3 words per line, all in the same non-black colour, and in a colour different from the surrounding context, are merged into one `margin_note`. The PDF uses small text of the same colour, Markdown `<small>`, Word 9pt; for example Lecture 26's green "Virtual address".
+  4. Evaluation script: page-level `annotations` also count as explicit arrow items.
+  5. Tests: `tests/test_arrow_strokes.py` (direction symbols, arrows/arrow-less lines on synthetic images, snapping, TikZ anchors and drawing, Markdown/Word symbols, margin annotations merged and not merged). 137 pipeline and 9 web unit tests pass.
+- **Results** (M7 default transcription cache with `--render-only`; `results/m4_arrows.json`):
 
-| 集合 | 箭头召回 | CER | 公式匹配 | 颜色准确率 | 版面错误 |
+| Set | Arrow recall | CER | Formula match | Colour accuracy | Layout errors |
 |---|---|---|---|---|---|
 | dev M7 → M4 | 0/4 → **3/4** | 0.1059 → 0.1076 | 73/98 → 73/98 | 0.994 → 0.994 | 0/9 → 0/9 |
 | held-out M7 → M4 | 5/6 → 5/6 | 0.0588 → 0.0588 | 66/75 → 66/75 | 0.983 → 0.983 | 0/0 → 0/0 |
 
-  dev 找到的 3 个箭头：Lecture 26 “1K byte mem ⟶ 2^10/2^6”（箭头是单独画的），Circulation 蓝色 “this means ↙ ∮M dy − N ds”（同一段落内，插入行内符号），红色 “a closed curve ↓ starts and ends”。
-- **偏差/说明**：
-  - Kernel 页的连线没有箭头头部（只是一条弯线），按设计不认作箭头。
-  - CER 小幅上升：参考答案里没有箭头符号，Markdown 中新加的 ↘/↙ 被算作多出的字符。
-  - 阈值只在 dev 上调；held-out 上没有新增箭头，也没有误检。调参过程中白板上的白板边框、磁铁、下括号都曾被误检，已分别加规则排除，但白板这类场景的误检风险仍然较大。
-  - 提交：`f34a16a`。
-  - PDF 中箭头的端点只到条目开头或结尾，不精确到词；两项若被分到 PDF 的不同页，箭头不画（没有做检查，属于已知限制）。
+  The 3 arrows found on dev: Lecture 26's "1K byte mem ⟶ 2^10/2^6" (the arrowhead is drawn separately), Circulation's blue "this means ↙ ∮M dy − N ds" (within one paragraph, an inline symbol is inserted), and the red "a closed curve ↓ starts and ends".
+- **Deviations/notes**:
+  - The connecting line on the Kernel page has no arrowhead (it is just a curved line), and by design it is not recognised as an arrow.
+  - CER rises slightly: the reference answers contain no arrow symbols, so the newly added ↘/↙ in the Markdown count as extra characters.
+  - Thresholds were tuned only on dev; on held-out there are no new arrows and no false detections. During tuning the whiteboard's frame, magnets and an underbrace were all falsely detected at some point, and rules were added to exclude each, but the risk of false detections in scenes like whiteboards remains relatively high.
+  - Commit: `f34a16a`.
+  - In the PDF the arrow endpoints only reach the start or end of an item, not the exact word; if the two items fall on different PDF pages, the arrow is not drawn (not checked; a known limitation).
 
-### M5 图形矢量化 ✅（方框 + 坐标图两类）
-- **改动**：
-  1. `recognition/diagrams.py`（新，WP5；按计划优先做“方框规整化”和“坐标图”两类，实现为一个文件，而不是计划里的 `recognition/diagrams/` 包）：
-     - 墨迹：调色板墨迹去掉整页印刷横线（`page_lines()`：长于页面 1/3 的直线）。
-     - **bitfield**：从直笔画而不是连通域找方框（方框常和文字、⇓ 箭头连在一起）。上下两条长横线配对，两端要有竖边；竖边取最外侧的竖笔画。内部分隔线必须是从上边到下边的连续竖笔画，且是直的、旁边没有分叉（排除数字 6、# 的竖笔），并且分出的格不能窄于半行高。同一行的方框统一上下边。格内文字来自 OCR；一个 OCR 词跨过分隔线时（“VF#Page”）按宽度比例切开，优先切在大写字母或符号处；跨两行方框之间的竖笔画作为向下箭头（OCR 常把 ⇓ 读成 “V”，这个词会被去掉）。
-     - **axes_plot**：骨架上 Hough 找直线，短片段先合并再按长度筛选。三条以上长线共享的端点是原点，从原点出发的长线是坐标轴；其余直线是向量：几条向量共用的端点是起点，否则看哪一端墨迹更宽（箭头）。向量颜色取线上像素的调色板颜色。去掉直线和与箭杆相连的箭头后，最大的剩余笔画如果围成一个洞，就是闭合曲线：把相近的断点连起来，取内外轮廓中线，傅里叶低频平滑后取 24 个控制点。
-     - 手写标签（x、y、z、C、k、n、T）**保留为原墨迹小图**（透明背景、原颜色），不用 OCR 重写：这些标签 OCR 基本读错（z 轴箭头读成“个”，“y”读成“→り”）。
-     - **自检**：把 scene 画回画布，与原墨迹比较。画出的线到墨迹的平均距离 ≤ 2.5 倍笔宽，非文字墨迹被解释的比例 ≥ 60%，坐标图中保留为原墨迹的部分 ≤ 40%；不满足就回退截图，原因写进条目的 `vector_check`。
-  2. `export/scene_export.py`（新）：一个 scene 三种输出。PDF 用 TikZ（与原截图同宽；`plot[smooth cycle]` 画曲线）；SVG 手写生成；PNG 用 PIL 4 倍分辨率绘制（Arial），供 Word 和 Markdown 使用。没有用计划里的 matplotlib（环境里没有）。
-  3. `recognition/vlm_content.py`：图形区域先尝试矢量化，成功时条目为 `{'kind':'diagram','diagram_type','scene','path'(PNG),'svg','raster'(原截图)}`，失败仍是 `figure`。清理 `figures/` 时保留 SVG 和标签小图。LaTeX 中有 diagram 时加载 tikz；Markdown 插入 PNG；Word 原本就按 `path` 插图。
-  4. 测试：`tests/test_diagrams.py`（合成方框图：两个方框各一条分隔线、格内文字、⇓ 箭头；跨分隔线的词被切开；合成坐标图：三条轴、闭合曲线、标签保留；乱涂不矢量化；印刷横线去除；TikZ/SVG/PNG/LaTeX/Markdown 导出）。pipeline 143 个、web 9 个单测通过。
-- **结果**（M4 的转写缓存 `--render-only`；`results/m5_diagrams.json`）：
+### M5 Figure vectorisation ✅ (two types: boxes + coordinate plots)
+- **Changes**:
+  1. `recognition/diagrams.py` (new, WP5; as planned the two types "box regularisation" and "coordinate plots" were done first, implemented as one file rather than the `recognition/diagrams/` package in the plan):
+     - Ink: the palette ink with the whole page's printed rules removed (`page_lines()`: straight lines longer than 1/3 of the page).
+     - **bitfield**: find boxes from straight strokes rather than connected components (boxes are often joined to text and ⇓ arrows). Pair a top and a bottom long horizontal line, which need vertical sides at both ends; the vertical sides are the outermost vertical strokes. An internal divider must be a continuous vertical stroke from the top side to the bottom side, straight, with no branches beside it (excluding the vertical strokes of the digit 6 and #), and the cells it creates must not be narrower than half a line height. Boxes in the same row get unified top and bottom sides. The text in the cells comes from OCR; when one OCR word crosses a divider ("VF#Page") it is cut in proportion to width, preferably at an uppercase letter or a symbol; a vertical stroke between boxes on two rows is a downward arrow (OCR often reads ⇓ as "V", and that word is removed).
+     - **axes_plot**: Hough on the skeleton finds straight lines; short segments are merged first and then filtered by length. An endpoint shared by three or more long lines is the origin, and the long lines from the origin are the axes; the other straight lines are vectors: an endpoint shared by several vectors is the start, otherwise the end with wider ink (the arrowhead) decides. A vector's colour is the palette colour of the pixels on the line. After removing the straight lines and the arrowheads attached to shafts, if the largest remaining stroke encloses a hole, it is the closed curve: nearby break points are joined, the midline of the inner and outer contours is taken, and after low-frequency Fourier smoothing 24 control points are taken.
+     - Handwritten labels (x, y, z, C, k, n, T) are **kept as small images of the original ink** (transparent background, original colour), not rewritten from OCR: OCR reads these labels mostly wrong (the z-axis arrow read as "个", "y" read as "→り").
+     - **Self-check**: draw the scene back onto a canvas and compare with the original ink. The mean distance from the drawn lines to the ink ≤ 2.5 stroke widths, the proportion of non-text ink explained ≥ 60%, and the part of a coordinate plot kept as original ink ≤ 40%; if not met, fall back to the screenshot, with the reason written into the item's `vector_check`.
+  2. `export/scene_export.py` (new): one scene, three outputs. The PDF uses TikZ (the same width as the original screenshot; `plot[smooth cycle]` draws the curve); SVG is generated by hand; PNG is drawn with PIL at 4× resolution (Arial), for Word and Markdown. The matplotlib from the plan was not used (it is not in the environment).
+  3. `recognition/vlm_content.py`: figure regions are vectorised first; on success the item is `{'kind':'diagram','diagram_type','scene','path'(PNG),'svg','raster'(original screenshot)}`, and on failure it stays `figure`. Cleaning `figures/` keeps the SVGs and the small label images. LaTeX loads tikz when there is a diagram; Markdown inserts the PNG; Word already inserts the image from `path`.
+  4. Tests: `tests/test_diagrams.py` (a synthetic box figure: two boxes with one divider each, text in the cells, a ⇓ arrow; a word crossing a divider is cut; a synthetic coordinate plot: three axes, a closed curve, labels kept; scribbles are not vectorised; printed rules removed; TikZ/SVG/PNG/LaTeX/Markdown export). 143 pipeline and 9 web unit tests pass.
+- **Results** (M4 transcription cache with `--render-only`; `results/m5_diagrams.json`):
 
-| 集合 | 矢量化图形 | CER | WER | 公式匹配 | 箭头 | 版面错误 |
+| Set | Vectorised figures | CER | WER | Formula match | Arrows | Layout errors |
 |---|---|---|---|---|---|---|
 | dev M4 → M5 | 0/4 → **4/4** | 0.1076 → 0.1076 | 0.0994 → 0.0994 | 73/98 → 73/98 | 3/4 → 3/4 | 0/9 → 0/9 |
 | held-out M4 → M5 | 0/0 → 0/0 | 0.0588 → 0.0588 | 0.118 → 0.118 | 66/75 → 66/75 | 5/6 → 5/6 | 0/0 → 0/0 |
 
-  dev 的 4 张图：Lecture 26 三张方框图（VF#|Page ⇓ PF|Page；7|6；VA=17 下 8|9、14 下 5|9）都变成规整方框；Circulation 坐标图重绘为三条轴、红/蓝/黑向量和平滑闭合曲线。每张图矢量化约 0.03 秒。
-- **偏差/说明**：
-  - held-out 里没有图形，所以**矢量化没有经过独立测试**：阈值和规则都是在这 4 张 dev 图上调的，误识别/漏识别的风险只靠合成图单测和自检回退来控制。
-  - 方框格内文字直接用 OCR：Lecture 26 的 “Virtual” 被 OCR 读成 “Vintual”，矢量图里保留了这个错误（截图时没有这个问题）。可以用 VLM 转写来校对，本轮没做。
-  - 坐标图标签是原墨迹小图，不是可编辑文字；红色 k 的箭头和标签离得很近，箭头头部有一部分留在标签图里。
-  - 曲线上的小方向箭头被平滑掉了（计划里打算用 `decorations.markings` 画回去，未做）。
-  - Word 中方框图是高清 PNG，不是计划里的 Word 表格；一般几何图形（`shapes`）没有做。这几项写入报告的 Future Work。
-  - 提交：`432dbe8`。
+  The 4 dev figures: Lecture 26's three box figures (VF#|Page ⇓ PF|Page; 7|6; 8|9 under VA=17, 5|9 under 14) all become neat boxes; the Circulation coordinate plot is redrawn as three axes, red/blue/black vectors and a smooth closed curve. Vectorising each figure takes about 0.03 seconds.
+- **Deviations/notes**:
+  - There are no figures in held-out, so **vectorisation has not been tested independently**: the thresholds and rules were tuned on these 4 dev figures, and the risk of misrecognition/missed recognition is controlled only by the synthetic-image unit tests and the self-check fallback.
+  - The text in the box cells comes straight from OCR: Lecture 26's "Virtual" is read by OCR as "Vintual", and the vector figure keeps this error (the screenshot did not have this problem). The VLM transcription could be used to proofread it; not done this round.
+  - The coordinate-plot labels are small images of the original ink, not editable text; the red k's arrow and label are very close, and part of the arrowhead stays in the label image.
+  - The small direction arrows on the curve are smoothed away (the plan meant to draw them back with `decorations.markings`; not done).
+  - In Word the box figures are high-resolution PNGs, not the Word tables of the plan; general geometric figures (`shapes`) were not done. These items go into the report's Future Work.
+  - Commit: `432dbe8`.
 
-### M8 收尾 ✅
-- **改动**：
-  1. 全量单测：pipeline 143 个、web 9 个全部通过。
-  2. README：根目录 README 加入 Word 导出、样式/箭头/页边批注、图形矢量化、`--fast` 和 8B 复读模型的用法；`pipeline/README.md` 加入各速度/准确率选项和常驻服务说明，并链接 V6 记录和 iteration-3 评测集。
-  3. `pipeline/development_history/06-faithful-notes.md`（英文，与前五篇一致）：评测集说明、每个里程碑的改动和 commit、报告第 5.3 节用的前后对比表（质量、速度、4B/8B）、局限。
-- **报告第 5.3 节前后对比**（M0 基线 → 本轮最终默认配置）：
+### M8 Wrap-up ✅
+- **Changes**:
+  1. Full unit tests: all 143 pipeline and 9 web tests pass.
+  2. README: the root README adds the usage of Word export, styles/arrows/margin annotations, figure vectorisation, `--fast` and the 8B re-read model; `pipeline/README.md` adds the speed/accuracy options and the resident service, and links the V6 record and the iteration-3 evaluation set.
+  3. `pipeline/development_history/06-faithful-notes.md` (English, consistent with the previous five): the evaluation-set description, each milestone's changes and commit, the before/after tables for report section 5.3 (quality, speed, 4B/8B), limitations.
+- **Before/after for report section 5.3** (M0 baseline → this round's final default configuration):
 
-| 指标 | dev 之前 | dev 之后 | held-out 之前 | held-out 之后 |
+| Metric | dev before | dev after | held-out before | held-out after |
 |---|---|---|---|---|
 | CER | 0.111 | 0.108 | 0.059 | 0.059 |
 | WER | 0.099 | 0.099 | 0.118 | 0.118 |
-| 公式完全匹配 | 66/98 | **73/98** | 66/75 | 66/75 |
-| 颜色准确率 | 0.974 | **0.994** | 0.985 | 0.983 |
-| 彩色词召回 | 0.41 | **0.87** | 0.95 | 0.94 |
-| 高亮/框/下划线/分隔线 | 0/8 | **8/8** | 2/3 | 2/3 |
-| 批注箭头 | 0/4 | **3/4** | 5/6 | 5/6 |
-| 矢量化图形 | 0/4 | **4/4** | – | – |
-| PDF 版面错误 | 8/9 | **0/9** | 0/0 | 0/0 |
-| 3 张图冷启动总耗时 | 216.8 s | 189.3 s（`--fast` 138.0 s） | | |
+| Formula exact match | 66/98 | **73/98** | 66/75 | 66/75 |
+| Colour accuracy | 0.974 | **0.994** | 0.985 | 0.983 |
+| Coloured-word recall | 0.41 | **0.87** | 0.95 | 0.94 |
+| Highlights/boxes/underlines/separator lines | 0/8 | **8/8** | 2/3 | 2/3 |
+| Annotation arrows | 0/4 | **3/4** | 5/6 | 5/6 |
+| Vectorised figures | 0/4 | **4/4** | – | – |
+| PDF layout errors | 8/9 | **0/9** | 0/0 | 0/0 |
+| Total cold-start time for 3 images | 216.8 s | 189.3 s (`--fast` 138.0 s) | | |
 
-- **偏差/说明**：
-  - held-out 上的准确率没有提升，只是没有退步（颜色准确率 0.985→0.983、彩色召回 0.95→0.94 的小幅下降出现在 M1，M1 的表中已记录，但没有单独追查原因）。dev 上的提升都有调参的成分，报告中应把 held-out 作为主要依据，最好再补 3–5 张全新照片。
-  - 速度目标（≤90 s）没有达到。
-  - 提交：`11f6a5a`。
+- **Deviations/notes**:
+  - Accuracy on held-out did not improve; it only did not regress (the small drops in colour accuracy 0.985→0.983 and coloured recall 0.95→0.94 appeared in M1 and are recorded in M1's table, but the cause was not tracked down separately). The gains on dev all include an element of tuning; the report should use held-out as the main evidence, preferably adding 3–5 brand-new photos.
+  - The speed target (≤90 s) was not reached.
+  - Commit: `11f6a5a`.
 
-### 真实场景验证：扩充留出集、选默认模型、针对性修复 ✅
-- **数据集**（`pipeline/evaluation/iter3/`，参考答案由 `make_references.py` 生成，评测按 set 分组汇总）：
-  - **dev（5 张）**：data/2.jpg、3.jpg、5.jpg、6.jpg + complexity 截图。本轮调参全部基于这组，只用来检查"有没有退步"。
-  - **held-out（h1–h6，按参考答案计 5 张）**：data/test1.jpg=h2、test2.png=h5、test3.png=h3，加上 h1/h4/h6 三张网上的课堂板书。本轮从未用于调参。
-  - **local（2 张）**：data/1.jpg（投影幻灯片，二项式定理）、data/4.jpg（深蓝笔白板，套利）。本轮没用过，但早期迭代当过示例，所以单独算一组。
-  - **external（7 张）+ frozen（4 张）**：从 Wikimedia Commons 选的 11 张开放许可真实照片（黑板、白板、作业纸、笔记本），来源/作者/许可见 `external/SOURCES.md`，参考答案由人工逐张写出。
-    - 其中 4 张事先按文件名 sha256 定为 **frozen**：e05 物理白板、e07 瑞典语清单、e09 激光黑板、e10 微积分作业。修复过程中只看 external 的 7 张，frozen 的输出直到最后才评测一次。
-  - 合计 **18 张**留出图（heldout_all），不含 dev。
-- **改动**（只针对 held-out/local/external 的失败分析，规则都是通用的）：
-  1. **暗光下的深蓝笔被认成黑色**（`ink_palette.py`）：笔画边缘被拍成灰色，整页墨水的众数接近中性。新规则看笔画最暗的 10% 和 25% 像素：两者都偏蓝紫（色相 200°–330°、色度 ≥12），且纸面本身不偏蓝时，整页"黑色"按这支笔的颜色输出。只信任蓝紫色，是因为偏暖或偏绿的色偏通常来自纸张、黑板或灯光。dev 和其他留出页都不会触发。
-  2. **图内标签用整页 VLM 词汇校对**（`diagrams.py`）：方框里的字只有 OCR 读过。≥5 个字母、不在本页词表里、且与词表中恰好一个词差一个字符的，改成那个词，大小写保持不变。dev 上的 "Vintual" 因此变成 "Virtual"。
-  3. **整块白板被当成一张"图片"**（`vlm_content.py`）：远拍的白板/作业纸会被版面模型标成一个大 image 框，结果整页只剩一张截图。现在大框规则和图块一致：面积超过页面 25% 且框内 OCR 行多于 5 行时，按文字处理。
-  4. **单个裁剪返回空结果导致整次运行中断**：现在空结果按空区域处理，复读时保留草稿。
-  - 新增单测 3 个（另有 1 个常驻服务测试在没有 Unix socket 的系统上跳过），pipeline 共 146 个、web 测试全部通过。
-- **修复前后**（同一份 OCR/VLM 缓存，分别用修复前代码 `2a248ba` 和修复后代码 `--render-only` 重渲染；4B 默认配置）：
+### Real-scene validation: an expanded held-out set, choosing the default model, targeted fixes ✅
+- **Data sets** (`pipeline/evaluation/iter3/`; reference answers generated by `make_references.py`; the evaluation aggregates by set):
+  - **dev (5 images)**: data/2.jpg, 3.jpg, 5.jpg, 6.jpg + the complexity screenshot. All tuning in this round is based on this set, which is used only to check "whether there is a regression".
+  - **held-out (h1–h6, 5 images counted by reference answers)**: data/test1.jpg=h2, test2.png=h5, test3.png=h3, plus three online classroom board photos h1/h4/h6. Never used for tuning in this round.
+  - **local (2 images)**: data/1.jpg (a projected slide, the binomial theorem), data/4.jpg (a whiteboard in dark blue pen, arbitrage). Not used in this round, but they served as examples in early iterations, so they count as a separate set.
+  - **external (7 images) + frozen (4 images)**: 11 openly licensed real photos chosen from Wikimedia Commons (blackboards, whiteboards, homework sheets, notebooks); sources/authors/licences are in `external/SOURCES.md`, and the reference answers were written by hand one by one.
+    - 4 of them were fixed in advance by the sha256 of the file name as **frozen**: e05 physics whiteboard, e07 Swedish list, e09 laser blackboard, e10 calculus homework. During the fixes only the 7 external images were looked at; the frozen outputs were evaluated only once, at the very end.
+  - In total **18** held-out images (heldout_all), excluding dev.
+- **Changes** (only from the failure analysis of held-out/local/external; the rules are all general):
+  1. **Dark blue pen in low light recognised as black** (`ink_palette.py`): the stroke edges are photographed grey, and the mode of the page's ink is close to neutral. The new rule looks at the darkest 10% and 25% of the stroke pixels: when both lean blue-violet (hue 200°–330°, chroma ≥12) and the paper itself does not lean blue, the page's "black" is output in this pen's colour. Only blue-violet is trusted because warm or greenish casts usually come from the paper, the blackboard or the lighting. Neither dev nor the other held-out pages trigger it.
+  2. **Figure labels proofread with the whole page's VLM vocabulary** (`diagrams.py`): the writing in the boxes was read only by OCR. A word of ≥5 letters that is not in the page's vocabulary and differs by one character from exactly one word in the vocabulary is changed to that word, keeping its case. On dev, "Vintual" thereby becomes "Virtual".
+  3. **A whole whiteboard treated as one "image"** (`vlm_content.py`): a whiteboard/homework sheet photographed from afar gets marked by the layout model as one large image box, and the whole page ends up as a single screenshot. The large-box rule is now the same as for figure blocks: when the area exceeds 25% of the page and there are more than 5 OCR lines in the box, it is processed as text.
+  4. **One crop returning an empty result interrupts the whole run**: an empty result is now handled as an empty region, and the re-read keeps the draft.
+  - 3 new unit tests (plus 1 resident-service test that is skipped on systems without Unix sockets); 146 pipeline tests in total, and all web tests pass.
+- **Before and after the fixes** (the same OCR/VLM cache re-rendered with `--render-only` using the pre-fix code `2a248ba` and the post-fix code; 4B default configuration):
 
-| 集合（张数） | CER 前→后 | WER 前→后 | 公式完全匹配 前→后 | 彩色词召回 前→后 |
+| Set (images) | CER before→after | WER before→after | Formula exact match before→after | Coloured-word recall before→after |
 |---|---|---|---|---|
-| dev（5） | 0.108 → 0.108 | 0.099 → 0.099 | 73/98 → 73/98 | 0.87 → 0.87 |
-| held-out h（5） | 0.059 → 0.059 | 0.118 → 0.118 | 66/75 → 66/75 | 0.94 → 0.94 |
-| local（2） | 0.079 → 0.079 | 0.299 → 0.299 | 9/14 → 9/14 | **0.00 → 0.94**（44/47） |
-| external（7） | 0.444 → **0.373** | 0.537 → 0.522 | 54/84 → **56/84** | 0.73 → 0.73 |
-| **frozen（4，只测一次）** | 0.738 → **0.525** | 0.664 → 0.596 | 0/25 → **16/25** | 0/0 → 0/75* |
-| 留出合计（18） | 0.329 → **0.266** | 0.416 → 0.399 | 129/198 → **147/198** | 0.69 → 0.67* |
+| dev (5) | 0.108 → 0.108 | 0.099 → 0.099 | 73/98 → 73/98 | 0.87 → 0.87 |
+| held-out h (5) | 0.059 → 0.059 | 0.118 → 0.118 | 66/75 → 66/75 | 0.94 → 0.94 |
+| local (2) | 0.079 → 0.079 | 0.299 → 0.299 | 9/14 → 9/14 | **0.00 → 0.94** (44/47) |
+| external (7) | 0.444 → **0.373** | 0.537 → 0.522 | 54/84 → **56/84** | 0.73 → 0.73 |
+| **frozen (4, scored once)** | 0.738 → **0.525** | 0.664 → 0.596 | 0/25 → **16/25** | 0/0 → 0/75* |
+| Held-out total (18) | 0.329 → **0.266** | 0.416 → 0.399 | 129/198 → **147/198** | 0.69 → 0.67* |
 
-  - dev 没有退步：所有指标不变，箭头 3/4、矢量图 4/4、版面错误 0/9 也不变。
-  - \* frozen 的 e10（蓝色圆珠笔写在横线纸上）修复前整页是截图，没有可比的颜色；修复后文字出来了（CER 1.00→0.06，公式 0/18→16/18），但蓝笔仍被认成黑色（0/75）。这是 frozen 上暴露的新问题，按约定本轮不再针对它调整，所以合计的彩色召回略降。
-- **4B 与 8B 对比**（修复后代码，同一缓存）：
+  - dev did not regress: all metrics unchanged, and arrows 3/4, vector figures 4/4, layout errors 0/9 also unchanged.
+  - \* frozen's e10 (blue ballpoint on lined paper) was a screenshot of the whole page before the fix, with no comparable colour; after the fix the text comes out (CER 1.00→0.06, formulas 0/18→16/18), but the blue pen is still recognised as black (0/75). This is a new problem exposed on frozen; as agreed it is not adjusted for in this round, so the total coloured recall drops slightly.
+- **4B versus 8B** (post-fix code, the same cache):
 
-| 集合（张数） | CER 4B / 8B | WER 4B / 8B | 公式 4B / 8B | 彩色召回 4B / 8B |
+| Set (images) | CER 4B / 8B | WER 4B / 8B | Formulas 4B / 8B | Coloured recall 4B / 8B |
 |---|---|---|---|---|
-| held-out h（5） | **0.059** / 0.069 | **0.118** / 0.143 | **66** / 65 （/75） | 0.94 / 0.94 |
-| local（2） | 0.079 / **0.065** | 0.299 / **0.276** | 9 / 9 （/14） | 0.94 / 0.94 |
-| external（7） | 0.373 / **0.370** | 0.522 / 0.522 | 56 / **58** （/84） | **0.73** / 0.71 |
-| frozen（4） | **0.525** / 0.545 | **0.596** / 1.269 | 16 / 16 （/25） | 0 / 0 |
-| 留出合计（18） | **0.266** / 0.270 | **0.399** / 0.515 | 147 / **148** （/198） | **0.668** / 0.663 |
+| held-out h (5) | **0.059** / 0.069 | **0.118** / 0.143 | **66** / 65 (/75) | 0.94 / 0.94 |
+| local (2) | 0.079 / **0.065** | 0.299 / **0.276** | 9 / 9 (/14) | 0.94 / 0.94 |
+| external (7) | 0.373 / **0.370** | 0.522 / 0.522 | 56 / **58** (/84) | **0.73** / 0.71 |
+| frozen (4) | **0.525** / 0.545 | **0.596** / 1.269 | 16 / 16 (/25) | 0 / 0 |
+| Held-out total (18) | **0.266** / 0.270 | **0.399** / 0.515 | 147 / **148** (/198) | **0.668** / 0.663 |
 
-  - 速度：本轮 4B/8B 运行与其他任务并发，而且共享了草稿缓存，耗时不可比，不作为依据。沿用 M7 单独测得的 held-out 数据：4B 约 28 s/页，8B 约 46 s/页。
-- **默认模型决定：保持 Qwen3-VL-4B**。
-  - 18 张留出图上两者基本打平：4B 的 CER（0.266 对 0.270）和 WER 更好，8B 多对 1 个公式（148 对 147）。按"留出合计 CER + 公式匹配"的规则结果是互有胜负，再看其他因素：
-    - 4B 在旧 held-out 和 frozen 上 CER 都更好；
-    - 8B 在 frozen 的 e10 上出现了大段重复输出（WER 9.6）；
-    - 8B 每页慢约 18 秒。
-  - 8B 继续作为可选项（`--vlm-verifier models/Qwen3-VL-8B-Instruct-4bit`）。
-- **局限**：
-  - 真实照片仍然比课堂截图难得多：external CER 0.37、frozen 0.53，而 held-out h 只有 0.06。主要问题：
-    - 黑板（e01/e02/e09）上的粉笔字，OCR 和版面检测都弱；
-    - 杂乱白板（e03）区域被切碎，题目顺序乱，部分算式漏掉；
-    - Venn 图（e08）中的字被留在图片截图里；
-    - 横线纸上的蓝色圆珠笔仍被认成黑色（e10）。
-  - 已知的小数点、希腊字母、上标错误（`2.7551`、`α/β/γ`、`2^8`）没有新的进展。held-out h4 里 `7^3` 被读成 `7 3` 是同一类问题：GLM 草稿把多位数写成用空格分开的数字，单靠文本无法区分，需要看图像几何。
-  - 外部照片每张只有一份人工参考答案，样本量小（7+4 张），单张图就能让合计数字明显变化。
-  - 历史改写：按 Sumana 要求，c56d89a 之后的提交去掉了署名行并强制推送，本文件和 V6 记录中的提交号已更新为新的哈希。
-  - 提交：`4512e16`（数据集）、`756c7d9`（修复 1–2）、`d02e41d`（修复 3–4）、`ac1a40d`（本节记录）。
+  - Speed: this round's 4B/8B runs ran concurrently with other jobs and shared the draft cache, so the times are not comparable and are not used as evidence. The held-out data measured separately in M7 stand: 4B about 28 s/page, 8B about 46 s/page.
+- **Default model decision: keep Qwen3-VL-4B**.
+  - On the 18 held-out images the two are essentially tied: 4B has the better CER (0.266 vs 0.270) and WER, 8B gets 1 more formula right (148 vs 147). By the rule "held-out total CER + formula match" each wins one, so other factors were considered:
+    - 4B has the better CER on both the old held-out set and frozen;
+    - 8B produced a long repeated output on frozen's e10 (WER 9.6);
+    - 8B is about 18 seconds slower per page.
+  - 8B stays an option (`--vlm-verifier models/Qwen3-VL-8B-Instruct-4bit`).
+- **Limitations**:
+  - Real photos are still much harder than classroom screenshots: external CER 0.37, frozen 0.53, while held-out h is only 0.06. The main problems:
+    - chalk writing on blackboards (e01/e02/e09), where both OCR and layout detection are weak;
+    - a cluttered whiteboard (e03) whose regions are cut into pieces, with the order of the problems scrambled and some calculations missed;
+    - the writing in a Venn diagram (e08) left inside the image screenshot;
+    - blue ballpoint on lined paper still recognised as black (e10).
+  - No new progress on the known decimal-point, Greek-letter and superscript errors (`2.7551`, `α/β/γ`, `2^8`). In held-out h4, `7^3` being read as `7 3` is the same kind of problem: the GLM draft writes multi-digit numbers as digits separated by spaces, which text alone cannot distinguish; it requires looking at the image geometry.
+  - The external photos have only one hand-written reference answer each, and the sample is small (7+4 images); a single image can noticeably change the total numbers.
+  - History rewrite: at Sumana's request, the commits after c56d89a had their attribution lines removed and were force-pushed; the commit hashes in this file and in the V6 record have been updated to the new hashes.
+  - Commits: `4512e16` (data sets), `756c7d9` (fixes 1–2), `d02e41d` (fixes 3–4), `ac1a40d` (this section's record).
 
 ---
 
-# Iteration 4　第四轮优化计划（准确率与视觉保真）
+# Iteration 4 Fourth-round optimisation plan (accuracy and visual fidelity)
 
-> 状态：Sumana 已确认（12/7），正在执行。每个里程碑的交付说明见 4.7 节。
-> 依据：data/2.jpg、3.jpg、5.jpg 原图与 main（fa8d1ad）生成的 notes.pdf 逐项对照，以及对当前代码的只读审查。
+> Status: confirmed by Sumana (12/7), in progress. The delivery notes for each milestone are in section 4.7.
+> Basis: an item-by-item comparison of the original images data/2.jpg, 3.jpg, 5.jpg with the notes.pdf generated by main (fa8d1ad), and a read-only review of the current code.
 
-## 4.0 目标与验收
-- **准确率是第一目标**（详细指标和方法见 4.6）。代码精简（WP13）是次要目标。
-- 三张样例图的逐项检查清单（约 30 条，见 4.3）全部通过：颜色、高亮、框色、标题层级、箭头起止点、图形共点、版面并排与缩进。
-- 18 张留出集：CER、公式匹配、彩色词召回、样式、箭头、版面**都不退步**；新增"笔颜色身份准确率"≥ 0.9。
-- 在一组**新的**冻结集上只测一次（上一组冻结集已经用过，见 4.5）。
-- 生产代码（不含测试和评测）从约 10.9k 行精简到约 8.5–9k 行，全部单测通过。
+## 4.0 Goals and acceptance
+- **Accuracy is the first goal** (detailed metrics and methods in 4.6). Code slimming (WP13) is a secondary goal.
+- The item-by-item checklist for the three sample images (about 30 items, see 4.3) all passes: colours, highlights, box colours, heading levels, arrow start and end points, figure concurrency, side-by-side layout and indentation.
+- The 18-image held-out set: CER, formula match, coloured-word recall, styles, arrows and layout **do not regress**; the new "pen-colour identity accuracy" ≥ 0.9.
+- Scored only once on a **new** frozen set (the previous frozen set has already been used; see 4.5).
+- Production code (excluding tests and evaluation) slimmed from about 10.9k lines to about 8.5–9k lines, with all unit tests passing.
 
-## 4.1 当前问题与根因
-| # | 现象（对照原图） | 根因 |
+## 4.1 Current problems and root causes
+| # | Symptom (compared with the original image) | Root cause |
 |---|---|---|
-| 1 | 白板红字发棕（864F50 / A62B30），红框看起来像黑框 | 调色板输出的是笔画最强 40% 像素的**原始 RGB 中位数**，没有用平场后的颜色，也没有映射到"笔的身份"。反光和细笔画会把颜色拉灰 |
-| 2 | 白板蓝字（slice rank 等）渲染成灰黑（404250），"c_a ≠ 0" 也是灰色 | 同上；另外深蓝和黑色在 a/b 平面很近，没有在 b* 通道上自适应地分开 |
-| 3 | 白板 "x+y+z=0_n" 的框是黑色 | 边框像素太少，中位 a/b 落进了黑色簇，没有兜底规则 |
-| 4 | 高亮颜色与原图有偏差，部分高亮漏掉 | 高亮颜色取原始像素中位数；开运算会吃掉细或部分高亮；白板上的淡蓝高亮和背景太接近 |
-| 5 | 标题和小节缺少层级（白板大标题、Q/Def/Diagonal Lemma 这类彩色小节名） | 粗体只在 VLM 输出 ** 且笔画宽度 ≥ 1.25 倍同时满足时才保留；没有按字高测量标题层级；字号没有建模 |
-| 6 | "this means" 的蓝箭头变成行内的小 ↙ | 箭头的尾和头吸附到了**同一个**条目，于是被当作行内符号处理 |
-| 7 | 蓝字到红字之间的 ↓ 被画成弯括号 | 弯曲度从骨架偏离估算，手抖被当成大弧度（bend 0.42 → bend right=60），没有"接近直线就拉直"的判断 |
-| 8 | 箭头的画线位置不对（VA→分式那条从文字左边出发） | TikZ 叠加层锚在条目起点并左移 0.3em，没有用真实的尾/头几何位置 |
-| 9 | Circulation 图里红 k、蓝 T、黑 n 没有从同一点出发 | 每个向量的尾点取自它自己笔画的端点，从来没有吸附到曲线上的同一点 |
-| 10 | 曲线 C 上的方向小箭头丢了 | 闭合曲线用 6 阶傅里叶重新拟合，把小箭头当噪声平滑掉了；方向标记没有作为独立元素检测 |
-| 11 | 坐标图标签（x、y、z、C、k、n、T）是手写截图 | 设计上保留墨迹块，因为标签 OCR 不可靠；没有用 VLM 读小标签 |
-| 12 | [7\|6] 方框和 2^10/2^6 分式上下堆叠；方框过宽 | 同一源行的"图 + 公式"没有并排组合；bitfield 单元宽度没有按原图比例 |
-| 13 | "How many entries in the page table?" 看起来像居中 | 缩进按源 x 比例换算成 hspace（约 0.3 行宽） |
-| 14 | "c_a ≠ 0." 被推到最右边 | 它在原图里写在显示公式的右侧，是那一行的延续，却被当成新的一行按源 x 缩进 |
-| 15 | "Note that in F3: 1−t² = {cases} ⇒ …" 在 PDF 里断开，⇒ 上方的小字 T(x,y,z) 丢了 | IR 里是一段，但 cases 写在窄栏的行内公式里导致断行；⇒ 上方的叠写没有识别（应为 \overset） |
-| 16 | 2^8 仍识别为 2；x^α y^β z^γ、\|α\|、2.7551 仍错 | 上标探测这次没有触发；希腊字母和小数点没有专门的字形级复核；同一页内变量没有一致性检查 |
-| 17 | \|A\| = … ≤ sr(T) / ≤ 3N = … 没对齐，underbrace N 丢失 | 以关系符开头的连续行没有合并成 aligned；underbrace 没有识别 |
+| 1 | The whiteboard's red writing looks brown (864F50 / A62B30), and the red box looks like a black box | The palette outputs the **raw RGB median** of the strongest 40% of stroke pixels, without using the flat-fielded colour and without mapping to "the pen's identity". Glare and thin strokes pull the colour towards grey |
+| 2 | The whiteboard's blue writing (slice rank, etc.) is rendered grey-black (404250), and "c_a ≠ 0" is grey too | Same as above; in addition dark blue and black are very close in the a/b plane and are not separated adaptively on the b* channel |
+| 3 | The box around "x+y+z=0_n" on the whiteboard is black | Too few border pixels, so the median a/b falls into the black cluster, and there is no fallback rule |
+| 4 | Highlight colours deviate from the original, and some highlights are missed | The highlight colour is the median of the raw pixels; opening eats thin or partial highlights; the light blue highlight on the whiteboard is too close to the background |
+| 5 | Titles and sections lack hierarchy (the whiteboard's large title, coloured section names such as Q/Def/Diagonal Lemma) | Bold is kept only when the VLM outputs ** and the stroke width is ≥ 1.25 times at the same time; heading levels are not measured from character height; font size is not modelled |
+| 6 | The blue "this means" arrow becomes a small inline ↙ | The arrow's tail and head snapped to the **same** item, so it was treated as an inline symbol |
+| 7 | The ↓ between the blue writing and the red writing is drawn as a curly bracket | The curvature is estimated from the skeleton's deviation, and hand tremor is taken as a large arc (bend 0.42 → bend right=60); there is no "straighten it if it is close to a straight line" judgement |
+| 8 | The arrows are drawn in the wrong place (the VA→fraction one starts to the left of the text) | The TikZ overlay is anchored at the item's start and shifted left by 0.3em, without using the real tail/head geometry |
+| 9 | In the Circulation figure the red k, blue T and black n do not start from the same point | Each vector's tail is taken from its own stroke's endpoint and is never snapped to the same point on the curve |
+| 10 | The small direction arrows on curve C are lost | The closed curve is refitted with order-6 Fourier terms, smoothing the small arrows away as noise; the direction marks are not detected as separate elements |
+| 11 | The coordinate-plot labels (x, y, z, C, k, n, T) are handwriting screenshots | By design the ink blobs are kept because label OCR is unreliable; the VLM is not used to read the small labels |
+| 12 | The [7\|6] box and the fraction 2^10/2^6 are stacked vertically; the box is too wide | "Figure + formula" on the same source line are not combined side by side; bitfield cell widths do not follow the original proportions |
+| 13 | "How many entries in the page table?" looks centred | Indentation is converted from the source x proportion into hspace (about 0.3 of the line width) |
+| 14 | "c_a ≠ 0." is pushed to the far right | In the original it is written to the right of the display formula, as a continuation of that line, but it is treated as a new line indented by its source x |
+| 15 | "Note that in F3: 1−t² = {cases} ⇒ …" is broken in the PDF, and the small T(x,y,z) above ⇒ is lost | It is one paragraph in the IR, but cases written in an inline formula in a narrow column causes a line break; the writing stacked above ⇒ is not recognised (it should be \overset) |
+| 16 | 2^8 is still recognised as 2; x^α y^β z^γ, \|α\| and 2.7551 are still wrong | The superscript probe was not triggered this time; Greek letters and decimal points have no dedicated glyph-level re-check; variables on the same page have no consistency check |
+| 17 | \|A\| = … ≤ sr(T) / ≤ 3N = … are not aligned, and the underbrace N is lost | Consecutive lines beginning with a relation symbol are not merged into aligned; underbraces are not recognised |
 
-## 4.2 工作包
+## 4.2 Work packages
 
-### WP7　颜色：从"像素颜色"改为"笔的身份"
-1. 调色板在**平场后的图像**上聚类，每个簇判定笔的身份（黑、蓝、红、绿、紫、橙或自定义），输出身份和置信度。
-2. 渲染时按身份映射到一套清晰的标准色（例如红 C62828、蓝 1E5BC6、绿 2E7D32、黑 111111）。保留 `--color-mode source` 选项，可以输出接近照片的原色。
-3. 蓝黑分离：在平场 Lab 的 b* 通道上，对本页墨迹做两类高斯混合自适应分割，深蓝白板笔归到蓝色。
-4. 行内颜色切换：沿行的 x 方向对笔画颜色做序列分段，找出颜色切换点，按字符区间上色，而不是整词投票（混色词不再退回黑色）。
-5. 框颜色：边框像素按同一套身份分类；像素太少时，取框内文字或相邻笔画的颜色兜底。
-6. 高亮：采样后映射到标准荧光色（青、黄、粉、绿、蓝），支持部分高亮（按字符区间）；白板上的淡色高亮改用局部背景对比来检测。
-7. 原则：置信度低时保持黑色，宁可不上色，也不上错色。
+### WP7 Colour: from "pixel colour" to "the pen's identity"
+1. The palette clusters on the **flat-fielded image**, and each cluster is assigned a pen identity (black, blue, red, green, purple, orange or custom), with the identity and a confidence as output.
+2. When rendering, identities map to a set of clear standard colours (e.g. red C62828, blue 1E5BC6, green 2E7D32, black 111111). Keep a `--color-mode source` option that can output colours close to the photo's original.
+3. Blue/black separation: on the b* channel of the flat-fielded Lab, adaptively split the page's ink with a two-class Gaussian mixture, putting dark blue whiteboard markers into blue.
+4. In-line colour changes: segment the stroke colour as a sequence along the line's x direction, find the colour change points, and colour by character range instead of by whole-word vote (mixed-colour words no longer fall back to black).
+5. Box colour: classify the border pixels with the same set of identities; when there are too few pixels, fall back to the colour of the text inside the box or of neighbouring strokes.
+6. Highlights: sample and map to standard highlighter colours (cyan, yellow, pink, green, blue), supporting partial highlights (by character range); light highlights on whiteboards are detected by contrast with the local background instead.
+7. Principle: at low confidence keep black; better not to colour than to colour wrongly.
 
-### WP8　字重、字号与标题层级
-1. 测量每行的字高（x-height）和笔画宽度，聚成三级：大标题、小节标题、正文。白板上的大号红色标题渲染为 \Large 粗体。
-2. 行首彩色短语（"Q (Cap Set Problem).""Def (Slice Rank)""Diagonal Lemma."）识别为行内小节标签，渲染为同色粗体。
-3. 粗体判定改为"VLM 的 ** 或笔画宽度，任一方有强证据即可"，并记录证据来源，便于评测。
-4. Word 导出使用同样的层级（标题样式和字号）。
+### WP8 Font weight, font size and heading levels
+1. Measure each line's character height (x-height) and stroke width, and cluster them into three levels: large title, section heading, body text. The large red title on the whiteboard is rendered as \Large bold.
+2. Coloured phrases at the start of a line ("Q (Cap Set Problem).", "Def (Slice Rank)", "Diagonal Lemma.") are recognised as inline section labels and rendered in bold of the same colour.
+3. The bold decision changes to "the VLM's ** or the stroke width, whichever has strong evidence", recording the evidence source for evaluation.
+4. Word export uses the same hierarchy (heading styles and font sizes).
 
-### WP9　箭头重做
-1. 统一只保留 arrow_strokes 一套检测，删除旧的 annotation_arrows.py。
-2. 形状：骨架提取主干折线，先用 RANSAC 拟合直线，残差小于阈值时**拉直**；否则拟合单段圆弧，弯曲角度取实测值并设上限（约 30°）。
-3. 锚定：尾和头分别吸附到"最近内容元素上离它最近的边界点"。尾和头不能落在同一个元素上，如果落在同一个，头就继续向外搜索第二近的元素（例如 "this means" → 红框公式）。
-4. 渲染：PDF 在真实尾点和头点之间画 TikZ 叠加箭头（例如框公式的左边中点），颜色和线型与原笔一致；只有两端在同一行、距离小于两个字宽时才用行内符号。Word 和 Markdown 仍用行内符号（按已确认的决定）。
-5. 验收：this means ↔ 红框公式、蓝字到红字的直线 ↓、VA 方框 → 分式的长弧箭头，三条都正确。
+### WP9 Redo the arrows
+1. Keep only the one arrow_strokes detector, and delete the old annotation_arrows.py.
+2. Shape: extract the main polyline from the skeleton and first fit a straight line with RANSAC, **straightening** it when the residual is below a threshold; otherwise fit a single circular arc, taking the measured bend angle with an upper limit (about 30°).
+3. Anchoring: the tail and the head each snap to "the closest boundary point on the nearest content element". The tail and the head must not fall on the same element; if they do, the head keeps searching outward for the second-nearest element (e.g. "this means" → the red-boxed formula).
+4. Rendering: the PDF draws a TikZ overlay arrow between the real tail point and head point (e.g. the midpoint of the boxed formula's left side), with the same colour and line style as the original pen; an inline symbol is used only when both ends are on the same line and less than two character widths apart. Word and Markdown still use inline symbols (per the confirmed decision).
+5. Acceptance: this means ↔ the red-boxed formula, the straight ↓ from the blue writing to the red writing, and the long arc arrow from the VA box → the fraction are all three correct.
 
-### WP10　图形重绘
-1. **共点约束**：axes_plot 中所有向量的尾点和坐标原点、曲线上的最近点一起聚类（半径约为图宽的 3%）。同一簇的尾点吸附到同一个点，这个点投影到拟合后的曲线上，并画一个黑色实心圆点。红 k、蓝 T、黑 n 会从曲线上同一点出发。
-2. **曲线方向标记**：傅里叶拟合之前，先检测曲线上的 V 形小箭头（骨架分支），记录位置和方向，渲染时用 decorations.markings 加回去。
-3. **标签矢量化**：标签小图交给 VLM 读成 LaTeX（\vec{k}、x、y、z、C），再和 OCR 对照。置信度高的排版成同色的数学文字，低的仍保留墨迹。
-4. **新增 flow 类型**：方框 + 箭头组成的整体图（VF#|Page ⇓ PF#|Page）作为一个场景，⇓ 用双线箭头。
-5. bitfield 单元宽度按原图比例，避免 [7|6] 这样过宽。
-6. 保留自检，失败时回退原图截图。
+### WP10 Redrawing figures
+1. **Concurrency constraint**: in an axes_plot, cluster the tails of all vectors together with the coordinate origin and the nearest point on the curve (radius about 3% of the figure width). Tails in the same cluster snap to the same point, which is projected onto the fitted curve, and a solid black dot is drawn there. The red k, blue T and black n will start from the same point on the curve.
+2. **Curve direction marks**: before the Fourier fit, first detect the small V-shaped arrows on the curve (skeleton branches), record their position and direction, and add them back with decorations.markings when rendering.
+3. **Vectorising labels**: hand the small label images to the VLM to read as LaTeX (\vec{k}, x, y, z, C), then compare with OCR. High-confidence ones are typeset as maths text of the same colour; low-confidence ones keep the ink.
+4. **New flow type**: a whole figure made of boxes + arrows (VF#|Page ⇓ PF#|Page) becomes one scene, with ⇓ as a double-line arrow.
+5. Bitfield cell widths follow the original proportions, avoiding boxes as wide as [7|6].
+6. Keep the self-check, falling back to the original screenshot on failure.
 
-### WP11　版面 2.0
-1. **同行并排**：同一源行里的"图 + 公式或文字"（[7|6] 和 2^10/2^6；8|9 方框和 "How many entries…"）组合成并排的一行，按源宽度比例分配两个 minipage。
-2. **缩进分级**：源 x 偏移量化成 0 到 3 级缩进（每级约 1.5em），不再按比例 hspace，避免看起来像居中。只有标题和明显居中的独立公式才居中。
-3. **行尾延续**：写在显示公式右侧的短片段（如 "c_a ≠ 0."）挂到该公式右边（\quad 加文字），不另起一行。
-4. **窄栏结构**：含 cases、矩阵等大结构的行改成独立的显示公式块，整行 "Note that in F3: …" 保持完整。⇒ 上方的小字识别为 \overset。
-5. **对齐链**：连续以 =、≤ 等关系符开头的行合并为 aligned 环境，按关系符对齐。
-6. 识别 underbrace 和下方标注（N）。
+### WP11 Layout 2.0
+1. **Side by side on the same line**: "figure + formula or text" on the same source line ([7|6] and 2^10/2^6; the 8|9 box and "How many entries…") are combined into one side-by-side line, with two minipages allotted in proportion to the source widths.
+2. **Indentation levels**: quantise the source x offset into indentation levels 0 to 3 (about 1.5em per level), no longer a proportional hspace, to avoid looking centred. Only headings and clearly centred stand-alone formulas are centred.
+3. **End-of-line continuation**: a short fragment written to the right of a display formula (e.g. "c_a ≠ 0.") is attached to the right of that formula (\quad plus text), not started on a new line.
+4. **Narrow-column structure**: lines containing large structures such as cases or matrices become stand-alone display formula blocks, keeping the whole line "Note that in F3: …" intact. The small writing above ⇒ is recognised as \overset.
+5. **Alignment chains**: consecutive lines beginning with relation symbols such as = or ≤ are merged into an aligned environment, aligned on the relation symbols.
+6. Recognise underbraces and the annotation below them (N).
 
-### WP12　准确率
-1. **字形级复核**：
-   - 上标：OCR 词框内偏上的小连通域一律触发上标探测，不再依赖页面方向或拓扑特判（针对 2^8）；
-   - 希腊字母：对 a/α、n/η、r/γ、B/β 这类易混字形，向 Qwen 提二选一问题，而不是让它整段重写；
-   - 小数点：数字串内的点状连通域触发复核（针对 2.7551）。
-2. **页内一致性**：同一页出现 |α|+|β|+|γ| 时，x^? y^? z^? 中的指数应与之一致；变量集合用于检查和纠正跨条目矛盾。
-3. **约束复读**：Qwen 复读时只针对与 GLM 草稿有分歧的 token 做选择，减少整段改写引入的新错误。
-4. **黑板粉笔**：增加反相 + 局部对比增强的专门预处理路径。
-5. **杂乱白板分区**：用分隔线、大块空白和颜色变化切分区域，避免切碎和顺序混乱。
+### WP12 Accuracy
+1. **Glyph-level re-checks**:
+   - superscripts: a small connected component in the upper part of an OCR word box always triggers the superscript probe, no longer depending on page orientation or topology special cases (for 2^8);
+   - Greek letters: for easily confused glyphs such as a/α, n/η, r/γ, B/β, ask Qwen a two-choice question instead of letting it rewrite the whole passage;
+   - decimal points: a dot-like connected component inside a digit string triggers a re-check (for 2.7551).
+2. **In-page consistency**: when |α|+|β|+|γ| appears on the same page, the exponents in x^? y^? z^? should agree with it; the set of variables is used to check and correct contradictions across items.
+3. **Constrained re-reading**: when Qwen re-reads, it only chooses on the tokens that disagree with the GLM draft, reducing the new errors introduced by rewriting whole passages.
+4. **Blackboard chalk**: add a dedicated preprocessing path of inversion + local contrast enhancement.
+5. **Partitioning cluttered whiteboards**: cut regions using separator lines, large blank areas and colour changes, avoiding fragmentation and scrambled order.
 
-### WP13　代码精简与结构重建（次要：只在有助于准确率和维护时重构）
-1. **删除**（content 路径和 web 都不用）：
-   - 诊断导出：`--pdf-mode diagnostic`、find_pdf_python、build_review、review_template.html、save_assets 的诊断分支、export/pdf_export.py（reportlab）；
-   - 备用 OCR：ocr/ocr_ensemble.py、vision_ocr.m、build_native.sh、tesseract 选项；
-   - apply_corrections / `--corrections`；
-   - 旧评测脚本 evaluate.py、evaluate_text.py（已被 iter3 评测取代）；
-   - recognition/annotation_arrows.py（与 arrow_strokes 重复）；
-   - InkRegion 不走调色板的旧路径（color、separated_colors、leading_color）；
-   - pipeline.py 里旧的块拼装辅助函数（确认细粒度规划已覆盖后删除）。
-2. **合并重复**：BLACK 常量、overlap/area/clip 等几何工具统一到一个 geometry 模块；两套 Hough 直线检测合并为一套。
-3. **重组为包** `pipeline/snap2notes/`：
-   - ingest（OCR、版面）→ plan（区域、探测）→ transcribe（worker、提示词、解析）→ style（调色板、框线、箭头）→ figures（bitfield、axes、flow）→ layout（行、分节）→ export（latex、docx、md、scene）；
-   - 每个阶段一个纯函数接口，共享一个 PageContext 对象，CLI 只负责编排；
-   - vlm_content.py（774 行）拆成 4 个模块，去掉一行多语句的写法，补类型注解。
-4. 旧缓存兼容（note_ir upgrade）保留一个版本，标记为待删除。
-5. **安全网**：重构前先给 3 张样例图和 dev 集加"黄金输出"快照测试（content.json 和关键 tex 片段），重构期间输出必须保持一致，然后再做功能改动。
+### WP13 Code slimming and restructuring (secondary: refactor only where it helps accuracy and maintenance)
+1. **Delete** (used by neither the content path nor the web app):
+   - diagnostic export: `--pdf-mode diagnostic`, find_pdf_python, build_review, review_template.html, the diagnostic branch of save_assets, export/pdf_export.py (reportlab);
+   - alternative OCR: ocr/ocr_ensemble.py, vision_ocr.m, build_native.sh, the tesseract option;
+   - apply_corrections / `--corrections`;
+   - the old evaluation scripts evaluate.py, evaluate_text.py (superseded by the iter3 evaluation);
+   - recognition/annotation_arrows.py (duplicates arrow_strokes);
+   - InkRegion's old path that does not go through the palette (color, separated_colors, leading_color);
+   - the old block-assembly helper functions in pipeline.py (delete after confirming that fine-grained planning covers them).
+2. **Merge duplicates**: unify the BLACK constant and geometry tools such as overlap/area/clip into one geometry module; merge the two Hough line detectors into one.
+3. **Reorganise into a package** `pipeline/snap2notes/`:
+   - ingest (OCR, layout) → plan (regions, probes) → transcribe (worker, prompts, parsing) → style (palette, frames, arrows) → figures (bitfield, axes, flow) → layout (lines, sections) → export (latex, docx, md, scene);
+   - one pure-function interface per stage, sharing one PageContext object, with the CLI only orchestrating;
+   - split vlm_content.py (774 lines) into 4 modules, remove multiple statements per line, add type annotations.
+4. Keep old-cache compatibility (note_ir upgrade) for one more version, marked for deletion.
+5. **Safety net**: before refactoring, add "golden output" snapshot tests (content.json and key tex fragments) for the 3 sample images and the dev set; during the refactor the output must stay identical, and only then are functional changes made.
 
-## 4.3 评测扩充
-- 新指标：笔颜色身份准确率（逐词）、高亮颜色、框颜色、箭头端点关联正确率、图形共点和方向标记、缩进级别误差、并排组合、居中误判数。
-- 3 张样例图的逐项检查清单（约 30 条）放在 `pipeline/evaluation/iter4/checklist.md`，每个里程碑都跑一遍。
-- 再从开放许可来源找 4 张新照片作为新的冻结集，本轮只在最后测一次。
+## 4.3 Expanding the evaluation
+- New metrics: pen-colour identity accuracy (per word), highlight colour, box colour, correct arrow endpoint association, figure concurrency and direction marks, indentation level error, side-by-side combination, the number of wrong centrings.
+- The item-by-item checklist for the 3 sample images (about 30 items) goes in `pipeline/evaluation/iter4/checklist.md`, run at every milestone.
+- Find another 4 new photos from openly licensed sources as a new frozen set, scored only once at the end of this round.
 
-## 4.4 里程碑（执行顺序，准确率优先）
-| 阶段 | 内容 | 验收 | 状态 |
+## 4.4 Milestones (execution order, accuracy first)
+| Stage | Content | Acceptance | Status |
 |---|---|---|---|
-| N0 | 新冻结集与扩充留出集、新指标、错误分类报告、快照测试、基线；删除已确认的旧功能（不影响输出） | 完整基线表 + 错误类型统计；快照不变 | ✅ |
-| N1 | 公式识别（4.6-A、WP12） | 留出集公式完全匹配 ≥ 90%，dev ≥ 85%，任何单张不退步 | ⚠️ 部分（未达标） |
-| N2 | 颜色识别（4.6-C、WP7） | 笔颜色身份准确率 ≥ 0.96，误上色 ≤ 1.5%，彩色词召回 ≥ 0.92 | ⚠️ 身份准确率、误上色达标；召回 0.898 未达标 |
-| N3 | 文字与字体识别（4.6-B、WP8） | 留出集 CER ≤ 0.15、外部照片 CER ≤ 0.20；标题/粗体层级正确 | ⚠️ 部分（CER 未达标） |
-| N4 | 箭头（WP9） | 3 条关键箭头起止点和形状正确 | ⚠️ 部分（dev 箭头仍 3/4） |
-| N5 | 图形（WP10） | 三个向量共点、方向标记、标签矢量化、flow 图 | ⚠️ 共点、标签 ✅；方向标记、flow 图未做 |
-| N6 | 版面（WP11） | 并排组合、缩进分级、c_a≠0 归位、对齐链 | ❌ 尝试后变差，已回退 |
-| N7 | 结构重构收尾（WP13，在 N1–N6 中涉及的模块随改随整理，这里只做剩余部分） | 快照不变，测试全过 | ✅ |
-| N8 | 全量评测（新冻结集只测一次）、PLAN 更新、推送 | 前后对比表写入 4.7 节 | ✅ |
+| N0 | New frozen set and expanded held-out set, new metrics, error classification report, snapshot tests, baseline; delete the confirmed old features (without affecting the output) | Complete baseline table + error type statistics; snapshots unchanged | ✅ |
+| N1 | Formula recognition (4.6-A, WP12) | Held-out formula exact match ≥ 90%, dev ≥ 85%, no single image regresses | ⚠️ Partly (not met) |
+| N2 | Colour recognition (4.6-C, WP7) | Pen-colour identity accuracy ≥ 0.96, miscolouring ≤ 1.5%, coloured-word recall ≥ 0.92 | ⚠️ Identity accuracy and miscolouring met; recall 0.898 not met |
+| N3 | Text and font recognition (4.6-B, WP8) | Held-out CER ≤ 0.15, external photos CER ≤ 0.20; heading/bold levels correct | ⚠️ Partly (CER not met) |
+| N4 | Arrows (WP9) | The start and end points and shapes of the 3 key arrows are correct | ⚠️ Partly (dev arrows still 3/4) |
+| N5 | Figures (WP10) | Three vectors concurrent, direction marks, vectorised labels, flow figures | ⚠️ Concurrency and labels ✅; direction marks and flow figures not done |
+| N6 | Layout (WP11) | Side-by-side combination, indentation levels, c_a≠0 put in place, alignment chains | ❌ Worse after an attempt, reverted |
+| N7 | Finishing the restructuring (WP13; modules touched in N1–N6 are tidied as they are changed, only the remainder is done here) | Snapshots unchanged, all tests pass | ✅ |
+| N8 | Full evaluation (the new frozen set scored only once), PLAN update, push | Before/after table written into section 4.7 | ✅ |
 
-每个阶段完成后：单测全过，留出集不退步，在 main 上本地提交（不带任何署名），在 4.4 表格和 4.7 节标注 ✅ 和简要交付说明。全部里程碑完成后一次性推送到 GitHub。
+After each stage: all unit tests pass, the held-out set does not regress, commit locally on main (without any attribution), and mark ✅ with brief delivery notes in the 4.4 table and section 4.7. After all milestones are complete, push to GitHub once.
 
-## 4.5 已确认（12/7）
-1. 颜色：按笔的身份渲染成清晰的标准色（`--color-mode source` 仅作为可选项）。
-2. 旧功能可以删除：诊断 PDF 模式、ensemble/vision/tesseract OCR、手工校正文件。
-3. 新冻结集从网上找开放许可照片，尽量覆盖不同情况（见 4.6-E），本轮只在最后测一次。
-4. **本轮的重中之重是大幅提升准确率**，尤其是颜色识别、文字与字体识别、公式识别。代码精简只为准确率和可维护性服务，不为精简而精简。
+## 4.5 Confirmed (12/7)
+1. Colour: render in clear standard colours by the pen's identity (`--color-mode source` only as an option).
+2. Old features may be deleted: the diagnostic PDF mode, ensemble/vision/tesseract OCR, manual correction files.
+3. The new frozen set uses openly licensed photos found online, covering as many different situations as possible (see 4.6-E), scored only once at the end of this round.
+4. **The top priority of this round is a large improvement in accuracy**, especially colour recognition, text and font recognition, and formula recognition. Code slimming serves only accuracy and maintainability, not slimming for its own sake.
 
-## 4.6 准确率提升专项（本轮重中之重）
+## 4.6 Accuracy improvement programme (the top priority of this round)
 
-**目标**（12/7 按 Sumana 要求整体提高验收标准；在扩充后的留出集和新冻结集上分别报告；这些是目标值，最终以实测为准，如实记录）：
-| 指标 | 当前（4B，18 张留出集） | 目标 |
+**Targets** (on 12/7 the acceptance standards were raised overall at Sumana's request; reported separately on the expanded held-out set and the new frozen set; these are target values, the final word is the measured result, recorded truthfully):
+| Metric | Current (4B, 18-image held-out set) | Target |
 |---|---|---|
-| 公式完全匹配 | 147/198（74%） | ≥ 90%（12/7 提高，原 85%） |
-| CER（全部） | 0.266 | ≤ 0.15（原 0.18） |
-| CER（外部真实照片） | 约 0.37 | ≤ 0.20（原 0.25） |
-| 笔颜色身份准确率（逐词） | 新指标 | ≥ 0.96，误上色 ≤ 1.5%，彩色词召回 ≥ 0.92 |
-| 样式 F1（粗体、标题、高亮、框、下划线） | 新指标 | ≥ 0.90 |
+| Formula exact match | 147/198 (74%) | ≥ 90% (raised on 12/7, originally 85%) |
+| CER (all) | 0.266 | ≤ 0.15 (originally 0.18) |
+| CER (external real photos) | about 0.37 | ≤ 0.20 (originally 0.25) |
+| Pen-colour identity accuracy (per word) | New metric | ≥ 0.96, miscolouring ≤ 1.5%, coloured-word recall ≥ 0.92 |
+| Style F1 (bold, headings, highlights, boxes, underlines) | New metric | ≥ 0.90 |
 
-**硬性验收标准（12/7 提高，取代上表中较宽的目标）**：
-- 18 张非开发照片（heldout_all）：CER ≤ 0.15（基线 0.266）；公式完全匹配 ≥ 175/198（88%）；彩色词召回 ≥ 0.90。
-- 外部照片集：CER ≤ 0.20。
-- 留出集 h1–h5：CER ≤ 0.04，公式 ≥ 70/75。
-- dev：公式 ≥ 90/98，保真度不退步（样式 8/8、箭头 ≥ 4/4、版面错误 0）。
-- frozen2（新网络照片，只在 N8 测一次）：如实报告，目标 CER ≤ 0.25、公式 ≥ 75%。
-- 横线纸上的蓝色圆珠笔必须判为蓝色。
-- 手段优先级：模型级的公式和文字准确率（多候选、渲染比对选优、按行复读、粉笔预处理、上下标/希腊字母/张量指标/小数点专项复核、笔色分类器标定）优先于小规则；准确率优先于速度，但报告耗时。未达标的项在 N8 如实列出。
+**Hard acceptance criteria (raised on 12/7, replacing the looser targets in the table above)**:
+- The 18 non-development photos (heldout_all): CER ≤ 0.15 (baseline 0.266); formula exact match ≥ 175/198 (88%); coloured-word recall ≥ 0.90.
+- The external photo set: CER ≤ 0.20.
+- Held-out set h1–h5: CER ≤ 0.04, formulas ≥ 70/75.
+- dev: formulas ≥ 90/98, with no fidelity regression (styles 8/8, arrows ≥ 4/4, layout errors 0).
+- frozen2 (new web photos, scored only once at N8): report truthfully, target CER ≤ 0.25, formulas ≥ 75%.
+- Blue ballpoint on lined paper must be judged blue.
+- Priority of means: model-level formula and text accuracy (multiple candidates, choosing the best by render comparison, line-by-line re-reading, chalk preprocessing, dedicated re-checks of super/subscripts/Greek letters/tensor indices/decimal points, calibration of the pen-colour classifier) takes precedence over small rules; accuracy takes precedence over speed, but the time is reported. Items not met are listed truthfully at N8.
 
-### A. 公式识别
-1. **多候选 + 渲染比对选优**：GLM 草稿、Qwen 复读、focus 复读（以及 A4 的额外模型）各自给出 LaTeX 候选。把每个候选渲染成图，与原图墨迹做结构相似度比较（笔画分布、连通域布局、上下标位置），选最像原图的。用图像证据裁决，而不是只听模型的文本。
-2. **结构校验**：括号配对、上下标层级、积分上下限、分式层数、矩阵行列数，都要与像素中的连通域布局一致；不一致就触发局部复读。
-3. **字形级复核**：上标（2^8）、希腊字母（α/a、β/B、γ/r、η/n）、小数点（2.7551）、撇号和下标，分别做针对性的小图二选一复核（WP12-1）。
-4. **更强的仲裁模型**：调研当前最新的本地开源公式和手写识别模型（例如更新版的 Qwen-VL、公式专用模型），只在分歧 token 上仲裁。先在评测集上实测，准确率更高才启用；耗时可以接受（按之前的决定，准确率优先）。
-5. **分辨率自适应**：按测得的字高把小字放大到统一的目标字高（约 32–40 px）后再识别，避免远拍小字丢上标。
-6. **页内一致性**：同一页的变量集合、已出现的式子（如 |α|+|β|+|γ|）用来检查和纠正其他条目（WP12-2）。
+### A. Formula recognition
+1. **Multiple candidates + choosing the best by render comparison**: the GLM draft, the Qwen re-read and the focus re-read (and A4's extra model) each give a LaTeX candidate. Render each candidate to an image and compare its structural similarity with the original ink (stroke distribution, connected-component layout, super/subscript positions), choosing the one most like the original. Decide by image evidence, not just the model's text.
+2. **Structural checks**: bracket pairing, super/subscript levels, integral limits, fraction depth and matrix row/column counts must all agree with the connected-component layout in the pixels; a mismatch triggers a local re-read.
+3. **Glyph-level re-checks**: superscripts (2^8), Greek letters (α/a, β/B, γ/r, η/n), decimal points (2.7551), primes and subscripts each get a targeted two-choice re-check on a small image (WP12-1).
+4. **A stronger arbitration model**: survey the latest local open-source formula and handwriting recognition models (e.g. a newer Qwen-VL, formula-specific models), arbitrating only on disagreeing tokens. Measure on the evaluation set first and enable only if accuracy is higher; the time is acceptable (per the earlier decision, accuracy first).
+5. **Resolution adaptation**: enlarge small writing to a uniform target character height (about 32–40 px) according to the measured character height before recognition, avoiding lost superscripts in small writing photographed from afar.
+6. **In-page consistency**: the set of variables on the same page and formulas already seen (such as |α|+|β|+|γ|) are used to check and correct other items (WP12-2).
 
-### B. 文字与字体识别
-1. **按行识别**：大区域按行切成单行或少数几行再送 VLM，减少漏字、串行和顺序错乱（白板大栏的主要错误来源）。
-2. **多视图投票**：原彩色图、平场图、反相图（黑板）各识别一次，按字符对齐投票；分歧处再做 focus 复读。
-3. **页内词表校正**：用整页 VLM 读出的词和课程常见术语组成词表，对低置信词做受约束的校正（例如 Vintual → Virtual），只在字形相近时生效。
-4. **字体属性**：字高、笔画宽度、颜色共同决定标题层级、粗体、小节标签（WP8），并单独评测。
-5. **约束复读**：Qwen 只对与 GLM 有分歧的 token 做选择，不整段重写（WP12-3）。
+### B. Text and font recognition
+1. **Line-by-line recognition**: cut large regions by line into single lines or a few lines before sending them to the VLM, reducing dropped characters, crossed lines and scrambled order (the main source of errors in large whiteboard columns).
+2. **Multi-view voting**: recognise once each on the original colour image, the flat-fielded image and the inverted image (blackboards), voting after character alignment; then a focus re-read where they disagree.
+3. **In-page vocabulary correction**: build a vocabulary from the words the VLM reads on the whole page and common course terms, and make constrained corrections of low-confidence words (e.g. Vintual → Virtual), effective only when the glyphs are similar.
+4. **Font attributes**: character height, stroke width and colour together determine heading levels, bold and section labels (WP8), evaluated separately.
+5. **Constrained re-reading**: Qwen only chooses on the tokens that disagree with GLM, without rewriting whole passages (WP12-3).
 
-### C. 颜色识别
-1. **先校正再分类**：平场 + 白平衡（以纸面或白板为白点），去反光，再判定颜色。
-2. **按笔画判定**：以连通域或笔画为单位分配颜色，再映射到字符区间；同一行内的颜色切换点按笔画边界确定。
-3. **笔身份分类器**：在校正后的 Lab 空间上用规则 + 轻量分类器（逻辑回归一类）判定黑、蓝、红、绿、紫、橙；只用 dev 集和合成数据标定，不碰留出集和冻结集。
-4. **合成数据标定**：在干净页面上合成不同颜色的笔迹，叠加光照不均、反光、JPEG 压缩和模糊，用来标定阈值，尤其是深蓝和黑、暗红和棕的边界。
-5. **高亮与框**：高亮颜色映射到标准荧光色，支持部分高亮；框颜色用边框笔画判定，像素不足时用框内文字颜色兜底（WP7）。
-6. **颜色混淆矩阵**：评测输出逐词的颜色混淆矩阵（真值 × 预测），每次改动都看哪一对颜色在混淆。
+### C. Colour recognition
+1. **Correct first, then classify**: flat-field + white balance (with the paper or the whiteboard as the white point) and glare removal, then judge the colour.
+2. **Judge by stroke**: assign colours per connected component or stroke, then map them to character ranges; colour change points within a line are determined by stroke boundaries.
+3. **Pen identity classifier**: in the corrected Lab space, judge black, blue, red, green, purple and orange with rules + a lightweight classifier (of the logistic regression kind); calibrate only with the dev set and synthetic data, never touching the held-out and frozen sets.
+4. **Calibration with synthetic data**: synthesise pen writing of different colours on clean pages, overlaid with uneven lighting, glare, JPEG compression and blur, to calibrate the thresholds, especially the boundaries between dark blue and black, and dark red and brown.
+5. **Highlights and boxes**: map highlight colours to standard highlighter colours, supporting partial highlights; judge the box colour from the border strokes, falling back to the colour of the text in the box when there are too few pixels (WP7).
+6. **Colour confusion matrix**: the evaluation outputs a per-word colour confusion matrix (truth × prediction), and every change looks at which pair of colours is being confused.
 
-### D. 评测驱动的工作方式
-- 每项改动都要在留出集上量化前后效果，没有提升或有退步的不合入。
-- 评测自动输出错误分类报告：上标、下标、希腊字母、小数点、漏字、多字、串行、颜色混淆、样式漏检，按出现次数排序，决定下一步优先修哪类。
-- dev 集用于调参；留出集只看汇总指标；冻结集只在 N8 测一次。
+### D. An evaluation-driven way of working
+- Every change must quantify its before/after effect on the held-out set; changes without improvement or with a regression are not merged.
+- The evaluation automatically outputs an error classification report: superscripts, subscripts, Greek letters, decimal points, missing characters, extra characters, crossed lines, colour confusion, missed styles, sorted by number of occurrences, to decide which kind to fix first next.
+- The dev set is used for tuning; the held-out set is looked at only for aggregate metrics; the frozen set is scored only once at N8.
 
-### E. 新测试数据（从网上找，开放许可）
-- 新冻结集约 10–12 张，扩充的非冻结留出集约 10 张，来源和许可记录在 SOURCES.md。
-- 尽量覆盖：黑板粉笔（白色和彩色）；白板反光和逆光；横线纸和方格纸上的蓝、黑、红圆珠笔；多色荧光笔；平板或 iPad 手写截图；倾斜、透视、低光拍摄；双栏和多块分区的板书；含坐标图、流程图、表格的笔记；中英混写；大量公式（积分、矩阵、求和、希腊字母、上下标）。
-- 每张都写参考答案：文字、公式、逐词颜色、样式、箭头、图形类型、版面分节。
+### E. New test data (found online, openly licensed)
+- A new frozen set of about 10–12 images and an expanded non-frozen held-out set of about 10 images, with sources and licences recorded in SOURCES.md.
+- Cover as much as possible: blackboard chalk (white and coloured); whiteboard glare and backlighting; blue, black and red ballpoint on lined and squared paper; multi-colour highlighters; tablet or iPad handwriting screenshots; tilted, perspective and low-light shots; board writing in two columns and in several blocks; notes with coordinate plots, flowcharts and tables; mixed Chinese and English; lots of formulas (integrals, matrices, sums, Greek letters, super- and subscripts).
+- Write a reference answer for each: text, formulas, per-word colour, styles, arrows, figure types, layout sections.
 
-## 4.7 进度记录（每个里程碑的交付说明）
+## 4.7 Progress record (delivery notes for each milestone)
 
-**交付说明（全部在 main 本地提交，最后一次性推送；提交不带任何署名）**
-- N0 ✅ `6eae007`：iter4 新照片（web 6 张、frozen2 6 张，另有 2 张无法写可靠参考答案、处理前已剔除，见 SOURCES.md）、参考答案、笔颜色混淆矩阵、误上色率、错误类型统计；删除诊断 PDF 模式、ensemble/vision/tesseract OCR、手工校正文件和旧评测脚本。
-- N2 `85a6cbb`：白平衡后按笔的身份渲染标准色（`--color-mode source` 保留原色），荧光笔映射为标准荧光色；dev 参考答案修正（slice-rank 白板底部两行是红色），因此 dev 彩色词由 20 个变为 30 个。`ce4fdb0`：蓝/紫色相分界 247°。`2c6ee72`：图内标签按行着色，调色板用整页文字拟合。
-- N1/N3 `09ea78b`：两半黑板逐栏读（标题行下方也适用）、旁注标签放在所在行之前、边注只取同一竖列、丢弃只有标点的裁剪。`705f797`：页内一致性（页内已有 b_k 时 6_k→b_k，Ω 旁 θ→Θ，β、γ 同式时 a→α），array 列数按实际单元格放宽。`e269eea`：保留为图片的图形内的文字由 VLM 读出、与 OCR 字母核对后作为图注。`5f36d42`、`a1bb774`：黑板按“纸面视图”（Lab 亮度反转、色相不变）做墨迹、颜色、标记检测，并以此送 VLM 和生成图形裁剪。
-- N4 `6e9ae6e`：从直线笔画找框（去掉相连的粉笔字、竖线和板边），同色笔合并为一个框；墨迹行数与转写行数不符时按 OCR 行放置。dev 箭头仍为 3/4。
-- N5 `863b962`：从同一点出发的向量共用一个尾点，并吸附到曲线上；图内标签见 N1。曲线方向标记的检测器找不到 V 形（被曲线笔画吞没），已删除；flow 图未做。
-- N6 ❌：把图形旁边的文字从包围它的文字区域中按行拆出、单独成组以便并排，结果阅读顺序变差（lecture26 CER 0.014→0.066）且仍未并排，已回退。缩进分级、c_a≠0、对齐链本轮未完成。
-- N7 ✅ `3719019`：只保留一套箭头检测，删除旧的 annotation_arrows.py（在全部 23 张评测照片上输出完全相同）；测试 134 个全过。
-- 被否决的尝试（均在评测集上量化后否决）：Qwen3-VL-8B 作为第二校验器按行投票（dev CER 0.1109 对 0.1062、h1–h5 公式 64 对 66、外部照片无提升、一张冻结照片 LaTeX 失败，且更慢）；按墨迹投影或 OCR 行切条送 VLM（切点不可靠，模块已删除）；重叠去重（阅读顺序变差）。
-- 暂停与重启：12/7 按 Sumana 要求暂停全部前台与后台运行，重启后 web 基线整组重跑。
+**Delivery notes (all committed locally on main, pushed once at the end; commits carry no attribution)**
+- N0 ✅ `6eae007`: the iter4 new photos (6 web, 6 frozen2; another 2 for which no reliable reference answer could be written were dropped before processing, see SOURCES.md), reference answers, the pen-colour confusion matrix, the miscolouring rate, error type statistics; deleted the diagnostic PDF mode, ensemble/vision/tesseract OCR, manual correction files and the old evaluation scripts.
+- N2 `85a6cbb`: after white balance, render standard colours by the pen's identity (`--color-mode source` keeps the original colours), and highlighters map to standard highlighter colours; dev reference fix (the bottom two lines of the slice-rank whiteboard are red), so dev coloured words go from 20 to 30. `ce4fdb0`: the blue/purple hue boundary at 247°. `2c6ee72`: figure labels coloured by line, and the palette fitted on the whole page's writing.
+- N1/N3 `09ea78b`: boards with two halves read column by column (also below a title row), side labels placed before the line they belong to, margin notes taken only from one vertical stack, crops containing only punctuation dropped. `705f797`: in-page consistency (6_k→b_k when the page already has b_k, θ→Θ beside Ω, a→α when β and γ are in the same formula), array column count widened to the actual cells. `e269eea`: the writing inside figures kept as images is read by the VLM and, after checking against the OCR letters, kept as a caption. `5f36d42`, `a1bb774`: blackboards use a "paper view" (Lab lightness inverted, hue unchanged) for ink, colour and mark detection, and this view is also sent to the VLM and used to generate the figure crops.
+- N4 `6e9ae6e`: frames found from straight strokes (with the attached chalk writing, vertical lines and board edges removed), pens of the same colour merged into one frame; ink placed on OCR lines when the number of ink rows does not match the number of transcribed lines. dev arrows are still 3/4.
+- N5 `863b962`: vectors starting from the same point share one tail, snapped onto the curve; figure labels see N1. The detector for curve direction marks cannot find the V shapes (they are swallowed by the curve's strokes) and was deleted; flow figures were not done.
+- N6 ❌: splitting the text beside a figure out of the text region that encloses it, line by line, into a group of its own so it could be placed side by side made the reading order worse (lecture26 CER 0.014→0.066) and still did not place it side by side, so it was reverted. Indentation levels, c_a≠0 and alignment chains were not completed this round.
+- N7 ✅ `3719019`: only one arrow detector kept; the old annotation_arrows.py deleted (output identical on all 23 evaluation photos); all 134 tests pass.
+- Rejected attempts (all rejected after being quantified on the evaluation sets): Qwen3-VL-8B as a second verifier with a line-by-line vote (dev CER 0.1109 vs 0.1062, h1–h5 formulas 64 vs 66, no gain on external photos, a LaTeX failure on one frozen photo, and slower); cutting strips by ink projection or OCR lines for the VLM (unreliable cut points, the module was deleted); overlap deduplication (reading order got worse).
+- Pause and restart: on 12/7 all foreground and background runs were paused at Sumana's request, and after the restart the web baseline was rerun as a whole set.
 
-**N8 全量评测（之前 = 5ad19ef，之后 = 本轮最终代码；同一 OCR/版面缓存，4B 校验器）**
-| 集合（张数） | CER | 公式 | 笔颜色准确率 | 彩色词召回 | 彩色词精度 |
+**N8 full evaluation (before = 5ad19ef, after = this round's final code; the same OCR/layout cache, 4B verifier)**
+| Set (images) | CER | Formulas | Pen-colour accuracy | Coloured-word recall | Coloured-word precision |
 |---|---|---|---|---|---|
-| dev（5） | 0.1076 → 0.1062 | 73 → 75 /98 | 0.994 → 0.977 | 0.87 → 0.73 | 1.00 → 0.82 |
-| h1–h5（5） | 0.0588 → 0.0557 | 66 → 65 /75 | 0.983 → 0.985 | 0.94 → 0.95 | 0.98 → 0.98 |
-| local（2） | 0.0789 → 0.0789 | 9 → 9 /14 | 0.977 → 0.977 | 0.94 → 0.94 | 1.00 → 1.00 |
-| external（7） | 0.373 → 0.310 | 56 → 58 /84 | 0.951 → 0.944 | 0.73 → 0.69 | 0.96 → 0.94 |
-| frozen（4） | 0.525 → 0.515 | 16 → 17 /25 | 0.380 → 0.984 | 0.00 → 0.97 | 0.00 → 0.97 |
-| heldout_all（18） | 0.2664 → 0.2362 | 147 → 149 /198 | 0.910 → 0.970 | 0.67 → 0.90 | 0.97 → 0.98 |
-| web（6） | 0.1522 → 0.1522 | 6 → 6 /9 | 0.719 → 0.769 | 0.65 → 0.73 | 0.67 → 0.75 |
-| frozen2（6，只测一次） | 0.2924 → 0.3441 | 20 → 19 /21 | 0.456 → 0.562 | 0.15 → 0.41 | 0.16 → 0.34 |
+| dev (5) | 0.1076 → 0.1062 | 73 → 75 /98 | 0.994 → 0.977 | 0.87 → 0.73 | 1.00 → 0.82 |
+| h1–h5 (5) | 0.0588 → 0.0557 | 66 → 65 /75 | 0.983 → 0.985 | 0.94 → 0.95 | 0.98 → 0.98 |
+| local (2) | 0.0789 → 0.0789 | 9 → 9 /14 | 0.977 → 0.977 | 0.94 → 0.94 | 1.00 → 1.00 |
+| external (7) | 0.373 → 0.310 | 56 → 58 /84 | 0.951 → 0.944 | 0.73 → 0.69 | 0.96 → 0.94 |
+| frozen (4) | 0.525 → 0.515 | 16 → 17 /25 | 0.380 → 0.984 | 0.00 → 0.97 | 0.00 → 0.97 |
+| heldout_all (18) | 0.2664 → 0.2362 | 147 → 149 /198 | 0.910 → 0.970 | 0.67 → 0.90 | 0.97 → 0.98 |
+| web (6) | 0.1522 → 0.1522 | 6 → 6 /9 | 0.719 → 0.769 | 0.65 → 0.73 | 0.67 → 0.75 |
+| frozen2 (6, scored once) | 0.2924 → 0.3441 | 20 → 19 /21 | 0.456 → 0.562 | 0.15 → 0.41 | 0.16 → 0.34 |
 
-dev 保真度：样式 8/8、版面错误 0/9、矢量图 4/4 保持；箭头仍 3/4。dev 彩色词下降来自 slice-rank 白板：深蓝笔与黑笔落在同一暗色笔簇（实测 #404250，近灰），白平衡后判为蓝，几个黑色公式变蓝，底部两行红字未检出；需要按笔画的分类器，阈值规则会把 h5 的蓝色圆珠笔也变成黑色，因此未改。
+dev fidelity: styles 8/8, layout errors 0/9 and vector figures 4/4 kept; arrows still 3/4. The drop in dev coloured words comes from the slice-rank whiteboard: the dark blue pen and the black pen fall into the same dark pen cluster (measured #404250, close to grey), which is judged blue after white balance, so a few black formulas turn blue and the red writing in the bottom two lines is not detected; it needs a per-stroke classifier, and a threshold rule would also turn h5's blue ballpoint black, so it was not changed.
 
-**硬性验收标准达成情况**
-- 达到：横线纸上的蓝色圆珠笔判为蓝色（h5 87/93、冻结集作业页 73/75）；笔颜色身份准确率 0.970（≥ 0.96）；误上色 0.55%（≤ 1.5%）；dev 样式 8/8、版面错误 0。
-- 未达到：heldout_all CER 0.236（目标 ≤ 0.15）、公式 149/198（≥ 175）、彩色词召回 0.898（≥ 0.90，差一点）；外部照片 CER 0.310（≤ 0.20）；h1–h5 CER 0.056（≤ 0.04）、公式 65/75（≥ 70）；dev 公式 75/98（≥ 90）；dev 箭头 3/4（≥ 4/4）。
-- frozen2（只测一次，测后未做任何改动）：公式 19/21（90%，达到 ≥ 75%）；CER 0.344（未达到 ≤ 0.25，且比基线 0.292 差，主要是彩色粉笔照片 f04 从 0.37 变为 0.72，可能与黑板裁剪改为“纸面视图”送 VLM 有关）；两张红粉笔照片彩色词 f04 从 0/12 到 12/12、f05 从 0/8 到 7/7（对齐数）；两张照片的蓝笔仍判为黑，绿色底的数字截图 f07 黑字被染成绿色（误上色 0.35）。
-- 剩余主要错误是模型层面的：上标丢失（h4 的 7^3 读成 7 3）、黑板上的张量指标、粉笔字、杂乱白板被切碎。本地可用的更强模型（Qwen3-VL-8B）作为替换（Iteration 3）和第二票（本轮）都没有更好；下一步需要更强的识别模型或只在分歧 token 上的定向复读，而不是更多页面规则。
-- 耗时（M1 Pro 16 GB，web 6 张冷启动、空缓存）：之前 1148 s（每页 215 s），之后 1302 s（每页 241 s，+13%），增加的是图内文字的 VLM 读取和黑板裁剪的重读；冷启动结果与缓存重渲染的分数完全一致。
+**Hard acceptance criteria achieved**
+- Met: blue ballpoint on lined paper judged blue (h5 87/93, the frozen set's homework page 73/75); pen-colour identity accuracy 0.970 (≥ 0.96); miscolouring 0.55% (≤ 1.5%); dev styles 8/8, layout errors 0.
+- Not met: heldout_all CER 0.236 (target ≤ 0.15), formulas 149/198 (≥ 175), coloured-word recall 0.898 (≥ 0.90, just short); external photos CER 0.310 (≤ 0.20); h1–h5 CER 0.056 (≤ 0.04), formulas 65/75 (≥ 70); dev formulas 75/98 (≥ 90); dev arrows 3/4 (≥ 4/4).
+- frozen2 (scored only once, no change made after scoring): formulas 19/21 (90%, meeting ≥ 75%); CER 0.344 (not meeting ≤ 0.25, and worse than the baseline 0.292, mainly the coloured-chalk photo f04 going from 0.37 to 0.72, possibly related to blackboard crops being sent to the VLM as the "paper view"); coloured words on the two red-chalk photos: f04 from 0/12 to 12/12, f05 from 0/8 to 7/7 (aligned counts); on two photos the blue pen is still judged black, and on the green-background digital screenshot f07 the black writing is coloured green (miscolouring 0.35).
+- The main remaining errors are at the model level: lost superscripts (h4's 7^3 read as 7 3), tensor indices on blackboards, chalk writing, cluttered whiteboards cut into fragments. The stronger locally available model (Qwen3-VL-8B) was not better either as a replacement (Iteration 3) or as a second vote (this round); the next step needs a stronger recognition model or targeted re-reading only on disagreeing tokens, rather than more page rules.
+- Time (M1 Pro 16 GB, the 6 web photos, cold start, empty cache): before 1148 s (215 s per page), after 1302 s (241 s per page, +13%); the increase is the VLM reading of the writing inside figures and the re-reading of blackboard crops; the cold-start results score exactly the same as the cached re-render.
 
 
 ---
 
-# Iteration 5　第五轮计划：用更强的模型和分歧定向复读提高识别率（颜色、文字、公式）
+# Iteration 5 Fifth-round plan: raising recognition accuracy (colour, text, formulas) with stronger models and disagreement-targeted re-reading
 
-> 状态：**12/7 已由 Sumana 批准（决定见 5.13），由同学负责实现**（交接说明见 5.14）。本计划由 Sumana 推送到 GitHub。12/7 依据 Sumana 的要求制定：两条路线（换更强的识别模型；在结果不一致的地方定向复读）都要做，目标是提高颜色、文字、公式的识别率，并完成 Iteration 4 未完成的优化。
-> 依据：Iteration 4 最终评测（`pipeline/evaluation/iter4/results/`、4.7 节、`pipeline/development_history/07-accuracy.md`），以及 12/7 的模型调研（5.3 节，来源链接附在表中，未经本地实测的数字一律标为“待 P0/P1 实测”）。
+> Status: **approved by Sumana on 12/7 (decisions in 5.13), to be implemented by a classmate** (handoff notes in 5.14). Sumana pushes this plan to GitHub. Drawn up on 12/7 at Sumana's request: both routes (switching to stronger recognition models; targeted re-reading where the results disagree) are to be done, with the goal of raising the recognition accuracy of colour, text and formulas, and completing the optimisations left unfinished in Iteration 4.
+> Basis: the Iteration 4 final evaluation (`pipeline/evaluation/iter4/results/`, section 4.7, `pipeline/development_history/07-accuracy.md`), and the model survey of 12/7 (section 5.3, with source links in the table; every number not measured locally is marked "to be measured in P0/P1").
 
-## 5.1 现状与问题分析（Iteration 4 最终数字）
+## 5.1 Current state and problem analysis (Iteration 4 final numbers)
 
-**硬性目标与现状**（目标沿用 Iteration 4，不降低）：
-| 指标 | 目标 | Iteration 4 结果 | 差距 |
+**Hard targets and current state** (targets carried over from Iteration 4, not lowered):
+| Metric | Target | Iteration 4 result | Gap |
 |---|---|---|---|
-| heldout_all（18 张）CER | ≤ 0.15 | 0.236 | −0.086 |
-| heldout_all 公式完全匹配 | ≥ 175/198 | 149/198 | 26 个 |
-| heldout_all 彩色词召回 | ≥ 0.90 | 0.898 | 差一点 |
-| 外部照片 CER | ≤ 0.20 | 0.310 | −0.11 |
+| heldout_all (18 images) CER | ≤ 0.15 | 0.236 | −0.086 |
+| heldout_all formula exact match | ≥ 175/198 | 149/198 | 26 |
+| heldout_all coloured-word recall | ≥ 0.90 | 0.898 | just short |
+| External photos CER | ≤ 0.20 | 0.310 | −0.11 |
 | h1–h5 CER | ≤ 0.04 | 0.056 | −0.016 |
-| h1–h5 公式 | ≥ 70/75 | 65/75 | 5 个 |
-| dev 公式 | ≥ 90/98 | 75/98 | 15 个 |
-| dev 箭头 | ≥ 4/4 | 3/4 | 1 条 |
-| dev 彩色词召回 / 精度 | 不退步（Iteration 3：0.87 / 1.00） | 0.73 / 0.82 | 退步 |
-| frozen2 CER | ≤ 0.25 | 0.344（基线 0.292） | 退步 |
+| h1–h5 formulas | ≥ 70/75 | 65/75 | 5 |
+| dev formulas | ≥ 90/98 | 75/98 | 15 |
+| dev arrows | ≥ 4/4 | 3/4 | 1 |
+| dev coloured-word recall / precision | No regression (Iteration 3: 0.87 / 1.00) | 0.73 / 0.82 | Regressed |
+| frozen2 CER | ≤ 0.25 | 0.344 (baseline 0.292) | Regressed |
 
-**错误类型统计**（评测脚本 error_types，按出现次数）：
-- heldout_all：下标缺失 379、字母错 258、下标多余 206、字母多余 140、字母缺失 117、上标多余 91、下标错 68、小数点错 59、上标错 39、数字错 36。其中冻结集（4 张）贡献了字母错 203、下标缺失 160（粉笔照片整体读错），外部照片贡献了下标缺失 212、下标多余 199、小数点错 58（张量指标、远拍小字）。
-- dev：上标多余 83、字母缺失 45、字母多余 41、上标缺失 41、下标缺失 28、小数点缺失 27。
-- web：小数点缺失 25、下标错 19、小数点多余 15。
-- frozen2（已测过一次，只看汇总）：字母多余 112、数字缺失 83、小数点多余 66、希腊字母错 44。
+**Error type statistics** (the evaluation script's error_types, by number of occurrences):
+- heldout_all: subscript missing 379, letter wrong 258, subscript extra 206, letter extra 140, letter missing 117, superscript extra 91, subscript wrong 68, decimal point wrong 59, superscript wrong 39, digit wrong 36. Of these, the frozen set (4 images) contributes letter wrong 203 and subscript missing 160 (chalk photos read wrong as a whole), and the external photos contribute subscript missing 212, subscript extra 199 and decimal point wrong 58 (tensor indices, small writing photographed from afar).
+- dev: superscript extra 83, letter missing 45, letter extra 41, superscript missing 41, subscript missing 28, decimal point missing 27.
+- web: decimal point missing 25, subscript wrong 19, decimal point extra 15.
+- frozen2 (already scored once, aggregate only): letter extra 112, digit missing 83, decimal point extra 66, Greek letter wrong 44.
 
-**颜色混淆**（参考 > 输出）：
-- dev：红>黑 12、黑>蓝 7（slice-rank 白板深蓝笔与黑笔同簇）。
-- heldout_all：紫>黑 14、蓝>黑 9、绿>黑 6。
-- web：绿>青 12、黑>蓝 7、蓝>黑 5。
-- frozen2：黑>绿 42（绿色底的数字截图 f07）、蓝>黑 23、黄>绿 12。
+**Colour confusion** (reference > output):
+- dev: red>black 12, black>blue 7 (the slice-rank whiteboard's dark blue pen and black pen in the same cluster).
+- heldout_all: purple>black 14, blue>black 9, green>black 6.
+- web: green>cyan 12, black>blue 7, blue>black 5.
+- frozen2: black>green 42 (the green-background digital screenshot f07), blue>black 23, yellow>green 12.
 
-**归因**：
-1. 公式与指标：上标、下标、小数点、张量指标是最大类。典型例子：h4 的 `7^3` 读成 `7 3`、`7^m` 读成 `7 m`，GLM 草稿和 4B 校验器都没纠正。远拍小字、粉笔细笔画下，上下标位置信息丢失。
-2. 文字：粉笔照片和杂乱白板。区域被切碎、顺序错乱，VLM 在大区域里漏行、串行。
-3. 颜色：深蓝与黑在同一暗色笔簇中，靠整簇白平衡判定身份，没有按笔画的证据。彩色背景（数字截图）被当成墨迹。粉笔照片的“纸面视图”裁剪送 VLM 后，f04 的文字变差（0.37→0.72）。
-4. 模型：目前只有 GLM-OCR（0.9B）+ Qwen3-VL-4B（4bit）。Qwen3-VL-8B 无论作为替换（Iteration 3）还是第二票（Iteration 4）都没有更好。说明“更大的同族模型”不够，需要换模型族，或者把模型用在分歧处。
+**Attribution of causes**:
+1. Formulas and indices: superscripts, subscripts, decimal points and tensor indices are the largest category. Typical examples: h4's `7^3` read as `7 3` and `7^m` read as `7 m`, corrected by neither the GLM draft nor the 4B verifier. With small writing photographed from afar and thin chalk strokes, the position information of super- and subscripts is lost.
+2. Text: chalk photos and cluttered whiteboards. Regions are cut into pieces with scrambled order, and the VLM drops and crosses lines in large regions.
+3. Colour: dark blue and black are in the same dark pen cluster, and the identity is judged by white-balancing the whole cluster, with no per-stroke evidence. Coloured backgrounds (digital screenshots) are taken as ink. After "paper view" crops of chalk photos were sent to the VLM, f04's text got worse (0.37→0.72).
+4. Models: currently there are only GLM-OCR (0.9B) + Qwen3-VL-4B (4bit). Qwen3-VL-8B was not better either as a replacement (Iteration 3) or as a second vote (Iteration 4). This shows that "a larger model of the same family" is not enough; a different model family is needed, or the models must be applied where there is disagreement.
 
-## 5.2 两条路线的总体设计
+## 5.2 Overall design of the two routes
 
-- **路线 A：更强的识别模型。** 用统一的评测协议（5.4）对候选模型做“擂台赛”，按角色选型：草稿、校验、第三读者（只在分歧处读）、公式专家。只有在留出数据上确实更好、且在内存和时间预算内的模型才启用。
-- **路线 B：分歧定向复读。** 对每个区域收集多个候选（GLM、4B、新模型、公式专家、OCR）。找出它们不一致的 token 或行，以及即使一致也属于高风险类别的符号（上下标、小数点、张量指标、形近希腊字母）。把这些位置放大裁剪后定向复读，再用“渲染比对 + 投票 + 页内一致性”选出最终答案（5.5）。
-- 两条路线共用一套候选缓存和选择器：新模型既可以整体替换，也可以只作为分歧处的裁判。
+- **Route A: stronger recognition models.** Run a "bake-off" of the candidate models with a uniform evaluation protocol (5.4), selecting by role: draft, verifier, third reader (reads only where there is disagreement), formula specialist. Only models that are truly better on held-out data, and within the memory and time budget, are enabled.
+- **Route B: disagreement-targeted re-reading.** Collect several candidates for each region (GLM, 4B, the new model, the formula specialist, OCR). Find the tokens or lines on which they disagree, plus symbols that belong to high-risk categories even when they agree (super/subscripts, decimal points, tensor indices, look-alike Greek letters). Re-read these positions in enlarged crops, then choose the final answer by "render comparison + voting + in-page consistency" (5.5).
+- The two routes share one candidate cache and selector: a new model can either replace a stage entirely or act only as the judge where there is disagreement.
 
-## 5.3 候选模型调研（12/7，需在 P0/P1 本地实测）
+## 5.3 Candidate model survey (12/7, to be measured locally in P0/P1)
 
-内存按 16 GB 统一内存估算：任一时刻只加载一个 VLM，Paddle OCR/版面约 1.5 GB。速度为相对当前 4B 校验器的粗估，以 P1 实测为准。
+Memory is estimated for 16 GB of unified memory: only one VLM is loaded at any time, and Paddle OCR/layout takes about 1.5 GB. Speeds are rough estimates relative to the current 4B verifier; the P1 measurements are what counts.
 
-| 模型 | 规模 / 量化 | 内存（估） | 速度（估） | 许可 | 擅长 | 来源 |
+| Model | Size / quantisation | Memory (est.) | Speed (est.) | Licence | Good at | Source |
 |---|---|---|---|---|---|---|
-| GLM-OCR（现用草稿） | 0.9B | ~2 GB | 基准 | MIT | 版面文字、公式 | [GitHub](https://github.com/zai-org/GLM-OCR) |
-| Qwen3-VL-4B 4bit（现用校验） | 4B / 4bit | ~2.3–3 GB | 基准 | Apache-2.0 | 通用、手写 | [MLX 4bit](https://huggingface.co/Xylolabs/Qwen3-VL-4B-Instruct-MLX-4bit) |
-| Qwen3.5-9B（原生多模态） | 9B / 4bit | ~6.6 GB | 约 2× 4B | Apache-2.0（据报道，待核实） | 通用视觉、数学推理、手写 | [介绍](https://rits.shanghai.nyu.edu/ai/qwen-3-5-small-models-9b-parameters-that-beat-120b/)、[评测](https://synapsewire.com/en/posts/qwen3-5-small-models-2b-4b-9b-review/) |
-| Qwen3.5-4B | 4B / 4bit | ~3.4 GB | ≈ 4B | Apache-2.0（待核实） | 可直接替换现 4B 校验器 | 同上 |
-| PaddleOCR-VL-1.6 | 0.9B / MLX 5–8bit（6bit 与 8bit 质量相当，4bit 在难字上易循环） | ~1–2 GB | 快 | Apache-2.0（待核实） | 文档解析、公式（OmniDocBench 96.34，公式 CDM 97.53，印刷体），无手写评测 | [MLX 5bit](https://huggingface.co/mlx-community/PaddleOCR-VL-1.6-5bit)、[Apple Silicon 教程](https://www.paddleocr.ai/v3.7.0/en/version3.x/pipeline_usage/PaddleOCR-VL-Apple-Silicon.html)、[论文](https://arxiv.org/pdf/2606.03264) |
-| MinerU2.5-Pro-2605 | 1.2B / bf16 | ~3 GB | 快 | 待核实（来源不一致） | 文档解析、公式（OmniDocBench ~95.7，公式 97.45） | [HF](https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B)、[论文](https://arxiv.org/pdf/2604.04771) |
-| dots.mocr | 3B / bf16（可转 4bit） | ~6 GB（4bit ~2 GB） | 中 | MIT | 多语言文档、olmOCR-Bench 83.9 | [HF](https://huggingface.co/rednote-hilab/dots.mocr) |
-| olmOCR 2 | 7B（Qwen2.5-VL 微调）/ 4bit | ~4.5–5 GB | 慢 | Apache-2.0 | 文档 OCR、公式；草书手写评测前三 | [论文](https://arxiv.org/pdf/2510.19817) |
-| Chandra OCR 2 | ~5B / MLX 8bit | ~6 GB | 慢 | 修改版 OpenRAIL-M（个人与研究可用，商业受限） | 手写、手写公式、表格（自报 olmOCR-Bench ~85.8） | [GitHub](https://github.com/datalab-to/chandra)、[MLX 8bit](https://huggingface.co/jwindle47/chandra-ocr-2-8bit-mlx) |
-| LightOnOCR | 1B | ~2 GB | 快 | 待核实 | 端到端多语言 OCR | [论文](https://arxiv.org/pdf/2601.14251) |
-| Uni-MuMER | Qwen2.5-VL-3B 全量微调 / 可转 4bit | ~2–3 GB | 中 | 代码与模型开源（许可待核实） | 手写公式专用（CROHME 平均 ExpRate 79.74%） | [论文](https://arxiv.org/abs/2505.23566) |
+| GLM-OCR (current draft) | 0.9B | ~2 GB | Baseline | MIT | Layout text, formulas | [GitHub](https://github.com/zai-org/GLM-OCR) |
+| Qwen3-VL-4B 4bit (current verifier) | 4B / 4bit | ~2.3–3 GB | Baseline | Apache-2.0 | General, handwriting | [MLX 4bit](https://huggingface.co/Xylolabs/Qwen3-VL-4B-Instruct-MLX-4bit) |
+| Qwen3.5-9B (natively multimodal) | 9B / 4bit | ~6.6 GB | About 2× 4B | Apache-2.0 (reported, to be verified) | General vision, mathematical reasoning, handwriting | [Introduction](https://rits.shanghai.nyu.edu/ai/qwen-3-5-small-models-9b-parameters-that-beat-120b/), [review](https://synapsewire.com/en/posts/qwen3-5-small-models-2b-4b-9b-review/) |
+| Qwen3.5-4B | 4B / 4bit | ~3.4 GB | ≈ 4B | Apache-2.0 (to be verified) | Can directly replace the current 4B verifier | Same as above |
+| PaddleOCR-VL-1.6 | 0.9B / MLX 5–8bit (6bit has quality equal to 8bit; 4bit tends to loop on hard characters) | ~1–2 GB | Fast | Apache-2.0 (to be verified) | Document parsing, formulas (OmniDocBench 96.34, formula CDM 97.53, printed), no handwriting evaluation | [MLX 5bit](https://huggingface.co/mlx-community/PaddleOCR-VL-1.6-5bit), [Apple Silicon tutorial](https://www.paddleocr.ai/v3.7.0/en/version3.x/pipeline_usage/PaddleOCR-VL-Apple-Silicon.html), [paper](https://arxiv.org/pdf/2606.03264) |
+| MinerU2.5-Pro-2605 | 1.2B / bf16 | ~3 GB | Fast | To be verified (sources disagree) | Document parsing, formulas (OmniDocBench ~95.7, formulas 97.45) | [HF](https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B), [paper](https://arxiv.org/pdf/2604.04771) |
+| dots.mocr | 3B / bf16 (can be converted to 4bit) | ~6 GB (4bit ~2 GB) | Medium | MIT | Multilingual documents, olmOCR-Bench 83.9 | [HF](https://huggingface.co/rednote-hilab/dots.mocr) |
+| olmOCR 2 | 7B (Qwen2.5-VL fine-tune) / 4bit | ~4.5–5 GB | Slow | Apache-2.0 | Document OCR, formulas; top three in a cursive handwriting evaluation | [Paper](https://arxiv.org/pdf/2510.19817) |
+| Chandra OCR 2 | ~5B / MLX 8bit | ~6 GB | Slow | Modified OpenRAIL-M (personal and research use allowed, commercial use restricted) | Handwriting, handwritten formulas, tables (self-reported olmOCR-Bench ~85.8) | [GitHub](https://github.com/datalab-to/chandra), [MLX 8bit](https://huggingface.co/jwindle47/chandra-ocr-2-8bit-mlx) |
+| LightOnOCR | 1B | ~2 GB | Fast | To be verified | End-to-end multilingual OCR | [Paper](https://arxiv.org/pdf/2601.14251) |
+| Uni-MuMER | Qwen2.5-VL-3B full fine-tune / can be converted to 4bit | ~2–3 GB | Medium | Code and models open source (licence to be verified) | Dedicated to handwritten formulas (CROHME average ExpRate 79.74%) | [Paper](https://arxiv.org/abs/2505.23566) |
 
-参考：手写理解基准 [WildHandBench](https://arxiv.org/pdf/2608.22959)；按渲染图像打分的公式识别奖励 [From Pixel to Precision（CVPR 2026）](https://openaccess.thecvf.com/content/CVPR2026/papers/Liu_From_Pixel_to_Precision_Enhancing_Handwritten_Mathematical_Expression_Recognition_with_CVPR_2026_paper.pdf)（5.5 渲染比对的思路来源）。
+References: the handwriting understanding benchmark [WildHandBench](https://arxiv.org/pdf/2608.22959); a formula recognition reward that scores by rendered image, [From Pixel to Precision (CVPR 2026)](https://openaccess.thecvf.com/content/CVPR2026/papers/Liu_From_Pixel_to_Precision_Enhancing_Handwritten_Mathematical_Expression_Recognition_with_CVPR_2026_paper.pdf) (the source of the render-comparison idea in 5.5).
 
-**初选**（P1 实测后定）：
-- 通用读者首选 Qwen3.5-9B / Qwen3.5-4B（同族升级，MLX 支持好）。
-- 文档 OCR 首选 PaddleOCR-VL-1.6（小、快、有 MLX，可作为第三读者）。
-- 公式专家首选 Uni-MuMER（专门训练手写公式）。
-- Chandra OCR 2 手写可能最强：纳入擂台赛；若胜出，允许进入默认流程（12/7 已批准）。许可为修改版 OpenRAIL-M（个人与研究可用，商业受限），须在 README 和模型说明中注明。
-- olmOCR 2、dots.mocr、MinerU2.5-Pro 视 MLX 可用性和 P1 的时间预算决定是否进入擂台。
+**Initial picks** (decided after the P1 measurements):
+- General reader: first choice Qwen3.5-9B / Qwen3.5-4B (an upgrade within the same family, good MLX support).
+- Document OCR: first choice PaddleOCR-VL-1.6 (small, fast, has MLX, can serve as the third reader).
+- Formula specialist: first choice Uni-MuMER (trained specifically on handwritten formulas).
+- Chandra OCR 2 may be the strongest on handwriting: it is included in the bake-off; if it wins, it is allowed into the default pipeline (approved on 12/7). Its licence is a modified OpenRAIL-M (personal and research use allowed, commercial use restricted), which must be stated in the README and the model notes.
+- Whether olmOCR 2, dots.mocr and MinerU2.5-Pro enter the bake-off depends on MLX availability and the P1 time budget.
 
-## 5.4 模型擂台赛协议（路线 A）
+## 5.4 Model bake-off protocol (route A)
 
-1. **不重跑 OCR 和版面**：复用 Iteration 4 最终运行的 OCR、版面和区域裁剪（`recognition_regions.json` 和裁剪图）。每个候选模型对同一批裁剪、用同类提示词（文字区域、公式区域、图内标签）各读一次。结果按（模型、裁剪哈希、提示词）缓存在 `data/iter5_runs/cands/`。
-2. **评分方式**：把候选结果替换进区域的校验结果，再走同一套组装（assembly），用 `evaluate_iter3.py` 打分。指标为 CER、WER、公式完全匹配、error_types 各类、颜色指标（确认替换不影响颜色），以及每区域耗时、峰值内存。
-3. **测试的角色**：
-   - (a) 替换 GLM 草稿；
-   - (b) 替换 4B 校验器；
-   - (c) 第三读者，只读分歧处；
-   - (d) 公式专家，只读公式区域和公式行。
-4. **数据使用规则**：
-   - dev 可逐页分析和调参。
-   - h1–h5、local、web 只看汇总。
-   - 外部照片允许逐页做失败分析（与 Iteration 4 相同）。
-   - frozen（Iteration 3）和 frozen2（Iteration 4）都已测过，本轮只作为“汇总回归集”，不逐页查看，不据此调参。
-   - frozen3（5.9）只在 P7 测一次。
-5. **采用规则**：heldout_all 的 CER 或公式有提升，且任何一组的退步都不超过 CER +0.005 或公式 −1，且耗时在预算（5.12）内，才采用。每个候选的结果都记入本部分末尾的执行记录，包括被否决的。
+1. **Do not rerun OCR and layout**: reuse the OCR, layout and region crops of the Iteration 4 final run (`recognition_regions.json` and the crop images). Each candidate model reads the same set of crops once, with the same kinds of prompts (text regions, formula regions, figure labels). Results are cached by (model, crop hash, prompt) in `data/iter5_runs/cands/`.
+2. **Scoring**: substitute the candidate results for the regions' verified results, run the same assembly, and score with `evaluate_iter3.py`. The metrics are CER, WER, formula exact match, each error_types category, the colour metrics (to confirm the substitution does not affect colour), plus time per region and peak memory.
+3. **Roles tested**:
+   - (a) replacing the GLM draft;
+   - (b) replacing the 4B verifier;
+   - (c) third reader, reading only where there is disagreement;
+   - (d) formula specialist, reading only formula regions and formula lines.
+4. **Data usage rules**:
+   - dev may be analysed page by page and used for tuning.
+   - h1–h5, local and web are looked at only in aggregate.
+   - The external photos may be analysed for failures page by page (as in Iteration 4).
+   - frozen (Iteration 3) and frozen2 (Iteration 4) have both already been scored; in this round they serve only as "aggregate regression sets", not looked at page by page and not used for tuning.
+   - frozen3 (5.9) is scored only once, at P7.
+5. **Adoption rule**: adopt only if heldout_all CER or formulas improve, no set regresses by more than CER +0.005 or formulas −1, and the time is within the budget (5.12). Every candidate's results are recorded in the execution record at the end of this part, including the rejected ones.
 
-## 5.5 分歧定向复读设计（路线 B）
+## 5.5 Disagreement-targeted re-reading design (route B)
 
-**1. 候选来源（每个区域、每一行）**：
-- GLM 草稿；
-- 4B（或新）校验器；
-- 第三读者（P1 选出）；
-- 公式专家（只对公式）；
-- PaddleOCR 行文字（只对文字，用于字母层面的核对）。
+**1. Candidate sources (per region, per line)**:
+- the GLM draft;
+- the 4B (or new) verifier;
+- the third reader (chosen in P1);
+- the formula specialist (formulas only);
+- the PaddleOCR line text (text only, for checking at the letter level).
 
-**2. 分歧检测**：
-- 行对齐：按 Iteration 4 的 source_rows / OCR 行把每个候选切成行。行内先把 LaTeX 规范化（与评测脚本同一套规范化），再做 token 级对齐（difflib）。
-- 文字分歧：两个以上候选在某个 token 上不同；或者 VLM 行文字与 OCR 行文字的字母相似度低于阈值（例如 0.7）。
-- 公式分歧：候选的规范化 LaTeX 不同；或者结构不同（上下标层数、分式数、括号数、矩阵行列数）。
-- 高风险类别（即使候选一致也检查）：
-  - 两个数字之间只有空格（`7 3`，可能丢了上标）；
-  - 单字母后紧跟较小的字符（可能是上下标）；
-  - 张量指标 `^{..}{}_{..}`；
-  - 小数点（数字中间的点、逗号）；
-  - 形近希腊字母（α/a、β/B、γ/r、η/n、ν/v）。
-  每类都从像素上核对：对应连通域的基线偏移和字高比。上标的特征是基线明显高于主字、字高约 0.5–0.8 倍。
+**2. Disagreement detection**:
+- Line alignment: cut each candidate into lines by Iteration 4's source_rows / OCR lines. Within a line, first normalise the LaTeX (the same normalisation as the evaluation script), then align at the token level (difflib).
+- Text disagreement: two or more candidates differ on a token; or the letter similarity between the VLM line text and the OCR line text is below a threshold (e.g. 0.7).
+- Formula disagreement: the candidates' normalised LaTeX differs; or the structure differs (number of super/subscript levels, fractions, brackets, matrix rows and columns).
+- High-risk categories (checked even when the candidates agree):
+  - two digits separated only by a space (`7 3`, a superscript may have been lost);
+  - a single letter followed immediately by a smaller character (possibly a super- or subscript);
+  - tensor indices `^{..}{}_{..}`;
+  - decimal points (a dot or comma between digits);
+  - look-alike Greek letters (α/a, β/B, γ/r, η/n, ν/v).
+  Each category is checked on the pixels: the baseline offset and the character-height ratio of the corresponding connected components. A superscript is characterised by a baseline clearly higher than the main character and a character height of about 0.5–0.8 times.
 
-**3. 定向复读**：
-- 裁剪：取分歧所在的行（或公式）的源行框，四周留 0.3 行高的边距。只针对一个符号时，取该符号左右各 2 个字符的窗口。
-- 放大：按测得的字高统一放大，使 x-height 约 40 px（Iteration 4 的 4.6-A5 思路）。长边不超过 1600 px，以控制内存。
-- 黑板和粉笔：原图视图和纸面视图各生成一张裁剪，都作为候选输入（这同时解决 5.6 中纸面视图的取舍）。
-- 提问方式：把候选列给最强的模型，问“图中这一行/这个式子是哪一个，若都不对请写出正确的”，并限制输出长度。对符号级问题，问二选一或多选一（例如“3 是 7 的上标吗”）。
+**3. Targeted re-reading**:
+- Crop: take the source line box of the line (or formula) where the disagreement is, with a margin of 0.3 line heights on all sides. For a single symbol, take a window of 2 characters to the left and right of it.
+- Enlarge: scale uniformly by the measured character height so that the x-height is about 40 px (the idea of Iteration 4's 4.6-A5). The long side is at most 1600 px, to control memory.
+- Blackboards and chalk: generate one crop each from the original view and the paper view, both used as candidate inputs (this also settles the choice of the paper view in 5.6).
+- How to ask: list the candidates for the strongest model and ask "which of these is this line/formula in the image; if none is right, write the correct one", limiting the output length. For symbol-level questions, ask two-choice or multiple-choice questions (e.g. "is 3 a superscript of 7?").
 
-**4. 最终答案的选择**（按顺序）：
-1. **渲染比对**：把每个 LaTeX 候选渲染成图（用现有的 XeLaTeX 批量 standalone 渲染，或更快的 mathtext/KaTeX；P2 测速后定），与原图墨迹二值化后归一到同一高度，计算相似度。相似度由三部分组成：
-   - 列、行投影的结构编辑距离（参照 CVPR 2026 的 Image Matching Score）；
-   - 连通域框的匹配距离（倒角距离）；
-   - 上下标的相对位置。
-2. **投票**：三个以上候选中有两个以上一致、且渲染分数不比最佳候选差超过 δ 时，取多数。文字用字符对齐后的 ROVER 式投票。
-3. **一致性**：页内变量表、已出现的式子（Iteration 4 的 page_consistency）、括号配对、LaTeX 可编译，作为否决条件。
-4. 都无法决定时，保留校验器的结果，并记录在 `automatic_diagnostics.json` 中。
+**4. Choosing the final answer** (in order):
+1. **Render comparison**: render each LaTeX candidate to an image (with the existing XeLaTeX batch standalone rendering, or the faster mathtext/KaTeX; decided after timing in P2), binarise it and the original ink, normalise both to the same height, and compute the similarity. The similarity has three parts:
+   - the structural edit distance of the column and row projections (following CVPR 2026's Image Matching Score);
+   - the matching distance of the connected-component boxes (chamfer distance);
+   - the relative positions of super- and subscripts.
+2. **Voting**: when two or more of three or more candidates agree, and their render score is not worse than the best candidate's by more than δ, take the majority. Text uses ROVER-style voting after character alignment.
+3. **Consistency**: the page's variable table, formulas already seen (Iteration 4's page_consistency), bracket pairing and LaTeX compilability serve as veto conditions.
+4. When nothing can decide, keep the verifier's result and record it in `automatic_diagnostics.json`.
 
-**5. 成本上限**：
-- 每页定向复读不超过 20 次，每次输出不超过 256 token。
-- 所有候选一致、且不属于高风险类别时不复读。
-- 渲染比对每个候选不超过 1 秒。
-- 每页因复读增加的时间不超过 120 秒（`--fast` 时关闭定向复读）。
-- 全部结果按裁剪哈希缓存，`--render-only` 时可复用。
+**5. Cost limits**:
+- At most 20 targeted re-reads per page, each with at most 256 output tokens.
+- No re-read when all candidates agree and the item is not in a high-risk category.
+- Render comparison at most 1 second per candidate.
+- At most 120 seconds of added time per page from re-reading (targeted re-reading is off with `--fast`).
+- All results are cached by crop hash and can be reused with `--render-only`.
 
-## 5.6 颜色识别专项
+## 5.6 Colour recognition programme
 
-1. **按笔画的笔分类器**（解决深蓝与黑、紫与黑、彩色粉笔）：
-   - 笔画：平场后的墨迹连通域，在骨架交叉点处切开。
-   - 特征：白平衡后 Lab 的核心像素中位数（取较暗的核心像素，避开抗锯齿边缘）、彩度、色相、明度、笔画宽度、局部纸色，以及相对本页最暗笔簇的 Δb*、Δa*。
-   - 模型：逻辑回归或小型梯度提升，输出校准后的概率。置信度不够时判为黑色（宁可不上色，不能误上色）。
-2. **标定数据**：
-   - dev 参考答案中的彩色词，通过 OCR 词框映射到笔画；
-   - 合成数据：在干净页面上用不同墨色书写，叠加光照不均、反光、JPEG 压缩和模糊；重点覆盖深蓝/黑、暗红/棕、紫/蓝，以及黑板上的彩色粉笔。
-   - 不用任何留出集和冻结集标定。
-3. **页内一致性**：先得到每个笔画的概率，再在本页暗色笔画的 a*b* 上拟合混合模型（按 BIC 决定笔的个数）。深蓝和黑能否分开，取决于本页暗色笔画在 b* 上是否呈双峰；只有单峰时不拆分，避免把黑字染蓝。
-4. **纸面视图的取舍**：
-   - 纸面视图继续只用于墨迹、颜色、标记检测。
-   - 送 VLM 的裁剪改为“原图视图与纸面视图都作为候选，由 5.5 的选择器决定”，不再固定使用纸面视图（f04 退步的直接修复）。
-   - 验收：Iteration 4 的黑板收益保持（e03、e08），同时 f04 类照片不退步。f04 本身只能在汇总中看到，所以用 dev 和外部照片中的彩色粉笔验证。
-5. **彩色背景**：对数字截图和彩色纸，检测大面积均匀背景，以背景为白点，背景不算墨迹或高亮（f07 类的“黑>绿”）。
-6. **高亮与框的颜色**沿用 Iteration 4，只在笔分类器上线后复查回归。
+1. **Per-stroke pen classifier** (for dark blue vs black, purple vs black, coloured chalk):
+   - Strokes: connected components of the flat-fielded ink, cut at skeleton junctions.
+   - Features: the median of the core pixels in white-balanced Lab (taking the darker core pixels, avoiding anti-aliased edges), chroma, hue, lightness, stroke width, the local paper colour, and Δb*, Δa* relative to the page's darkest pen cluster.
+   - Model: logistic regression or a small gradient boosting model, outputting calibrated probabilities. When the confidence is insufficient, judge black (better not to colour than to colour wrongly).
+2. **Calibration data**:
+   - the coloured words in the dev reference answers, mapped to strokes via the OCR word boxes;
+   - synthetic data: writing in different ink colours on clean pages, overlaid with uneven lighting, glare, JPEG compression and blur; with a focus on dark blue/black, dark red/brown, purple/blue, and coloured chalk on blackboards.
+   - No held-out or frozen set is used for calibration.
+3. **In-page consistency**: first get the probability of each stroke, then fit a mixture model on the a*b* of the page's dark strokes (choosing the number of pens by BIC). Whether dark blue and black can be separated depends on whether the page's dark strokes are bimodal in b*; when unimodal, do not split, to avoid turning black writing blue.
+4. **The choice about the paper view**:
+   - The paper view continues to be used only for ink, colour and mark detection.
+   - The crops sent to the VLM change to "both the original view and the paper view as candidates, decided by the selector of 5.5", no longer using the paper view fixedly (the direct fix of the f04 regression).
+   - Acceptance: Iteration 4's blackboard gains are kept (e03, e08), while photos of the f04 kind do not regress. f04 itself can only be seen in aggregate, so the coloured chalk in dev and the external photos is used for verification.
+5. **Coloured backgrounds**: for digital screenshots and coloured paper, detect a large uniform background, use the background as the white point, and do not count the background as ink or highlight (the "black>green" of the f07 kind).
+6. **Highlight and box colours** stay as in Iteration 4, only re-checked for regressions after the pen classifier goes live.
 
-## 5.7 文字识别专项（粉笔与杂乱白板）
+## 5.7 Text recognition programme (chalk and cluttered whiteboards)
 
-1. **粉笔预处理候选**：原图、纸面视图、CLAHE 增强的灰度图，三者作为候选输入，由 5.5 的选择器和投票决定，不固定用其中一种。
-2. **杂乱白板区域合并**：版面检测切碎的小区域，按行对齐和间距合并为“行块”再送 VLM，减少漏行和串行。合并的依据是 OCR 行的连续性。这是 Iteration 4 被否决的“切条”的反方向：不再切割大区域，而是合并碎片。
-3. **页内词表校正**：用整页各候选读出的词和课程常用术语组成词表，只对低置信、且字形相近的词做受约束的校正。
+1. **Chalk preprocessing candidates**: the original image, the paper view and a CLAHE-enhanced greyscale image, all three as candidate inputs, decided by the selector and voting of 5.5, without fixing on one of them.
+2. **Merging regions on cluttered whiteboards**: small regions fragmented by layout detection are merged into "line blocks" by line alignment and spacing before being sent to the VLM, reducing dropped and crossed lines. The basis for merging is the continuity of OCR lines. This is the opposite direction of the "strip cutting" rejected in Iteration 4: instead of cutting large regions, merge the fragments.
+3. **In-page vocabulary correction**: build a vocabulary from the words read by all candidates on the whole page and common course terms, and make constrained corrections only of words that are low-confidence and have similar glyphs.
 
-## 5.8 Iteration 4 未完成项
+## 5.8 Unfinished Iteration 4 items
 
-1. **N6 版面**：
-   - 并排（图形与旁边的文字）：在 `plan_page` 层面实现“图形感知子栏”。图形占据的行区间内，同一区域中位于图形右侧的行进入右子栏，阅读顺序保持原区域顺序（Iteration 4 的失败在于拆成了独立区域，打乱了顺序）。
-   - 其余：缩进分级、c_a≠0 归位、cases/aligned 对齐链、underbrace。
-   - 验收：dev lecture26 的两处 [8|9]、[7|6] 与文字并排，CER 不退步。
-2. **dev 箭头 4/4**：分析缺失的那一条（起止元素吸附），修正后 arrows 达到 4/4，其他箭头不退步。
-3. **外部照片的框和下划线**（boxes 0/3、underlines 0/8）：
-   - 在 Iteration 4 的直线笔画框检测（已在 `6e9ae6e` 提交）基础上，加入笔分类器给出的笔画颜色，做“同色闭合四边”的检测。
-   - 下划线：在文字行下方找同色水平笔画（考虑倾斜）。
-4. **N5 剩余**：曲线方向标记（改为在骨架分支上找短 V 形，而不是在曲线带内找）、flow 图矢量化（可选，视时间而定）。
-5. **上标丢失、张量指标、粉笔、杂乱白板**：分别由 5.5（高风险类别核对）、5.4（公式专家）、5.7 处理。
+1. **N6 layout**:
+   - Side by side (a figure and the text beside it): implement "figure-aware sub-columns" at the `plan_page` level. Within the range of lines the figure occupies, lines of the same region to the right of the figure go into a right sub-column, keeping the reading order of the original region (Iteration 4's failure was splitting them into separate regions, which scrambled the order).
+   - The rest: indentation levels, putting c_a≠0 in place, cases/aligned alignment chains, underbraces.
+   - Acceptance: the two places [8|9] and [7|6] in dev lecture26 are side by side with the text, with no CER regression.
+2. **dev arrows 4/4**: analyse the missing one (snapping of the start and end elements), and after the fix reach arrows 4/4 with no regression in the other arrows.
+3. **Boxes and underlines on the external photos** (boxes 0/3, underlines 0/8):
+   - Building on Iteration 4's straight-stroke box detection (committed in `6e9ae6e`), add the stroke colour given by the pen classifier and detect "closed quadrilaterals of one colour".
+   - Underlines: look for horizontal strokes of the same colour below text lines (allowing for tilt).
+4. **Remaining N5**: curve direction marks (now looking for short V shapes on skeleton branches instead of inside the curve band), flow-figure vectorisation (optional, depending on time).
+5. **Lost superscripts, tensor indices, chalk, cluttered whiteboards**: handled by 5.5 (high-risk category checks), 5.4 (formula specialist) and 5.7 respectively.
 
-## 5.9 新冻结集 frozen3
+## 5.9 New frozen set frozen3
 
-- 从 Wikimedia Commons 等开放许可来源再找 8–10 张新照片，覆盖：
-  - 彩色粉笔黑板；
-  - 深蓝和黑色混用的白板；
-  - 横线纸上的蓝、黑、红笔；
-  - 含张量、上下标、小数的公式；
-  - 数字截图（彩色背景）；
-  - 杂乱多块白板。
-- 在任何处理之前，按文件名的 sha256 选定，写好参考答案，记录来源和许可。
-- 只在 P7 测一次。测完后不做任何改动，如实报告。
+- Find another 8–10 new photos from openly licensed sources such as Wikimedia Commons, covering:
+  - coloured-chalk blackboards;
+  - whiteboards mixing dark blue and black;
+  - blue, black and red pens on lined paper;
+  - formulas with tensors, super- and subscripts, and decimals;
+  - digital screenshots (coloured backgrounds);
+  - cluttered multi-panel whiteboards.
+- Before any processing, select them by the sha256 of the file name, write the reference answers, and record sources and licences.
+- Scored only once, at P7. No change is made after scoring, and the result is reported truthfully.
 
-## 5.10 验收标准
+## 5.10 Acceptance criteria
 
-**最终（P7）**，沿用 Iteration 4 的硬性标准：
-- heldout_all CER ≤ 0.15，公式 ≥ 175/198，彩色词召回 ≥ 0.90；
-- 外部照片 CER ≤ 0.20；
-- h1–h5 CER ≤ 0.04，公式 ≥ 70/75；
-- dev 公式 ≥ 90/98，样式 8/8，箭头 4/4，版面错误 0；
-- 蓝色圆珠笔仍判为蓝色（h5 ≥ 87/93）。
+**Final (P7)**, carrying over Iteration 4's hard criteria:
+- heldout_all CER ≤ 0.15, formulas ≥ 175/198, coloured-word recall ≥ 0.90;
+- external photos CER ≤ 0.20;
+- h1–h5 CER ≤ 0.04, formulas ≥ 70/75;
+- dev formulas ≥ 90/98, styles 8/8, arrows 4/4, layout errors 0;
+- blue ballpoint still judged blue (h5 ≥ 87/93).
 
-新增：
-- dev 彩色词召回 ≥ 0.87、精度 ≥ 0.95（恢复到 Iteration 3 水平）；
-- heldout_all 彩色词精度 ≥ 0.95，误上色 ≤ 1.5%；
-- 上标、下标、小数点三类错误在 heldout_all 上各减少 ≥ 50%；
-- frozen3：CER ≤ 0.25、公式 ≥ 75%、误上色 ≤ 5%，如实报告。
+New:
+- dev coloured-word recall ≥ 0.87, precision ≥ 0.95 (back to the Iteration 3 level);
+- heldout_all coloured-word precision ≥ 0.95, miscolouring ≤ 1.5%;
+- superscript, subscript and decimal-point errors each reduced by ≥ 50% on heldout_all;
+- frozen3: CER ≤ 0.25, formulas ≥ 75%, miscolouring ≤ 5%, reported truthfully.
 
-**中间目标**（不达标就先分析原因，不往下堆规则）：
-- P1 后（换模型）：heldout_all CER ≤ 0.21，公式 ≥ 158/198。
-- P2 后（定向复读）：CER ≤ 0.19，公式 ≥ 166/198，h1–h5 公式 ≥ 68/75。
-- P3 后（公式专项）：公式 ≥ 172/198，dev 公式 ≥ 85/98。
-- P4 后（颜色）：dev 彩色词召回 ≥ 0.87，heldout_all 召回 ≥ 0.92。
-- P5 后（粉笔、白板）：外部照片 CER ≤ 0.24。
+**Intermediate targets** (if one is not met, analyse the cause first instead of piling on rules):
+- After P1 (switching models): heldout_all CER ≤ 0.21, formulas ≥ 158/198.
+- After P2 (targeted re-reading): CER ≤ 0.19, formulas ≥ 166/198, h1–h5 formulas ≥ 68/75.
+- After P3 (formula programme): formulas ≥ 172/198, dev formulas ≥ 85/98.
+- After P4 (colour): dev coloured-word recall ≥ 0.87, heldout_all recall ≥ 0.92.
+- After P5 (chalk, whiteboards): external photos CER ≤ 0.24.
 
-## 5.11 里程碑（P0…P7）
+## 5.11 Milestones (P0…P7)
 
-每个里程碑完成后：测试全过；留出集不退步（或在 4.7 式的记录中说明）；在 main 上本地提交，不带任何署名。全部完成后一次性推送。
+After each milestone: all tests pass; the held-out set does not regress (or this is explained in a record like 4.7's); commit locally on main without any attribution. After everything is complete, push once.
 
-| 阶段 | 内容 | 交付 | 验收 | 预计时间 |
+| Stage | Content | Deliverables | Acceptance | Expected time |
 |---|---|---|---|---|
-| P0 | 准备：核实各候选的许可和 MLX 可用性并下载（约 25–35 GB，已批准）；擂台赛脚本（候选缓存、替换、打分）；frozen3 选图和参考答案；基线（= Iteration 4 最终） | 候选模型清单（含实测内存）、`data/iter5_runs/` 基线、frozen3 参考答案 | 基线数字与 Iteration 4 完全一致 | 0.5–1 天 |
-| P1 | 模型擂台赛（路线 A），四种角色分别评测 | 每个候选的 CER、公式、错误类型、耗时、内存表，记入执行记录 | 选出各角色的模型；达到 P1 中间目标，或说明原因 | 1.5–2 天（主要是计算） |
-| P2 | 分歧检测、定向复读、渲染比对选择器（路线 B） | 新模块（候选对齐、高风险类别检测、渲染比对、选择器）及单测 | 达到 P2 中间目标；每页增加时间 ≤ 120 s | 2 天 |
-| P3 | 公式专项：公式专家接入、上下标、小数点、张量指标核对 | 公式区域的专家候选、符号级复读 | 达到 P3 中间目标 | 1.5 天 |
-| P4 | 颜色专项：笔画分类器、合成标定、页内混合模型、纸面视图改为候选、彩色背景 | 分类器、标定脚本、合成数据生成器、混淆矩阵对比 | 达到 P4 中间目标；h5 蓝色不退步 | 2 天 |
-| P5 | 粉笔与杂乱白板：多视图候选、碎片合并、页内词表 | 预处理候选、区域合并 | 达到 P5 中间目标 | 1–1.5 天 |
-| P6 | Iteration 4 未完成项：N6 版面、dev 箭头 4/4、外部照片的框和下划线、方向标记 | 版面子栏、箭头修复、框和下划线检测 | dev 版面并排正确且无退步；箭头 4/4 | 2 天 |
-| P7 | 全量评测（frozen3 只测一次）、耗时、文档（README、评测说明、development_history/08）、PLAN 执行记录、推送 | 前后对比表、验收结论、报告材料 | 如实列出达到与未达到的项 | 1 天 |
+| P0 | Preparation: verify each candidate's licence and MLX availability and download them (about 25–35 GB, approved); the bake-off script (candidate cache, substitution, scoring); select the frozen3 images and write their reference answers; baseline (= Iteration 4 final) | Candidate model list (with measured memory), baseline in `data/iter5_runs/`, frozen3 reference answers | Baseline numbers identical to Iteration 4 | 0.5–1 day |
+| P1 | Model bake-off (route A), the four roles evaluated separately | Each candidate's CER, formulas, error types, time and memory, recorded in the execution record | Models chosen for each role; P1 intermediate targets met, or the reasons explained | 1.5–2 days (mostly compute) |
+| P2 | Disagreement detection, targeted re-reading, render-comparison selector (route B) | New modules (candidate alignment, high-risk category detection, render comparison, selector) and unit tests | P2 intermediate targets met; added time per page ≤ 120 s | 2 days |
+| P3 | Formula programme: wiring in the formula specialist; checks of super/subscripts, decimal points and tensor indices | Specialist candidates for formula regions, symbol-level re-reading | P3 intermediate targets met | 1.5 days |
+| P4 | Colour programme: stroke classifier, synthetic calibration, in-page mixture model, the paper view as a candidate, coloured backgrounds | Classifier, calibration script, synthetic data generator, confusion matrix comparison | P4 intermediate targets met; no regression of h5's blue | 2 days |
+| P5 | Chalk and cluttered whiteboards: multi-view candidates, fragment merging, in-page vocabulary | Preprocessing candidates, region merging | P5 intermediate targets met | 1–1.5 days |
+| P6 | Unfinished Iteration 4 items: N6 layout, dev arrows 4/4, boxes and underlines on the external photos, direction marks | Layout sub-columns, arrow fix, box and underline detection | dev layout side by side correctly with no regression; arrows 4/4 | 2 days |
+| P7 | Full evaluation (frozen3 scored only once), timing, documentation (README, evaluation notes, development_history/08), PLAN execution record, push | Before/after table, acceptance conclusions, report material | Criteria met and not met listed truthfully | 1 day |
 
-合计约 11–13 天，其中模型评测和全量运行的计算时间占较大比例，可以放在后台运行。
+About 11–13 days in total, a large share of which is compute time for model evaluation and full runs, which can run in the background.
 
-## 5.12 风险与内存、速度预算
+## 5.12 Risks and the memory and speed budget
 
-- **内存**：16 GB 统一内存。任一时刻只加载一个 VLM（按阶段顺序加载卸载，沿用现有的子进程方式）。9B 4bit 约 6.6 GB，加上 Paddle 约 1.5 GB 和系统占用，可以运行，但不能与其他模型同时驻留。8bit 的 5–7B 模型接近上限，P0 先实测峰值内存，超过 11 GB 的配置不采用。
-- **速度**：Iteration 4 冷启动约每页 241 s。本轮默认模式的预算为每页 ≤ 480 s（≤ 2 倍）；`--fast` 关闭定向复读和第三读者，保持 ≤ 241 s。预算已于 12/7 确认。超出预算的模型即使更准，也只作为可选项，不进入默认流程。
-- **许可**：Chandra OCR 2 是修改版 OpenRAIL-M，限制商业使用。经 12/7 批准，它若胜出可以进入默认流程，但须在 README 中注明许可限制。其他候选为 MIT 或 Apache-2.0（部分待核实）。许可不清的模型不进入默认流程。
-- **不做微调**：12/7 决定本轮不做 LoRA 或其他微调，只使用现成的模型权重。
-- **过拟合**：所有规则和阈值只在 dev、外部照片和合成数据上调；frozen、frozen2 只看汇总，frozen3 只测一次。
-- **评测噪声**：每张照片只有一份参考答案，新集合各 6–10 张。小于 0.005 的 CER 变化不算改进。
-- **模型的“过度纠正”**：大模型倾向于把手写内容“改对”，而不是照抄（有 2026 年的论文讨论这一点）。选择器以图像证据（渲染比对）为准，不只听模型的文本。
-- **磁盘**：候选权重合计约 25–35 GB，放在 `pipeline/models/`（不进 Git）。
+- **Memory**: 16 GB of unified memory. Only one VLM is loaded at any time (loaded and unloaded stage by stage, keeping the existing subprocess approach). A 9B 4bit model is about 6.6 GB; together with about 1.5 GB for Paddle and the system's usage it can run, but it cannot stay resident together with other models. 8bit 5–7B models are close to the limit; P0 first measures peak memory, and configurations above 11 GB are not adopted.
+- **Speed**: Iteration 4's cold start is about 241 s per page. This round's budget for the default mode is ≤ 480 s per page (≤ 2×); `--fast` turns off targeted re-reading and the third reader and stays ≤ 241 s. The budget was confirmed on 12/7. A model over the budget, even if more accurate, is only an option and does not enter the default pipeline.
+- **Licences**: Chandra OCR 2 is a modified OpenRAIL-M, restricting commercial use. As approved on 12/7, it may enter the default pipeline if it wins, but the licence restriction must be stated in the README. The other candidates are MIT or Apache-2.0 (some to be verified). Models with unclear licences do not enter the default pipeline.
+- **No fine-tuning**: decided on 12/7: no LoRA or other fine-tuning in this round; only off-the-shelf model weights are used.
+- **Overfitting**: all rules and thresholds are tuned only on dev, the external photos and synthetic data; frozen and frozen2 are looked at only in aggregate, and frozen3 is scored only once.
+- **Evaluation noise**: each photo has only one reference answer, and the new sets have 6–10 images each. CER changes smaller than 0.005 do not count as improvements.
+- **Models "over-correcting"**: large models tend to "correct" handwritten content rather than copy it (a 2026 paper discusses this). The selector goes by image evidence (render comparison), not just the model's text.
+- **Disk**: the candidate weights total about 25–35 GB, kept in `pipeline/models/` (not in Git).
 
-## 5.13 已确认的决定（12/7，Sumana）
+## 5.13 Confirmed decisions (12/7, Sumana)
 
-1. **速度预算**：默认模式每页最多约 2 倍时间（约 8 分钟一张照片），以换取准确率。`--fast` 保持 Iteration 4 的速度。
-2. **Chandra OCR 2**：纳入擂台赛；若胜出，允许进入默认流程。许可为修改版 OpenRAIL-M（个人与研究可用，商业受限），须在 README 和模型说明中注明。
-3. **不做微调**：本轮不做 LoRA 或其他微调，只使用现成的模型权重。
-4. **下载**：同意下载约 25–35 GB 的候选模型权重。
-5. **frozen3**：8–10 张照片，侧重：
-   - 彩色粉笔黑板；
-   - 深蓝和黑色混用；
-   - 含张量、上下标、小数的公式；
-   - 彩色背景的数字截图；
-   - 杂乱多块白板；
-   - 横线纸上的蓝、黑、红笔。
-6. **旧冻结集**：frozen 和 frozen2 本轮只作为“只看汇总”的回归集，不逐页分析，不据此调参。
+1. **Speed budget**: the default mode may take up to about 2× the time per page (about 8 minutes per photo) in exchange for accuracy. `--fast` keeps Iteration 4's speed.
+2. **Chandra OCR 2**: included in the bake-off; if it wins, it is allowed into the default pipeline. Its licence is a modified OpenRAIL-M (personal and research use allowed, commercial use restricted), which must be stated in the README and the model notes.
+3. **No fine-tuning**: no LoRA or other fine-tuning in this round; only off-the-shelf model weights are used.
+4. **Downloads**: downloading about 25–35 GB of candidate model weights is approved.
+5. **frozen3**: 8–10 photos, focusing on:
+   - coloured-chalk blackboards;
+   - dark blue and black mixed;
+   - formulas with tensors, super- and subscripts, and decimals;
+   - digital screenshots with coloured backgrounds;
+   - cluttered multi-panel whiteboards;
+   - blue, black and red pens on lined paper.
+6. **The old frozen sets**: in this round frozen and frozen2 serve only as "aggregate-only" regression sets, not analysed page by page and not used for tuning.
 
-## 5.14 给实现者的交接说明
+## 5.14 Handoff notes for the implementer
 
-**1. 环境**（Apple Silicon，Python 3.12，需要 XeLaTeX：TeX Live、TinyTeX 或 MacTeX）。从仓库根目录运行：
+**1. Environment** (Apple Silicon, Python 3.12, XeLaTeX required: TeX Live, TinyTeX or MacTeX). Run from the repository root:
 
 ```sh
 python3.12 -m venv .venv
@@ -1012,28 +1012,28 @@ pipeline/.venv/bin/python pipeline/doctor.py --vlm-backend mlx
 pipeline/.venv/bin/python -m unittest discover -s pipeline/tests
 ```
 
-- bootstrap 会下载 Paddle OCR、版面模型和 GLM-OCR、Qwen3-VL-4B 的权重，放在 `pipeline/models/`（不进 Git）。
-- 新的候选模型也放在这里，并在 `pipeline/models/SOURCE.json` 中记录来源和许可。
-- 单测应全部通过（Iteration 4 结束时为 134 个）。
+- bootstrap downloads the weights of Paddle OCR, the layout model, GLM-OCR and Qwen3-VL-4B into `pipeline/models/` (not in Git).
+- New candidate models also go here, with their source and licence recorded in `pipeline/models/SOURCE.json`.
+- The unit tests should all pass (134 at the end of Iteration 4).
 
-**2. 代码和评测脚本的位置**：
-- 识别：`pipeline/recognition/`，其中：
-  - `vlm_content.py`：区域规划、GLM 草稿、Qwen 校验、组装；
-  - `vlm_backends.py`、`vlm_server.py`：模型加载；
-  - `ink_palette.py`、`ink_color.py`、`marks.py`：颜色和标记；
-  - `page_consistency.py`：页内一致性规则。
-- 版面：`pipeline/reconstruction/document_layout.py`。
-- 导出：`pipeline/export/`。
-- 评测：`pipeline/evaluation/iter3/evaluate_iter3.py`。它同时读取 `iter3/references/` 和 `iter4/references/`，按参考答案里的 `set` 字段分组。
-- 评测图片在 `pipeline/evaluation/iter3/images/{dev,heldout,local}`、`iter3/external/images`（含 frozen 的 4 张）和 `iter4/images/{web,frozen2}`。
-- Iteration 4 前后的分数在 `pipeline/evaluation/iter4/results/`。
+**2. Where the code and evaluation scripts are**:
+- Recognition: `pipeline/recognition/`, including:
+  - `vlm_content.py`: region planning, the GLM draft, the Qwen verification, assembly;
+  - `vlm_backends.py`, `vlm_server.py`: model loading;
+  - `ink_palette.py`, `ink_color.py`, `marks.py`: colours and marks;
+  - `page_consistency.py`: in-page consistency rules.
+- Layout: `pipeline/reconstruction/document_layout.py`.
+- Export: `pipeline/export/`.
+- Evaluation: `pipeline/evaluation/iter3/evaluate_iter3.py`. It reads both `iter3/references/` and `iter4/references/` and groups by the `set` field in the reference answers.
+- The evaluation images are in `pipeline/evaluation/iter3/images/{dev,heldout,local}`, `iter3/external/images` (including the 4 frozen ones) and `iter4/images/{web,frozen2}`.
+- The Iteration 4 before/after scores are in `pipeline/evaluation/iter4/results/`.
 
-**3. 缓存**：
-- Sumana 机器上 `data/` 下的运行缓存（`data/iter4_runs/` 等）不在 Git 里，实现者需要自己重新生成。
-- 每个运行目录（`--output`）保存 OCR、版面、区域和 `document.json`，`--formula-work` 目录保存 VLM 请求缓存（按裁剪内容的哈希）。
-- `--render-only` 加上同样的 `--output` 和 `--formula-work`，可以不重跑 OCR，只重新组装；新的 VLM 请求才会真正运行。擂台赛和改动后的回归都用这种方式。
+**3. Caches**:
+- The run caches under `data/` on Sumana's machine (`data/iter4_runs/`, etc.) are not in Git; the implementer needs to regenerate them.
+- Each run directory (`--output`) holds the OCR, layout, regions and `document.json`, and the `--formula-work` directory holds the VLM request cache (keyed by the hash of the crop content).
+- `--render-only` with the same `--output` and `--formula-work` reassembles without rerunning OCR; only new VLM requests are actually run. The bake-off and the regressions after changes both work this way.
 
-**4. 复现 Iteration 4 基线**（P0 的第一步，代码为 `d237229`，之后的提交只改了 PLAN.md）：
+**4. Reproducing the Iteration 4 baseline** (the first step of P0; the code is `d237229`, and the commits after it changed only PLAN.md):
 
 ```sh
 cd pipeline
@@ -1045,27 +1045,27 @@ done
 .venv/bin/python evaluation/iter3/evaluate_iter3.py ../data/iter5_runs/base/{dev,ho,local,ext,web,frz2} --label base --out ../data/iter5_runs/base/eval.json
 ```
 
-- 在 M1 Pro 16 GB 上，冷启动约每张 4 分钟，36 张约 2.5 小时。
-- 分数应与 `pipeline/evaluation/iter4/results/after_*.json` 一致或非常接近。Iteration 4 的 dev、留出、外部集数字是在 Iteration 3 的 OCR 缓存上重新渲染得到的；web 的冷启动结果与缓存重渲染完全一致。
-- 如果全新运行与记录有差异，以全新运行作为本轮基线，并在执行记录中写明。
-- 之后的每次改动用 `--render-only` 在这些运行上重新组装和打分。
+- On an M1 Pro 16 GB, a cold start takes about 4 minutes per image, about 2.5 hours for the 36 images.
+- The scores should equal, or be very close to, `pipeline/evaluation/iter4/results/after_*.json`. Iteration 4's dev, held-out and external numbers were obtained by re-rendering on Iteration 3's OCR cache; the web cold-start results were exactly the same as the cached re-render.
+- If a fresh run differs from the record, use the fresh run as this round's baseline and say so in the execution record.
+- After that, every change is reassembled and scored on these runs with `--render-only`.
 
-**5. 数据使用规则**：
-- dev 可以逐页分析和调参。
-- h1–h5、local、web 只看汇总。
-- 外部照片允许逐页做失败分析。
-- frozen、frozen2 只看汇总，不调参。
-- frozen3 在 P0 选定并写好参考答案后就不再查看，只在 P7 测一次，测完不做任何改动。
-- 任何规则都要通用，不能针对某一张照片的内容。
-- 每项改动都要在评测集上量化，没有提升或有退步的不合入，被否决的尝试也要记录。
+**5. Data usage rules**:
+- dev may be analysed page by page and used for tuning.
+- h1–h5, local and web are looked at only in aggregate.
+- The external photos may be analysed for failures page by page.
+- frozen and frozen2 are looked at only in aggregate, and not used for tuning.
+- frozen3 is no longer looked at once it has been selected and its reference answers written in P0; it is scored only once, at P7, and no change is made after scoring.
+- All rules must be general and must not target the content of any single photo.
+- Every change must be quantified on the evaluation sets; changes without improvement or with a regression are not merged, and rejected attempts are recorded too.
 
-**6. 提交规则**：
-- 每个里程碑完成后，测试全过，在 main 上本地提交；全部完成后一次性推送。
-- 提交信息和 PR 中不加任何署名行（例如 Co-Authored-By）。
-- 不提交 `.DS_Store`，不用 `git commit -a`。
-- 不提交 `data/` 和模型权重。
-- 每个里程碑完成后，在下方执行记录中写交付说明和前后数字。
+**6. Commit rules**:
+- After each milestone, with all tests passing, commit locally on main; after everything is complete, push once.
+- No attribution lines of any kind (e.g. Co-Authored-By) in commit messages and PRs.
+- Do not commit `.DS_Store`, and do not use `git commit -a`.
+- Do not commit `data/` or model weights.
+- After each milestone, write the delivery notes and the before/after numbers in the execution record below.
 
-## 5.15 执行记录
+## 5.15 Execution record
 
-（按里程碑在此追加。）
+(Appended here milestone by milestone.)
