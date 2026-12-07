@@ -1,0 +1,1847 @@
+{
+ "label": "base0",
+ "summary": {
+  "dev": {
+   "images": 5,
+   "cer": 0.1076,
+   "wer": 0.0994,
+   "formula_match": 0.7449,
+   "formulas": "73/98",
+   "color_accuracy": 0.9941,
+   "miscolor_rate": 0.0,
+   "color_confusion": {
+    "red>black": 3,
+    "blue>black": 2
+   },
+   "error_types": {
+    "superscript:extra": 83,
+    "letter:missing": 45,
+    "letter:extra": 41,
+    "superscript:missing": 41,
+    "subscript:missing": 28,
+    "decimal_point:missing": 27,
+    "letter:wrong": 13,
+    "symbol:extra": 11,
+    "digit:missing": 9,
+    "greek:wrong": 9,
+    "symbol:missing": 8,
+    "subscript:extra": 6,
+    "decimal_point:wrong": 6,
+    "digit:wrong": 5,
+    "symbol:wrong": 5,
+    "digit:extra": 3,
+    "subscript:wrong": 3,
+    "decimal_point:extra": 1
+   },
+   "colored_recall": 0.8718,
+   "colored_precision": 1.0,
+   "style_recall": 1.0,
+   "style_by_type": {
+    "box": "3/3",
+    "highlight": "2/2",
+    "rule": "2/2",
+    "underline": "1/1"
+   },
+   "arrow_recall": 0.75,
+   "arrows": "3/4",
+   "figures_vectorised": "4/4",
+   "layout_errors": "0/9",
+   "seconds_per_page": 1.45
+  },
+  "heldout": {
+   "images": 5,
+   "cer": 0.0588,
+   "wer": 0.118,
+   "formula_match": 0.88,
+   "formulas": "66/75",
+   "color_accuracy": 0.9834,
+   "miscolor_rate": 0.0048,
+   "color_confusion": {
+    "black>red": 2,
+    "blue>black": 7
+   },
+   "error_types": {
+    "subscript:extra": 51,
+    "subscript:missing": 34,
+    "symbol:wrong": 7,
+    "symbol:missing": 6,
+    "letter:wrong": 5,
+    "superscript:missing": 3,
+    "digit:missing": 2,
+    "decimal_point:missing": 1
+   },
+   "colored_recall": 0.9431,
+   "colored_precision": 0.9831,
+   "style_recall": 0.6667,
+   "style_by_type": {
+    "highlight": "2/2",
+    "underline": "0/1"
+   },
+   "arrow_recall": 0.8333,
+   "arrows": "5/6",
+   "figures_vectorised": "0/0",
+   "layout_errors": "0/0",
+   "seconds_per_page": 0.73
+  },
+  "local": {
+   "images": 2,
+   "cer": 0.0789,
+   "wer": 0.2989,
+   "formula_match": 0.6429,
+   "formulas": "9/14",
+   "color_accuracy": 0.9767,
+   "miscolor_rate": 0.0,
+   "color_confusion": {
+    "blue>black": 3
+   },
+   "error_types": {
+    "superscript:extra": 19,
+    "letter:wrong": 14,
+    "symbol:wrong": 3,
+    "subscript:missing": 2,
+    "symbol:missing": 1
+   },
+   "colored_recall": 0.9362,
+   "colored_precision": 1.0,
+   "style_recall": 0.0,
+   "style_by_type": {},
+   "arrow_recall": null,
+   "arrows": "0/0",
+   "figures_vectorised": "0/0",
+   "layout_errors": "0/0",
+   "seconds_per_page": 1.17
+  },
+  "external": {
+   "images": 7,
+   "cer": 0.373,
+   "wer": 0.5222,
+   "formula_match": 0.6667,
+   "formulas": "56/84",
+   "color_accuracy": 0.9512,
+   "miscolor_rate": 0.0061,
+   "color_confusion": {
+    "green>black": 4,
+    "black>purple": 2,
+    "purple>black": 13
+   },
+   "error_types": {
+    "subscript:missing": 245,
+    "subscript:extra": 199,
+    "letter:missing": 90,
+    "digit:wrong": 64,
+    "decimal_point:wrong": 60,
+    "subscript:wrong": 48,
+    "digit:missing": 46,
+    "letter:wrong": 39,
+    "superscript:missing": 35,
+    "letter:extra": 33,
+    "superscript:extra": 28,
+    "digit:extra": 23,
+    "superscript:wrong": 22,
+    "symbol:extra": 20,
+    "decimal_point:extra": 19,
+    "greek:wrong": 15,
+    "greek:missing": 14,
+    "symbol:missing": 8,
+    "greek:extra": 6,
+    "symbol:wrong": 1
+   },
+   "colored_recall": 0.7258,
+   "colored_precision": 0.9574,
+   "style_recall": 0.0,
+   "style_by_type": {
+    "box": "0/3",
+    "underline": "0/8"
+   },
+   "arrow_recall": null,
+   "arrows": "0/0",
+   "figures_vectorised": "0/5",
+   "layout_errors": "0/0",
+   "seconds_per_page": 1.67
+  },
+  "frozen": {
+   "images": 4,
+   "cer": 0.5251,
+   "wer": 0.5962,
+   "formula_match": 0.64,
+   "formulas": "16/25",
+   "color_accuracy": 0.3802,
+   "miscolor_rate": 0.0,
+   "color_confusion": {
+    "blue>purple": 2,
+    "blue>black": 73
+   },
+   "error_types": {
+    "letter:wrong": 203,
+    "subscript:missing": 121,
+    "subscript:wrong": 68,
+    "letter:extra": 18,
+    "letter:missing": 13,
+    "greek:extra": 11,
+    "digit:missing": 7,
+    "superscript:extra": 6,
+    "digit:extra": 2,
+    "superscript:missing": 1,
+    "symbol:missing": 1,
+    "digit:wrong": 1
+   },
+   "colored_recall": 0.0,
+   "colored_precision": 0.0,
+   "style_recall": 0.0,
+   "style_by_type": {
+    "box": "0/2",
+    "underline": "0/1"
+   },
+   "arrow_recall": null,
+   "arrows": "0/0",
+   "figures_vectorised": "0/4",
+   "layout_errors": "0/0",
+   "seconds_per_page": 1.54
+  },
+  "heldout_all": {
+   "images": 18,
+   "cer": 0.2664,
+   "wer": 0.3987,
+   "formula_match": 0.7424,
+   "formulas": "147/198",
+   "color_accuracy": 0.9103,
+   "miscolor_rate": 0.0046,
+   "color_confusion": {
+    "black>red": 2,
+    "blue>black": 83,
+    "green>black": 4,
+    "black>purple": 2,
+    "purple>black": 13,
+    "blue>purple": 2
+   },
+   "error_types": {
+    "subscript:missing": 402,
+    "letter:wrong": 261,
+    "subscript:extra": 250,
+    "subscript:wrong": 116,
+    "letter:missing": 103,
+    "digit:wrong": 65,
+    "decimal_point:wrong": 60,
+    "digit:missing": 55,
+    "superscript:extra": 53,
+    "letter:extra": 51,
+    "superscript:missing": 39,
+    "digit:extra": 25,
+    "superscript:wrong": 22,
+    "symbol:extra": 20,
+    "decimal_point:extra": 19,
+    "greek:extra": 17,
+    "symbol:missing": 16,
+    "greek:wrong": 15,
+    "greek:missing": 14,
+    "symbol:wrong": 11,
+    "decimal_point:missing": 1
+   },
+   "colored_recall": 0.6678,
+   "colored_precision": 0.9716,
+   "style_recall": 0.1176,
+   "style_by_type": {
+    "box": "0/5",
+    "highlight": "2/2",
+    "underline": "0/10"
+   },
+   "arrow_recall": 0.8333,
+   "arrows": "5/6",
+   "figures_vectorised": "0/9",
+   "layout_errors": "0/0",
+   "seconds_per_page": 1.28
+  },
+  "nondev_all": {
+   "images": 18,
+   "cer": 0.2664,
+   "wer": 0.3987,
+   "formula_match": 0.7424,
+   "formulas": "147/198",
+   "color_accuracy": 0.9103,
+   "miscolor_rate": 0.0046,
+   "color_confusion": {
+    "black>red": 2,
+    "blue>black": 83,
+    "green>black": 4,
+    "black>purple": 2,
+    "purple>black": 13,
+    "blue>purple": 2
+   },
+   "error_types": {
+    "subscript:missing": 402,
+    "letter:wrong": 261,
+    "subscript:extra": 250,
+    "subscript:wrong": 116,
+    "letter:missing": 103,
+    "digit:wrong": 65,
+    "decimal_point:wrong": 60,
+    "digit:missing": 55,
+    "superscript:extra": 53,
+    "letter:extra": 51,
+    "superscript:missing": 39,
+    "digit:extra": 25,
+    "superscript:wrong": 22,
+    "symbol:extra": 20,
+    "decimal_point:extra": 19,
+    "greek:extra": 17,
+    "symbol:missing": 16,
+    "greek:wrong": 15,
+    "greek:missing": 14,
+    "symbol:wrong": 11,
+    "decimal_point:missing": 1
+   },
+   "colored_recall": 0.6678,
+   "colored_precision": 0.9716,
+   "style_recall": 0.1176,
+   "style_by_type": {
+    "box": "0/5",
+    "highlight": "2/2",
+    "underline": "0/10"
+   },
+   "arrow_recall": 0.8333,
+   "arrows": "5/6",
+   "figures_vectorised": "0/9",
+   "layout_errors": "0/0",
+   "seconds_per_page": 1.28
+  }
+ },
+ "runs": [
+  {
+   "run": "../data/iter4_runs/base0/dev",
+   "pages": 5,
+   "timings": {
+    "ocr_stage": {
+     "model_load": 3.53,
+     "pages": [
+      {
+       "id": "p001",
+       "ocr": 20.58,
+       "layout": 1.82,
+       "total": 22.6
+      },
+      {
+       "id": "p002",
+       "ocr": 19.03,
+       "layout": 1.25,
+       "total": 20.44
+      },
+      {
+       "id": "p003",
+       "ocr": 20.61,
+       "layout": 1.33,
+       "total": 22.11
+      },
+      {
+       "id": "p004",
+       "ocr": 18.36,
+       "layout": 1.29,
+       "total": 19.89
+      },
+      {
+       "id": "p005",
+       "ocr": 21.62,
+       "layout": 1.33,
+       "total": 23.19
+      }
+     ],
+     "total": 112.31
+    },
+    "content_stage": {
+     "fine_layout": 0.0,
+     "planning": 1.67,
+     "glm": {
+      "wall": 0.39,
+      "regions": 47.12,
+      "focus": 15.9,
+      "requests": 65
+     },
+     "qwen": {
+      "wall": 0.16,
+      "regions": 120.1,
+      "focus": 0,
+      "requests": 24,
+      "skipped": 41
+     },
+     "assemble": 1.35,
+     "compile": 3.1,
+     "total": 6.67
+    },
+    "wall_total": 7.26
+   },
+   "seconds_per_page": 1.45,
+   "results": [
+    {
+     "reference_chars": 422,
+     "char_errors": 6,
+     "cer": 0.0142,
+     "reference_words": 88,
+     "word_errors": 2,
+     "wer": 0.0227,
+     "formulas": 4,
+     "formulas_matched": 3,
+     "formulas_missed": [
+      "2^{8}"
+     ],
+     "color_aligned": 99,
+     "color_correct": 99,
+     "colored_reference": 2,
+     "colored_reference_hit": 2,
+     "colored_output": 2,
+     "colored_output_hit": 2,
+     "black_aligned": 97,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "symbol:extra": 1,
+      "letter:extra": 3,
+      "superscript:missing": 2
+     },
+     "styles": [
+      {
+       "type": "highlight",
+       "text": "Lecture 26",
+       "hit": true
+      }
+     ],
+     "arrows": [
+      {
+       "from": "1K byte mem",
+       "to": "\\frac{2^{10}}{2^{6}}",
+       "hit": true
+      }
+     ],
+     "figures": 3,
+     "figure_items": 3,
+     "figures_vectorised": 3,
+     "layout": [
+      {
+       "type": "separate_lines",
+       "a": "each page table entry",
+       "b": "How many entries",
+       "b_occurrence": 0,
+       "ok": true
+      },
+      {
+       "type": "not_centered",
+       "text": "How many entries in the page table",
+       "occurrence": 1,
+       "ok": true
+      },
+      {
+       "type": "separate_lines",
+       "a": "complete virtual machine",
+       "b": "OS breaks physical",
+       "ok": true
+      }
+     ],
+     "layout_errors": 0,
+     "id": "1_lecture26",
+     "set": "dev",
+     "kind": "paper_handwritten"
+    },
+    {
+     "reference_chars": 279,
+     "char_errors": 69,
+     "cer": 0.2473,
+     "reference_words": 27,
+     "word_errors": 0,
+     "wer": 0.0,
+     "formulas": 4,
+     "formulas_matched": 3,
+     "formulas_missed": [
+      "\\vec{n} = \\vec{T}\\times\\vec{k} = \\begin{vmatrix} \\vec{i} & \\vec{j} & \\vec{k} \\\\ \\frac{\\partial x}{\\partial s} & \\frac{\\partial y}{\\partial s} & 0 \\\\ 0 & 0 & 1 \\end{vmatrix} = \\frac{\\partial y}{\\partial s}\\vec{i} - \\frac{\\partial x}{\\partial s}\\vec{j}"
+     ],
+     "color_aligned": 63,
+     "color_correct": 63,
+     "colored_reference": 17,
+     "colored_reference_hit": 17,
+     "colored_output": 17,
+     "colored_output_hit": 17,
+     "black_aligned": 46,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "letter:extra": 34,
+      "symbol:extra": 4,
+      "letter:missing": 33
+     },
+     "styles": [
+      {
+       "type": "box",
+       "text": "\\int_C \\vec{F}\\cdot\\vec{n}\\,ds",
+       "hit": true
+      },
+      {
+       "type": "box",
+       "text": "\\oint M\\,dy - N\\,ds",
+       "hit": true
+      }
+     ],
+     "arrows": [
+      {
+       "from": "\\oint M\\,dy - N\\,ds",
+       "to": "this means",
+       "hit": true
+      },
+      {
+       "from": "a closed curve",
+       "to": "starts and ends",
+       "hit": true
+      }
+     ],
+     "figures": 1,
+     "figure_items": 1,
+     "figures_vectorised": 1,
+     "layout": [
+      {
+       "type": "left_aligned",
+       "a": "integration around",
+       "b": "a closed curve",
+       "ok": true
+      },
+      {
+       "type": "left_aligned",
+       "a": "starts and ends",
+       "b": "at the same point",
+       "ok": true
+      }
+     ],
+     "layout_errors": 0,
+     "id": "2_circulation",
+     "set": "dev",
+     "kind": "paper_handwritten"
+    },
+    {
+     "reference_chars": 784,
+     "char_errors": 30,
+     "cer": 0.0383,
+     "reference_words": 88,
+     "word_errors": 1,
+     "wer": 0.0114,
+     "formulas": 30,
+     "formulas_matched": 23,
+     "formulas_missed": [
+      "sr(T) := \\min\\{r : T = \\sum_{j=1}^{r} (\\text{slice})_j\\}",
+      "1 - t^2 = \\begin{cases} 1, & t = 0 \\\\ 0, & t = \\pm 1 \\end{cases} \\Rightarrow T(x,y,z) = [x+y+z=0]",
+      "x+y+z=0 \\Leftrightarrow x=y=z=0",
+      "x^\\alpha y^\\beta z^\\gamma",
+      "|\\alpha| + |\\beta| + |\\gamma| \\leq 2n",
+      "sr(T) \\leq 3 \\cdot \\underbrace{\\left|\\{v \\in \\{0,1,2\\}^n : \\sum v_i \\leq \\frac{2}{3}n\\}\\right|}_{N}",
+      "\\leq 3N = O(2.7551^n)"
+     ],
+     "color_aligned": 265,
+     "color_correct": 260,
+     "colored_reference": 20,
+     "colored_reference_hit": 15,
+     "colored_output": 15,
+     "colored_output_hit": 15,
+     "black_aligned": 245,
+     "miscolored": 0,
+     "color_confusion": {
+      "red>black": 3,
+      "blue>black": 2
+     },
+     "error_types": {
+      "letter:wrong": 1,
+      "symbol:missing": 3,
+      "symbol:extra": 1,
+      "decimal_point:extra": 1,
+      "letter:missing": 9,
+      "digit:missing": 8,
+      "greek:wrong": 4,
+      "subscript:missing": 2,
+      "decimal_point:missing": 1,
+      "digit:wrong": 1
+     },
+     "styles": [
+      {
+       "type": "underline",
+       "text": "no",
+       "hit": true
+      },
+      {
+       "type": "box",
+       "text": "x + y + z = 0_n",
+       "hit": true
+      },
+      {
+       "type": "rule",
+       "text": "for some",
+       "hit": true
+      },
+      {
+       "type": "rule",
+       "text": "The slice rank",
+       "hit": true
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [
+      {
+       "type": "left_aligned",
+       "a": "Q (Cap",
+       "b": "Define a tensor",
+       "ok": true
+      },
+      {
+       "type": "below",
+       "a": "then",
+       "b": "Define a tensor",
+       "ok": true
+      },
+      {
+       "type": "not_centered",
+       "text": "Define a tensor",
+       "ok": true
+      },
+      {
+       "type": "left_aligned",
+       "a": "tensor of one",
+       "b": "Grouping monomials",
+       "ok": true
+      }
+     ],
+     "layout_errors": 0,
+     "id": "3_slice_rank",
+     "set": "dev",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 379,
+     "char_errors": 2,
+     "cer": 0.0053,
+     "reference_words": 20,
+     "word_errors": 1,
+     "wer": 0.05,
+     "formulas": 30,
+     "formulas_matched": 29,
+     "formulas_missed": [
+      "\\Theta(n^4)"
+     ],
+     "color_aligned": 121,
+     "color_correct": 121,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 121,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "greek:wrong": 1,
+      "letter:wrong": 2
+     },
+     "styles": [
+      {
+       "type": "highlight",
+       "text": "(4)",
+       "hit": true
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "4_complexity",
+     "set": "dev",
+     "kind": "paper_handwritten"
+    },
+    {
+     "reference_chars": 1139,
+     "char_errors": 216,
+     "cer": 0.1896,
+     "reference_words": 129,
+     "word_errors": 31,
+     "wer": 0.2403,
+     "formulas": 30,
+     "formulas_matched": 15,
+     "formulas_missed": [
+      "\\phi(x)^T\\phi(x') = c\\,\\phi_1(x)^T\\phi_1(x') = c\\,k_1(x,x')",
+      "\\phi(x) = \\begin{bmatrix}\\phi_1(x)\\\\ \\phi_2(x)\\end{bmatrix} \\in \\mathbb{R}^{d_1+d_2}",
+      "k_2(x,x') = 2",
+      "\\phi(x)_{(i,j)} = \\phi_{1,i}(x)\\,\\phi_{2,j}(x)",
+      "\\phi(x)^T\\phi(x') = \\left(\\sum_{i=1}^{d_1} \\phi_{1,i}(x)\\phi_{1,i}(x')\\right)\\left(\\sum_{j=1}^{d_2}\\phi_{2,j}(x)\\phi_{2,j}(x')\\right)",
+      "\\phi(x)^T\\phi(x') = \\phi_1(f(x))^T\\phi_1(f(x')) = k_1(f(x), f(x'))",
+      "\\alpha_i \\geq 0",
+      "\\alpha_i k(x,x')^i",
+      "k'(x,x') = \\sum_{i=1}^{d} \\alpha_i k(x,x')^i",
+      "w = \\sum_{j=1}^{m} \\alpha_j \\phi(x_j)",
+      "\\min_{\\alpha\\in\\mathbb{R}^m} \\sum_{j=1}^{m}\\sum_{i=1}^{m} \\alpha_j\\alpha_i k(x_j,x_i)",
+      "y_i \\sum_{j=1}^{m} \\alpha_j k(x_j, x_i) \\geq 1",
+      "k(x_j, x_i) = 1",
+      "\\min_{\\alpha\\in\\mathbb{R}^m} \\sum_{i=1}^{m} \\alpha_i^2",
+      "y_i\\alpha_i \\geq 1"
+     ],
+     "color_aligned": 306,
+     "color_correct": 306,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 306,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "letter:wrong": 10,
+      "letter:missing": 3,
+      "superscript:missing": 39,
+      "decimal_point:missing": 26,
+      "subscript:missing": 26,
+      "symbol:extra": 5,
+      "subscript:extra": 6,
+      "letter:extra": 4,
+      "symbol:missing": 5,
+      "decimal_point:wrong": 6,
+      "digit:wrong": 4,
+      "symbol:wrong": 5,
+      "digit:extra": 3,
+      "superscript:extra": 83,
+      "greek:wrong": 4,
+      "subscript:wrong": 3,
+      "digit:missing": 1
+     },
+     "styles": [],
+     "arrows": [
+      {
+       "from": "\\phi_1(x)^T\\phi_1",
+       "to": "k_1(x,x') + k_2",
+       "hit": false
+      }
+     ],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "5_kernel",
+     "set": "dev",
+     "kind": "paper_handwritten"
+    }
+   ]
+  },
+  {
+   "run": "../data/iter4_runs/base0/ho",
+   "pages": 6,
+   "timings": {
+    "ocr_stage": {
+     "model_load": 3.34,
+     "pages": [
+      {
+       "id": "p001",
+       "ocr": 21.43,
+       "layout": 2.05,
+       "total": 23.7
+      },
+      {
+       "id": "p002",
+       "ocr": 14.97,
+       "layout": 1.42,
+       "total": 16.53
+      },
+      {
+       "id": "p003",
+       "ocr": 25.11,
+       "layout": 1.37,
+       "total": 26.69
+      },
+      {
+       "id": "p004",
+       "ocr": 23.07,
+       "layout": 1.37,
+       "total": 24.63
+      },
+      {
+       "id": "p005",
+       "ocr": 19.78,
+       "layout": 1.33,
+       "total": 21.32
+      },
+      {
+       "id": "p006",
+       "ocr": 16.1,
+       "layout": 1.32,
+       "total": 17.54
+      }
+     ],
+     "total": 134.34
+    },
+    "content_stage": {
+     "fine_layout": 0.0,
+     "planning": 1.11,
+     "glm": {
+      "wall": 0.17,
+      "regions": 45.3,
+      "focus": 10.1,
+      "requests": 84
+     },
+     "qwen": {
+      "wall": 0.17,
+      "regions": 1271.61,
+      "focus": 0,
+      "requests": 54,
+      "skipped": 30
+     },
+     "assemble": 1.31,
+     "compile": 1.17,
+     "total": 3.94
+    },
+    "wall_total": 4.37
+   },
+   "seconds_per_page": 0.73,
+   "results": [
+    {
+     "reference_chars": 311,
+     "char_errors": 73,
+     "cer": 0.2347,
+     "reference_words": 29,
+     "word_errors": 8,
+     "wer": 0.2759,
+     "formulas": 9,
+     "formulas_matched": 8,
+     "formulas_missed": [
+      "= \\sum_y \\sum_z P(Y_d = y) \\cdot \\frac{1}{y} \\cdot f(z,y)"
+     ],
+     "color_aligned": 97,
+     "color_correct": 97,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 97,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "subscript:missing": 29,
+      "subscript:extra": 44
+     },
+     "styles": [],
+     "arrows": [
+      {
+       "from": "placeholder function",
+       "to": "f(z,y)",
+       "hit": false
+      }
+     ],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "h1",
+     "set": "heldout",
+     "kind": "blackboard"
+    },
+    {
+     "reference_chars": 229,
+     "char_errors": 11,
+     "cer": 0.048,
+     "reference_words": 25,
+     "word_errors": 5,
+     "wer": 0.2,
+     "formulas": 14,
+     "formulas_matched": 12,
+     "formulas_missed": [
+      "\\text{range}(T) \\subseteq W",
+      "T(x+y) = Tx + Ty = u + v \\in W"
+     ],
+     "color_aligned": 69,
+     "color_correct": 69,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 69,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "symbol:wrong": 5,
+      "subscript:extra": 2
+     },
+     "styles": [
+      {
+       "type": "underline",
+       "text": "Proof:",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "h2",
+     "set": "heldout",
+     "kind": "blackboard"
+    },
+    {
+     "reference_chars": 543,
+     "char_errors": 7,
+     "cer": 0.0129,
+     "reference_words": 57,
+     "word_errors": 1,
+     "wer": 0.0175,
+     "formulas": 19,
+     "formulas_matched": 18,
+     "formulas_missed": [
+      "\\frac{1}{3n^2 + n} \\leq \\frac{1}{3n^2}"
+     ],
+     "color_aligned": 138,
+     "color_correct": 138,
+     "colored_reference": 6,
+     "colored_reference_hit": 6,
+     "colored_output": 6,
+     "colored_output_hit": 6,
+     "black_aligned": 132,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "symbol:wrong": 2,
+      "symbol:missing": 4,
+      "letter:wrong": 1
+     },
+     "styles": [
+      {
+       "type": "highlight",
+       "text": "non-negative",
+       "hit": true
+      },
+      {
+       "type": "highlight",
+       "text": "a_n \\leq b_n",
+       "hit": true
+      }
+     ],
+     "arrows": [
+      {
+       "from": "positive terms",
+       "to": "\\frac{\\sin^2(n)}{n^2}",
+       "hit": true
+      },
+      {
+       "from": "positive terms",
+       "to": "\\frac{1}{3n^2 + n}",
+       "hit": true
+      }
+     ],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "h3",
+     "set": "heldout",
+     "kind": "paper_handwritten"
+    },
+    {
+     "reference_chars": 500,
+     "char_errors": 21,
+     "cer": 0.042,
+     "reference_words": 29,
+     "word_errors": 3,
+     "wer": 0.1034,
+     "formulas": 15,
+     "formulas_matched": 10,
+     "formulas_missed": [
+      "\\sum_{m=3}^{\\infty} \\frac{2}{7^m} = \\frac{2}{7^3}\\left(1 + \\frac{1}{7} + \\frac{1}{7^2} + \\cdots\\right) = \\frac{2}{7^3}\\sum_{k=1}^{\\infty}\\left(\\frac{1}{7}\\right)^{k-1} = \\sum_{k=1}^{\\infty}\\frac{2}{7^3}\\left(\\frac{1}{7}\\right)^{k-1}",
+      "r = \\frac{1}{7} < 1",
+      "\\sum_{k=1}^{\\infty}\\frac{2}{7^3}\\left(\\frac{1}{7}\\right)^{k-1} = \\frac{a}{1-r} = \\frac{\\frac{2}{7^3}}{1-\\frac{1}{7}}",
+      "\\Rightarrow S_n = \\frac{a - ar^{n+1}}{1-r}",
+      "|r| \\geq 1"
+     ],
+     "color_aligned": 142,
+     "color_correct": 140,
+     "colored_reference": 24,
+     "colored_reference_hit": 24,
+     "colored_output": 26,
+     "colored_output_hit": 24,
+     "black_aligned": 118,
+     "miscolored": 2,
+     "color_confusion": {
+      "black>red": 2
+     },
+     "error_types": {
+      "superscript:missing": 3,
+      "letter:wrong": 4,
+      "subscript:missing": 5,
+      "digit:missing": 2,
+      "subscript:extra": 5,
+      "symbol:missing": 1
+     },
+     "styles": [],
+     "arrows": [
+      {
+       "from": "\\frac{2}{7^3}",
+       "to": "a",
+       "hit": true
+      },
+      {
+       "from": "\\left(\\frac{1}{7}\\right)",
+       "to": "r",
+       "hit": true
+      },
+      {
+       "from": "\\frac{a - ar^{n+1}}{1-r}",
+       "to": "Formula for the",
+       "hit": true
+      }
+     ],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "h4",
+     "set": "heldout",
+     "kind": "paper_handwritten"
+    },
+    {
+     "reference_chars": 357,
+     "char_errors": 2,
+     "cer": 0.0056,
+     "reference_words": 21,
+     "word_errors": 2,
+     "wer": 0.0952,
+     "formulas": 18,
+     "formulas_matched": 18,
+     "formulas_missed": [],
+     "color_aligned": 97,
+     "color_correct": 90,
+     "colored_reference": 93,
+     "colored_reference_hit": 86,
+     "colored_output": 86,
+     "colored_output_hit": 86,
+     "black_aligned": 4,
+     "miscolored": 0,
+     "color_confusion": {
+      "blue>black": 7
+     },
+     "error_types": {
+      "decimal_point:missing": 1,
+      "symbol:missing": 1
+     },
+     "styles": [],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "h5",
+     "set": "heldout",
+     "kind": "tablet_handwritten"
+    }
+   ]
+  },
+  {
+   "run": "../data/iter4_runs/base0/local",
+   "pages": 2,
+   "timings": {
+    "ocr_stage": {
+     "model_load": 5.86,
+     "pages": [
+      {
+       "id": "p001",
+       "ocr": 67.79,
+       "layout": 1.99,
+       "total": 70.22
+      },
+      {
+       "id": "p002",
+       "ocr": 16.19,
+       "layout": 1.81,
+       "total": 18.21
+      }
+     ],
+     "total": 94.85
+    },
+    "content_stage": {
+     "fine_layout": 0.0,
+     "planning": 0.28,
+     "glm": {
+      "wall": 0.16,
+      "regions": 10.25,
+      "focus": 2.66,
+      "requests": 22
+     },
+     "qwen": {
+      "wall": 0.15,
+      "regions": 32.28,
+      "focus": 0,
+      "requests": 14,
+      "skipped": 8
+     },
+     "assemble": 0.46,
+     "compile": 0.97,
+     "total": 2.02
+    },
+    "wall_total": 2.34
+   },
+   "seconds_per_page": 1.17,
+   "results": [
+    {
+     "reference_chars": 326,
+     "char_errors": 20,
+     "cer": 0.0613,
+     "reference_words": 68,
+     "word_errors": 26,
+     "wer": 0.3824,
+     "formulas": 5,
+     "formulas_matched": 5,
+     "formulas_missed": [],
+     "color_aligned": 82,
+     "color_correct": 82,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 82,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "symbol:wrong": 1,
+      "superscript:extra": 19
+     },
+     "styles": [],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "l1_binomial_slide",
+     "set": "local",
+     "kind": "projected_slide"
+    },
+    {
+     "reference_chars": 168,
+     "char_errors": 19,
+     "cer": 0.1131,
+     "reference_words": 19,
+     "word_errors": 0,
+     "wer": 0.0,
+     "formulas": 9,
+     "formulas_matched": 4,
+     "formulas_missed": [
+      "R_*(T)",
+      "\\frac{K}{(1+R_*(T))^T}",
+      "X_T \\geq 0",
+      "X_1 \\geq (1+r)X_0",
+      "> (1+r)X_0"
+     ],
+     "color_aligned": 47,
+     "color_correct": 44,
+     "colored_reference": 47,
+     "colored_reference_hit": 44,
+     "colored_output": 44,
+     "colored_output_hit": 44,
+     "black_aligned": 0,
+     "miscolored": 0,
+     "color_confusion": {
+      "blue>black": 3
+     },
+     "error_types": {
+      "subscript:missing": 2,
+      "letter:wrong": 14,
+      "symbol:missing": 1,
+      "symbol:wrong": 2
+     },
+     "styles": [],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "l2_arbitrage_whiteboard",
+     "set": "local",
+     "kind": "whiteboard"
+    }
+   ]
+  },
+  {
+   "run": "../data/iter4_runs/base0/ext",
+   "pages": 7,
+   "timings": {
+    "ocr_stage": {
+     "model_load": 2.88,
+     "pages": [
+      {
+       "id": "p001",
+       "ocr": 130.45,
+       "layout": 1.91,
+       "total": 132.62
+      },
+      {
+       "id": "p002",
+       "ocr": 241.05,
+       "layout": 1.69,
+       "total": 243.21
+      },
+      {
+       "id": "p003",
+       "ocr": 260.66,
+       "layout": 1.58,
+       "total": 263.06
+      },
+      {
+       "id": "p004",
+       "ocr": 176.69,
+       "layout": 1.54,
+       "total": 178.76
+      },
+      {
+       "id": "p005",
+       "ocr": 281.33,
+       "layout": 1.53,
+       "total": 283.69
+      },
+      {
+       "id": "p006",
+       "ocr": 589.08,
+       "layout": 1.77,
+       "total": 592.18
+      },
+      {
+       "id": "p007",
+       "ocr": 308.24,
+       "layout": 1.61,
+       "total": 310.55
+      }
+     ],
+     "total": 2008.43
+    },
+    "content_stage": {
+     "fine_layout": 0.0,
+     "planning": 1.95,
+     "glm": {
+      "wall": 0.2,
+      "regions": 57.41,
+      "focus": 7.55,
+      "requests": 71
+     },
+     "qwen": {
+      "wall": 0.17,
+      "regions": 168.6,
+      "focus": 0,
+      "requests": 59,
+      "skipped": 12
+     },
+     "assemble": 4.33,
+     "compile": 3.9,
+     "total": 10.56
+    },
+    "wall_total": 11.72
+   },
+   "seconds_per_page": 1.67,
+   "results": [
+    {
+     "reference_chars": 72,
+     "char_errors": 15,
+     "cer": 0.2083,
+     "reference_words": 0,
+     "word_errors": 0,
+     "wer": 0.0,
+     "formulas": 5,
+     "formulas_matched": 3,
+     "formulas_missed": [
+      "G_{m+1}(s) = \\mathbb{E}\\left[s^{Z_{m+1}}\\right] = \\mathbb{E}\\left[\\mathbb{E}\\left[\\prod_{i=1}^{Z_m} s^{X_i} \\mid \\mathcal{F}_m\\right]\\right]",
+      "\\Rightarrow G_m(s) = G \\circ \\cdots \\circ"
+     ],
+     "color_aligned": 29,
+     "color_correct": 29,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 29,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "subscript:extra": 7,
+      "subscript:missing": 2,
+      "symbol:extra": 1,
+      "subscript:wrong": 5
+     },
+     "styles": [
+      {
+       "type": "box",
+       "text": "\\mathbb{P}(\\text{ext}",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 1,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e01_branching_chalkboard",
+     "set": "external",
+     "kind": "blackboard"
+    },
+    {
+     "reference_chars": 490,
+     "char_errors": 183,
+     "cer": 0.3735,
+     "reference_words": 4,
+     "word_errors": 3,
+     "wer": 0.75,
+     "formulas": 14,
+     "formulas_matched": 2,
+     "formulas_missed": [
+      "T\\,[{}^1_2]",
+      "T^\\rho{}_{\\mu\\nu} = T(\\partial_\\mu, \\partial_\\nu, dx^\\rho)",
+      "T^\\rho{}_{\\mu\\nu}\\,\\partial_\\rho = T(\\partial_\\mu, \\partial_\\nu)",
+      "= \\Gamma^\\rho_{\\mu\\nu}\\,\\partial_\\rho - \\Gamma^\\rho_{\\nu\\mu}\\,\\partial_\\rho - 0",
+      "= (\\Gamma^\\rho_{\\mu\\nu} - \\Gamma^\\rho_{\\nu\\mu})\\,\\partial_\\rho \\Rightarrow T^\\rho{}_{\\mu\\nu} = \\Gamma^\\rho_{\\mu\\nu} - \\Gamma^\\rho_{\\nu\\mu}",
+      "= \\nabla_{J^{-1\\alpha}{}_\\mu \\partial_\\alpha}(J^{-1\\beta}{}_\\nu\\,\\partial_\\beta) = J^{-1\\alpha}{}_\\mu\\,\\nabla_{\\partial_\\alpha}(J^{-1\\beta}{}_\\nu\\,\\partial_\\beta)",
+      "= J^{-1\\alpha}{}_\\mu J^{-1\\beta}{}_\\nu \\nabla_{\\partial_\\alpha}\\partial_\\beta + J^{-1\\alpha}{}_\\mu (\\nabla_{\\partial_\\alpha} J^{-1\\beta}{}_\\nu)\\,\\partial_\\beta",
+      "= \\left[J^{-1\\alpha}{}_\\mu J^{-1\\beta}{}_\\nu \\Gamma^\\gamma_{\\alpha\\beta} + J^{-1\\alpha}{}_\\mu (\\partial_\\alpha J^{-1\\gamma}{}_\\nu)\\right]\\partial_\\gamma",
+      "= J^\\rho{}_\\gamma J^{-1\\alpha}{}_\\mu J^{-1\\beta}{}_\\nu \\Gamma^\\gamma_{\\alpha\\beta} + J^\\rho{}_\\gamma J^{-1\\alpha}{}_\\mu \\partial_\\alpha J^{-1\\gamma}{}_\\nu",
+      "J^\\rho{}_\\gamma\\,\\partial_\\alpha J^{-1\\gamma}{}_\\nu",
+      "= -J^{-1\\gamma}{}_\\nu\\,\\partial_\\alpha J^\\rho{}_\\gamma",
+      "- J^{-1\\gamma}{}_\\nu J^{-1\\alpha}{}_\\mu\\,\\partial_\\alpha J^\\rho{}_\\gamma"
+     ],
+     "color_aligned": 31,
+     "color_correct": 31,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 31,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "letter:missing": 1,
+      "letter:wrong": 1,
+      "superscript:missing": 35,
+      "digit:wrong": 19,
+      "superscript:wrong": 22,
+      "subscript:extra": 12,
+      "subscript:missing": 42,
+      "greek:extra": 6,
+      "greek:missing": 4,
+      "greek:wrong": 15,
+      "subscript:wrong": 21,
+      "letter:extra": 2,
+      "superscript:extra": 4,
+      "symbol:missing": 2,
+      "digit:extra": 1
+     },
+     "styles": [
+      {
+       "type": "underline",
+       "text": "Composantes de",
+       "hit": false
+      },
+      {
+       "type": "underline",
+       "text": "base naturelle",
+       "hit": false
+      },
+      {
+       "type": "box",
+       "text": "T^\\rho{}_{\\mu\\nu} = \\Gamma^\\rho_{\\mu\\nu} - \\Gamma^\\rho_{\\nu\\mu}",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e02_torsion_chalkboard",
+     "set": "external",
+     "kind": "blackboard"
+    },
+    {
+     "reference_chars": 195,
+     "char_errors": 111,
+     "cer": 0.5692,
+     "reference_words": 29,
+     "word_errors": 19,
+     "wer": 0.6552,
+     "formulas": 16,
+     "formulas_matched": 16,
+     "formulas_missed": [],
+     "color_aligned": 12,
+     "color_correct": 12,
+     "colored_reference": 8,
+     "colored_reference_hit": 8,
+     "colored_output": 8,
+     "colored_output_hit": 8,
+     "black_aligned": 4,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "letter:wrong": 11,
+      "letter:extra": 7,
+      "decimal_point:wrong": 8,
+      "digit:wrong": 27,
+      "digit:extra": 22,
+      "digit:missing": 46,
+      "letter:missing": 16
+     },
+     "styles": [
+      {
+       "type": "box",
+       "text": "Compléter",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e03_equations_whiteboard",
+     "set": "external",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 48,
+     "char_errors": 13,
+     "cer": 0.2708,
+     "reference_words": 1,
+     "word_errors": 0,
+     "wer": 0.0,
+     "formulas": 3,
+     "formulas_matched": 2,
+     "formulas_missed": [
+      "\\frac{\\sin\\alpha}{a} = \\frac{\\sin\\beta}{b}"
+     ],
+     "color_aligned": 5,
+     "color_correct": 5,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 5,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "greek:missing": 10,
+      "letter:missing": 3
+     },
+     "styles": [],
+     "arrows": [],
+     "figures": 2,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e04_mathematics_whiteboard",
+     "set": "external",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 87,
+     "char_errors": 20,
+     "cer": 0.2299,
+     "reference_words": 18,
+     "word_errors": 3,
+     "wer": 0.1667,
+     "formulas": 0,
+     "formulas_matched": 0,
+     "formulas_missed": [],
+     "color_aligned": 15,
+     "color_correct": 11,
+     "colored_reference": 15,
+     "colored_reference_hit": 11,
+     "colored_output": 11,
+     "colored_output_hit": 11,
+     "black_aligned": 0,
+     "miscolored": 0,
+     "color_confusion": {
+      "green>black": 4
+     },
+     "error_types": {
+      "symbol:extra": 1,
+      "letter:missing": 19
+     },
+     "styles": [],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 1,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e06_wikipedia_whiteboard",
+     "set": "external",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 68,
+     "char_errors": 50,
+     "cer": 0.7353,
+     "reference_words": 15,
+     "word_errors": 12,
+     "wer": 0.8,
+     "formulas": 1,
+     "formulas_matched": 0,
+     "formulas_missed": [
+      "A \\cap B = \\emptyset"
+     ],
+     "color_aligned": 3,
+     "color_correct": 3,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 3,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "letter:missing": 50
+     },
+     "styles": [],
+     "arrows": [],
+     "figures": 1,
+     "figure_items": 1,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e08_venn_whiteboard",
+     "set": "external",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 1614,
+     "char_errors": 568,
+     "cer": 0.3519,
+     "reference_words": 203,
+     "word_errors": 104,
+     "wer": 0.5123,
+     "formulas": 45,
+     "formulas_matched": 33,
+     "formulas_missed": [
+      "f \\in \\mathcal{C}[0,1]",
+      "a_0 1 + a_1 \\cos x + b_1 \\sin x + a_2 \\cos 2x + b_2 \\sin 2x + \\dots + a_m \\cos mx + b_m \\sin mx",
+      "a_0 = \\frac{f \\cdot 1}{1 \\cdot 1} 1",
+      "a_m = \\frac{f \\cdot \\cos mx}{\\cos mx \\cdot \\cos mx}",
+      "b_m = \\frac{f \\cdot \\sin mx}{\\sin mx \\cdot \\sin mx}",
+      "b_k = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x) \\sin kx\\,dx",
+      "f \\in \\mathcal{C}[-\\pi, \\pi]",
+      "a_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} x \\cos nx\\,dx = 0",
+      "b_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} x \\sin nx\\,dx = \\frac{1}{\\pi}\\left[x\\left(-\\frac{\\cos nx}{n}\\right)\\right]_{-\\pi}^{\\pi} - \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} -\\frac{\\cos nx}{n}\\,dx",
+      "= \\frac{x}{\\pi}\\left(-\\frac{\\cos nx}{n}\\right)\\Big|_{-\\pi}^{\\pi} - 0",
+      "= -\\frac{1}{n}\\cos n\\pi - (-1)\\left(-\\frac{1}{n}\\right)\\cos(-n\\pi)",
+      "v_1, \\dots, v_n"
+     ],
+     "color_aligned": 294,
+     "color_correct": 279,
+     "colored_reference": 39,
+     "colored_reference_hit": 26,
+     "colored_output": 28,
+     "colored_output_hit": 26,
+     "black_aligned": 255,
+     "miscolored": 2,
+     "color_confusion": {
+      "black>purple": 2,
+      "purple>black": 13
+     },
+     "error_types": {
+      "symbol:extra": 18,
+      "letter:missing": 1,
+      "letter:wrong": 27,
+      "digit:wrong": 18,
+      "subscript:wrong": 22,
+      "symbol:missing": 6,
+      "decimal_point:extra": 19,
+      "letter:extra": 24,
+      "subscript:extra": 180,
+      "decimal_point:wrong": 52,
+      "superscript:extra": 24,
+      "symbol:wrong": 1,
+      "subscript:missing": 201
+     },
+     "styles": [
+      {
+       "type": "underline",
+       "text": "Theorem",
+       "hit": false
+      },
+      {
+       "type": "underline",
+       "text": "Fourier",
+       "hit": false
+      },
+      {
+       "type": "underline",
+       "text": "linearly",
+       "hit": false
+      },
+      {
+       "type": "underline",
+       "text": "independent",
+       "hit": false
+      },
+      {
+       "type": "underline",
+       "text": "span",
+       "hit": false
+      },
+      {
+       "type": "underline",
+       "text": "basis",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 1,
+     "figure_items": 1,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e11_fourier_notebook",
+     "set": "external",
+     "kind": "paper_handwritten"
+    }
+   ]
+  },
+  {
+   "run": "../data/iter4_runs/base0/frz",
+   "pages": 4,
+   "timings": {
+    "ocr_stage": {
+     "model_load": 3.28,
+     "pages": [
+      {
+       "id": "p001",
+       "ocr": 250.69,
+       "layout": 2.36,
+       "total": 253.52
+      },
+      {
+       "id": "p002",
+       "ocr": 21.71,
+       "layout": 1.46,
+       "total": 23.58
+      },
+      {
+       "id": "p003",
+       "ocr": 257.78,
+       "layout": 1.72,
+       "total": 260.18
+      },
+      {
+       "id": "p004",
+       "ocr": 464.71,
+       "layout": 1.56,
+       "total": 467.63
+      }
+     ],
+     "total": 1009.01
+    },
+    "content_stage": {
+     "fine_layout": 0.0,
+     "planning": 0.86,
+     "glm": {
+      "wall": 0.16,
+      "regions": 35.84,
+      "focus": 0.13,
+      "requests": 25
+     },
+     "qwen": {
+      "wall": 0.15,
+      "regions": 66.58,
+      "focus": 0,
+      "requests": 24,
+      "skipped": 1
+     },
+     "assemble": 2.7,
+     "compile": 1.53,
+     "total": 5.41
+    },
+    "wall_total": 6.18
+   },
+   "seconds_per_page": 1.54,
+   "results": [
+    {
+     "reference_chars": 13,
+     "char_errors": 2,
+     "cer": 0.1538,
+     "reference_words": 1,
+     "word_errors": 2,
+     "wer": 2.0,
+     "formulas": 1,
+     "formulas_matched": 0,
+     "formulas_missed": [
+      "E = mc^2"
+     ],
+     "color_aligned": 2,
+     "color_correct": 2,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 2,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "superscript:missing": 1
+     },
+     "styles": [],
+     "arrows": [],
+     "figures": 4,
+     "figure_items": 1,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e05_physics_whiteboard",
+     "set": "frozen",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 482,
+     "char_errors": 273,
+     "cer": 0.5664,
+     "reference_words": 95,
+     "word_errors": 57,
+     "wer": 0.6,
+     "formulas": 0,
+     "formulas_matched": 0,
+     "formulas_missed": [],
+     "color_aligned": 43,
+     "color_correct": 43,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 43,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "digit:missing": 7,
+      "letter:missing": 9,
+      "letter:extra": 18,
+      "letter:wrong": 198,
+      "subscript:wrong": 27,
+      "superscript:extra": 6,
+      "greek:extra": 11
+     },
+     "styles": [
+      {
+       "type": "box",
+       "text": "#läger26",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 1,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e07_swedish_list_whiteboard",
+     "set": "frozen",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 166,
+     "char_errors": 162,
+     "cer": 0.9759,
+     "reference_words": 0,
+     "word_errors": 2,
+     "wer": 2.0,
+     "formulas": 6,
+     "formulas_matched": 0,
+     "formulas_missed": [
+      "\\frac{dN}{dt} = \\frac{I}{qV_{act}} - g_0(N - N_0)(1 - \\varepsilon S)S + \\frac{N_e}{\\tau_n} - \\frac{N}{\\tau_p}",
+      "\\frac{dS}{dt} = \\Gamma_0 g_0 (N - N_0)(1 - \\varepsilon S)S + \\frac{\\beta_{sp} N}{\\tau_n} - \\frac{S}{\\tau_p}",
+      "\\frac{S}{P_f} = \\frac{\\Gamma \\tau_p \\lambda_0}{V_{act}\\,\\eta h c} = \\Theta",
+      "S \\leq \\frac{1}{\\varepsilon}",
+      "N - N",
+      "P_f = (m"
+     ],
+     "color_aligned": 1,
+     "color_correct": 1,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 1,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "subscript:missing": 121,
+      "subscript:wrong": 41
+     },
+     "styles": [
+      {
+       "type": "box",
+       "text": "S \\leq \\frac{1}{\\varepsilon}",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 1,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e09_laser_chalkboard",
+     "set": "frozen",
+     "kind": "blackboard"
+    },
+    {
+     "reference_chars": 194,
+     "char_errors": 12,
+     "cer": 0.0619,
+     "reference_words": 8,
+     "word_errors": 1,
+     "wer": 0.125,
+     "formulas": 18,
+     "formulas_matched": 16,
+     "formulas_missed": [
+      "x^3(-5x + 4) = 0",
+      "f(x) = \\frac{x^2}{x^2 + 3}"
+     ],
+     "color_aligned": 75,
+     "color_correct": 0,
+     "colored_reference": 75,
+     "colored_reference_hit": 0,
+     "colored_output": 2,
+     "colored_output_hit": 0,
+     "black_aligned": 0,
+     "miscolored": 0,
+     "color_confusion": {
+      "blue>purple": 2,
+      "blue>black": 73
+     },
+     "error_types": {
+      "letter:wrong": 5,
+      "symbol:missing": 1,
+      "letter:missing": 4,
+      "digit:extra": 2,
+      "digit:wrong": 1
+     },
+     "styles": [
+      {
+       "type": "underline",
+       "text": "f(x) = \\cos",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "e10_calculus_homework",
+     "set": "frozen",
+     "kind": "paper_handwritten"
+    }
+   ]
+  }
+ ]
+}

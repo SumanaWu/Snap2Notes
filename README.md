@@ -23,9 +23,9 @@ For Windows or Linux, use the `transformers` backend in bootstrap, and use each 
 ## Pipeline
 
 1. Validate and normalize uploaded photos, preserving their selected order.
-2. Estimate the board or page boundary and rectify the image when evidence supports it. Paddle OCR provides line and word positions. PP-DocLayoutV3 and a second layout detector propose reading regions.
-3. GLM-OCR drafts region content. Qwen3-VL reads the image and draft together; focused crops for small mathematical symbols keep the GLM-OCR reading. Hand-drawn bit-field boxes and coordinate-axes plots are redrawn as vector graphics (TikZ in the PDF, SVG and high-resolution PNG beside them); a drawing that fails the redraw self-check stays as the original crop.
-4. Reconstruct headings, indentation, columns, source line breaks and equation alignment from source geometry. A page ink palette keeps pen colours, highlights of any colour, boxes, underlines, separator rules and bold writing; pen-drawn annotation arrows become arrows in the PDF and arrow symbols in Word and Markdown, and short side notes become margin notes. The PDF, Word document and Markdown are all written from one structured note (`content.json`). Inspect the result against the photos, especially small handwritten symbols.
+2. Estimate the board or page boundary and rectify the image when evidence supports it. A dark blackboard is analysed and read as dark writing on a light page (lightness inverted, hue kept), for the VLM crops as well as for colour and mark detection. Paddle OCR provides line and word positions. PP-DocLayoutV3 and a second layout detector propose reading regions.
+3. GLM-OCR drafts region content. Qwen3-VL reads the image and draft together; focused crops for small mathematical symbols keep the GLM-OCR reading. Hand-drawn bit-field boxes and coordinate-axes plots are redrawn as vector graphics (TikZ in the PDF, SVG and high-resolution PNG beside them); a drawing that fails the redraw self-check stays as the original crop. Words written inside a kept drawing are read by the VLM, checked against the OCR letters, and printed as a caption line coloured per label.
+4. Reconstruct headings, indentation, columns, source line breaks and equation alignment from source geometry. A page ink palette identifies each pen (black, blue, red, green, purple, …) after white balance and renders it in a clear standard colour of that identity (`--color-mode source` keeps the photographed colour instead); it also keeps highlights of any colour (as standard marker colours), boxes, underlines, separator rules and bold writing; pen-drawn annotation arrows become arrows in the PDF and arrow symbols in Word and Markdown, and short side notes become margin notes. The PDF, Word document and Markdown are all written from one structured note (`content.json`). Inspect the result against the photos, especially small handwritten symbols.
 
 The web app queues one recognition process at a time. Run data and logs are stored under `data/web_runs/`. `result/content.json` stores structured notes, `result/content.tex` contains editable LaTeX, `result/notes.pdf` is the compiled document, `result/notes.docx` the Word document, and `result/notes.md` contains the Markdown. A retry can reuse the job's cached recognition. Earlier saved Markdown notes remain available from Recent runs.
 
@@ -37,7 +37,7 @@ The web app queues one recognition process at a time. Run data and logs are stor
 | `pipeline/` | CLI and environment setup, with OCR, recognition, reconstruction, export and runtime modules |
 | `pipeline/tests/` and `pipeline/evaluation/` | Software tests and annotated development comparisons |
 | `pipeline/examples/` | Recorded kernel-derivation and handwritten-complexity examples |
-| `pipeline/development_history/` | Chronological records of the V1–V6 iterations |
+| `pipeline/development_history/` | Chronological records of the V1–V7 iterations |
 | `data/` | Local test photos, uploads and web jobs; excluded from Git |
 
 ## Run and test the pipeline directly
@@ -55,8 +55,8 @@ Use `--resume` with the same output directory to reuse matching inference result
 
 ## Evaluation and limitations
 
-`pipeline/evaluation/iter3/` holds the iteration-3 evaluation set: 5 development images, 5 held-out images, 2 unused local photos and 11 openly licensed real photos from Wikimedia Commons (4 of them a frozen set scored once). `evaluate_iter3.py` reports CER, WER, formula match, colour, styles, arrows, redrawn figures and PDF layout checks per set; see the [evaluation README](pipeline/evaluation/iter3/README.md).
+`pipeline/evaluation/iter3/` holds the iteration-3 evaluation set: 5 development images, 5 held-out images, 2 unused local photos and 11 openly licensed real photos from Wikimedia Commons (4 of them a frozen set). `pipeline/evaluation/iter4/` adds 6 further openly licensed web photos and a second frozen set of 6 photos, scored once at the end of iteration 4. `evaluate_iter3.py` reports CER, WER, formula match, pen-colour accuracy and confusion, miscolouring, styles, arrows, redrawn figures, PDF layout checks and an error-type count per set; see the [evaluation README](pipeline/evaluation/iter3/README.md) and the [iteration-4 additions](pipeline/evaluation/iter4/README.md).
 
-Real photos remain much harder than lecture screenshots (CER about 0.06 on the held-out screenshots, 0.37 on the external photos). Known weak spots: chalk on blackboards, cluttered whiteboards split into fragments, blue ballpoint on lined paper read as black, pen colours rendered from photo pixels (whiteboard red can look brownish), and small superscripts, decimal points and Greek letters. The Iteration 4 part of PLAN.md lists the next iteration's work.
+Real photos remain much harder than lecture screenshots. After iteration 4, CER is about 0.06 on the held-out screenshots and 0.31 on the external photos, 0.24 over the 18 non-development photos (formulas 149/198); see the [V7 record](pipeline/development_history/07-accuracy.md) for all sets and for which iteration-4 targets were not reached. Known weak spots: chalk on blackboards, cluttered whiteboards split into fragments, dark marker on whiteboards confused with black, small superscripts dropped (`7^3` read as `7 3`), decimal points, tensor indices and Greek letters, and text written beside a figure placed below it instead of next to it.
 
 The [earlier interactive baseline](https://github.com/SumanaWu/Snap2Notes/tree/5f2f8c1) remains available in Git for reproducing the report's web benchmarks.

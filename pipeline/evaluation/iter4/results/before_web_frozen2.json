@@ -1,0 +1,787 @@
+{
+ "label": "base_new",
+ "summary": {
+  "web": {
+   "images": 6,
+   "cer": 0.1522,
+   "wer": 0.4113,
+   "formula_match": 0.6667,
+   "formulas": "6/9",
+   "color_accuracy": 0.719,
+   "miscolor_rate": 0.1591,
+   "color_confusion": {
+    "red>purple": 6,
+    "yellow>black": 2,
+    "green>black": 1,
+    "blue>black": 5,
+    "green>cyan": 12,
+    "red>black": 1,
+    "black>blue": 7
+   },
+   "error_types": {
+    "decimal_point:missing": 25,
+    "subscript:wrong": 19,
+    "decimal_point:extra": 15,
+    "decimal_point:wrong": 12,
+    "letter:extra": 11,
+    "letter:wrong": 10,
+    "digit:wrong": 7,
+    "subscript:missing": 6,
+    "symbol:extra": 5,
+    "letter:missing": 5,
+    "symbol:missing": 4,
+    "digit:extra": 1
+   },
+   "colored_recall": 0.6494,
+   "colored_precision": 0.6667,
+   "style_recall": 0.0,
+   "style_by_type": {
+    "box": "0/2",
+    "underline": "0/2"
+   },
+   "arrow_recall": null,
+   "arrows": "0/0",
+   "figures_vectorised": "0/3",
+   "layout_errors": "0/0",
+   "seconds_per_page": 215.39
+  },
+  "frozen2": {
+   "images": 6,
+   "cer": 0.2924,
+   "wer": 0.4898,
+   "formula_match": 0.9524,
+   "formulas": "20/21",
+   "color_accuracy": 0.4564,
+   "miscolor_rate": 0.3554,
+   "color_confusion": {
+    "blue>black": 23,
+    "black>green": 43,
+    "red>green": 3,
+    "red>black": 20,
+    "cyan>black": 3,
+    "yellow>green": 12,
+    "yellow>black": 2
+   },
+   "error_types": {
+    "letter:extra": 97,
+    "digit:missing": 83,
+    "decimal_point:extra": 66,
+    "decimal_point:missing": 35,
+    "letter:missing": 30,
+    "digit:wrong": 18,
+    "decimal_point:wrong": 7,
+    "letter:wrong": 6,
+    "symbol:extra": 4,
+    "symbol:wrong": 1
+   },
+   "colored_recall": 0.1486,
+   "colored_precision": 0.1594,
+   "style_recall": 0.0,
+   "style_by_type": {
+    "box": "0/2",
+    "underline": "0/2"
+   },
+   "arrow_recall": null,
+   "arrows": "0/0",
+   "figures_vectorised": "0/1",
+   "layout_errors": "0/0",
+   "seconds_per_page": 163.33
+  },
+  "nondev_all": {
+   "images": 6,
+   "cer": 0.1522,
+   "wer": 0.4113,
+   "formula_match": 0.6667,
+   "formulas": "6/9",
+   "color_accuracy": 0.719,
+   "miscolor_rate": 0.1591,
+   "color_confusion": {
+    "red>purple": 6,
+    "yellow>black": 2,
+    "green>black": 1,
+    "blue>black": 5,
+    "green>cyan": 12,
+    "red>black": 1,
+    "black>blue": 7
+   },
+   "error_types": {
+    "decimal_point:missing": 25,
+    "subscript:wrong": 19,
+    "decimal_point:extra": 15,
+    "decimal_point:wrong": 12,
+    "letter:extra": 11,
+    "letter:wrong": 10,
+    "digit:wrong": 7,
+    "subscript:missing": 6,
+    "symbol:extra": 5,
+    "letter:missing": 5,
+    "symbol:missing": 4,
+    "digit:extra": 1
+   },
+   "colored_recall": 0.6494,
+   "colored_precision": 0.6667,
+   "style_recall": 0.0,
+   "style_by_type": {
+    "box": "0/2",
+    "underline": "0/2"
+   },
+   "arrow_recall": null,
+   "arrows": "0/0",
+   "figures_vectorised": "0/3",
+   "layout_errors": "0/0",
+   "seconds_per_page": 215.39
+  }
+ },
+ "runs": [
+  {
+   "run": "../data/iter4_src/web",
+   "pages": 6,
+   "timings": {
+    "ocr_stage": {
+     "model_load": 2.65,
+     "pages": [
+      {
+       "id": "p001",
+       "ocr": 369.86,
+       "layout": 2.07,
+       "total": 373.06
+      },
+      {
+       "id": "p002",
+       "ocr": 82.52,
+       "layout": 1.41,
+       "total": 84.34
+      },
+      {
+       "id": "p003",
+       "ocr": 55.73,
+       "layout": 1.38,
+       "total": 57.58
+      },
+      {
+       "id": "p004",
+       "ocr": 504.78,
+       "layout": 1.59,
+       "total": 507.8
+      },
+      {
+       "id": "p005",
+       "ocr": 52.98,
+       "layout": 1.34,
+       "total": 54.73
+      },
+      {
+       "id": "p006",
+       "ocr": 68.43,
+       "layout": 1.44,
+       "total": 70.28
+      }
+     ],
+     "total": 1151.5
+    },
+    "content_stage": {
+     "fine_layout": 8.21,
+     "planning": 1.31,
+     "glm": {
+      "wall": 38.7,
+      "regions": 33.2,
+      "focus": 0,
+      "requests": 37
+     },
+     "qwen": {
+      "wall": 85.19,
+      "regions": 80.14,
+      "focus": 0,
+      "requests": 36,
+      "skipped": 1
+     },
+     "assemble": 2.63,
+     "compile": 3.03,
+     "total": 139.08
+    },
+    "wall_total": 1292.36
+   },
+   "seconds_per_page": 215.39,
+   "results": [
+    {
+     "reference_chars": 24,
+     "char_errors": 1,
+     "cer": 0.0417,
+     "reference_words": 0,
+     "word_errors": 0,
+     "wer": 0.0,
+     "formulas": 0,
+     "formulas_matched": 0,
+     "formulas_missed": [],
+     "color_aligned": 0,
+     "color_correct": 0,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 0,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "symbol:missing": 1
+     },
+     "styles": [
+      {
+       "type": "underline",
+       "text": "維基百科教育專案",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "n01_chinese_blackboard",
+     "set": "web",
+     "kind": "blackboard"
+    },
+    {
+     "reference_chars": 36,
+     "char_errors": 6,
+     "cer": 0.1667,
+     "reference_words": 8,
+     "word_errors": 2,
+     "wer": 0.25,
+     "formulas": 0,
+     "formulas_matched": 0,
+     "formulas_missed": [],
+     "color_aligned": 6,
+     "color_correct": 0,
+     "colored_reference": 6,
+     "colored_reference_hit": 0,
+     "colored_output": 6,
+     "colored_output_hit": 0,
+     "black_aligned": 0,
+     "miscolored": 0,
+     "color_confusion": {
+      "red>purple": 6
+     },
+     "error_types": {
+      "letter:extra": 1,
+      "letter:wrong": 1,
+      "digit:wrong": 4
+     },
+     "styles": [],
+     "arrows": [],
+     "figures": 1,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "n02_edit_graph_whiteboard",
+     "set": "web",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 72,
+     "char_errors": 10,
+     "cer": 0.1389,
+     "reference_words": 29,
+     "word_errors": 29,
+     "wer": 1.0,
+     "formulas": 0,
+     "formulas_matched": 0,
+     "formulas_missed": [],
+     "color_aligned": 22,
+     "color_correct": 19,
+     "colored_reference": 3,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 19,
+     "miscolored": 0,
+     "color_confusion": {
+      "yellow>black": 2,
+      "green>black": 1
+     },
+     "error_types": {
+      "digit:wrong": 2,
+      "decimal_point:extra": 5,
+      "decimal_point:wrong": 6,
+      "decimal_point:missing": 10
+     },
+     "styles": [],
+     "arrows": [],
+     "figures": 1,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "n04_slopes_chalk",
+     "set": "web",
+     "kind": "blackboard"
+    },
+    {
+     "reference_chars": 209,
+     "char_errors": 23,
+     "cer": 0.11,
+     "reference_words": 44,
+     "word_errors": 7,
+     "wer": 0.1591,
+     "formulas": 1,
+     "formulas_matched": 0,
+     "formulas_missed": [
+      "1 - \\inf"
+     ],
+     "color_aligned": 41,
+     "color_correct": 23,
+     "colored_reference": 41,
+     "colored_reference_hit": 23,
+     "colored_output": 35,
+     "colored_output_hit": 23,
+     "black_aligned": 0,
+     "miscolored": 0,
+     "color_confusion": {
+      "blue>black": 5,
+      "green>cyan": 12,
+      "red>black": 1
+     },
+     "error_types": {
+      "symbol:extra": 5,
+      "letter:extra": 10,
+      "letter:wrong": 7,
+      "digit:extra": 1,
+      "digit:wrong": 1,
+      "symbol:missing": 1
+     },
+     "styles": [
+      {
+       "type": "box",
+       "text": "test 73.5%",
+       "hit": false
+      },
+      {
+       "type": "box",
+       "text": "test 20.27",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "n05_data_notes_whiteboard",
+     "set": "web",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 158,
+     "char_errors": 34,
+     "cer": 0.2152,
+     "reference_words": 23,
+     "word_errors": 4,
+     "wer": 0.1739,
+     "formulas": 7,
+     "formulas_matched": 5,
+     "formulas_missed": [
+      "n_p",
+      "\\frac{U_p}{U_s} = \\frac{n_p}{n_s}"
+     ],
+     "color_aligned": 34,
+     "color_correct": 27,
+     "colored_reference": 27,
+     "colored_reference_hit": 27,
+     "colored_output": 34,
+     "colored_output_hit": 27,
+     "black_aligned": 7,
+     "miscolored": 7,
+     "color_confusion": {
+      "black>blue": 7
+     },
+     "error_types": {
+      "subscript:missing": 6,
+      "letter:wrong": 2,
+      "letter:missing": 5,
+      "subscript:wrong": 19,
+      "symbol:missing": 2
+     },
+     "styles": [
+      {
+       "type": "underline",
+       "text": "Transformatorn",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "n06_transformer_whiteboard",
+     "set": "web",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 53,
+     "char_errors": 10,
+     "cer": 0.1887,
+     "reference_words": 20,
+     "word_errors": 9,
+     "wer": 0.45,
+     "formulas": 1,
+     "formulas_matched": 1,
+     "formulas_missed": [],
+     "color_aligned": 18,
+     "color_correct": 18,
+     "colored_reference": 0,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 18,
+     "miscolored": 0,
+     "color_confusion": {},
+     "error_types": {
+      "decimal_point:missing": 15,
+      "decimal_point:wrong": 6,
+      "decimal_point:extra": 10
+     },
+     "styles": [],
+     "arrows": [],
+     "figures": 1,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "n07_lattice_chalk",
+     "set": "web",
+     "kind": "blackboard"
+    }
+   ]
+  },
+  {
+   "run": "../data/iter4_src/frz2",
+   "pages": 6,
+   "timings": {
+    "ocr_stage": {
+     "model_load": 3.44,
+     "pages": [
+      {
+       "id": "p001",
+       "ocr": 121.6,
+       "layout": 2.03,
+       "total": 124.05
+      },
+      {
+       "id": "p002",
+       "ocr": 187.61,
+       "layout": 1.57,
+       "total": 189.74
+      },
+      {
+       "id": "p003",
+       "ocr": 275.84,
+       "layout": 1.56,
+       "total": 278.17
+      },
+      {
+       "id": "p004",
+       "ocr": 93.47,
+       "layout": 1.44,
+       "total": 95.23
+      },
+      {
+       "id": "p005",
+       "ocr": 116.77,
+       "layout": 1.5,
+       "total": 118.78
+      },
+      {
+       "id": "p006",
+       "ocr": 13.87,
+       "layout": 1.31,
+       "total": 15.34
+      }
+     ],
+     "total": 825.61
+    },
+    "content_stage": {
+     "fine_layout": 8.36,
+     "planning": 1.5,
+     "glm": {
+      "wall": 44.15,
+      "regions": 35.91,
+      "focus": 1.69,
+      "requests": 36
+     },
+     "qwen": {
+      "wall": 89.3,
+      "regions": 82.48,
+      "focus": 0,
+      "requests": 29,
+      "skipped": 7
+     },
+     "assemble": 2.25,
+     "compile": 7.27,
+     "total": 152.84
+    },
+    "wall_total": 979.99
+   },
+   "seconds_per_page": 163.33,
+   "results": [
+    {
+     "reference_chars": 277,
+     "char_errors": 19,
+     "cer": 0.0686,
+     "reference_words": 46,
+     "word_errors": 5,
+     "wer": 0.1087,
+     "formulas": 0,
+     "formulas_matched": 0,
+     "formulas_missed": [],
+     "color_aligned": 42,
+     "color_correct": 30,
+     "colored_reference": 12,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 30,
+     "miscolored": 0,
+     "color_confusion": {
+      "blue>black": 12
+     },
+     "error_types": {
+      "letter:wrong": 1,
+      "letter:missing": 18,
+      "symbol:wrong": 1
+     },
+     "styles": [
+      {
+       "type": "underline",
+       "text": "Elmotor / generator",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 1,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "f01_motor_whiteboard",
+     "set": "frozen2",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 191,
+     "char_errors": 117,
+     "cer": 0.6126,
+     "reference_words": 50,
+     "word_errors": 34,
+     "wer": 0.68,
+     "formulas": 0,
+     "formulas_matched": 0,
+     "formulas_missed": [],
+     "color_aligned": 26,
+     "color_correct": 20,
+     "colored_reference": 15,
+     "colored_reference_hit": 11,
+     "colored_output": 16,
+     "colored_output_hit": 11,
+     "black_aligned": 11,
+     "miscolored": 2,
+     "color_confusion": {
+      "blue>black": 1,
+      "black>green": 2,
+      "red>green": 3
+     },
+     "error_types": {
+      "decimal_point:missing": 35,
+      "letter:wrong": 2,
+      "letter:missing": 9,
+      "digit:missing": 34,
+      "decimal_point:extra": 66,
+      "digit:wrong": 18,
+      "decimal_point:wrong": 6
+     },
+     "styles": [
+      {
+       "type": "box",
+       "text": "1 2",
+       "hit": false
+      },
+      {
+       "type": "box",
+       "text": "NiCd1",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "f02_multicolor_whiteboard",
+     "set": "frozen2",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 120,
+     "char_errors": 44,
+     "cer": 0.3667,
+     "reference_words": 30,
+     "word_errors": 18,
+     "wer": 0.6,
+     "formulas": 3,
+     "formulas_matched": 3,
+     "formulas_missed": [],
+     "color_aligned": 22,
+     "color_correct": 10,
+     "colored_reference": 12,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 10,
+     "miscolored": 0,
+     "color_confusion": {
+      "red>black": 12
+     },
+     "error_types": {
+      "letter:missing": 2,
+      "digit:missing": 42
+     },
+     "styles": [],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 1,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "f04_map_triangle_chalk",
+     "set": "frozen2",
+     "kind": "blackboard"
+    },
+    {
+     "reference_chars": 122,
+     "char_errors": 15,
+     "cer": 0.123,
+     "reference_words": 33,
+     "word_errors": 9,
+     "wer": 0.2727,
+     "formulas": 3,
+     "formulas_matched": 2,
+     "formulas_missed": [
+      "AB = 4{,}5"
+     ],
+     "color_aligned": 28,
+     "color_correct": 20,
+     "colored_reference": 8,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 20,
+     "miscolored": 0,
+     "color_confusion": {
+      "red>black": 8
+     },
+     "error_types": {
+      "symbol:extra": 1,
+      "decimal_point:wrong": 1,
+      "letter:missing": 1,
+      "digit:missing": 7
+     },
+     "styles": [],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "f05_triangle_chalk",
+     "set": "frozen2",
+     "kind": "blackboard"
+    },
+    {
+     "reference_chars": 110,
+     "char_errors": 8,
+     "cer": 0.0727,
+     "reference_words": 20,
+     "word_errors": 7,
+     "wer": 0.35,
+     "formulas": 1,
+     "formulas_matched": 1,
+     "formulas_missed": [],
+     "color_aligned": 19,
+     "color_correct": 6,
+     "colored_reference": 13,
+     "colored_reference_hit": 0,
+     "colored_output": 0,
+     "colored_output_hit": 0,
+     "black_aligned": 6,
+     "miscolored": 0,
+     "color_confusion": {
+      "blue>black": 10,
+      "cyan>black": 3
+     },
+     "error_types": {
+      "letter:wrong": 3,
+      "symbol:extra": 3
+     },
+     "styles": [
+      {
+       "type": "underline",
+       "text": "Växelspänning",
+       "hit": false
+      }
+     ],
+     "arrows": [],
+     "figures": 1,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "f06_ac_voltage_whiteboard",
+     "set": "frozen2",
+     "kind": "whiteboard"
+    },
+    {
+     "reference_chars": 206,
+     "char_errors": 97,
+     "cer": 0.4709,
+     "reference_words": 17,
+     "word_errors": 23,
+     "wer": 1.3529,
+     "formulas": 14,
+     "formulas_matched": 14,
+     "formulas_missed": [],
+     "color_aligned": 58,
+     "color_correct": 3,
+     "colored_reference": 14,
+     "colored_reference_hit": 0,
+     "colored_output": 53,
+     "colored_output_hit": 0,
+     "black_aligned": 44,
+     "miscolored": 41,
+     "color_confusion": {
+      "black>green": 41,
+      "yellow>green": 12,
+      "yellow>black": 2
+     },
+     "error_types": {
+      "letter:extra": 97
+     },
+     "styles": [],
+     "arrows": [],
+     "figures": 0,
+     "figure_items": 0,
+     "figures_vectorised": 0,
+     "layout": [],
+     "layout_errors": 0,
+     "id": "f07_absolute_value_digital",
+     "set": "frozen2",
+     "kind": "slide"
+    }
+   ]
+  }
+ ]
+}
