@@ -94,6 +94,9 @@ def block_markdown(item):
         return "***"
     if kind == "figure":
         return "![Figure](" + quote(item["path"]) + ")"
+    if kind == "diagram":
+        # The redrawn figure as PNG (every Markdown viewer shows it); SVG and the crop sit beside it.
+        return "![Diagram](" + quote(item["path"]) + ")"
     raise ValueError(f"Unknown note item: {kind}")
 
 

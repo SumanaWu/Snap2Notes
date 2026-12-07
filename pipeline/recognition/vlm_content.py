@@ -20,6 +20,7 @@ from recognition.image_geometry import area, intersection, clip_box
 from recognition.ink_color import InkRegion, annotate_ink
 from recognition.ink_palette import PagePalette
 from recognition.arrow_strokes import page_arrows
+from recognition.diagrams import figure_item, line_height_of, page_lines
 from export.note_ir import upgrade_item
 from export.latex_content import clean_math, math_risk, compile_content
 from reconstruction.document_layout import describe_items, join_source_rows, merge_margin_notes, paired_table_rows, split_source_rows
@@ -667,10 +668,11 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
         flat = flatten(source_rgb)
         palette = PagePalette(source_rgb, flat, [line['bbox'] for line in text_lines])
         palette.find_marks(excluded)
+        ruled=page_lines(palette.raw_ink) if any('figure' in r for r in plan) else None
         items=[]
         for region in plan:
             if 'figure' in region:
-                figure={'kind':'figure','path':region['figure'],'width_fraction':region['width_fraction']}
+                figure=figure_item(region,source_rgb,palette,page['ocr_lines'],out,ruled,line_height_of(text_lines or page['ocr_lines']))
                 describe_items([figure],region,[])
                 items.append(figure)
                 continue
@@ -736,8 +738,10 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
     compile_start=time.time()
     content={'pages':pages,'column_mode':column_mode};compile_content(content,out)
     timings['compile']=round(time.time()-compile_start,2);timings['total']=round(time.time()-stage_start,2)
-    exported={item['path'] for page in pages for item in page['items'] if item['kind']=='figure'}
-    for path in (out/'figures').glob('p[0-9]*_[0-9]*.png'):
+    exported={item[key] for page in pages for item in page['items'] if item['kind'] in ('figure','diagram')
+              for key in ('path','raster','svg') if key in item}
+    exported|={e['path'] for page in pages for item in page['items'] if item['kind']=='diagram' for e in item['scene']['elements'] if e.get('path')}
+    for path in (out/'figures').glob('p[0-9]*_[0-9]*'):
         if path.relative_to(out).as_posix() not in exported:path.unlink()
     return content
 

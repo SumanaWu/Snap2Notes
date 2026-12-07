@@ -10,6 +10,7 @@ import subprocess
 import unicodedata
 from export.font_support import latex_font_setup
 from export.markdown_content import make_markdown
+from export.scene_export import scene_tikz
 from export.note_ir import DEFAULT_HIGHLIGHT, segment_style, upgrade
 from reconstruction.document_layout import aligned_parts, item_box, plan_page
 
@@ -358,7 +359,8 @@ def arrow_tikz(arrow, names):
 def make_tex(content):
     content=upgrade(content)
     arrows_present=any(not a.get('inline') for page in content['pages'] for a in page.get('annotations') or [])
-    rows=[PREAMBLE.replace('__NOTES_FONTS__',latex_font_setup()+('\n\\usepackage{tikz}' if arrows_present else ''))]
+    diagrams_present=any(item['kind']=='diagram' for page in content['pages'] for item in page['items'])
+    rows=[PREAMBLE.replace('__NOTES_FONTS__',latex_font_setup()+('\n\\usepackage{tikz}' if arrows_present or diagrams_present else ''))]
     # Items that annotation arrows start or end at get TikZ coordinates at their start and end.
     anchors={}
     emitted=set()
@@ -406,6 +408,10 @@ def make_tex(content):
         elif kind == 'figure':
             fraction = round(figure_width if positioned else item['width_fraction'], 4)
             body = r'\includegraphics[width=' + str(fraction) + r'\linewidth,height=.8\textheight,keepaspectratio]{' + item['path'] + '}'
+        elif kind == 'diagram':
+            # A redrawn figure: native TikZ, the size of the crop it replaces.
+            fraction = round(figure_width if positioned else item['width_fraction'], 4)
+            body = scene_tikz(item['scene'], item['size'], fraction)
         elif kind == 'rule':
             tint = ink_command(math_color(item))
             return r'{\noindent' + tint + r'\rule[.5ex]{\linewidth}{.6pt}\par}'
