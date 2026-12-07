@@ -724,6 +724,9 @@ def build(source,out,work,model_path=None,python=None,verify_model=None,*,backen
                 for index,segment in enumerate(segments[1:],1):
                     if segment.get('latex','').lstrip().startswith('=') and segments[index-1].get('text','').rstrip().endswith('='):
                         segments[index-1]['text']=segments[index-1]['text'].rstrip().rstrip('=').rstrip()
+            # A stray mark read as an empty code fence or lone punctuation is not text.
+            parsed=[item for item in parsed if item['kind'] not in {'paragraph','heading'} or any(
+                segment.get('latex') or re.search(r'\w|^\s*([-*_])\1{2,}\s*$',segment.get('text','')) for segment in item.get('segments',[]))]
             if region['role']=='heading' and len(parsed)==1 and parsed[0]['kind']=='paragraph':parsed[0]['kind']='heading'
             describe_items(parsed,region,text_lines)
             parsed=split_source_rows(parsed,region,text_lines)

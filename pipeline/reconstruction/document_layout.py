@@ -176,8 +176,16 @@ def layout_bands(items: Sequence, page_width):
         # Regions stay contiguous, in order of their tops.  A single-item region (a figure,
         # a one-line formula) lying between two measured lines of a taller region is placed
         # between those lines instead of after the whole region.
-        ordered = [list(indices) for _, indices in sorted(groups, key=lambda g: (g[0][1], g[0][0]))]
-        boxes = {id(indices): box for (box, _), indices in zip(sorted(groups, key=lambda g: (g[0][1], g[0][0])), ordered)}
+        groups = sorted(groups, key=lambda g: (g[0][1], g[0][0]))
+        # A label written left of its line ("2)" beside an equation) is read first, even when
+        # its box starts a little lower.
+        for k in range(len(groups) - 1):
+            (a, _), (b, _) = groups[k], groups[k + 1]
+            if (b[2] <= a[0] + 4 and b[2] - b[0] <= .35 * (a[2] - a[0]) and b[3] - b[1] <= 1.2 * (a[3] - a[1])
+                    and min(a[3], b[3]) - max(a[1], b[1]) >= .5 * (b[3] - b[1])):
+                groups[k], groups[k + 1] = groups[k + 1], groups[k]
+        ordered = [list(indices) for _, indices in groups]
+        boxes = {id(indices): box for (box, _), indices in zip(groups, ordered)}
         for single in [indices for indices in ordered if len(indices) == 1]:
             box = boxes[id(single)]
             for host in ordered:
@@ -200,12 +208,27 @@ def layout_bands(items: Sequence, page_width):
     def page_column(groups):
         return any(items[indices[0]]['layout'].get('role') == 'column' for _, indices in groups)
 
+    def board_halves(groups):
+        # Two halves of a board (G | D), each several regions wide and tall: a real column
+        # split even where loose crops leave no measurable gutter between them.
+        whole = span(groups)
+        for gap, left, right in whitespace_splits(groups, 0, -page_width * .005):
+            a, b = span(left), span(right)
+            if (len(left) >= 2 and len(right) >= 2
+                    and min(a[2] - a[0], b[2] - b[0]) >= .3 * (whole[2] - whole[0])
+                    and min(a[3] - a[1], b[3] - b[1]) >= .5 * (whole[3] - whole[1])):
+                return gap, left, right
+        return None
+
     def columns(groups):
         # Recognition already found whole-page columns (a two-panel whiteboard); their
         # gutter can be narrow, so the detector's decision stands.
         splits = [(gap, left, right) for gap, left, right in whitespace_splits(groups, 0, page_width * .005)
                   if share_height(left, right) and (gap >= page_width * .035 or (page_column(left) and page_column(right)) or any(
                       items[i]['kind'] == 'table' for _, indices in left + right for i in indices))]
+        halves = board_halves(groups) if len(groups) >= 4 else None
+        if halves:
+            splits.append(halves)
         if not splits:
             return [column(groups)]
         _, left, right = max(splits, key=lambda split: split[0])
@@ -221,6 +244,10 @@ def layout_bands(items: Sequence, page_width):
         side_by_side = columns(groups)
         if len(side_by_side) > 1:
             return [side_by_side]
+        # A title row written across both halves of a board hides their gutter.
+        for _, top, bottom in list(whitespace_splits(groups, 1, 0))[:2]:
+            if len(bottom) >= 4 and board_halves(bottom):
+                return bands(top) + [columns(bottom)]
         if splits:
             _, top, bottom = max(splits, key=lambda split: split[0])
             return bands(top) + bands(bottom)
@@ -493,6 +520,11 @@ def merge_margin_notes(items, page_width):
         box = (item.get('layout') or {}).get('line_bbox') or (item.get('layout') or {}).get('bbox')
         return bool(box) and (box[0] < .3 * page_width or box[0] > .7 * page_width)
 
+    def stacked(upper, lower):
+        # A side note is one stack: the next line lies below and shares columns with the last.
+        a, b = item_box(upper), item_box(lower)
+        return min(a[2], b[2]) - max(a[0], b[0]) > 0 and b[1] >= a[1]
+
     output = []
     index = 0
     while index < len(items):
@@ -500,7 +532,8 @@ def merge_margin_notes(items, page_width):
         pen = colour(item)
         end = index
         if pen and pen != '000000' and short(item) and edge(item):
-            while end + 1 < len(items) and colour(items[end + 1]) == pen and short(items[end + 1]):
+            while (end + 1 < len(items) and colour(items[end + 1]) == pen and short(items[end + 1])
+                   and stacked(items[end], items[end + 1])):
                 end += 1
         before = colour(items[index - 1]) if index else None
         after = colour(items[end + 1]) if end + 1 < len(items) else None

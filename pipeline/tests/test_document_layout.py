@@ -25,6 +25,23 @@ class SourceLayoutTests(unittest.TestCase):
         self.assertEqual([[indices for _, indices in band] for band in layout_bands(items, 1000)],
                          [[[0]], [[1, 2], [3, 4]]])
 
+    def test_board_halves_read_column_by_column_below_a_title_row(self):
+        # Two halves of a whiteboard (G | D) under a title written across both; the crops
+        # touch at the gutter, and each "n)" label sits left of its equation, slightly lower.
+        items = []
+        for name, kind, box in [
+            ('title', 'paragraph', [240, 260, 1540, 350]),
+            ('g1', 'math', [380, 500, 850, 700]), ('d1', 'math', [886, 490, 1630, 710]),
+            ('g2label', 'paragraph', [232, 760, 380, 850]), ('g2', 'math', [383, 750, 887, 950]),
+            ('d2', 'math', [1030, 745, 1570, 970]),
+            ('g3', 'math', [420, 980, 800, 1070]), ('d3', 'math', [1030, 985, 1400, 1075]),
+        ]:
+            item = {'kind': kind, 'latex': 'x'} if kind == 'math' else {'kind': kind}
+            describe_items([item], {'id': name, 'source_bbox': box}, [])
+            items.append(item)
+        bands = [[indices for _, indices in band] for band in layout_bands(items, 1883)]
+        self.assertEqual(bands, [[[0]], [[1, 3, 4, 6], [2, 5, 7]]])
+
     def test_flattened_table_uses_ocr_for_boundaries_and_preserves_transcription(self):
         items = markdown_items('SOC Code 13-2011\nArea Selected New York County')
         region = {'source_bbox': [0, 0, 500, 80]}
