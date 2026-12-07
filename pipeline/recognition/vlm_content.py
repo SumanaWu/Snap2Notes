@@ -265,6 +265,8 @@ def parse_draft(text, task, allow_literal_math=False):
 
 
 def region_transcription(region, draft, verified):
+    if not (verified or '').strip() and not (draft or '').strip():
+        return [], False
     if verified is not None:
         try:
             return markdown_items(verified), True
@@ -342,6 +344,10 @@ def recognition_regions(page,raw,fine=None,rgb=None):
             if excluded_region(box,ignored):continue
             if candidate['label']=='image' and candidate['score']>=.25 and bw>width*.15:
                 if any(intersection(box,f)/max(1,area(box))>.4 for f in formulas):continue
+                # A whole board photographed from afar reads as one "image": with many text lines
+                # inside a large box it is writing, not a figure (same rule as layout figure blocks).
+                contained=[l for l in page['ocr_lines'] if intersection(box,l['bbox'])/max(1,area(l['bbox']))>.7]
+                if area(box)>width*height*.25 and len(contained)>5:continue
                 figures.append({'bbox':box,'task':'figure','role':'figure'})
             # Some two-stage memory mappings are classified as text, despite clear grids.
             elif rgb is not None and candidate['label']=='text' and candidate['score']>=.35 and width*.12<bw<width*.35 and height*.1<bh<height*.25:
@@ -422,7 +428,7 @@ def needs_verification(request,draft,ocr_lines,policy='regions'):
     but prose the draft model and the OCR lines agree on and that has no mathematics is
     accepted as drafted.  ``none``: no verifier.
     """
-    if policy=='none':return False
+    if policy=='none' or not draft.strip():return False
     if policy=='all':return True
     if request['task']=='focus':return False
     if policy=='regions':return True
@@ -496,7 +502,11 @@ def worker(requests,model_path,cache_path,verify=False,backend='mlx',device='aut
             prompt=(FOCUS_PROMPT if request['task']=='focus' else VERIFY_PROMPT+request['draft']) if verify else ('Formula Recognition:' if request['task'] in {'formula','focus'} else 'Text Recognition:')
             start=time.time()
             result=model.generate(request['image'],prompt,max_tokens=token_budget(request,verify))
-            if not result.strip():raise RuntimeError('VLM returned empty transcription')
+            if not result.strip():
+                # A crop with nothing legible (a stray letter on a board) must not stop the run:
+                # the verifier keeps the draft, an empty draft leaves the region empty.
+                print(request['id'],'empty transcription',flush=True)
+                result=request.get('draft','') if verify else ''
             if re.search(r'(.{30,120})\1{4,}',result,re.S):raise RuntimeError('Repetitive VLM transcription')
             cache[key]={'text':result,'seconds':round(time.time()-start,2),'backend':backend,'device':device,'quantization':quantization}
             cache_path.write_text(json.dumps(cache,ensure_ascii=False,indent=2), encoding='utf-8')

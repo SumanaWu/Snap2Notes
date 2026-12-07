@@ -10,7 +10,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from recognition import vlm_server
-from recognition.vlm_content import crop_scale, needs_verification, token_budget, vote_lines
+from recognition.vlm_content import crop_scale, needs_verification, region_transcription, token_budget, vote_lines
 from runtime.runtime_support import model_ready
 
 
@@ -95,6 +95,13 @@ class FakeModel:
 
     def clear_cache(self):
         pass
+
+
+class EmptyTranscriptionTests(unittest.TestCase):
+    def test_an_empty_crop_is_an_empty_region_not_a_failure(self):
+        request = {'task': 'formula', 'role': 'formula', 'source_bbox': [0, 0, 10, 10]}
+        self.assertFalse(needs_verification(request, '  ', [], 'all'))
+        self.assertEqual(region_transcription({'id': 'p001_000', 'task': 'formula'}, '', None), ([], False))
 
 
 @unittest.skipUnless(hasattr(__import__('socket'), 'AF_UNIX'), 'resident server needs Unix sockets')
